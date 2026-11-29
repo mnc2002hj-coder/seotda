@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v49</title>
+<title>섯다: 신의 손 카지노 온라인 v50</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -713,7 +713,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v49</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v50</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1216,7 +1216,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v49';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v50';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1499,9 +1499,11 @@ $('loginBtn').onclick=async()=>{
   if(!res.ok){
     const errCode=res.error?.code||'ONLINE_CONNECT_FAILED';
     const errMsg=res.error?.message||'Firebase 인증/데이터베이스 연결을 확인하세요.';
-    $('loginMsg').innerHTML=`<span style="color:#fca5a5">온라인 연결 실패 (${errCode}): ${safe(errMsg)}</span><br>Firebase 익명 로그인 활성화 및 Realtime Database 규칙을 확인하거나, 아래에서 '자동 연결' / '오프라인/로컬 모드'를 선택해 주세요.`;
-    $('loginBtn').disabled=false;
-    return;
+    $('loginMsg').innerHTML=`<span style="color:#fca5a5">온라인 연결 실패 (${errCode}): ${safe(errMsg)}</span><br>로컬 모드로 자동 전환하여 접속합니다. (온라인 멀티플레이가 필요하면 Firebase 익명 로그인 및 Realtime Database 규칙을 확인해 주세요.)`;
+    offlineMode=true;
+    uid=uid||('LOCAL_'+Math.random().toString(36).slice(2,9));
+    setupLocalDb();
+    res={ok:true,online:false};
   }
 
   sfx.chipLight();
@@ -1586,8 +1588,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v49';
-const MY_FCODE_KEY='seotda_my_fcode_v49';
+const FRIENDS_STORAGE_KEY='seotda_friends_v50';
+const MY_FCODE_KEY='seotda_my_fcode_v50';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -3007,9 +3009,7 @@ function renderGame(){
   $('restartMatch').classList.toggle('hidden',g.phase!=='gameover'||!isHost);
   $('endMatch').classList.toggle('hidden',g.phase!=='done'||!isHost);
 
-  const seonName=seonPlayer?safe(seonPlayer.name):'선';
-    ? `<b>방식:</b> ${g.mode}장 <span class="badge dealer">내가 선</span>`
-    : `<b>방식:</b> ${g.mode}장 <span class="muted">(선: ${seonName})</span>`;
+
 
   const usedLoan=mePlayer?.loanAmount||0;
   $('loan').textContent=`대출 (${fmt(usedLoan/10000)}/20만)`;
@@ -3155,6 +3155,7 @@ document.querySelectorAll('[data-react]').forEach(b=>b.onclick=async()=>{
 $('loan').onclick=()=>sendAction('loan');
 $('btnRejoinYes').onclick=()=>sendAction('rejoin',{choice:'yes'});
 $('btnRejoinNo').onclick=()=>sendAction('rejoin',{choice:'no'});
+async function handleModeSwitch(targetMode){
   if(!publicGame)return;
   const seonIdx=nextTurn(publicGame,(publicGame.dealer-1+publicGame.players.length)%publicGame.players.length);
   const seonPlayer=publicGame.players[seonIdx>=0?seonIdx:publicGame.dealer];
