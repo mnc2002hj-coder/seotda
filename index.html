@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v73</title>
+<title>섯다: 신의 손 카지노 온라인 v74</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -921,6 +921,76 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 .btn-loan-all{background:linear-gradient(180deg,#fde047,#eab308)!important;color:#1c1402!important;border-color:#fef08a!important}
 .btn-loan-skip{background:#374151!important;color:#f3f4f6!important;border-color:#9ca3af!important}
 
+
+/* v74 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
+.wrap{padding:5px 7px}
+header{padding:6px 8px}
+h1{font-size:18px}
+.panel{padding:8px 9px;margin:5px 0;border-radius:10px}
+.table{padding:7px 8px;border-radius:14px}
+.vip-room-badge{margin-bottom:4px;padding:2px 8px;font-size:10px}
+.top-bar{padding:5px 7px;margin-bottom:5px;gap:4px}
+.top-bar b{font-size:13px}
+.dealer-callout{padding:4px 8px;margin-bottom:5px;font-size:11px}
+.seat-adjust-bar{padding:4px 8px;margin:4px 0;font-size:11px}
+.casino-arena{padding:8px 8px;margin:6px 0;border-radius:22px;border-width:5px}
+.casino-arena::after{inset:6px;border-radius:16px}
+.round-ring-layout{gap:6px}
+.round-top-seats, .round-bottom-seats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(min-width:760px){
+  .round-top-seats, .round-bottom-seats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+}
+.player.seat-card{padding:6px 7px;border-radius:12px}
+.player.seat-card::before{display:none}
+.player.seat-card.anim-allin::after,
+.player.seat-card.anim-winner::after{display:none}
+.avatar-frame{width:34px;height:34px;border-width:2px}
+.avatar-frame svg{width:30px;height:30px}
+.p-head{margin-bottom:3px;gap:4px}
+.p-name{font-size:12px}
+.title-chip{font-size:9px;padding:0 5px;margin-top:1px}
+.p-money{font-size:11px;padding:2px 5px;margin-bottom:3px}
+.cards{min-height:40px;gap:3px;margin:2px 0}
+.hwatu{width:32px;height:44px;border-radius:5px;padding:2px}
+.hwatu .num{font-size:16px}
+.hwatu .kind{font-size:8px;top:1px;right:3px}
+.p-rank{font-size:11px;margin-top:2px;gap:3px}
+.fold-stamp,
+.allin-stamp{
+  top:50%!important;
+  left:50%!important;
+  transform:translate(-50%,-50%) rotate(-4deg)!important;
+  white-space:nowrap!important;
+  font-size:12px!important;
+  padding:4px 10px!important;
+  letter-spacing:1.5px!important;
+}
+.piggy-hub{padding:7px 12px;margin:2px auto;border-radius:18px;max-width:340px}
+.piggy-hub.tier-2,
+.piggy-hub.tier-3,
+.piggy-hub.tier-4{transform:none}
+.piggy-svg{width:54px;height:46px}
+.piggy-hub.tier-2 .piggy-svg,
+.piggy-hub.tier-3 .piggy-svg,
+.piggy-hub.tier-4 .piggy-svg{width:58px;height:50px}
+.piggy-amount{font-size:16px}
+.piggy-sub{font-size:10px}
+.chip-sweep-banner{margin:3px auto 0;padding:3px 9px;font-size:10px}
+.status{margin:5px 0;padding:5px 7px;min-height:28px;font-size:12px}
+.my-hand-panel{padding:7px 8px;margin:6px 0;border-radius:12px}
+.my-hand-head{margin-bottom:4px}
+.my-hand-title{font-size:13px}
+.my-best{font-size:11px;padding:2px 7px}
+.my-cards-row{min-height:66px;gap:7px;padding:2px 0}
+.my-cards-row .hwatu{width:48px;height:68px;border-radius:7px;padding:4px}
+.my-cards-row .hwatu .num{font-size:20px}
+.my-cards-row .hwatu .kind{font-size:10px}
+.social-compact{padding:5px 7px;margin-bottom:6px}
+.reaction-bar button{padding:3px 6px;font-size:15px}
+.live-ticker{margin-top:4px;font-size:12px;padding:4px 7px}
+.actions{gap:5px;margin:6px 0}
+.actions button{min-height:42px;padding:7px 3px;font-size:12px;border-radius:9px}
+
 </style>
 </head>
 <body>
@@ -995,7 +1065,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v73</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v74</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1542,7 +1612,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v73';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v74';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -2049,8 +2119,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v73';
-const MY_FCODE_KEY='seotda_my_fcode_v73';
+const FRIENDS_STORAGE_KEY='seotda_friends_v74';
+const MY_FCODE_KEY='seotda_my_fcode_v74';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -3450,7 +3520,14 @@ function showCutinOverlay({type, badge, title, sub, quote}){
   cutinHideTimer = setTimeout(()=>{
     ov.classList.remove('active');
     setTimeout(()=>{
-      if(!ov.classList.contains('active'))ov.classList.add('hidden');
+      if(!ov.classList.contains('active')){
+        ov.classList.add('hidden');
+        if(typeof publicGame!=='undefined'&&publicGame){
+          const meP=publicGame.players?.find(x=>x.uid===uid);
+          const myT=!meP?.spectatingCurrentHand&&(publicGame.players?.[publicGame.turn]?.uid===uid);
+          syncLoanPopups(publicGame,meP,myT);
+        }
+      }
     }, 220);
   }, 1550);
 }
@@ -3849,7 +3926,7 @@ function renderGame(){
       const myPick=(g.rejoinChoices||{})[uid]||'no';
       const optSet=new Set(ri.optionalUids||[]);
       const canChooseRejoin=!!mePlayer&&!mePlayer.bankrupt&&optSet.has(uid);
-      $('rejoinControls').classList.toggle('hidden',!canChooseRejoin);
+      $('rejoinControls').classList.add('hidden');
       $('restartBannerSub').textContent=`${ri.by}(${ri.reason}) · 이월 ${fmt(ri.carryPot)}냥 · 생존자 1/2 납부 면제! (다이·나르기 재참여 시 ${fmt(ri.halfAmount)}냥)`;
       $('rejoinPromptText').textContent=myPick==='yes'?'재참여 예정 (1/2 납부)':'불참 예정 (이번 판 쉼)';
       $('rejoinStatusList').innerHTML=g.players.map(p=>{
