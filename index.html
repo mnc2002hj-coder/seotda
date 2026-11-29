@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v50</title>
+<title>섯다: 신의 손 카지노 온라인 v52</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -713,7 +713,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v50</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v52</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -857,48 +857,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
         </table>
       </div>
 
-      <div id="myHandPanel" class="my-hand-panel">
-        <div class="my-hand-head">
-          <span class="my-hand-title">🃏 내 손패</span>
-          <span id="myBestHint" class="my-best">베팅 진행 중</span>
-        </div>
-        <div id="myCards" class="my-cards-row"></div>
-        <div id="choices" class="choice-grid"></div>
-      </div>
-
-      <div class="social-compact">
-        <div class="social-top-line">
-          <div class="reaction-bar" title="빠른 리액션">
-            <button data-react="😎">😎</button>
-            <button data-react="🔥">🔥</button>
-            <button data-react="👏">👏</button>
-            <button data-react="😅">😅</button>
-          </div>
-          <div class="drawer-toggle-btns">
-            <span id="sendFeedbackTag" class="send-confirm-badge hidden">✓ 전송됨</span>
-            <button id="toggleChatDrawer">💬 대화</button>
-            <button id="toggleLogDrawer">📜 기록</button>
-          </div>
-        </div>
-        <div id="liveTicker" class="live-ticker">💬 테이블 대사 대기 중...</div>
-
-        <div id="chatDrawer" class="drawer-box hidden">
-          <div class="chat-form-row">
-            <input id="chatInput" maxlength="50" placeholder="한마디 남기기 (예: 다 들어와!)">
-            <button id="chatSendBtn">전송</button>
-          </div>
-          <div class="quick-phrases">
-            <button data-say="다 들어와!">다 들어와!</button>
-            <button data-say="한 판 더 가자!">한 판 더 가자!</button>
-            <button data-say="조심해라~">조심해라~</button>
-            <button data-say="나이스!">나이스!</button>
-          </div>
-        </div>
-
-        <div id="logDrawer" class="drawer-box hidden">
-          <div id="log" class="log"></div>
-        </div>
-      </div>
+      
 
       <div class="casino-arena">
         <div class="round-ring-layout">
@@ -945,6 +904,49 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
           </div>
           <div id="bottomRoundSeats" class="round-bottom-seats"></div>
           <div id="playerCards" class="hidden"></div>
+        </div>
+      </div>
+
+      <div id="myHandPanel" class="my-hand-panel">
+        <div class="my-hand-head">
+          <span class="my-hand-title">🃏 내 손패</span>
+          <span id="myBestHint" class="my-best">베팅 진행 중</span>
+        </div>
+        <div id="myCards" class="my-cards-row"></div>
+        <div id="choices" class="choice-grid"></div>
+      </div>
+
+      <div class="social-compact">
+        <div class="social-top-line">
+          <div class="reaction-bar" title="빠른 리액션">
+            <button data-react="😎">😎</button>
+            <button data-react="🔥">🔥</button>
+            <button data-react="👏">👏</button>
+            <button data-react="😅">😅</button>
+          </div>
+          <div class="drawer-toggle-btns">
+            <span id="sendFeedbackTag" class="send-confirm-badge hidden">✓ 전송됨</span>
+            <button id="toggleChatDrawer">💬 대화</button>
+            <button id="toggleLogDrawer">📜 기록</button>
+          </div>
+        </div>
+        <div id="liveTicker" class="live-ticker">💬 테이블 대사 대기 중...</div>
+
+        <div id="chatDrawer" class="drawer-box hidden">
+          <div class="chat-form-row">
+            <input id="chatInput" maxlength="50" placeholder="한마디 남기기 (예: 다 들어와!)">
+            <button id="chatSendBtn">전송</button>
+          </div>
+          <div class="quick-phrases">
+            <button data-say="다 들어와!">다 들어와!</button>
+            <button data-say="한 판 더 가자!">한 판 더 가자!</button>
+            <button data-say="조심해라~">조심해라~</button>
+            <button data-say="나이스!">나이스!</button>
+          </div>
+        </div>
+
+        <div id="logDrawer" class="drawer-box hidden">
+          <div id="log" class="log"></div>
         </div>
       </div>
 
@@ -1216,7 +1218,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v50';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v52';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1588,8 +1590,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v50';
-const MY_FCODE_KEY='seotda_my_fcode_v50';
+const FRIENDS_STORAGE_KEY='seotda_friends_v52';
+const MY_FCODE_KEY='seotda_my_fcode_v52';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
