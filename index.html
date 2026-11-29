@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v45</title>
+<title>섯다: 신의 손 카지노 온라인 v46</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -541,21 +541,56 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
   gap:5px;
 }
 
+
+.leave-modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.74);
+  z-index:120;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.leave-modal-card{
+  width:100%;
+  max-width:360px;
+  background:linear-gradient(180deg,#153528,#091913);
+  border:2px solid var(--gold);
+  border-radius:16px;
+  padding:16px;
+  text-align:center;
+  box-shadow:0 16px 40px rgba(0,0,0,.85);
+}
+.leave-modal-title{font-size:17px;font-weight:900;color:#ffe89e;margin-bottom:6px}
+.leave-modal-desc{font-size:13px;color:#d6e5da;line-height:1.5;margin-bottom:14px}
+.leave-modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-modal-cancel{background:#374151!important;color:#f9fafb!important;border-color:#9ca3af!important}
+.btn-modal-confirm{background:linear-gradient(180deg,#f87171,#dc2626)!important;color:#fff!important;border-color:#fecaca!important}
+
 </style>
 </head>
 <body>
+<div id="leaveConfirmModal" class="leave-modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="leave-modal-card">
+    <div class="leave-modal-title">🚪 방에서 나가시겠습니까?</div>
+    <div id="leaveModalDesc" class="leave-modal-desc">지금 나가시면 현재 판은 자동 기권 처리되며, 빈자리는 AI가 이어받아 게임이 계속 진행됩니다.</div>
+    <div class="leave-modal-btns">
+      <button type="button" id="cancelLeaveBtn" class="btn-modal-cancel">남아 있기</button>
+      <button type="button" id="confirmLeaveBtn" class="btn-modal-confirm">방 나가기</button>
+    </div>
+  </div>
+</div>
 <div id="fxFlash" class="fx-flash"></div>
 <div id="fxLayer" class="fx-layer"></div>
 
 <div class="audio-dock">
   <button id="soundToggle">🔊 ON</button>
-  <button id="bgmToggle">🎶 BGM</button>
-  <button id="soundStyleBtn">🎵 풀</button>
   <input id="soundVol" type="range" min="0" max="100" value="80" title="볼륨">
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v45</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v46</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -815,6 +850,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
         <button id="restartMatch">새 경기</button>
         <button id="endMatch" style="background:#b94a4a;color:#fff">결산</button>
         <button id="toRoom" style="background:#56645b;color:white">대기실</button>
+        <button id="gameLeaveBtn" style="background:#7f1d1d;color:#fee2e2;border-color:#fca5a5">방 나가기</button>
       </div>
     </div>
   </section>
@@ -832,7 +868,6 @@ const START_CHIPS=100000,LOAN_UNIT=100000,LOAN_MAX=200000;
 
 /* 사운드 엔진 */
 let soundEnabled=true;
-let calmSoundMode=false;
 let masterVolume=0.8;
 let audioCtx=null;
 function ensureAudio(){
@@ -843,7 +878,7 @@ function ensureAudio(){
   if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
   return audioCtx;
 }
-function volScale(){return masterVolume*(calmSoundMode?0.52:1.0)}
+function volScale(){return masterVolume}
 function playTone(freq,type='triangle',dur=0.14,delay=0,gainVal=0.16,slideTo=null){
   try{
     const ctx=ensureAudio();
@@ -851,7 +886,7 @@ function playTone(freq,type='triangle',dur=0.14,delay=0,gainVal=0.16,slideTo=nul
     const now=ctx.currentTime+delay;
     const osc=ctx.createOscillator();
     const gain=ctx.createGain();
-    osc.type=calmSoundMode&&type==='square'?'triangle':(calmSoundMode&&type==='sawtooth'?'sine':type);
+    
     osc.frequency.setValueAtTime(freq,now);
     if(slideTo)osc.frequency.exponentialRampToValueAtTime(slideTo,now+dur);
     const peak=Math.max(0.001,gainVal*volScale());
@@ -1000,80 +1035,10 @@ const sfx={
 };
 
 
-let bgmEnabled=true;
-let bgmTimer=null;
-let bgmStep=0;
-// 세련된 VIP 카지노 라운지 코드 진행 (Dm9 -> Gm9 -> Em7b5 -> A7alt)
-const BGM_CHORDS=[
-  {bass:73.42,notes:[146.83,174.61,220.00,261.63,329.63]},
-  {bass:98.00,notes:[196.00,233.08,293.66,349.23,440.00]},
-  {bass:82.41,notes:[164.81,196.00,233.08,293.66]},
-  {bass:110.00,notes:[220.00,277.18,329.63,392.00,466.16]}
-];
-function playBgmStep(){
-  if(!bgmEnabled||!soundEnabled||masterVolume<=0.01)return;
-  const ctx=ensureAudio();
-  if(!ctx)return;
-  const chord=BGM_CHORDS[bgmStep%BGM_CHORDS.length];
-  const isHotPot=(publicGame&&(publicGame.pot||0)>=50000);
-  const bgmGain=(calmSoundMode?0.024:0.036)*masterVolume*(isHotPot?1.2:1.0);
-  const now=ctx.currentTime;
-
-  // 따뜻한 서브 베이스 펄스
-  const bOsc=ctx.createOscillator();
-  const bGain=ctx.createGain();
-  bOsc.type='sine';
-  bOsc.frequency.setValueAtTime(chord.bass,now);
-  bGain.gain.setValueAtTime(0.0001,now);
-  bGain.gain.exponentialRampToValueAtTime(Math.max(0.0005,bgmGain*1.45),now+0.08);
-  bGain.gain.exponentialRampToValueAtTime(0.0001,now+1.45);
-  bOsc.connect(bGain);bGain.connect(ctx.destination);
-  bOsc.start(now);bOsc.stop(now+1.5);
-
-  // 라운지 일렉트릭 패드 코드
-  chord.notes.forEach((freq,idx)=>{
-    const osc=ctx.createOscillator();
-    const g=ctx.createGain();
-    osc.type='triangle';
-    osc.frequency.setValueAtTime(freq,now+idx*0.04);
-    g.gain.setValueAtTime(0.0001,now+idx*0.04);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0004,bgmGain*0.55),now+idx*0.04+0.12);
-    g.gain.exponentialRampToValueAtTime(0.0001,now+1.55);
-    osc.connect(g);g.connect(ctx.destination);
-    osc.start(now+idx*0.04);osc.stop(now+1.6);
-  });
-
-  // 2박째 부드러운 림샷/브러시 리듬
-  playNoiseBurst(0.045,0.75,bgmGain*0.65,3200);
-  bgmStep++;
-}
-function startCasinoBgm(){
-  if(bgmTimer)return;
-  playBgmStep();
-  bgmTimer=setInterval(playBgmStep,1550);
-}
-function stopCasinoBgm(){
-  if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
-}
 
 $('soundToggle').onclick=()=>{
   soundEnabled=!soundEnabled;
   $('soundToggle').textContent=soundEnabled?'🔊 ON':'🔇 OFF';
-  if(soundEnabled){sfx.chipLight();if(bgmEnabled)startCasinoBgm();}
-  else stopCasinoBgm();
-};
-$('bgmToggle').onclick=()=>{
-  bgmEnabled=!bgmEnabled;
-  $('bgmToggle').textContent=bgmEnabled?'🎶 BGM':'🚫 BGM';
-  if(bgmEnabled&&soundEnabled){sfx.chipLight();startCasinoBgm();}
-  else stopCasinoBgm();
-};
-document.addEventListener('pointerdown',()=>{
-  if(soundEnabled&&bgmEnabled&&!bgmTimer)startCasinoBgm();
-},{passive:true});
-$('soundStyleBtn').onclick=()=>{
-  calmSoundMode=!calmSoundMode;
-  $('soundStyleBtn').textContent=calmSoundMode?'🌙 차분':'🎵 풀';
   if(soundEnabled)sfx.chipLight();
 };
 $('soundVol').oninput=(e)=>{masterVolume=Number(e.target.value)/100};
@@ -1134,7 +1099,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v45';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v46';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1500,8 +1465,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v45';
-const MY_FCODE_KEY='seotda_my_fcode_v45';
+const FRIENDS_STORAGE_KEY='seotda_friends_v46';
+const MY_FCODE_KEY='seotda_my_fcode_v46';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2557,16 +2522,41 @@ function listenActions(){
   if(playersJoinStop){playersJoinStop();playersJoinStop=null;}
   playersJoinStop=dbApi.listenPath('players',async psVal=>{
     if(!isHost||!hostState||!psVal)return;
-    let added=false;
+    let changed=false;
     for(const [pid,pinfo] of Object.entries(psVal)){
       if(!pinfo||pinfo.isAI)continue;
       const alreadyIn=hostState.players.some(pl=>pl.uid===pid||(pl.pendingHuman&&pl.pendingHuman.uid===pid));
-      if(!alreadyIn&&pinfo.pendingJoin){
+      if(!alreadyIn&&pinfo.pendingJoin&&pinfo.online!==false){
         queueMidGameJoin(hostState,pid,pinfo.name,pinfo.avatar);
-        added=true;
+        changed=true;
+      }else if(pinfo.online===false){
+        const idx=hostState.players.findIndex(pl=>pl.uid===pid&&!pl.isAI);
+        if(idx>=0){
+          const leftPl=hostState.players[idx];
+          const aiPick=aiProfiles[idx%aiProfiles.length];
+          if(!leftPl.folded){
+            leftPl.folded=true;
+            leftPl.acted=true;
+            leftPl.lastPlay='퇴장 기권';
+          }
+          leftPl.isAI=true;
+          leftPl.uid='AI_SUB_'+pid.slice(-5);
+          leftPl.name=`${aiPick[0]}(대타)`;
+          leftPl.avatar=aiPick[1];
+          leftPl.personality=aiPick[2];
+          leftPl.lines=aiPick[3];
+          addLog(hostState,`🚪 ${pinfo.name||'플레이어'} 님 퇴장 → [${leftPl.name}] AI가 자리를 이어받습니다.`);
+          if(hostState.turn===idx){
+            hostState.turn=nextTurn(hostState,idx);
+          }
+          changed=true;
+        }
       }
     }
-    if(added)await publish();
+    if(changed){
+      await publish();
+      if(hostState.phase==='bet')await hostStep();
+    }
   });
   actionStop=dbApi.listenPath('actions',async allVal=>{
     if(!isHost||!hostState)return;
@@ -3080,23 +3070,55 @@ $('quickStart2').onclick=()=>startNextWithMode(2);
 $('quickStart3').onclick=()=>startNextWithMode(3);
 $('restartMatch').onclick=async()=>{if(!isHost||!hostState)return;resetMatchState(hostState);await publish();await hostStep()};
 $('endMatch').onclick=async()=>{if(!isHost||!hostState)return;hostState.phase='gameover';addLog(hostState,'🏁 방장이 경기를 종료하고 최종 순위를 결산했습니다.');await publish()};
-$('leave').onclick=async()=>{
+let pendingLeaveAction=false;
+async function performLeaveRoom(){
+  if(pendingLeaveAction)return;
+  pendingLeaveAction=true;
+  if($('leaveConfirmModal'))$('leaveConfirmModal').classList.add('hidden');
   await stopListeners();
   if(room){
     try{
       const ps=await dbApi.getVal('players')||{};
       if(ps[uid])ps[uid].online=false;
-      const anyOnline=Object.entries(ps).some(([k,v])=>k!==uid&&v&&v.online!==false);
-      if(isHost||!anyOnline){
-        await dbApi.updateRoot({status:'closed',updatedAt:Date.now()});
+      const otherHumans=Object.entries(ps).filter(([k,v])=>k!==uid&&v&&v.online!==false);
+      if(isHost&&otherHumans.length>0){
+        const nextHostUid=otherHumans[0][0];
+        await dbApi.updateRoot({hostUid:nextHostUid,players:ps,updatedAt:Date.now()});
+      }else if(otherHumans.length===0){
+        await dbApi.updateRoot({status:'closed',players:ps,updatedAt:Date.now()});
       }else{
         await dbApi.updateRoot({players:ps,updatedAt:Date.now()});
       }
     }catch(_){}
   }
-  room='';publicGame=null;myPrivate=null;hostState=null;isHost=false;
+  room='';publicGame=null;myPrivate=null;hostState=null;isHost=false;pendingLeaveAction=false;
   show('lobby');renderActiveRoomsBoard();renderFriendsBoard();
-};
+}
+function openLeaveConfirmModal(fromGame=false){
+  if(!room){performLeaveRoom();return;}
+  if($('leaveModalDesc')){
+    $('leaveModalDesc').textContent=fromGame
+      ?'게임 진행 중에 나가시면 현재 판은 자동 기권 처리되며, 빈자리는 AI 타짜가 이어받습니다. 정말 방에서 나가시겠습니까?'
+      :'정말 이 방에서 나가시겠습니까?';
+  }
+  if($('leaveConfirmModal'))$('leaveConfirmModal').classList.remove('hidden');
+}
+$('leave').onclick=()=>openLeaveConfirmModal(false);
+if($('gameLeaveBtn'))$('gameLeaveBtn').onclick=()=>openLeaveConfirmModal(true);
+if($('cancelLeaveBtn'))$('cancelLeaveBtn').onclick=()=>$('leaveConfirmModal')?.classList.add('hidden');
+if($('confirmLeaveBtn'))$('confirmLeaveBtn').onclick=()=>performLeaveRoom();
+
+window.addEventListener('beforeunload',(e)=>{
+  if(!room)return;
+  e.preventDefault();
+  e.returnValue='';
+});
+window.addEventListener('pagehide',()=>{
+  if(!room||!uid||!dbApi)return;
+  try{
+    dbApi.updateRoot({players:{[uid]:{name:nick||'플레이어',avatar:selectedAvatarId,online:false}},updatedAt:Date.now()});
+  }catch(_){}
+});
 $('toRoom').onclick=()=>show('room');
 renderAvatarPickers();
 </script>
