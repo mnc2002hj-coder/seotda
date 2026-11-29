@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v47</title>
+<title>섯다: 신의 손 카지노 온라인 v48</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -641,6 +641,56 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 .player.anim-nareugi{border-color:#7dd3fc!important;box-shadow:0 0 22px rgba(56,189,248,.9)!important;animation:specialNareugiGlide .6s ease-out}
 .restart-banner:not(.hidden){animation:specialRestartSpin .6s ease-out}
 
+
+@keyframes restartCarryRingSpin{
+  0%{transform:rotate(0deg) scale(.92);opacity:.3}
+  50%{transform:rotate(180deg) scale(1.08);opacity:1}
+  100%{transform:rotate(360deg) scale(1);opacity:.85}
+}
+.piggy-hub.restart-carry-anim{
+  animation:piggyPulse .75s ease-in-out 2;
+  border-color:#fde047!important;
+  box-shadow:0 0 38px rgba(250,204,21,.88),0 0 18px rgba(239,68,68,.55);
+}
+.piggy-hub.restart-carry-anim::before{
+  content:"♻️ 이월 판돈 축적";
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,#dc2626,#ea580c);
+  color:#fffbe0;
+  border:1.5px solid #fde047;
+  font-size:10px;
+  font-weight:900;
+  padding:2px 9px;
+  border-radius:999px;
+  white-space:nowrap;
+  animation:restartCarryRingSpin .8s ease-out;
+}
+.badge.dealer.dealer-spotlight{
+  animation:specialTtangjabiSnap .65s ease-out;
+  box-shadow:0 0 12px rgba(253,224,71,.95);
+}
+
+
+.send-confirm-badge{
+  font-size:11px;
+  font-weight:900;
+  color:#86efac;
+  background:rgba(22,163,74,.24);
+  border:1px solid rgba(74,222,128,.55);
+  padding:2px 8px;
+  border-radius:999px;
+  transition:opacity .25s ease;
+}
+.reaction-bar button.react-pop{
+  transform:scale(1.22);
+  border-color:#fde047;
+  background:#235c44;
+  box-shadow:0 0 12px rgba(253,224,71,.75);
+}
+
 </style>
 </head>
 <body>
@@ -663,7 +713,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v47</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v48</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -782,6 +832,48 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
         </div>
       </div>
 
+      <div id="bonusBanner" class="special-banner hidden">
+        <div id="bonusBannerTitle" class="sb-title"></div>
+        <div id="bonusBannerSub" class="sb-sub"></div>
+        <div id="bonusBannerQuote" class="sb-quote"></div>
+      </div>
+
+      <div id="restartBanner" class="restart-banner hidden">
+        <div class="rb-title">♻️ 다시하기 발동! 판돈 이월 재경기</div>
+        <div id="restartBannerSub" class="rb-sub"></div>
+        <div class="rb-quote">"판돈 이월! 한 판 더 붙자!"</div>
+        <div id="rejoinControls" class="rejoin-box hidden">
+          <div id="rejoinPromptText" style="font-size:13px;font-weight:800;color:#fff4b8"></div>
+          <div class="rejoin-grid">
+            <button id="btnRejoinYes" class="btn-join-yes">✅ 참여 (1/2 납부)</button>
+            <button id="btnRejoinNo" class="btn-join-no">❌ 불참 (이번 판 쉼)</button>
+          </div>
+          <div id="rejoinStatusList" class="rejoin-status-list"></div>
+        </div>
+      </div>
+
+      <div class="status" id="status"></div>
+
+      <div id="gameoverBox" class="panel hidden" style="border:2px solid var(--gold);background:#0b1f17">
+        <b style="font-size:15px;color:var(--gold)">🏆 최종 경기 결과 및 순위 결산</b>
+        <div class="muted">순이익 = 최종 보유 칩 - 시작 자금(100,000) - 총 대출금</div>
+        <table class="rank-table">
+          <thead>
+            <tr><th>순위</th><th>플레이어</th><th>보유 칩</th><th>대출금</th><th>순이익</th></tr>
+          </thead>
+          <tbody id="rankBody"></tbody>
+        </table>
+      </div>
+
+      <div id="myHandPanel" class="my-hand-panel">
+        <div class="my-hand-head">
+          <span class="my-hand-title">🃏 내 손패</span>
+          <span id="myBestHint" class="my-best">베팅 진행 중</span>
+        </div>
+        <div id="myCards" class="my-cards-row"></div>
+        <div id="choices" class="choice-grid"></div>
+      </div>
+
       <div class="social-compact">
         <div class="social-top-line">
           <div class="reaction-bar" title="빠른 리액션">
@@ -791,6 +883,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
             <button data-react="😅">😅</button>
           </div>
           <div class="drawer-toggle-btns">
+            <span id="sendFeedbackTag" class="send-confirm-badge hidden">✓ 전송됨</span>
             <button id="toggleChatDrawer">💬 대화</button>
             <button id="toggleLogDrawer">📜 기록</button>
           </div>
@@ -863,47 +956,6 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
         </div>
       </div>
 
-      <div id="bonusBanner" class="special-banner hidden">
-        <div id="bonusBannerTitle" class="sb-title"></div>
-        <div id="bonusBannerSub" class="sb-sub"></div>
-        <div id="bonusBannerQuote" class="sb-quote"></div>
-      </div>
-
-      <div id="restartBanner" class="restart-banner hidden">
-        <div class="rb-title">♻️ 다시하기 발동! 판돈 이월 재경기</div>
-        <div id="restartBannerSub" class="rb-sub"></div>
-        <div class="rb-quote">"판돈 이월! 한 판 더 붙자!"</div>
-        <div id="rejoinControls" class="rejoin-box hidden">
-          <div id="rejoinPromptText" style="font-size:13px;font-weight:800;color:#fff4b8"></div>
-          <div class="rejoin-grid">
-            <button id="btnRejoinYes" class="btn-join-yes">✅ 참여 (1/2 납부)</button>
-            <button id="btnRejoinNo" class="btn-join-no">❌ 불참 (이번 판 쉼)</button>
-          </div>
-          <div id="rejoinStatusList" class="rejoin-status-list"></div>
-        </div>
-      </div>
-
-      <div class="status" id="status"></div>
-
-      <div id="gameoverBox" class="panel hidden" style="border:2px solid var(--gold);background:#0b1f17">
-        <b style="font-size:15px;color:var(--gold)">🏆 최종 경기 결과 및 순위 결산</b>
-        <div class="muted">순이익 = 최종 보유 칩 - 시작 자금(100,000) - 총 대출금</div>
-        <table class="rank-table">
-          <thead>
-            <tr><th>순위</th><th>플레이어</th><th>보유 칩</th><th>대출금</th><th>순이익</th></tr>
-          </thead>
-          <tbody id="rankBody"></tbody>
-        </table>
-      </div>
-
-      <div id="myHandPanel" class="my-hand-panel">
-        <div class="my-hand-head">
-          <span class="my-hand-title">🃏 내 손패</span>
-          <span id="myBestHint" class="my-best">베팅 진행 중</span>
-        </div>
-        <div id="myCards" class="my-cards-row"></div>
-        <div id="choices" class="choice-grid"></div>
-      </div>
 
       <div id="betActions" class="actions">
         <button data-action="check" id="btnCheck"><span>체크</span><span class="bet-sub">무료 패스</span></button>
@@ -1172,7 +1224,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v47';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v48';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1542,8 +1594,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v47';
-const MY_FCODE_KEY='seotda_my_fcode_v47';
+const FRIENDS_STORAGE_KEY='seotda_friends_v48';
+const MY_FCODE_KEY='seotda_my_fcode_v48';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2205,6 +2257,17 @@ function bettingComplete(g){
   return alive.every(p=>p.acted&&(p.bet===g.currentBet||p.allIn));
 }
 
+function autoRepayLoanOnWin(g,winner){
+  if(!g||!winner)return;
+  const loan=Number(winner.loanAmount||0);
+  if(loan>0&&Number(winner.chips||0)>=loan){
+    winner.chips-=loan;
+    winner.loanAmount=0;
+    winner.repaidAmount=(winner.repaidAmount||0)+loan;
+    addLog(g,`💳✨ ${winner.name} 승리 후 보유 칩이 대출금(${fmt(loan)}냥) 이상이 되어 자동 상환 완료! (남은 칩 ${fmt(winner.chips)}냥)`);
+  }
+}
+
 function collectBonus(g,winner,amount,label){
   let collected=0;
   for(const other of g.players){
@@ -2228,6 +2291,7 @@ function resolve(g){
     g.winnerUid=solo.uid;
     awardWinStreak(g,solo);
     addLog(g,solo.name+' 모두 다이 승리 ('+fmt(g.pot)+'냥)');
+    autoRepayLoanOnWin(g,solo);
     aiSpeak(g,solo,'win');
     g.pot=0;g.phase='done';
     g.dealer=g.players.indexOf(solo);
@@ -2267,6 +2331,7 @@ function resolve(g){
     g.winnerUid=solo.uid;
     awardWinStreak(g,solo);
     addLog(g,solo.name+' 단독 생존 승리 ('+fmt(g.pot)+'냥)');
+    autoRepayLoanOnWin(g,solo);
     g.pot=0;g.phase='done';
     g.dealer=g.players.indexOf(solo);
     checkBankruptcy(g);
@@ -2348,6 +2413,7 @@ function resolve(g){
   g.winnerUid=winner.uid;
   awardWinStreak(g,winner);
   addLog(g,`🏆 승자: ${winner.name} · ${winner.score.name} · ${fmt(g.pot)}칩`);
+  autoRepayLoanOnWin(g,winner);
   g.specialEffect=null;
   if(winner.score?.key==='chogwang'){
     collectBonus(g,winner,20000,'초광땡');
@@ -2812,6 +2878,7 @@ function renderGame(){
     else if(potVal>=50000){tierNum=3;tierName='👑 하이롤러 황금 돼지';}
     else if(potVal>=20000){tierNum=2;tierName='💰 빵빵해진 황금 돼지';}
     if(tierNum>=2)hub.classList.add('tier-'+tierNum);
+    hub.classList.toggle('restart-carry-anim',!!(g.restartOccurred&&g.phase==='done'));
     if(tBadge)tBadge.textContent=tierName;
   }
   if($('chipEffectTag')){
@@ -2888,7 +2955,7 @@ function renderGame(){
         </div>
         <div>
           ${turn?'<span class="badge turn-tag">턴</span>':''}
-          ${isFirst?'<span class="badge dealer">선</span>':''}
+          ${isFirst?`<span class="badge dealer ${g.restartOccurred?'dealer-spotlight':''}">선</span>`:''}
           ${p.bankrupt?'<span class="badge out">파산</span>':''}
         </div>
       </div>
@@ -3053,10 +3120,22 @@ function renderGame(){
   });
 }
 
+
+let sendFeedbackTimer=null;
+function showSendFeedback(label){
+  const tag=$('sendFeedbackTag');
+  if(!tag)return;
+  tag.textContent=label||'✓ 전송됨';
+  tag.classList.remove('hidden');
+  if(sendFeedbackTimer)clearTimeout(sendFeedbackTimer);
+  sendFeedbackTimer=setTimeout(()=>tag.classList.add('hidden'),1600);
+}
+
 async function dispatchChatMessage(text){
   const clean=String(text||'').trim().slice(0,50);
   if(!clean)return;
   sfx.chipLight();
+  showSendFeedback(`✓ "${clean}" 전송됨`);
   if(isHost&&hostState){
     hostState.chatLine={who:uid,name:nick||'플레이어',text:clean,ts:Date.now()};
     addLog(hostState,`🗣️ ${nick||'플레이어'}: "${clean}"`);
@@ -3073,6 +3152,11 @@ document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>dispatchChatMes
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>sendAction(b.dataset.action));
 document.querySelectorAll('[data-react]').forEach(b=>b.onclick=async()=>{
   sfx.chipLight();
+  b.classList.remove('react-pop');
+  void b.offsetWidth;
+  b.classList.add('react-pop');
+  setTimeout(()=>b.classList.remove('react-pop'),320);
+  showSendFeedback(`✓ ${b.dataset.react} 이모티콘 발송!`);
   if(isHost&&hostState){
     hostState.reactions=hostState.reactions||{};
     hostState.reactions[uid]={emoji:b.dataset.react,ts:Date.now()};
