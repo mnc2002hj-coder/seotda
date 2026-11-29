@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v24</title>
+<title>섯다: 신의 손 카지노 온라인 v25</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -216,7 +216,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 </div>
 
 <header>
-  <h1>♠ 섯다: 신의 손 카지노 온라인 v24</h1>
+  <h1>♠ 섯다: 신의 손 카지노 온라인 v25</h1>
   <div class="muted">20장 커스텀 룰 · 상황별 카지노 사운드 · 플레이어 칭호 · 특수패 컷인</div>
 </header>
 <main class="wrap">
@@ -379,6 +379,7 @@ let roomStop=null,gameStop=null,actionStop=null,publicGame=null,myPrivate=null,h
 let lastFxSignature='';
 let prevTurnAlertSig='';
 let selectedAvatarId='vip_goni';
+let aiAutoNextTimer=null;
 const START_CHIPS=100000,LOAN_UNIT=100000,LOAN_MAX=200000;
 
 /* 상황별 카지노 사운드 엔진 (풀 사운드 / 차분한 사운드 모드 지원) */
@@ -830,6 +831,7 @@ $('loginBtn').onclick=async()=>{
 function code6(){return String(Math.floor(100000+Math.random()*900000))}
 async function stopListeners(){
   if(stepTimer){clearTimeout(stepTimer);stepTimer=null}
+  if(aiAutoNextTimer){clearTimeout(aiAutoNextTimer);aiAutoNextTimer=null}
   [roomStop,gameStop,actionStop].forEach(f=>{if(f)f()});
   roomStop=gameStop=actionStop=null;
 }
@@ -1047,6 +1049,7 @@ function checkBankruptcy(g){
 }
 
 function startHand(g){
+  if(aiAutoNextTimer){clearTimeout(aiAutoNextTimer);aiAutoNextTimer=null;}
   if(checkBankruptcy(g))return;
   g.round++;g.phase='bet';g.betRound=1;
   const isRestartRejoin=(g.carryPot||0)>0&&!!g.restartOccurred;
@@ -1104,8 +1107,9 @@ function startHand(g){
       if(p.chips===0&&ante>0)p.allIn=true;
     }
   }
-  g.turn=nextTurn(g,g.dealer);
-  if(g.turn===-1)g.turn=(g.dealer+1)%g.players.length;
+  const seonFrom=(g.dealer-1+g.players.length)%g.players.length;
+  g.turn=nextTurn(g,seonFrom);
+  if(g.turn===-1)g.turn=g.dealer%g.players.length;
   addLog(g,`${g.round}번째 판 시작 · ${g.mode}장 · 총 판돈 ${fmt(g.pot)} (선: ${g.players[g.turn]?.name||'-'})`);
 }
 
@@ -1323,6 +1327,38 @@ async function publish(){
   }
   publicGame=publicView(g);
   renderGame();
+  if(g.phase==='done'&&!g.restartOccurred){
+    scheduleAiWinnerNextHand(g);
+  }
+}
+
+
+function scheduleAiWinnerNextHand(g){
+  if(!isHost||!hostState)return;
+  if(aiAutoNextTimer){clearTimeout(aiAutoNextTimer);aiAutoNextTimer=null;}
+  if(g.phase!=='done'||g.restartOccurred)return;
+  const winPlayer=g.players.find(p=>p.uid===g.winnerUid);
+  if(!winPlayer||!winPlayer.isAI)return;
+
+  // AI가 이겼을 때 AI 성향에 따라 2장/3장 모드 자동 선택 후 다음 판 자동 시작
+  aiAutoNextTimer=setTimeout(async()=>{
+    aiAutoNextTimer=null;
+    if(!isHost||!hostState||hostState.phase!=='done'||hostState.restartOccurred)return;
+    const curWin=hostState.players.find(p=>p.uid===hostState.winnerUid);
+    if(!curWin||!curWin.isAI)return;
+
+    const aggr=curWin.personality?.[0]??0.5;
+    const chosenMode=(Math.random()<(0.35+aggr*0.35))?3:2;
+    if(hostState.mode!==chosenMode){
+      hostState.mode=chosenMode;
+      addLog(hostState,`🤖 선(${curWin.name})이 다음 판 방식을 [${chosenMode}장 섯다]로 선택했습니다.`);
+    }else{
+      addLog(hostState,`🤖 선(${curWin.name})이 [${chosenMode}장 섯다]로 다음 판을 자동 시작합니다.`);
+    }
+    startHand(hostState);
+    await publish();
+    await hostStep();
+  },2200);
 }
 
 function scheduleNextStep(delay=650){
@@ -1350,7 +1386,7 @@ async function hostStep(){
         }else if(g.betRound===1){
           g.betRound=2;g.currentBet=0;
           g.players.forEach(p=>{p.bet=0;p.acted=p.folded||p.allIn});
-          g.turn=nextTurn(g,g.dealer);
+          g.turn=nextTurn(g,(g.dealer-1+g.players.length)%g.players.length);
           addLog(g,'2라운드 베팅 시작');
           needNextStep=true;
         }else{
@@ -1365,10 +1401,13 @@ async function hostStep(){
       }else{
         let p=g.players[g.turn];
         if(!p||p.folded||p.allIn||p.acted){
-          g.turn=nextTurn(g,g.turn);
+          const fromIdx=(typeof g.turn==='number'&&g.turn>=0)?g.turn:g.dealer;
+          g.turn=nextTurn(g,fromIdx);
           p=g.players[g.turn];
         }
         if(!p){
+          // 더 이상 행동 가능한 플레이어가 없으면 즉시 라운드 정산으로 진행
+          g.players.forEach(pl=>{if(!pl.folded)pl.acted=true;});
           needNextStep=true;
         }else if(p.isAI){
           await new Promise(r=>setTimeout(r,550));
@@ -1461,6 +1500,12 @@ function listenActions(){
         await dbApi.setVal('actions/'+who,null);
         continue;
       }else if(a.type==='setMode'&&(a.mode===2||a.mode===3)){
+        const seonIdx=nextTurn(g,(g.dealer-1+g.players.length)%g.players.length);
+        const seonPlayer=g.players[seonIdx>=0?seonIdx:g.dealer];
+        if(seonPlayer&&seonPlayer.uid!==who){
+          await dbApi.setVal('actions/'+who,null);
+          continue;
+        }
         if(g.mode!==a.mode){
           g.mode=a.mode;
           addLog(g,`🃏 ${p.name} 님이 카드 방식을 [${a.mode}장 섯다]로 변경했습니다. (다음 판부터 ${a.mode}장 적용)`);
@@ -1488,6 +1533,11 @@ function listenActions(){
           p.chips+=LOAN_UNIT;
           p.loanAmount=curLoan+LOAN_UNIT;
           p.bankrupt=false;
+          if(g.phase==='bet'&&!p.folded&&p.chips>0){
+            p.allIn=false;
+            if(p.bet<g.currentBet)p.acted=false;
+            if(g.turn===-1)g.turn=g.players.indexOf(p);
+          }
           addLog(g,`💳 ${p.name} ${fmt(LOAN_UNIT)}칩 대출 (누적 ${fmt(p.loanAmount)}/200,000)`);
         }
       }else if(a.type==='rejoin'&&g.phase==='done'&&g.restartOccurred){
@@ -1644,7 +1694,9 @@ function renderGame(){
   $('pot').textContent=fmt(g.pot);
   $('round').textContent=g.phase==='bet'?`${g.round}판 (${g.betRound}/2)`:g.phase==='choose'?'패 선택':g.phase==='done'?'판 종료':g.phase==='gameover'?'최종 결산':'공개 중';
   $('target').textContent=fmt(g.currentBet);
-  const firstTurnIdx=nextTurn(g,g.dealer);
+  const firstTurnIdx=nextTurn(g,(g.dealer-1+g.players.length)%g.players.length);
+  const seonPlayer=g.players[firstTurnIdx>=0?firstTurnIdx:g.dealer];
+  const amISeon=!!(seonPlayer&&seonPlayer.uid===uid);
 
   let mine=myPrivate?.cards||[];
   if(!mine.length&&isHost&&hostState){
@@ -1746,15 +1798,21 @@ function renderGame(){
     $('btnCall').textContent=myCallNeed>0?`콜 (${fmt(myCallNeed)})`:'콜';
   }
 
-  const canStartNextHand = isHost || (!!g.winnerUid && g.winnerUid === uid);
+  const winObj = g.players.find(p=>p.uid===g.winnerUid);
+  const canStartNextHand = g.phase==='gameover' ? isHost : (winObj ? (!winObj.isAI && winObj.uid===uid) : isHost);
   $('nextHand').classList.toggle('hidden',!(g.phase==='done'||g.phase==='gameover')||!canStartNextHand);
   $('nextHand').textContent=g.phase==='gameover'?'새 경기로 다음 판 시작':'다음 판';
   $('restartMatch').classList.toggle('hidden',g.phase!=='gameover'||!isHost);
   $('endMatch').classList.toggle('hidden',g.phase!=='done'||!isHost);
 
-  $('liveModeLabel').innerHTML=`<b>현재 방식:</b> ${g.mode}장 섯다`;
+  const seonName=seonPlayer?safe(seonPlayer.name):'선';
+  $('liveModeLabel').innerHTML=amISeon
+    ? `<b>현재 방식:</b> ${g.mode}장 섯다 <span class="badge dealer">👑 내가 선 (모드 선택 가능)</span>`
+    : `<b>현재 방식:</b> ${g.mode}장 섯다 <span class="muted">(선: ${seonName}만 변경 가능)</span>`;
   $('btnMode2').classList.toggle('active-mode',g.mode===2);
   $('btnMode3').classList.toggle('active-mode',g.mode===3);
+  $('btnMode2').disabled=!amISeon;
+  $('btnMode3').disabled=!amISeon;
 
   const usedLoan=mePlayer?.loanAmount||0;
   $('loan').textContent=`10만 칩 대출 (${fmt(usedLoan)}/20만)`;
@@ -1827,7 +1885,12 @@ function renderGame(){
   $('status').textContent=
     g.phase==='bet'?(myTurn?'👉 내 베팅 차례입니다! 손패를 보고 베팅하세요.':(turnPlayer?`⏳ ${turnPlayer.name}님의 베팅을 기다리는 중...`:'⏳ 베팅 정산 중...')):
     g.phase==='choose'?(myTurn?'🃏 베팅 완료! 이제 승부에 사용할 패 조합을 직접 선택하세요!':`⏳ ${turnPlayer?.name||'상대'}의 패 선택을 기다리는 중...`):
-    g.phase==='done'?'✅ 판이 끝났습니다. [다음 판]을 이어가거나 [경기 결산]을 누르세요.':
+    g.phase==='done'?(
+      g.restartOccurred?'♻️ 다시하기 발동! 참여 여부를 선택하세요.':
+      (g.players.find(p=>p.uid===g.winnerUid)?.isAI
+        ? `🤖 선(${safe(g.players.find(p=>p.uid===g.winnerUid)?.name||'AI')}) 승리! 2장/3장 선택 후 자동으로 다음 판이 시작됩니다...`
+        : '🏆 승리했습니다! 위에서 2장/3장 모드를 고른 뒤 [다음 판]을 누르세요.')
+    ):
     g.phase==='gameover'?'🏁 최종 결산이 완료되었습니다! [새 경기로 다음 판 시작] 또는 [새 경기 시작]을 누르세요.':
     '패 공개 및 결과 처리 중...';
 
@@ -1860,10 +1923,16 @@ $('loan').onclick=()=>sendAction('loan');
 $('btnRejoinYes').onclick=()=>sendAction('rejoin',{choice:'yes'});
 $('btnRejoinNo').onclick=()=>sendAction('rejoin',{choice:'no'});
 async function handleModeSwitch(targetMode){
+  if(!publicGame)return;
+  const seonIdx=nextTurn(publicGame,(publicGame.dealer-1+publicGame.players.length)%publicGame.players.length);
+  const seonPlayer=publicGame.players[seonIdx>=0?seonIdx:publicGame.dealer];
+  if(seonPlayer&&seonPlayer.uid!==uid){
+    return;
+  }
   if(isHost&&hostState){
     if(hostState.mode!==targetMode){
       hostState.mode=targetMode;
-      addLog(hostState,`🃏 방장이 카드 방식을 [${targetMode}장 섯다]로 변경했습니다.`);
+      addLog(hostState,`🃏 선(${seonPlayer?.name||nick})이 카드 방식을 [${targetMode}장 섯다]로 변경했습니다.`);
       if(hostState.phase==='bet'&&hostState.round>=1){
         const usedIds=new Set();
         hostState.players.forEach(pl=>pl.cards.forEach(c=>usedIds.add(c.id)));
