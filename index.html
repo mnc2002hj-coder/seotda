@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v62</title>
+<title>섯다: 신의 손 카지노 온라인 v64</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -662,6 +662,70 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
   animation:piggyChipHit .45s ease-out;
 }
 
+
+.cutin-overlay{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at center,rgba(0,0,0,.45),rgba(0,0,0,.84));
+  z-index:110;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .22s ease;
+}
+.cutin-overlay.active{
+  opacity:1;
+}
+.cutin-card{
+  width:100%;
+  max-width:460px;
+  border-radius:20px;
+  padding:18px 16px;
+  text-align:center;
+  background:linear-gradient(155deg,rgba(26,56,42,.97),rgba(7,19,14,.98));
+  border:3px solid var(--gold);
+  box-shadow:0 20px 50px rgba(0,0,0,.9),0 0 36px rgba(250,204,21,.55);
+  transform:scale(.84);
+  animation:cutinPop .42s cubic-bezier(.22,.88,.32,1) forwards;
+}
+.cutin-card.allin-cut{border-color:#fb923c;box-shadow:0 20px 50px rgba(0,0,0,.92),0 0 40px rgba(249,115,22,.78)}
+.cutin-card.chogwang-cut{border-color:#fde047;background:linear-gradient(155deg,#5b1313,#3b2508 65%,#120a04)}
+.cutin-card.jangddaeng-cut{border-color:#facc15;background:linear-gradient(155deg,#193d2d,#4a3309 65%,#0c1712)}
+.cutin-card.ttangjabi-cut{border-color:#f0abfc;background:linear-gradient(155deg,#3b1142,#581c87 65%,#14071c)}
+.cutin-card.nareugi-cut{border-color:#7dd3fc;background:linear-gradient(155deg,#0c385e,#0369a1 65%,#071826)}
+.cutin-card.restart-cut{border-color:#fde047;background:linear-gradient(155deg,#5c1616,#991b1b 65%,#1b0707)}
+@keyframes cutinPop{
+  0%{transform:scale(.76);opacity:0}
+  65%{transform:scale(1.05);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+.cutin-badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:11px;font-weight:900;background:rgba(255,243,184,.18);color:#fff4b8;border:1px solid rgba(255,243,184,.55)}
+.cutin-title{font-size:22px;font-weight:900;color:#fffbe0;margin-top:8px;text-shadow:0 3px 12px rgba(0,0,0,.85)}
+.cutin-sub{font-size:13px;font-weight:800;color:#fde68a;margin-top:4px}
+.cutin-quote{font-size:13px;font-weight:800;color:#fff;margin-top:6px;font-style:italic;opacity:.95}
+.cutin-media-slot{margin-top:10px;border-radius:12px;overflow:hidden;border:1.5px solid rgba(255,232,158,.45);background:rgba(0,0,0,.5)}
+.cutin-media-slot video{width:100%;max-height:170px;object-fit:cover;display:block}
+
+
+@keyframes cutinSheenSweep{
+  0%{transform:translateX(-140%) skewX(-20deg);opacity:0}
+  45%{opacity:.55}
+  100%{transform:translateX(220%) skewX(-20deg);opacity:0}
+}
+.cutin-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  width:45%;
+  background:linear-gradient(90deg,transparent,rgba(255,250,210,.55),transparent);
+  animation:cutinSheenSweep 1.1s ease-out .15s forwards;
+  pointer-events:none;
+}
+.cutin-card{position:relative;overflow:hidden}
+
 </style>
 </head>
 <body>
@@ -678,13 +742,26 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 <div id="fxFlash" class="fx-flash"></div>
 <div id="fxLayer" class="fx-layer"></div>
 
+<div id="cutinOverlay" class="cutin-overlay hidden" aria-hidden="true">
+  <div id="cutinCard" class="cutin-card">
+    <span id="cutinBadge" class="cutin-badge">SPECIAL CUT-IN</span>
+    <div id="cutinTitle" class="cutin-title"></div>
+    <div id="cutinSub" class="cutin-sub"></div>
+    <div id="cutinQuote" class="cutin-quote"></div>
+    <div id="cutinMediaSlot" class="cutin-media-slot hidden">
+      <video id="cutinVideo" autoplay muted playsinline></video>
+    </div>
+  </div>
+</div>
+
+
 <div class="audio-dock">
   <button id="soundToggle">🔊 ON</button>
   <input id="soundVol" type="range" min="0" max="100" value="80" title="볼륨">
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v62</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v64</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1195,7 +1272,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v62';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v64';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1246,7 +1323,7 @@ function updateDealerCallout(g){
   }else if(g.phase==='choose'){
     el.textContent='패 공개 단계입니다. 승부할 조합을 신중히 선택해 주세요.';
   }else{
-    el.textContent='테이블 승부가 이어지고 있습니다.';
+    el.textContent=`[${nick||'민정'}] 님 · 테이블 승부가 이어지고 있습니다.`;
   }
 }
 
@@ -1267,7 +1344,12 @@ function renderAvatarPickers(){
       card.onclick=async(ev)=>{
         ev.preventDefault();
         selectedAvatarId=card.dataset.avId;
-        renderAvatarPickers();
+        
+if($('nick')&&!$('nick').value.trim()){
+  $('nick').value='민정';
+}
+
+renderAvatarPickers();
         sfx.chipLight();
         if($('loginMsg'))$('loginMsg').textContent=`선택된 아바타: ${(AVATARS[selectedAvatarId]||AVATARS.vip_goni).name}`;
         if(room&&uid&&dbApi){
@@ -1470,7 +1552,7 @@ function backCardsHtml(count){
 }
 
 $('loginBtn').onclick=async()=>{
-  nick=$('nick').value.trim()||'플레이어';
+  nick=$('nick').value.trim()||'민정';
   const mode=$('netMode').value;
   $('loginBtn').disabled=true;
   $('loginMsg').textContent='온라인 서버 연결 중...';
@@ -1568,8 +1650,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v62';
-const MY_FCODE_KEY='seotda_my_fcode_v62';
+const FRIENDS_STORAGE_KEY='seotda_friends_v64';
+const MY_FCODE_KEY='seotda_my_fcode_v64';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2803,13 +2885,62 @@ function resetMatchState(g){
   startHand(g);
 }
 
+
+const CUTIN_VIDEO_SOURCES = {
+  chogwang: '',
+  jangddaeng: '',
+  ttangjabi: '',
+  nareugi: '',
+  restart: '',
+  allin: ''
+};
+let cutinHideTimer = null;
+
+function showCutinOverlay({type, badge, title, sub, quote}){
+  const ov = $('cutinOverlay');
+  const card = $('cutinCard');
+  const slot = $('cutinMediaSlot');
+  const vid = $('cutinVideo');
+  if(!ov || !card)return;
+
+  card.className = 'cutin-card' + (type ? (' ' + type + '-cut') : '');
+  if($('cutinBadge'))$('cutinBadge').textContent = badge || 'CUT-IN';
+  if($('cutinTitle'))$('cutinTitle').textContent = title || '';
+  if($('cutinSub'))$('cutinSub').textContent = sub || '';
+  if($('cutinQuote'))$('cutinQuote').textContent = quote || '';
+
+  const vSrc = CUTIN_VIDEO_SOURCES[type] || '';
+  if(vSrc && slot && vid){
+    slot.classList.remove('hidden');
+    vid.src = vSrc;
+    vid.currentTime = 0;
+    vid.play().catch(()=>{});
+  }else if(slot && vid){
+    slot.classList.add('hidden');
+    vid.pause();
+    vid.removeAttribute('src');
+  }
+
+  ov.classList.remove('hidden');
+  void ov.offsetWidth;
+  ov.classList.add('active');
+
+  if(cutinHideTimer)clearTimeout(cutinHideTimer);
+  cutinHideTimer = setTimeout(()=>{
+    ov.classList.remove('active');
+    setTimeout(()=>{
+      if(!ov.classList.contains('active'))ov.classList.add('hidden');
+    }, 220);
+  }, 1550);
+}
+
 function playStateEffects(g){
   const topLog=(g.log&&g.log[0])||'';
   const fxSig=`${g.round}|${g.phase}|${g.betRound}|${g.pot}|${topLog}|${g.winnerUid||''}|${g.specialEffect?.type||''}|${g.restartOccurred?1:0}`;
   if(fxSig===lastFxSignature)return;
   lastFxSignature=fxSig;
 
-  if(g.restartOccurred&&(g.phase==='done'||g.phase==='gameover')){sfx.restart();triggerHaptic([40,40,40]);triggerFlash(false);spawnParticles(['♻️','🔄','⚡','💥'],18);return}
+  if(g.restartOccurred&&(g.phase==='done'||g.phase==='gameover')){sfx.restart();triggerHaptic([40,40,40]);triggerFlash(false);spawnParticles(['♻️','🔄','⚡','💥'],18);showCutinOverlay({type:'restart',badge:'RESTART CARRY-OVER',title:'♻️ 다시하기 판돈 이월!',sub:`${g.restartInfo?.by||''} · 이월 ${fmt(g.carryPot||0)}냥`,quote:'"판돈 이월! 한 판 더 붙자!"'});return}
   if(g.specialEffect&&(g.phase==='done'||g.phase==='gameover')){
     const spType=g.specialEffect.type;
     if(spType==='chogwang'){sfx.chogwang();triggerFlash(true)}
@@ -2818,13 +2949,14 @@ function playStateEffects(g){
     else if(spType==='ttangjabi'){sfx.ttangjabi();triggerFlash(true)}
     const map={chogwang:['🔥','✨','👑','💎'],jangddaeng:['👑','✨','🏆','💰'],nareugi:['🦅','⚡','💨','🌊'],ttangjabi:['🎯','⚡','🔥','💥']};
     spawnParticles(map[spType]||['✨','🏆'],22);
+    showCutinOverlay({type:spType,badge:'SPECIAL HAND CUT-IN',title:g.specialEffect.label,sub:`${g.specialEffect.winnerName} 발동!`,quote:g.specialEffect.quote||''});
     return;
   }
   if(g.winnerUid&&(g.phase==='done'||g.phase==='gameover')){sfx.win();triggerHaptic([35,50,70]);triggerFlash(false);spawnParticles(['🏆','🎉','💰','✨'],14);return}
   if(topLog.includes('1번째 판 시작')){sfx.opening();setTimeout(()=>sfx.deal(),500);return}
   if(topLog.includes('번째 판 시작')){sfx.deal();return}
   if(topLog.includes('대출')){sfx.loan();return}
-  if(topLog.includes('올인')){sfx.allin();triggerHaptic([60,30,60]);triggerFlash(false);spawnParticles(['🔥','💥','⚡'],14);return}
+  if(topLog.includes('올인')){sfx.allin();triggerHaptic([60,30,60]);triggerFlash(false);spawnParticles(['🔥','💥','⚡'],14);showCutinOverlay({type:'allin',badge:'ALL-IN SURGE',title:'🔥 전 재산 올인 승부!',sub:topLog,quote:'"모든 칩을 중앙 판돈에 쏟아붓는다!"'});return}
   if(topLog.includes('다이')){sfx.fold();return}
   if(topLog.includes('체크')){sfx.check();return}
   if(topLog.includes('삥')){sfx.betLight();return}
@@ -2917,7 +3049,8 @@ function renderGame(){
       const isWinner=!!(g.winnerUid&&g.winnerUid===p.uid&&(g.phase==='done'||g.phase==='gameover'));
       const isAllIn=!!(p.allIn&&!p.folded&&!p.bankrupt);
   
-      const isSpecialWinner=!!(g.specialEffect&&g.specialEffect.winnerUid===p.uid&&(g.phase==='done'||g.phase==='gameover'));
+      const hasLoan=(p.loanAmount||0)>0;
+    const isSpecialWinner=!!(g.specialEffect&&g.specialEffect.winnerUid===p.uid&&(g.phase==='done'||g.phase==='gameover'));
       let displayCards=p.folded?null:(shown&&p.cards?p.cards:(me&&mine.length?mine:null));
       const isKeyCardOwner=!!((isWinner||isSpecialWinner||(p.score&&p.score.score>=200))&&shown);
       let cardsHtml=displayCards?displayCards.map((c,cIdx)=>cardHtml(c,cIdx,isKeyCardOwner)).join(''):backCardsHtml(p.cardCount||0);
@@ -3134,6 +3267,7 @@ async function dispatchChatMessage(text){
   const clean=String(text||'').trim().slice(0,50);
   if(!clean)return;
   sfx.chipLight();
+  if(sfx.chatPop)sfx.chatPop();
   showSendFeedback(`✓ "${clean}" 전송됨`);
   if(isHost&&hostState){
     hostState.chatLine={who:uid,name:nick||'플레이어',text:clean,ts:Date.now()};
