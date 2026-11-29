@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v25</title>
+<title>섯다: 신의 손 카지노 온라인 v26</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -42,13 +42,13 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .av-opt .av-title{font-size:12px;font-weight:800;color:#fff4c4}
 
 /* 카지노 캐릭터 아바타 프레임 */
-.avatar-frame{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;border:2.5px solid var(--gold);box-shadow:0 3px 10px rgba(0,0,0,.55);background:radial-gradient(circle at 30% 30%,#274d3d,#0b1d16)}
-.avatar-frame svg{width:38px;height:38px;display:block}
+.avatar-frame{width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;border:2.5px solid var(--gold);box-shadow:0 3px 10px rgba(0,0,0,.55);background:radial-gradient(circle at 30% 30%,#274d3d,#0b1d16)}
+.avatar-frame svg{width:40px;height:40px;display:block}
 .avatar-frame.vip-ring{border-color:#fde047;box-shadow:0 0 14px rgba(253,224,71,.7)}
 .avatar-frame.allin-ring{border-color:#fb923c;box-shadow:0 0 14px rgba(249,115,22,.85)}
 .avatar-frame.fold-ring{filter:grayscale(0.8);opacity:.65;border-color:#991b1b}
 
-/* 사운드 컨트롤 독 (토글 + 볼륨 + 풀/차분 모드) */
+/* 사운드 컨트롤 독 */
 .audio-dock{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(12,30,23,.95);border:2px solid var(--gold);border-radius:999px;padding:6px 12px;box-shadow:0 8px 24px rgba(0,0,0,.65);max-width:94vw}
 .audio-dock button{padding:6px 10px;font-size:12px;border-radius:999px;width:auto;margin:0;background:#183a2d;color:#fff3b0;border:1px solid #9c7932}
 .audio-dock input[type="range"]{width:58px;margin:0;padding:0;accent-color:#f2cf76;cursor:pointer}
@@ -65,13 +65,13 @@ button:disabled{opacity:.35;cursor:not-allowed}
   65%{opacity:.68;background:radial-gradient(circle,rgba(255,215,0,.85),rgba(234,88,12,.32) 65%,transparent)}
   100%{opacity:0}
 }
-.fx-particle{position:fixed;top:-28px;font-size:24px;font-weight:900;pointer-events:none;z-index:82;animation:particleFall var(--dur,1.5s) cubic-bezier(.22,.75,.35,1) forwards}
+.fx-particle{position:fixed;top:-28px;font-size:26px;font-weight:900;pointer-events:none;z-index:82;animation:particleFall var(--dur,1.5s) cubic-bezier(.22,.75,.35,1) forwards}
 @keyframes particleFall{
   0%{transform:translate3d(0,0,0) rotate(0deg) scale(.65);opacity:1}
   80%{opacity:1}
   100%{transform:translate3d(var(--drift,0px),104vh,0) rotate(var(--rot,360deg)) scale(1.25);opacity:0}
 }
-.chip-float{position:absolute;top:14px;right:14px;font-size:17px;font-weight:900;color:#fde047;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 12px rgba(250,204,21,.8);pointer-events:none;z-index:20;animation:chipFloatUp 1.8s ease-out forwards}
+.chip-float{position:absolute;top:14px;right:14px;font-size:18px;font-weight:900;color:#fde047;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 12px rgba(250,204,21,.8);pointer-events:none;z-index:20;animation:chipFloatUp 1.8s ease-out forwards}
 @keyframes chipFloatUp{
   0%{transform:translateY(8px) scale(.85);opacity:0}
   18%{transform:translateY(0) scale(1.08);opacity:1}
@@ -88,33 +88,45 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .top-bar div{font-size:13px;color:#cde0d3}
 .top-bar b{display:block;font-size:19px;margin-top:2px;color:#ffe699}
 
-.mode-switch-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(4,16,12,.52);padding:8px 12px;border-radius:11px;margin-bottom:12px;border:1px solid rgba(242,207,118,.28);font-size:13px}
+/* 모드 & 큰 이모티콘 + 바로 보이는 대화/대사 패널 */
+.mode-switch-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(4,16,12,.62);padding:10px 12px;border-radius:12px;margin-bottom:10px;border:1.5px solid rgba(242,207,118,.32);font-size:14px}
 .mode-switch-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.mode-switch-btns button{padding:7px 12px;font-size:13px;border-radius:8px;width:auto;margin:0}
+.mode-switch-btns button{padding:8px 13px;font-size:13px;border-radius:8px;width:auto;margin:0}
 .mode-switch-btns button.active-mode{background:linear-gradient(180deg,#4ade80,#16a34a);color:#041c0e;border-color:#bbf7d0;box-shadow:0 0 12px rgba(34,197,94,.55)}
 
-.reaction-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.reaction-bar button{background:#123125;color:#fff;border:1px solid #5c8370;padding:5px 9px;font-size:15px;border-radius:999px;width:auto;margin:0}
-.reaction-bar button:hover{border-color:var(--gold);transform:translateY(-1px)}
-.reaction-bubble{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(10,28,21,.95);border:2px solid var(--gold);color:#fff;padding:4px 12px;border-radius:999px;font-size:15px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.6);z-index:18;animation:bubblePop 2.2s ease-out forwards;pointer-events:none;white-space:nowrap}
+.social-stage{background:rgba(5,20,15,.72);border:1.5px solid rgba(242,207,118,.35);border-radius:14px;padding:11px 13px;margin-bottom:12px}
+.reaction-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reaction-bar button{background:#15382a;color:#fff;border:1.5px solid #6a9680;padding:7px 13px;font-size:24px;line-height:1;border-radius:12px;width:auto;margin:0;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.reaction-bar button:hover{border-color:var(--gold);transform:translateY(-1px);background:#1c4a38}
+
+/* 이모티콘 바로 아래 크게 보이는 실시간 대화 & 게임 기록 대사 박스 */
+.live-dialogue-box{margin-top:10px;background:rgba(0,0,0,.45);border:1.5px solid rgba(242,207,118,.4);border-radius:12px;padding:10px 12px}
+.live-speech-main{font-size:19px;font-weight:900;color:#fff5bd;line-height:1.4;word-break:break-word}
+.live-speech-sub{font-size:14px;font-weight:700;color:#bce3c8;margin-top:5px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-form-row{display:flex;gap:8px;margin-top:9px;align-items:center}
+.chat-form-row input{margin:0;padding:10px 12px;font-size:15px;flex:1;min-width:140px}
+.chat-form-row button{margin:0;padding:10px 15px;font-size:15px;width:auto;flex:none}
+.quick-phrases{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick-phrases button{margin:0;padding:6px 10px;font-size:13px;border-radius:999px;background:#132e23;color:#ffe99c;border:1px solid #5c8370;width:auto}
+.quick-phrases button:hover{border-color:var(--gold)}
+
+.reaction-bubble{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(10,28,21,.96);border:2.5px solid var(--gold);color:#fff;padding:6px 14px;border-radius:999px;font-size:24px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.75);z-index:18;animation:bubblePop 2.5s ease-out forwards;pointer-events:none;white-space:nowrap}
 @keyframes bubblePop{
   0%{transform:translate(-50%,6px) scale(.7);opacity:0}
-  15%{transform:translate(-50%,0) scale(1.06);opacity:1}
-  80%{opacity:1}
+  15%{transform:translate(-50%,0) scale(1.08);opacity:1}
+  82%{opacity:1}
   100%{transform:translate(-50%,-14px) scale(.95);opacity:0}
 }
 
 .players{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px}
 .player{background:linear-gradient(180deg,#112c22,#0a1d16);border:2px solid #5c7d6a;border-radius:15px;padding:12px;position:relative;transition:border-color .2s,box-shadow .2s,background .2s;overflow:hidden}
 .player.me{border:2.5px solid var(--gold);background:linear-gradient(180deg,#16382b,#0d241c)}
-/* 카드 흔들림/움찔거림 제거: 깔끔하고 안정적인 턴 강조 */
 .player.turn{border-color:#fff0a0;box-shadow:0 0 0 2.5px #fff0a0,0 0 22px rgba(255,240,160,.45)}
 .player.bankrupt{opacity:.5;border-color:#7a3838}
 .p-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .p-profile{display:flex;align-items:center;gap:9px;min-width:0}
 .p-name-wrap{display:flex;flex-direction:column;min-width:0}
 .p-name{font-size:16px;font-weight:800;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
-.p-role{font-size:11px;color:#b8d0c0;font-weight:700}
 .title-chip{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(242,207,118,.16);color:#ffe89e;border:1px solid rgba(242,207,118,.45);font-weight:800;margin-top:3px;width:fit-content}
 .p-money{font-size:14px;color:#d6e5da;margin-bottom:8px;background:rgba(0,0,0,.28);padding:5px 8px;border-radius:8px}
 .p-money b{color:#fff}
@@ -163,6 +175,10 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .actions button[data-action="allin"]{background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;border-color:#fed7aa}
 .actions button[data-action="fold"]{background:linear-gradient(180deg,#64748b,#475569);color:#fff;border-color:#cbd5e1}
 
+/* 원클릭 2장/3장 다음 판 시작 버튼 */
+.btn-quick-2{background:linear-gradient(180deg,#4ade80,#16a34a)!important;color:#052110!important;border-color:#bbf7d0!important}
+.btn-quick-3{background:linear-gradient(180deg,#38bdf8,#0284c7)!important;color:#041b2b!important;border-color:#bae6fd!important}
+
 .log{background:#06130e;border-radius:10px;padding:10px;max-height:190px;overflow:auto;white-space:pre-wrap;font-size:13px;line-height:1.65;border:1px solid #2b4739}
 .rank-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
 .rank-table th,.rank-table td{border-bottom:1px solid #355243;padding:9px 6px;text-align:left}
@@ -186,7 +202,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .special-banner.jangddaeng{background:linear-gradient(120deg,#183b2c,#b47b14,#183b2c);background-size:220% 220%;border:3px solid var(--gold);box-shadow:0 0 26px rgba(242,207,118,.7);animation:shimmerBg 2.4s linear infinite}
 .special-banner .sb-title{font-size:23px;font-weight:900;color:#fffbe0;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.65)}
 .special-banner .sb-sub{font-size:14px;font-weight:800;color:#fff2c6;margin-top:5px}
-.special-banner .sb-quote{font-size:14px;font-weight:900;color:#fde047;margin-top:6px;font-style:italic}
+.special-banner .sb-quote{font-size:15px;font-weight:900;color:#fde047;margin-top:6px;font-style:italic}
 
 .special-banner.nareugi{background:linear-gradient(120deg,#16385c,#0ea5e9,#16385c);background-size:220% 220%;border:3px solid #7dd3fc;box-shadow:0 0 26px rgba(56,189,248,.7),0 8px 22px rgba(0,0,0,.55);animation:shimmerBg 2.2s linear infinite}
 .special-banner.ttangjabi{background:linear-gradient(120deg,#4a154b,#d946ef,#4a154b);background-size:220% 220%;border:3px solid #f5d0fe;box-shadow:0 0 28px rgba(217,70,239,.75),0 8px 22px rgba(0,0,0,.55);animation:shimmerBg 2s linear infinite}
@@ -202,6 +218,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   h1{font-size:20px}
   .my-cards-row .hwatu{width:70px;height:98px}
   .actions{grid-template-columns:repeat(3,1fr)}
+  .live-speech-main{font-size:17px}
 }
 </style>
 </head>
@@ -216,8 +233,8 @@ button:disabled{opacity:.35;cursor:not-allowed}
 </div>
 
 <header>
-  <h1>♠ 섯다: 신의 손 카지노 온라인 v25</h1>
-  <div class="muted">20장 커스텀 룰 · 상황별 카지노 사운드 · 플레이어 칭호 · 특수패 컷인</div>
+  <h1>♠ 섯다: 신의 손 카지노 온라인 v26</h1>
+  <div class="muted">20장 커스텀 룰 · 웅장한 카지노 사운드 · 큰 이모티콘 & 실시간 대사 · 원클릭 2장/3장 시작</div>
 </header>
 <main class="wrap">
   <section id="login" class="panel">
@@ -295,11 +312,29 @@ button:disabled{opacity:.35;cursor:not-allowed}
           <button id="btnMode2" data-set-mode="2">2장 모드</button>
           <button id="btnMode3" data-set-mode="3">3장 모드</button>
         </div>
-        <div class="reaction-bar" title="테이블 빠른 리액션">
+      </div>
+
+      <div class="social-stage">
+        <div class="reaction-bar" title="큰 이모티콘 리액션">
           <button data-react="😎">😎</button>
           <button data-react="🔥">🔥</button>
           <button data-react="👏">👏</button>
           <button data-react="😅">😅</button>
+          <button data-react="🃏">🃏</button>
+        </div>
+        <div class="live-dialogue-box">
+          <div id="liveSpeechMain" class="live-speech-main">💬 카지노 테이블 대사가 이곳에 바로 표시됩니다.</div>
+          <div id="liveSpeechSub" class="live-speech-sub">최근 기록: 게임 준비 완료</div>
+          <div class="chat-form-row">
+            <input id="chatInput" maxlength="50" placeholder="한마디 남기기 (예: 다 들어와! / 나이스!)">
+            <button id="chatSendBtn">전송</button>
+          </div>
+          <div class="quick-phrases">
+            <button data-say="다 들어와!">다 들어와!</button>
+            <button data-say="한 판 더 가자!">한 판 더 가자!</button>
+            <button data-say="조심해라~">조심해라~</button>
+            <button data-say="나이스!">나이스!</button>
+          </div>
         </div>
       </div>
 
@@ -360,6 +395,8 @@ button:disabled{opacity:.35;cursor:not-allowed}
       <div class="row">
         <button id="loan">10만 칩 대출 (0/20만)</button>
         <button id="nextHand">다음 판</button>
+        <button id="quickStart2" class="btn-quick-2 hidden">▶ 2장으로 바로 다음 판</button>
+        <button id="quickStart3" class="btn-quick-3 hidden">▶ 3장으로 바로 다음 판</button>
         <button id="restartMatch">새 경기 시작</button>
         <button id="endMatch" style="background:#b94a4a;color:#fff">경기 결산</button>
         <button id="toRoom" style="background:#56645b;color:white">대기실</button>
@@ -382,10 +419,10 @@ let selectedAvatarId='vip_goni';
 let aiAutoNextTimer=null;
 const START_CHIPS=100000,LOAN_UNIT=100000,LOAN_MAX=200000;
 
-/* 상황별 카지노 사운드 엔진 (풀 사운드 / 차분한 사운드 모드 지원) */
+/* 웅장한 카지노 음악 & 상황별 사운드 엔진 */
 let soundEnabled=true;
 let calmSoundMode=false;
-let masterVolume=0.8;
+let masterVolume=0.85;
 let audioCtx=null;
 function ensureAudio(){
   if(!soundEnabled||masterVolume<=0.01)return null;
@@ -415,7 +452,7 @@ function playTone(freq,type='triangle',dur=0.14,delay=0,gainVal=0.16,slideTo=nul
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(now);
-    osc.stop(now+dur+0.025);
+    osc.stop(now+dur+0.03);
   }catch(_){}
 }
 function playNoiseBurst(dur=0.06,delay=0,gainVal=0.08,highpass=1800){
@@ -452,14 +489,21 @@ const sfx={
     playTone(3250,'sine',0.065,0.06,0.10);
     playTone(3680,'sine',0.075,0.09,0.09);
   },
+  // 게임 시작 시 웅장한 카지노 오프닝 음악 (심벌/셔플 + 브라스 화음 + 베이스 드롭)
   opening:()=>{
-    playNoiseBurst(0.12,0.00,0.10,1600);
-    playNoiseBurst(0.12,0.11,0.10,2000);
-    playTone(392.00,'triangle',0.14,0.18,0.18);
-    playTone(493.88,'triangle',0.14,0.28,0.18);
-    playTone(587.33,'triangle',0.16,0.38,0.20);
-    playTone(783.99,'sine',0.40,0.49,0.22);
-    playTone(987.77,'triangle',0.40,0.49,0.14);
+    playNoiseBurst(0.18,0.00,0.13,1200);
+    playNoiseBurst(0.18,0.16,0.13,1600);
+    // 웅장한 저음 베이스
+    playTone(130.81,'sawtooth',0.45,0.05,0.18);
+    playTone(196.00,'sawtooth',0.45,0.22,0.18);
+    playTone(261.63,'triangle',0.55,0.38,0.20);
+    // 화려한 카지노 코드 아르페지오 & 피날레 화음
+    playTone(523.25,'triangle',0.16,0.20,0.18);
+    playTone(659.25,'triangle',0.16,0.30,0.18);
+    playTone(783.99,'triangle',0.18,0.40,0.20);
+    playTone(1046.50,'sine',0.62,0.52,0.24);
+    playTone(1318.51,'triangle',0.62,0.52,0.16);
+    playTone(1567.98,'sine',0.62,0.52,0.14);
   },
   deal:()=>{
     playNoiseBurst(0.055,0.00,0.13,2200);
@@ -1303,7 +1347,7 @@ function publicView(g){
   return{
     mode:g.mode,round:g.round,betRound:g.betRound,phase:g.phase,pot:g.pot,carryPot:g.carryPot||0,currentBet:g.currentBet,
     turn:g.turn,dealer:g.dealer,log:g.log,winnerUid:g.winnerUid||null,restartOccurred:!!g.restartOccurred,restartInfo:g.restartInfo||null,rejoinChoices:g.rejoinChoices||{},specialEffect:g.specialEffect||null,
-    reactions:g.reactions||{},
+    reactions:g.reactions||{},chatLine:g.chatLine||null,
     players:g.players.map(p=>({
       uid:p.uid,name:p.name,isAI:p.isAI,avatar:p.avatar||'vip_goni',chips:p.chips,bet:p.bet,folded:p.folded,allIn:p.allIn,
       bankrupt:!!p.bankrupt,acted:p.acted,loanAmount:p.loanAmount||0,opened:p.opened,score:p.opened?p.score:null,lastPlay:p.lastPlay||null,
@@ -1332,7 +1376,6 @@ async function publish(){
   }
 }
 
-
 function scheduleAiWinnerNextHand(g){
   if(!isHost||!hostState)return;
   if(aiAutoNextTimer){clearTimeout(aiAutoNextTimer);aiAutoNextTimer=null;}
@@ -1340,7 +1383,6 @@ function scheduleAiWinnerNextHand(g){
   const winPlayer=g.players.find(p=>p.uid===g.winnerUid);
   if(!winPlayer||!winPlayer.isAI)return;
 
-  // AI가 이겼을 때 AI 성향에 따라 2장/3장 모드 자동 선택 후 다음 판 자동 시작
   aiAutoNextTimer=setTimeout(async()=>{
     aiAutoNextTimer=null;
     if(!isHost||!hostState||hostState.phase!=='done'||hostState.restartOccurred)return;
@@ -1406,7 +1448,6 @@ async function hostStep(){
           p=g.players[g.turn];
         }
         if(!p){
-          // 더 이상 행동 가능한 플레이어가 없으면 즉시 라운드 정산으로 진행
           g.players.forEach(pl=>{if(!pl.folded)pl.acted=true;});
           needNextStep=true;
         }else if(p.isAI){
@@ -1495,7 +1536,17 @@ function listenActions(){
         await dbApi.setVal('actions/'+who,null);
         await publish();
         continue;
+      }else if(a.type==='chat'){
+        const msg=String(a.text||'').trim().slice(0,50);
+        if(msg){
+          g.chatLine={who,name:p.name,text:msg,ts:Date.now()};
+          addLog(g,`🗣️ ${p.name}: "${msg}"`);
+        }
+        await dbApi.setVal('actions/'+who,null);
+        await publish();
+        continue;
       }else if(a.type==='nextHand'){
+        if(a.mode===2||a.mode===3)g.mode=a.mode;
         await triggerNextHandAsHost();
         await dbApi.setVal('actions/'+who,null);
         continue;
@@ -1646,7 +1697,7 @@ function playStateEffects(g){
   }
   if(topLog.includes('1번째 판 시작')){
     sfx.opening();
-    setTimeout(()=>sfx.deal(),440);
+    setTimeout(()=>sfx.deal(),500);
     return;
   }
   if(topLog.includes('번째 판 시작')){
@@ -1680,9 +1731,20 @@ function playStateEffects(g){
   }
 }
 
+function updateLiveDialogue(g){
+  const logs=g.log||[];
+  const nowTs=Date.now();
+  const chat=g.chatLine;
+  const recentChat=(chat&&nowTs-(chat.ts||0)<12000)?`🗣️ ${safe(chat.name)}: "${safe(chat.text)}"`:'';
+  const speechLog=logs.find(l=>l.includes('💬')||l.includes('🗣️')||l.includes('🏆')||l.includes('🚨')||l.includes('🔥')||l.includes('🎯')||l.includes('🦅'))||logs[0]||'카지노 테이블 대사가 이곳에 바로 표시됩니다.';
+  $('liveSpeechMain').textContent=recentChat||speechLog;
+  $('liveSpeechSub').textContent='최근 기록: '+(logs[0]||'게임 준비 완료');
+}
+
 function renderGame(){
   let g=publicGame;if(!g)return;
   playStateEffects(g);
+  updateLiveDialogue(g);
 
   const tbl=$('gameTable');
   if(tbl){
@@ -1800,8 +1862,12 @@ function renderGame(){
 
   const winObj = g.players.find(p=>p.uid===g.winnerUid);
   const canStartNextHand = g.phase==='gameover' ? isHost : (winObj ? (!winObj.isAI && winObj.uid===uid) : isHost);
+  const showQuickModeStart = g.phase==='done' && !g.restartOccurred && canStartNextHand;
+
   $('nextHand').classList.toggle('hidden',!(g.phase==='done'||g.phase==='gameover')||!canStartNextHand);
   $('nextHand').textContent=g.phase==='gameover'?'새 경기로 다음 판 시작':'다음 판';
+  $('quickStart2').classList.toggle('hidden',!showQuickModeStart);
+  $('quickStart3').classList.toggle('hidden',!showQuickModeStart);
   $('restartMatch').classList.toggle('hidden',g.phase!=='gameover'||!isHost);
   $('endMatch').classList.toggle('hidden',g.phase!=='done'||!isHost);
 
@@ -1889,7 +1955,7 @@ function renderGame(){
       g.restartOccurred?'♻️ 다시하기 발동! 참여 여부를 선택하세요.':
       (g.players.find(p=>p.uid===g.winnerUid)?.isAI
         ? `🤖 선(${safe(g.players.find(p=>p.uid===g.winnerUid)?.name||'AI')}) 승리! 2장/3장 선택 후 자동으로 다음 판이 시작됩니다...`
-        : '🏆 승리했습니다! 위에서 2장/3장 모드를 고른 뒤 [다음 판]을 누르세요.')
+        : '🏆 승리했습니다! [2장으로 바로 다음 판] / [3장으로 바로 다음 판]을 눌러 시작하세요.')
     ):
     g.phase==='gameover'?'🏁 최종 결산이 완료되었습니다! [새 경기로 다음 판 시작] 또는 [새 경기 시작]을 누르세요.':
     '패 공개 및 결과 처리 중...';
@@ -1907,6 +1973,34 @@ function renderGame(){
     });
   }
 }
+
+async function dispatchChatMessage(text){
+  const clean=String(text||'').trim().slice(0,50);
+  if(!clean)return;
+  sfx.chipLight();
+  if(isHost&&hostState){
+    hostState.chatLine={who:uid,name:nick||'플레이어',text:clean,ts:Date.now()};
+    addLog(hostState,`🗣️ ${nick||'플레이어'}: "${clean}"`);
+    await publish();
+  }else{
+    await sendAction('chat',{text:clean});
+  }
+}
+
+$('chatSendBtn').onclick=async()=>{
+  const val=$('chatInput').value;
+  $('chatInput').value='';
+  await dispatchChatMessage(val);
+};
+$('chatInput').onkeydown=async(e)=>{
+  if(e.key==='Enter'){
+    e.preventDefault();
+    const val=$('chatInput').value;
+    $('chatInput').value='';
+    await dispatchChatMessage(val);
+  }
+};
+document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>dispatchChatMessage(b.dataset.say));
 
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>sendAction(b.dataset.action));
 document.querySelectorAll('[data-react]').forEach(b=>b.onclick=async()=>{
@@ -1962,15 +2056,18 @@ $('start').onclick=async()=>{
     let a=aiProfiles[k%aiProfiles.length];
     human.push({uid:'AI'+(++k),name:a[0],avatar:a[1],isAI:true,chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,winStreak:0,personality:a[2],lines:a[3],cards:[]});
   }
-  hostState={mode:+$('mode').value,round:0,betRound:1,phase:'bet',pot:0,currentBet:1000,turn:0,dealer:0,players:human,log:[],carryPot:0,nareugiQueue:[],restartOccurred:false,restartInfo:null,rejoinChoices:{},winnerUid:null,reactions:{}};
+  hostState={mode:+$('mode').value,round:0,betRound:1,phase:'bet',pot:0,currentBet:1000,turn:0,dealer:0,players:human,log:[],carryPot:0,nareugiQueue:[],restartOccurred:false,restartInfo:null,rejoinChoices:{},winnerUid:null,reactions:{},chatLine:null};
   startHand(hostState);
   await dbApi.updateRoot({status:'playing',settings:{mode:hostState.mode,seats}});
   await publish();
   listenActions();
   await hostStep();
 };
-async function triggerNextHandAsHost(){
+async function triggerNextHandAsHost(overrideMode=null){
   if(!isHost||!hostState)return;
+  if(overrideMode===2||overrideMode===3){
+    hostState.mode=overrideMode;
+  }
   if(hostState.phase==='gameover'){
     resetMatchState(hostState);
     await publish();
@@ -1983,6 +2080,14 @@ async function triggerNextHandAsHost(){
   await hostStep();
 }
 
+async function startNextWithMode(targetMode){
+  if(isHost&&hostState){
+    await triggerNextHandAsHost(targetMode);
+  }else{
+    await sendAction('nextHand',{mode:targetMode});
+  }
+}
+
 $('nextHand').onclick=async()=>{
   if(isHost&&hostState){
     await triggerNextHandAsHost();
@@ -1990,6 +2095,8 @@ $('nextHand').onclick=async()=>{
     await sendAction('nextHand');
   }
 };
+$('quickStart2').onclick=()=>startNextWithMode(2);
+$('quickStart3').onclick=()=>startNextWithMode(3);
 $('restartMatch').onclick=async()=>{
   if(!isHost||!hostState)return;
   resetMatchState(hostState);
