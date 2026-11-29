@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v59</title>
+<title>섯다: 신의 손 카지노 온라인 v60</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -765,13 +765,16 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v59</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v60</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
   <section id="login" class="panel">
     <b id="loginHeading">카지노 라운지 접속</b>
-<div class="th-desc">VIP 펠트 &amp; 골드 조명 · 3D 버튼 · 화려한 컷인</div>
+    <div class="theme-picker">
+      <button type="button" class="theme-opt selected" data-theme-id="vip">
+        <div class="th-name">♠ VIP 카지노 버전</div>
+        <div class="th-desc">VIP 펠트 &amp; 골드 조명 · 3D 버튼 · 화려한 컷인</div>
       </button>
       <button type="button" class="theme-opt" data-theme-id="banguseok">
         <div class="th-name">🛋️ 방구석 섯다 버전</div>
@@ -1283,7 +1286,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v59';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v60';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1656,8 +1659,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v59';
-const MY_FCODE_KEY='seotda_my_fcode_v59';
+const FRIENDS_STORAGE_KEY='seotda_friends_v60';
+const MY_FCODE_KEY='seotda_my_fcode_v60';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -3380,6 +3383,22 @@ window.addEventListener('pagehide',()=>{
   }catch(_){}
 });
 $('toRoom').onclick=()=>show('room');
+
+document.querySelectorAll('[data-theme-id]').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('[data-theme-id]').forEach(x=>x.classList.remove('selected'));
+    btn.classList.add('selected');
+    if(btn.dataset.themeId==='banguseok'){
+      document.body.classList.add('theme-banguseok');
+      if($('mainTitleText'))$('mainTitleText').textContent='🛋️ 방구석 섯다 v60';
+      if($('mainSubtitleText'))$('mainSubtitleText').textContent='따뜻한 방바닥 무드 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
+    }else{
+      applyGameTheme();
+    }
+    sfx.chipLight();
+  };
+});
+
 renderAvatarPickers();
 </script>
 </body>
