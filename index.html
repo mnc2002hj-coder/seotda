@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v74</title>
+<title>섯다: 신의 손 카지노 온라인 v75</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -922,7 +922,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 .btn-loan-skip{background:#374151!important;color:#f3f4f6!important;border-color:#9ca3af!important}
 
 
-/* v74 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
+/* v75 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
 .wrap{padding:5px 7px}
 header{padding:6px 8px}
 h1{font-size:18px}
@@ -990,6 +990,62 @@ h1{font-size:18px}
 .live-ticker{margin-top:4px;font-size:12px;padding:4px 7px}
 .actions{gap:5px;margin:6px 0}
 .actions button{min-height:42px;padding:7px 3px;font-size:12px;border-radius:9px}
+
+
+/* v75 진행 순서 바 & 다음 턴 뱃지 */
+.turn-order-strip{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex-wrap:wrap;
+  background:rgba(4,16,12,.72);
+  border:1px solid rgba(242,207,118,.35);
+  border-radius:9px;
+  padding:4px 7px;
+  margin-bottom:5px;
+  font-size:11px;
+}
+.turn-order-label{
+  font-weight:900;
+  color:#ffe699;
+  margin-right:2px;
+  white-space:nowrap;
+}
+.to-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:#122d22;
+  border:1px solid #486b59;
+  color:#d6e5da;
+  font-weight:700;
+  white-space:nowrap;
+}
+.to-pill.is-cur{
+  background:linear-gradient(180deg,#fde047,#eab308);
+  color:#1a1302;
+  border-color:#fef08a;
+  font-weight:900;
+  box-shadow:0 0 8px rgba(250,204,21,.55);
+}
+.to-pill.is-next{
+  background:rgba(56,189,248,.22);
+  color:#bae6fd;
+  border-color:#38bdf8;
+  font-weight:800;
+}
+.to-pill.is-out{
+  opacity:.42;
+  text-decoration:line-through;
+}
+.badge.next-turn-tag{
+  background:#0284c7;
+  color:#e0f2fe;
+  border:1px solid #7dd3fc;
+  font-weight:900;
+}
 
 </style>
 </head>
@@ -1065,7 +1121,7 @@ h1{font-size:18px}
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v74</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v75</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1129,10 +1185,7 @@ h1{font-size:18px}
       <button type="button" id="returnToGameBtn" style="padding:6px 12px;font-size:12px;width:auto;margin:0">↩ 게임방으로 돌아가기</button>
     </div>
     <div class="muted">친구에게 6자리 방 번호를 알려주세요. (빈자리는 AI 타짜가 자동으로 채웁니다)</div>
-    <div style="margin-top:6px">
-      <div class="muted" style="font-weight:700;color:#ffe699">🎭 대기실 아바타 변경</div>
-      <div id="avatarPickerRoom" class="avatar-picker"></div>
-    </div>
+
     <div id="memberList"></div>
     <div class="row">
       <label>카드 방식
@@ -1175,6 +1228,10 @@ h1{font-size:18px}
       <div class="dealer-callout">
         <span class="dlr-tag">DEALER</span>
         <span id="dealerCalloutText">VIP 테이블에 착석하셨습니다. 배팅과 수읽기로 판을 주도하세요.</span>
+      </div>
+      <div id="turnOrderStrip" class="turn-order-strip">
+        <span class="turn-order-label">🔄 순서:</span>
+        <span class="muted">대기 중</span>
       </div>
       <div id="seatAdjustBar" class="seat-adjust-bar">
         <span id="seatAdjustInfo">👥 테이블 정원: <b>-명</b> · 다음 판부터 반영</span>
@@ -1612,7 +1669,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v74';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v75';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1676,7 +1733,7 @@ function renderAvatarPickers(){
       <div class="av-title">${safe(av.name)}</div>
     </button>`;
   }).join('');
-  ['avatarPickerLogin','avatarPickerRoom'].forEach(elId=>{
+  ['avatarPickerLogin'].forEach(elId=>{
     const el=$(elId);
     if(!el)return;
     el.innerHTML=html;
@@ -1776,7 +1833,7 @@ async function adjustGameSeats(delta){
   if(delta>0){
     while(g.players.length<nextSeats){
       const idx=g.players.length;
-      const prof=aiProfiles[idx%aiProfiles.length];
+      const prof=pickUnusedAiProfile(g.players,idx);
       g.players.push({
         uid:'AI_ADD_'+g.round+'_'+idx+'_'+Math.random().toString(36).slice(2,5),
         name:prof[0],avatar:prof[1],isAI:true,
@@ -1977,6 +2034,34 @@ function setupLocalDb(){
   };
 }
 
+
+function pickUnusedAiProfile(existingPlayers, fallbackIdx=0){
+  const usedAvatars=new Set(
+    (existingPlayers||[])
+      .filter(p=>p&&!p.isAI&&p.avatar)
+      .map(p=>p.avatar)
+  );
+  // Also avoid duplicates among already assigned AIs when possible
+  const allUsed=new Set(
+    (existingPlayers||[])
+      .filter(p=>p&&p.avatar)
+      .map(p=>p.avatar)
+  );
+  // First try aiProfiles whose avatar is not used by humans or existing AIs
+  let cand=aiProfiles.find(a=>!allUsed.has(a[1]));
+  if(!cand){
+    // Next try any avatar from HUMAN_AVATAR_LIST not used by humans/AIs
+    const freeAvId=HUMAN_AVATAR_LIST.find(id=>!allUsed.has(id))||HUMAN_AVATAR_LIST.find(id=>!usedAvatars.has(id));
+    const baseProf=aiProfiles[fallbackIdx%aiProfiles.length];
+    if(freeAvId){
+      const avObj=AVATARS[freeAvId];
+      return [avObj?avObj.name:baseProf[0], freeAvId, baseProf[2], baseProf[3]];
+    }
+    cand=aiProfiles.find(a=>!usedAvatars.has(a[1]))||baseProf;
+  }
+  return cand;
+}
+
 const aiProfiles=[
   ['아귀','ai_agwi',[.95,.72,.08],{bet:['타짜의 눈엔 패가 보인다.','판 키워볼까?'],fold:['이 판은 접는다.','다음 판을 노리지.'],win:['내 손은 눈보다 빠르다.']}],
   ['짝귀','ai_jjak',[.62,.95,.28],{bet:['소리만 들어도 알겠구만.','천천히 가보자고.'],fold:['귀가 영 찝찝하네.','물러서야 할 때지.'],win:['한 수 배웠을 거요.']}],
@@ -2119,8 +2204,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v74';
-const MY_FCODE_KEY='seotda_my_fcode_v74';
+const FRIENDS_STORAGE_KEY='seotda_friends_v75';
+const MY_FCODE_KEY='seotda_my_fcode_v75';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -3258,7 +3343,7 @@ function listenActions(){
         const idx=hostState.players.findIndex(pl=>pl.uid===pid&&!pl.isAI);
         if(idx>=0){
           const leftPl=hostState.players[idx];
-          const aiPick=aiProfiles[idx%aiProfiles.length];
+          const aiPick=pickUnusedAiProfile(hostState.players,idx);
           if(!leftPl.folded){
             leftPl.folded=true;
             leftPl.acted=true;
@@ -3765,9 +3850,31 @@ function renderGame(){
     }
   
     const nowTs=Date.now();
+    const activeTurnIdx=(g.phase==='bet'||g.phase==='choose')?g.turn:-1;
+    const nextTurnIdx=(g.phase==='bet'&&activeTurnIdx>=0)?nextTurn(g,activeTurnIdx):-1;
+
+    if($('turnOrderStrip')){
+      const nPl=g.players.length;
+      const ordered=[];
+      for(let offset=0;offset<nPl;offset++){
+        const idx=(seonIdx+offset)%nPl;
+        ordered.push({p:g.players[idx],idx,orderNum:offset+1});
+      }
+      const stripHtml=ordered.map(({p,idx,orderNum})=>{
+        const isOut=!!(p.folded||p.bankrupt);
+        const isCur=(idx===activeTurnIdx)&&!isOut;
+        const isNxt=(idx===nextTurnIdx)&&!isOut;
+        const cls=`to-pill ${isCur?'is-cur':isNxt?'is-next':''} ${isOut?'is-out':''}`.trim();
+        const tag=idx===seonIdx?'선·':`${orderNum}.`;
+        const suffix=isCur?' ◀턴':isNxt?' ▶다음':'';
+        return `<span class="${cls}">${tag}${safe(p.name)}${suffix}</span>`;
+      }).join('<span style="color:#6d8978">→</span>');
+      $('turnOrderStrip').innerHTML=`<span class="turn-order-label">🔄 순서:</span>${stripHtml}`;
+    }
+
     // 모바일 세로 길이를 줄이기 위해 상단 플레이어 슬롯은 상대 및 주요 현황을 컴팩트하게 렌더링
       const renderedSeats=g.players.map((p,i)=>{
-      let me=p.uid===uid,turn=(i===g.turn)&&!p.folded&&!p.bankrupt,shown=!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover');
+      let me=p.uid===uid,turn=(i===g.turn)&&!p.folded&&!p.bankrupt,isNextTurn=(i===nextTurnIdx)&&!p.folded&&!p.bankrupt&&!turn,shown=!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover');
       let isFirst=(i===seonIdx)&&!p.bankrupt;
       const isWinner=!!(g.winnerUid&&g.winnerUid===p.uid&&(g.phase==='done'||g.phase==='gameover'));
       const isAllIn=!!(p.allIn&&!p.folded&&!p.bankrupt);
@@ -3813,7 +3920,8 @@ function renderGame(){
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
             ${isFirst?`<span class="badge dealer ${g.restartOccurred?'dealer-spotlight':''}">선</span>`:''}
-            ${turn?'<span class="badge turn-tag">턴</span>':''}
+            ${turn?'<span class="badge turn-tag">현재 턴</span>':''}
+            ${isNextTurn?'<span class="badge next-turn-tag">다음 턴</span>':''}
             ${p.bankrupt?'<span class="badge out">파산</span>':''}
           </div>
         </div>
@@ -4066,7 +4174,7 @@ $('start').onclick=async()=>{
   if(human.length>seats){alert('사람 수보다 총 인원이 적습니다.');return}
   let k=0;
   while(human.length<seats){
-    let a=aiProfiles[k%aiProfiles.length];
+    let a=pickUnusedAiProfile(human,k);
     human.push({uid:'AI'+(++k),name:a[0],avatar:a[1],isAI:true,chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,winStreak:0,personality:a[2],lines:a[3],cards:[]});
   }
   hostState={mode:+$('mode').value,round:0,betRound:1,phase:'bet',pot:0,currentBet:1000,turn:0,dealer:0,players:human,log:[],carryPot:0,nareugiQueue:[],restartOccurred:false,restartInfo:null,restartTriggerUid:null,rejoinChoices:{},winnerUid:null,reactions:{},chatLine:null};
