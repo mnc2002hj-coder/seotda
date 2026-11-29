@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 온라인 마스터 v22</title>
+<title>섯다: 신의 손 온라인 마스터 v23</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -929,17 +929,40 @@ function optionsFor(p){
 }
 
 function aiChoice(p,g){
-  let opts=optionsFor(p).sort((a,b)=>b.score-a.score),best=opts[0];
+  let opts=optionsFor(p).sort((a,b)=>b.score-a.score);
   let opened=g.players.filter(x=>x.opened&&x.score&&!x.folded);
-  if(opts.some(x=>x.key==='nareugi')&&(!opened.length||Math.max(...opened.map(x=>x.score.score))<400))return opts.find(x=>x.key==='nareugi');
-  if(opts.some(x=>x.key==='ttangjabi')&&opened.some(x=>['ddaeng','gwangddaeng'].includes(x.score.key)))return opts.find(x=>x.key==='ttangjabi');
-  const hasOpenedTtangjabi=opened.some(x=>x.score?.key==='ttangjabi');
-  if(hasOpenedTtangjabi&&['ddaeng','gwangddaeng'].includes(best.key)){
-    const safeAlt=opts.find(x=>!['ddaeng','gwangddaeng'].includes(x.key)&&x.key!=='ttangjabi');
-    if(safeAlt&&Math.random()<.7)return safeAlt;
+
+  // 1) 나르기(8광+검2): 초광땡/장땡 이상이 이미 오픈된 게 아니면 안전하게 판돈 회수
+  if(opts.some(x=>x.key==='nareugi')&&(!opened.length||Math.max(...opened.map(x=>x.score.score))<400)){
+    return opts.find(x=>x.key==='nareugi');
   }
-  if(opts.some(x=>x.key==='restart')&&opened.some(x=>x.score.score>best.score))return opts.find(x=>x.key==='restart');
-  if(p.personality?.[0]>.8&&Math.random()<.08)return opts[opts.length-1];
+
+  // 2) 땡잡이(3광+검7): 이미 오픈된 패 중 땡/일반광땡이 있거나, 아직 미오픈 생존자가 남아 포획 기대값이 있을 때 선택
+  const ttangjabiOpt=opts.find(x=>x.key==='ttangjabi');
+  if(ttangjabiOpt){
+    const hasOpenedTarget=opened.some(x=>['ddaeng','gwangddaeng'].includes(x.score.key));
+    const unopenedAlive=g.players.filter(x=>x!==p&&!x.folded&&!x.opened).length;
+    const bestNonTtang=opts.find(x=>x.key!=='ttangjabi'&&x.key!=='restart');
+    if(hasOpenedTarget||(unopenedAlive>0&&(!bestNonTtang||bestNonTtang.score<200))){
+      return ttangjabiOpt;
+    }
+    // 포획 대상도 없고 미오픈 생존자도 없으면 0끗이 되는 땡잡이 대신 차선책 끗수를 선택
+    if(bestNonTtang)return bestNonTtang;
+  }
+
+  // 3) 이미 땡잡이가 오픈된 상태라면 땡/일반광땡을 피해서 6끗 등 안전한 차선책 선택
+  const hasOpenedTtangjabi=opened.some(x=>x.score?.key==='ttangjabi');
+  let best=opts.find(x=>x.key!=='ttangjabi'&&x.key!=='restart')||opts[0];
+  if(hasOpenedTtangjabi&&['ddaeng','gwangddaeng'].includes(best.key)){
+    const safeAlt=opts.find(x=>!['ddaeng','gwangddaeng','ttangjabi','restart'].includes(x.key));
+    if(safeAlt)return safeAlt;
+  }
+
+  // 4) 이미 오픈된 상대 패가 내 최고 패보다 높고 다시하기(4+9, 4+6)가 있으면 다시하기 발동
+  if(opts.some(x=>x.key==='restart')&&opened.some(x=>x.score.score>best.score)){
+    return opts.find(x=>x.key==='restart');
+  }
+
   return best;
 }
 
@@ -1200,8 +1223,8 @@ function resolve(g){
       addLog(g,`🎯 ${tj.name} 땡잡이 발동! (${targets.map(t=>t.name).join(', ')} 포획)`);
     }else{
       tj.score.score=0;
-      tj.score.name='0끗(포획 대상 없음)';
-      setLastPlay(tj,'땡잡이(0끗)');
+      tj.score.name='땡잡이(포획 실패 · 0끗)';
+      setLastPlay(tj,'땡잡이(포획 실패 · 0끗)');
     }
   }
 
