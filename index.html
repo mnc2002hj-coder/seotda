@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 온라인 마스터 v23</title>
+<title>섯다: 신의 손 카지노 온라인 v24</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -34,35 +34,35 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .net-status.online{background:rgba(22,163,74,.25);color:#86efac;border:1px solid #4ade80}
 .net-status.local{background:rgba(245,158,11,.22);color:#fde68a;border:1px solid #fbbf24}
 
-/* 아바타 선택 그리드 (로그인/대기실) */
+/* 아바타 선택 그리드 */
 .avatar-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin:8px 0}
 .av-opt{background:#091d15;border:2px solid #3f6351;border-radius:12px;padding:8px 6px;text-align:center;cursor:pointer;color:#e7f3ec;transition:all .14s;display:flex;flex-direction:column;align-items:center;gap:4px}
 .av-opt:hover{border-color:#c9a959;background:#102b20}
 .av-opt.selected{border-color:var(--gold);background:linear-gradient(180deg,#1a4232,#0e261d);box-shadow:0 0 14px rgba(242,207,118,.45)}
 .av-opt .av-title{font-size:12px;font-weight:800;color:#fff4c4}
 
-/* 카지노 캐릭터 아바타 배지 & SVG 프레임 */
+/* 카지노 캐릭터 아바타 프레임 */
 .avatar-frame{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;border:2.5px solid var(--gold);box-shadow:0 3px 10px rgba(0,0,0,.55);background:radial-gradient(circle at 30% 30%,#274d3d,#0b1d16)}
 .avatar-frame svg{width:38px;height:38px;display:block}
 .avatar-frame.vip-ring{border-color:#fde047;box-shadow:0 0 14px rgba(253,224,71,.7)}
 .avatar-frame.allin-ring{border-color:#fb923c;box-shadow:0 0 14px rgba(249,115,22,.85)}
 .avatar-frame.fold-ring{filter:grayscale(0.8);opacity:.65;border-color:#991b1b}
 
-/* 사운드 컨트롤 바 (우측 하단 플로팅) */
-.audio-dock{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;align-items:center;gap:6px;background:rgba(12,30,23,.94);border:2px solid var(--gold);border-radius:999px;padding:6px 12px;box-shadow:0 8px 24px rgba(0,0,0,.65)}
+/* 사운드 컨트롤 독 (토글 + 볼륨 + 풀/차분 모드) */
+.audio-dock{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(12,30,23,.95);border:2px solid var(--gold);border-radius:999px;padding:6px 12px;box-shadow:0 8px 24px rgba(0,0,0,.65);max-width:94vw}
 .audio-dock button{padding:6px 10px;font-size:12px;border-radius:999px;width:auto;margin:0;background:#183a2d;color:#fff3b0;border:1px solid #9c7932}
-.audio-dock input[type="range"]{width:64px;margin:0;padding:0;accent-color:#f2cf76;cursor:pointer}
+.audio-dock input[type="range"]{width:58px;margin:0;padding:0;accent-color:#f2cf76;cursor:pointer}
 
-/* 카지노 테이블 레이어 & 스포트라이트 / 파티클 VFX */
+/* 화면 플래시 & 파티클 VFX */
 .fx-layer{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
 .fx-flash{position:fixed;inset:0;pointer-events:none;z-index:75;opacity:0}
 .fx-flash.go{animation:screenFlash .6s ease-out}
-.fx-flash.jackpot{animation:jackpotFlash .85s ease-out}
+.fx-flash.jackpot{animation:jackpotFlash .9s ease-out}
 @keyframes screenFlash{0%{opacity:.5;background:radial-gradient(circle,rgba(255,244,180,.85),rgba(245,158,11,.3) 60%,transparent)}100%{opacity:0}}
 @keyframes jackpotFlash{
-  0%{opacity:.75;background:radial-gradient(circle,rgba(255,250,205,.95),rgba(250,204,21,.45) 55%,transparent)}
-  35%{opacity:.4}
-  65%{opacity:.65;background:radial-gradient(circle,rgba(255,215,0,.8),rgba(234,88,12,.3) 65%,transparent)}
+  0%{opacity:.78;background:radial-gradient(circle,rgba(255,250,205,.96),rgba(250,204,21,.48) 55%,transparent)}
+  35%{opacity:.42}
+  65%{opacity:.68;background:radial-gradient(circle,rgba(255,215,0,.85),rgba(234,88,12,.32) 65%,transparent)}
   100%{opacity:0}
 }
 .fx-particle{position:fixed;top:-28px;font-size:24px;font-weight:900;pointer-events:none;z-index:82;animation:particleFall var(--dur,1.5s) cubic-bezier(.22,.75,.35,1) forwards}
@@ -71,7 +71,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
   80%{opacity:1}
   100%{transform:translate3d(var(--drift,0px),104vh,0) rotate(var(--rot,360deg)) scale(1.25);opacity:0}
 }
-/* 칩 획득 플로팅 텍스트 */
 .chip-float{position:absolute;top:14px;right:14px;font-size:17px;font-weight:900;color:#fde047;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 12px rgba(250,204,21,.8);pointer-events:none;z-index:20;animation:chipFloatUp 1.8s ease-out forwards}
 @keyframes chipFloatUp{
   0%{transform:translateY(8px) scale(.85);opacity:0}
@@ -80,8 +79,11 @@ button:disabled{opacity:.35;cursor:not-allowed}
   100%{transform:translateY(-26px) scale(1);opacity:0}
 }
 
-/* 카지노 테이블 & 펠트 조명 */
-.table{background:radial-gradient(ellipse at center,#0b694d 0%,#064331 58%,#031f16 100%);border:6px solid #6e4c23;border-radius:24px;padding:15px;box-shadow:0 14px 40px rgba(0,0,0,.65),inset 0 0 40px rgba(0,0,0,.55),0 0 0 2px #b68d40;position:relative}
+/* 카지노 테이블 & 판돈 조명 */
+.table{background:radial-gradient(ellipse at center,#0b694d 0%,#064331 58%,#031f16 100%);border:6px solid #6e4c23;border-radius:24px;padding:15px;box-shadow:0 14px 40px rgba(0,0,0,.65),inset 0 0 40px rgba(0,0,0,.55),0 0 0 2px #b68d40;position:relative;transition:box-shadow .35s,border-color .35s}
+.table.hot-pot{border-color:#c8983c;box-shadow:0 16px 46px rgba(0,0,0,.7),inset 0 0 46px rgba(242,207,118,.12),0 0 24px rgba(242,207,118,.38)}
+.table.mega-pot{border-color:#fde047;box-shadow:0 18px 52px rgba(0,0,0,.78),inset 0 0 54px rgba(250,204,21,.18),0 0 36px rgba(250,204,21,.58)}
+
 .top-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(4,16,12,.68);padding:10px 12px;border-radius:14px;margin-bottom:10px;text-align:center;border:1.5px solid rgba(242,207,118,.35);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
 .top-bar div{font-size:13px;color:#cde0d3}
 .top-bar b{display:block;font-size:19px;margin-top:2px;color:#ffe699}
@@ -91,7 +93,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .mode-switch-btns button{padding:7px 12px;font-size:13px;border-radius:8px;width:auto;margin:0}
 .mode-switch-btns button.active-mode{background:linear-gradient(180deg,#4ade80,#16a34a);color:#041c0e;border-color:#bbf7d0;box-shadow:0 0 12px rgba(34,197,94,.55)}
 
-/* 빠른 테이블 리액션 바 */
 .reaction-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .reaction-bar button{background:#123125;color:#fff;border:1px solid #5c8370;padding:5px 9px;font-size:15px;border-radius:999px;width:auto;margin:0}
 .reaction-bar button:hover{border-color:var(--gold);transform:translateY(-1px)}
@@ -106,7 +107,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .players{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px}
 .player{background:linear-gradient(180deg,#112c22,#0a1d16);border:2px solid #5c7d6a;border-radius:15px;padding:12px;position:relative;transition:border-color .2s,box-shadow .2s,background .2s;overflow:hidden}
 .player.me{border:2.5px solid var(--gold);background:linear-gradient(180deg,#16382b,#0d241c)}
-/* 2번 반영: 흔들림/움찔거림 없이 깔끔하고 안정적인 카지노 턴 하이라이트 */
+/* 카드 흔들림/움찔거림 제거: 깔끔하고 안정적인 턴 강조 */
 .player.turn{border-color:#fff0a0;box-shadow:0 0 0 2.5px #fff0a0,0 0 22px rgba(255,240,160,.45)}
 .player.bankrupt{opacity:.5;border-color:#7a3838}
 .p-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -114,6 +115,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .p-name-wrap{display:flex;flex-direction:column;min-width:0}
 .p-name{font-size:16px;font-weight:800;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .p-role{font-size:11px;color:#b8d0c0;font-weight:700}
+.title-chip{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(242,207,118,.16);color:#ffe89e;border:1px solid rgba(242,207,118,.45);font-weight:800;margin-top:3px;width:fit-content}
 .p-money{font-size:14px;color:#d6e5da;margin-bottom:8px;background:rgba(0,0,0,.28);padding:5px 8px;border-radius:8px}
 .p-money b{color:#fff}
 .badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:#2f4f3e;color:#e7f3ec;font-weight:700}
@@ -122,21 +124,17 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .badge.turn-tag{background:#fff0a0;color:#1a1200;font-weight:900}
 .badge.loan-tag{background:#7c3aed;color:#f5e9ff;font-weight:900;border:1px solid #d8b4fe}
 
-/* 다이 표시 */
 .badge.fold-big{display:inline-block;background:#dc2626;color:#ffffff;border:2.5px solid #fecaca;font-size:17px;font-weight:900;padding:5px 14px;border-radius:10px;letter-spacing:2px;box-shadow:0 0 16px rgba(220,38,38,.7)}
 .player.folded-card{opacity:.74;border-color:#b91c1c;background:#1a0d0d}
 .fold-stamp{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);background:rgba(185,28,28,.94);color:#fff;border:3px solid #fecaca;font-size:21px;font-weight:900;padding:6px 18px;border-radius:12px;letter-spacing:3px;box-shadow:0 6px 18px rgba(0,0,0,.75);pointer-events:none;z-index:5}
 
-/* 올인 표시 (카드는 흔들리지 않고 배지·스탬프·테두리 글로우로 강조) */
 .badge.allin-badge{background:linear-gradient(90deg,#ea580c,#dc2626);color:#fff7ed;border:1.5px solid #fdba74;font-size:11px;font-weight:900;padding:2px 7px}
 .allin-stamp{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;border:2px solid #fed7aa;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;letter-spacing:1px;box-shadow:0 0 16px rgba(249,115,22,.85);z-index:4}
 .player.anim-allin{border-color:#fb923c!important;box-shadow:0 0 22px rgba(249,115,22,.75),inset 0 0 14px rgba(234,88,12,.35)}
 
-/* 승리 플레이어 표시 (카드 위치 고정 + 황금 스포트라이트 글로우) */
 .win-banner-tag{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(90deg,#facc15,#f59e0b);color:#1c1200;border:2px solid #fef08a;font-size:14px;font-weight:900;padding:4px 11px;border-radius:9px;letter-spacing:1px;box-shadow:0 0 18px rgba(250,204,21,.85);margin-left:4px}
 .player.anim-winner{border-color:#fde047!important;background:linear-gradient(160deg,#1a3c2b,#2e4219)!important;box-shadow:0 0 28px rgba(254,240,138,.95),0 0 48px rgba(245,158,11,.55)}
 
-/* 카드 스타일 (2번 반영: 선택 중 흔들리거나 멈추는 부자연스러운 모션 제거, 깔끔한 정적 카드 렌더링) */
 .cards{display:flex;gap:8px;flex-wrap:wrap;min-height:74px;align-items:center;margin:6px 0}
 .hwatu{width:52px;height:74px;border-radius:8px;display:inline-flex;flex-direction:column;justify-content:space-between;padding:5px 6px;box-shadow:0 3px 8px rgba(0,0,0,.45);border:2px solid #d8ceb8;background:linear-gradient(145deg,#fffdf7,#efe6d2);color:#161616;font-weight:900;user-select:none}
 .hwatu.gwang{background:linear-gradient(145deg,#fff0f0,#ffd6d6);border-color:#e05252;color:#b81414}
@@ -173,6 +171,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .restart-banner{background:linear-gradient(90deg,#7a1c1c,#b8292f,#7a1c1c);border:3px solid var(--gold);border-radius:16px;padding:14px 16px;margin:12px 0;text-align:center;box-shadow:0 0 24px rgba(242,207,118,.45),0 8px 20px rgba(0,0,0,.55)}
 .restart-banner .rb-title{font-size:22px;font-weight:900;color:#fff4b8;letter-spacing:1px}
 .restart-banner .rb-sub{font-size:14px;font-weight:700;color:#ffe6e6;margin-top:4px}
+.restart-banner .rb-quote{font-size:14px;font-weight:900;color:#fde047;margin-top:6px;font-style:italic}
 .rejoin-box{margin-top:12px;padding:12px;border-radius:12px;background:rgba(0,0,0,.42);border:1.5px solid rgba(255,244,184,.55)}
 .rejoin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .btn-join-yes{background:linear-gradient(180deg,#22c55e,#16a34a);color:#ffffff;border:2px solid #86efac;padding:13px 8px;font-size:16px}
@@ -187,6 +186,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .special-banner.jangddaeng{background:linear-gradient(120deg,#183b2c,#b47b14,#183b2c);background-size:220% 220%;border:3px solid var(--gold);box-shadow:0 0 26px rgba(242,207,118,.7);animation:shimmerBg 2.4s linear infinite}
 .special-banner .sb-title{font-size:23px;font-weight:900;color:#fffbe0;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.65)}
 .special-banner .sb-sub{font-size:14px;font-weight:800;color:#fff2c6;margin-top:5px}
+.special-banner .sb-quote{font-size:14px;font-weight:900;color:#fde047;margin-top:6px;font-style:italic}
 
 .special-banner.nareugi{background:linear-gradient(120deg,#16385c,#0ea5e9,#16385c);background-size:220% 220%;border:3px solid #7dd3fc;box-shadow:0 0 26px rgba(56,189,248,.7),0 8px 22px rgba(0,0,0,.55);animation:shimmerBg 2.2s linear infinite}
 .special-banner.ttangjabi{background:linear-gradient(120deg,#4a154b,#d946ef,#4a154b);background-size:220% 220%;border:3px solid #f5d0fe;box-shadow:0 0 28px rgba(217,70,239,.75),0 8px 22px rgba(0,0,0,.55);animation:shimmerBg 2s linear infinite}
@@ -211,12 +211,13 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
 <div class="audio-dock">
   <button id="soundToggle">🔊 사운드 ON</button>
+  <button id="soundStyleBtn">🎵 풀 사운드</button>
   <input id="soundVol" type="range" min="0" max="100" value="80" title="효과음 볼륨">
 </div>
 
 <header>
-  <h1>♠ 섯다: 신의 손 카지노 온라인</h1>
-  <div class="muted">20장 커스텀 룰 · 카지노 아바타 · 실시간 멀티플레이 · 2장 / 3장 선택</div>
+  <h1>♠ 섯다: 신의 손 카지노 온라인 v24</h1>
+  <div class="muted">20장 커스텀 룰 · 상황별 카지노 사운드 · 플레이어 칭호 · 특수패 컷인</div>
 </header>
 <main class="wrap">
   <section id="login" class="panel">
@@ -307,11 +308,13 @@ button:disabled{opacity:.35;cursor:not-allowed}
       <div id="bonusBanner" class="special-banner hidden">
         <div id="bonusBannerTitle" class="sb-title"></div>
         <div id="bonusBannerSub" class="sb-sub"></div>
+        <div id="bonusBannerQuote" class="sb-quote"></div>
       </div>
 
       <div id="restartBanner" class="restart-banner hidden">
         <div class="rb-title">♻️ 다시하기 발동! 판돈 이월 재경기</div>
         <div id="restartBannerSub" class="rb-sub"></div>
+        <div class="rb-quote">"판돈 이월! 한 판 더 붙자!"</div>
         <div id="rejoinControls" class="rejoin-box hidden">
           <div id="rejoinPromptText" style="font-size:15px;font-weight:800;color:#fff4b8"></div>
           <div class="rejoin-grid">
@@ -378,8 +381,9 @@ let prevTurnAlertSig='';
 let selectedAvatarId='vip_goni';
 const START_CHIPS=100000,LOAN_UNIT=100000,LOAN_MAX=200000;
 
-/* Web Audio 다이나믹 카지노 사운드 엔진 */
+/* 상황별 카지노 사운드 엔진 (풀 사운드 / 차분한 사운드 모드 지원) */
 let soundEnabled=true;
+let calmSoundMode=false;
 let masterVolume=0.8;
 let audioCtx=null;
 function ensureAudio(){
@@ -390,6 +394,9 @@ function ensureAudio(){
   if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
   return audioCtx;
 }
+function volScale(){
+  return masterVolume*(calmSoundMode?0.52:1.0);
+}
 function playTone(freq,type='triangle',dur=0.14,delay=0,gainVal=0.16,slideTo=null){
   try{
     const ctx=ensureAudio();
@@ -397,10 +404,10 @@ function playTone(freq,type='triangle',dur=0.14,delay=0,gainVal=0.16,slideTo=nul
     const now=ctx.currentTime+delay;
     const osc=ctx.createOscillator();
     const gain=ctx.createGain();
-    osc.type=type;
+    osc.type=calmSoundMode&&type==='square'?'triangle':(calmSoundMode&&type==='sawtooth'?'sine':type);
     osc.frequency.setValueAtTime(freq,now);
     if(slideTo)osc.frequency.exponentialRampToValueAtTime(slideTo,now+dur);
-    const peak=Math.max(0.001,gainVal*masterVolume);
+    const peak=Math.max(0.001,gainVal*volScale());
     gain.gain.setValueAtTime(0.0001,now);
     gain.gain.exponentialRampToValueAtTime(peak,now+0.015);
     gain.gain.exponentialRampToValueAtTime(0.0001,now+dur);
@@ -425,7 +432,7 @@ function playNoiseBurst(dur=0.06,delay=0,gainVal=0.08,highpass=1800){
     filter.type='highpass';
     filter.frequency.value=highpass;
     const gain=ctx.createGain();
-    gain.gain.setValueAtTime(Math.max(0.001,gainVal*masterVolume),now);
+    gain.gain.setValueAtTime(Math.max(0.001,gainVal*volScale()),now);
     noise.connect(filter);
     filter.connect(gain);
     gain.connect(ctx.destination);
@@ -434,10 +441,15 @@ function playNoiseBurst(dur=0.06,delay=0,gainVal=0.08,highpass=1800){
 }
 
 const sfx={
-  chip:()=>{
-    playTone(2200,'sine',0.05,0.00,0.10);
-    playTone(2850,'sine',0.06,0.035,0.11);
-    playTone(3400,'sine',0.07,0.07,0.09);
+  chipLight:()=>{
+    playTone(2300,'sine',0.045,0.00,0.08);
+    playTone(2950,'sine',0.055,0.035,0.09);
+  },
+  chipHeavy:()=>{
+    playTone(2150,'sine',0.055,0.00,0.11);
+    playTone(2720,'sine',0.06,0.03,0.11);
+    playTone(3250,'sine',0.065,0.06,0.10);
+    playTone(3680,'sine',0.075,0.09,0.09);
   },
   opening:()=>{
     playNoiseBurst(0.12,0.00,0.10,1600);
@@ -445,8 +457,8 @@ const sfx={
     playTone(392.00,'triangle',0.14,0.18,0.18);
     playTone(493.88,'triangle',0.14,0.28,0.18);
     playTone(587.33,'triangle',0.16,0.38,0.20);
-    playTone(783.99,'sine',0.38,0.49,0.22);
-    playTone(987.77,'triangle',0.38,0.49,0.14);
+    playTone(783.99,'sine',0.40,0.49,0.22);
+    playTone(987.77,'triangle',0.40,0.49,0.14);
   },
   deal:()=>{
     playNoiseBurst(0.055,0.00,0.13,2200);
@@ -454,10 +466,16 @@ const sfx={
     playNoiseBurst(0.055,0.09,0.13,2400);
     playTone(640,'triangle',0.07,0.10,0.12,380);
   },
-  bet:()=>{
-    sfx.chip();
-    playTone(440,'triangle',0.09,0.02,0.13);
-    playTone(587.33,'triangle',0.11,0.08,0.14);
+  betLight:()=>{
+    sfx.chipLight();
+    playTone(440,'triangle',0.08,0.02,0.11);
+    playTone(554.37,'triangle',0.09,0.08,0.11);
+  },
+  betHeavy:()=>{
+    sfx.chipHeavy();
+    playTone(440,'triangle',0.10,0.02,0.15);
+    playTone(587.33,'triangle',0.11,0.08,0.16);
+    playTone(783.99,'sine',0.14,0.15,0.15);
   },
   check:()=>{
     playTone(720,'sine',0.07,0,0.11);
@@ -472,55 +490,55 @@ const sfx={
     playTone(190,'triangle',0.20,0.10,0.11,120);
   },
   allin:()=>{
-    sfx.chip();
-    playTone(196,'sawtooth',0.18,0.00,0.20,260);
-    playTone(330,'sawtooth',0.18,0.11,0.20,440);
-    playTone(587.33,'square',0.22,0.22,0.20);
-    playTone(880.00,'triangle',0.36,0.34,0.22);
+    sfx.chipHeavy();
+    playTone(196,'sawtooth',0.18,0.00,0.21,260);
+    playTone(330,'sawtooth',0.18,0.11,0.21,440);
+    playTone(587.33,'square',0.22,0.22,0.21);
+    playTone(880.00,'triangle',0.38,0.34,0.23);
   },
   win:()=>{
-    sfx.chip();
+    sfx.chipHeavy();
     playTone(523.25,'triangle',0.14,0.02,0.18);
     playTone(659.25,'triangle',0.14,0.12,0.18);
     playTone(783.99,'triangle',0.18,0.22,0.20);
-    playTone(1046.50,'sine',0.38,0.33,0.22);
-    playTone(1318.51,'triangle',0.38,0.33,0.14);
+    playTone(1046.50,'sine',0.40,0.33,0.22);
+    playTone(1318.51,'triangle',0.40,0.33,0.14);
   },
   chogwang:()=>{
-    sfx.chip();
-    playTone(523.25,'square',0.12,0.00,0.18);
-    playTone(659.25,'square',0.12,0.09,0.18);
-    playTone(783.99,'square',0.12,0.18,0.18);
-    playTone(1046.50,'square',0.16,0.27,0.20);
-    playTone(1567.98,'sine',0.48,0.38,0.24);
-    playTone(2093.00,'triangle',0.48,0.38,0.15);
+    sfx.chipHeavy();
+    playTone(523.25,'square',0.12,0.00,0.19);
+    playTone(659.25,'square',0.12,0.09,0.19);
+    playTone(783.99,'square',0.12,0.18,0.19);
+    playTone(1046.50,'square',0.16,0.27,0.21);
+    playTone(1567.98,'sine',0.50,0.38,0.24);
+    playTone(2093.00,'triangle',0.50,0.38,0.16);
   },
   jangddaeng:()=>{
-    sfx.chip();
+    sfx.chipHeavy();
     playTone(440,'triangle',0.12,0.00,0.18);
     playTone(554.37,'triangle',0.12,0.10,0.18);
     playTone(659.25,'triangle',0.14,0.20,0.20);
-    playTone(880.00,'sine',0.40,0.31,0.22);
+    playTone(880.00,'sine',0.42,0.31,0.22);
   },
   nareugi:()=>{
-    playNoiseBurst(0.10,0.00,0.14,2400);
+    playNoiseBurst(0.11,0.00,0.15,2400);
     playTone(587.33,'sawtooth',0.11,0.02,0.16,880);
     playTone(880.00,'triangle',0.14,0.11,0.18,1318.5);
-    playTone(1567.98,'sine',0.30,0.22,0.18);
+    playTone(1567.98,'sine',0.32,0.22,0.18);
   },
   ttangjabi:()=>{
-    playTone(784.00,'sawtooth',0.09,0.00,0.18,520);
-    playTone(587.33,'square',0.10,0.08,0.18);
-    playTone(987.77,'square',0.14,0.17,0.20);
-    playTone(1318.51,'triangle',0.35,0.27,0.22);
+    playTone(784.00,'sawtooth',0.09,0.00,0.19,520);
+    playTone(587.33,'square',0.10,0.08,0.19);
+    playTone(987.77,'square',0.14,0.17,0.21);
+    playTone(1318.51,'triangle',0.36,0.27,0.22);
   },
   restart:()=>{
     playTone(493.88,'sawtooth',0.14,0,0.15,392);
     playTone(392.00,'sawtooth',0.16,0.12,0.15,330);
-    playTone(587.33,'triangle',0.28,0.25,0.18);
+    playTone(587.33,'triangle',0.30,0.25,0.18);
   },
   loan:()=>{
-    sfx.chip();
+    sfx.chipHeavy();
     playTone(740,'sine',0.11,0.03,0.15);
     playTone(987.77,'sine',0.18,0.11,0.16);
   }
@@ -529,7 +547,12 @@ const sfx={
 $('soundToggle').onclick=()=>{
   soundEnabled=!soundEnabled;
   $('soundToggle').textContent=soundEnabled?'🔊 사운드 ON':'🔇 사운드 OFF';
-  if(soundEnabled)sfx.chip();
+  if(soundEnabled)sfx.chipLight();
+};
+$('soundStyleBtn').onclick=()=>{
+  calmSoundMode=!calmSoundMode;
+  $('soundStyleBtn').textContent=calmSoundMode?'🌙 차분한 사운드':'🎵 풀 사운드';
+  if(soundEnabled)sfx.chipLight();
 };
 $('soundVol').oninput=(e)=>{
   masterVolume=Number(e.target.value)/100;
@@ -560,7 +583,7 @@ function spawnParticles(emojis,count=22){
   }
 }
 
-/* 카지노 캐릭터 아바타 프리셋 (고화질 SVG 초상화) */
+/* 카지노 캐릭터 아바타 프리셋 */
 const AVATARS={
   vip_goni:{
     id:'vip_goni',name:'선글라스 타짜',role:'프로 승부사',
@@ -606,6 +629,16 @@ function avatarHtml(avatarId,extraClass=''){
   return `<div class="avatar-frame ${extraClass}" title="${safe(av.name)}">${av.svg}</div>`;
 }
 
+function getPlayerTitle(p){
+  const streak=p.winStreak||0;
+  if(streak>=2)return `🔥 ${streak}연승 질주`;
+  if((p.loanAmount||0)>=LOAN_MAX)return '💳 벼랑 끝 타짜';
+  if(p.allIn)return '⚡ 강심장 승부사';
+  if((p.chips||0)>=200000)return '💎 칩 부자';
+  const av=AVATARS[p.avatar||'vip_goni']||AVATARS.vip_goni;
+  return `🎭 ${av.role}`;
+}
+
 function renderAvatarPickers(){
   const html=HUMAN_AVATAR_LIST.map(id=>{
     const av=AVATARS[id];
@@ -624,7 +657,7 @@ function renderAvatarPickers(){
         ev.preventDefault();
         selectedAvatarId=card.dataset.avId;
         renderAvatarPickers();
-        sfx.chip();
+        sfx.chipLight();
         if($('loginMsg'))$('loginMsg').textContent=`선택된 아바타: ${(AVATARS[selectedAvatarId]||AVATARS.vip_goni).name}`;
         if(room&&uid&&dbApi){
           try{
@@ -736,6 +769,7 @@ function setupLocalDb(){
     }
   };
 }
+
 const aiProfiles=[
   ['아귀','ai_agwi',[.95,.72,.08],{bet:['타짜의 눈엔 패가 보인다.','판 키워볼까?'],fold:['이 판은 접는다.','다음 판을 노리지.'],win:['내 손은 눈보다 빠르다.']}],
   ['짝귀','ai_jjak',[.62,.95,.28],{bet:['소리만 들어도 알겠구만.','천천히 가보자고.'],fold:['귀가 영 찝찝하네.','물러서야 할 때지.'],win:['한 수 배웠을 거요.']}],
@@ -779,7 +813,7 @@ $('loginBtn').onclick=async()=>{
     return;
   }
 
-  sfx.chip();
+  sfx.chipLight();
   show('lobby');
   if(res.online){
     $('connBadge').className='net-status online';
@@ -932,12 +966,10 @@ function aiChoice(p,g){
   let opts=optionsFor(p).sort((a,b)=>b.score-a.score);
   let opened=g.players.filter(x=>x.opened&&x.score&&!x.folded);
 
-  // 1) 나르기(8광+검2): 초광땡/장땡 이상이 이미 오픈된 게 아니면 안전하게 판돈 회수
   if(opts.some(x=>x.key==='nareugi')&&(!opened.length||Math.max(...opened.map(x=>x.score.score))<400)){
     return opts.find(x=>x.key==='nareugi');
   }
 
-  // 2) 땡잡이(3광+검7): 이미 오픈된 패 중 땡/일반광땡이 있거나, 아직 미오픈 생존자가 남아 포획 기대값이 있을 때 선택
   const ttangjabiOpt=opts.find(x=>x.key==='ttangjabi');
   if(ttangjabiOpt){
     const hasOpenedTarget=opened.some(x=>['ddaeng','gwangddaeng'].includes(x.score.key));
@@ -946,11 +978,9 @@ function aiChoice(p,g){
     if(hasOpenedTarget||(unopenedAlive>0&&(!bestNonTtang||bestNonTtang.score<200))){
       return ttangjabiOpt;
     }
-    // 포획 대상도 없고 미오픈 생존자도 없으면 0끗이 되는 땡잡이 대신 차선책 끗수를 선택
     if(bestNonTtang)return bestNonTtang;
   }
 
-  // 3) 이미 땡잡이가 오픈된 상태라면 땡/일반광땡을 피해서 6끗 등 안전한 차선책 선택
   const hasOpenedTtangjabi=opened.some(x=>x.score?.key==='ttangjabi');
   let best=opts.find(x=>x.key!=='ttangjabi'&&x.key!=='restart')||opts[0];
   if(hasOpenedTtangjabi&&['ddaeng','gwangddaeng'].includes(best.key)){
@@ -958,7 +988,6 @@ function aiChoice(p,g){
     if(safeAlt)return safeAlt;
   }
 
-  // 4) 이미 오픈된 상대 패가 내 최고 패보다 높고 다시하기(4+9, 4+6)가 있으면 다시하기 발동
   if(opts.some(x=>x.key==='restart')&&opened.some(x=>x.score.score>best.score)){
     return opts.find(x=>x.key==='restart');
   }
@@ -985,6 +1014,16 @@ function getLastPlayDisplay(p,me,mine){
     if(top)return `보유 패 (${top.name})`;
   }
   return '패 비공개';
+}
+
+function awardWinStreak(g,winner){
+  g.players.forEach(p=>{
+    if(p.uid===winner.uid){
+      p.winStreak=(p.winStreak||0)+1;
+    }else{
+      p.winStreak=0;
+    }
+  });
 }
 
 function checkBankruptcy(g){
@@ -1131,6 +1170,7 @@ function resolve(g){
     solo.chips+=g.pot;
     solo.chipDelta=(solo.chipDelta||0)+g.pot;
     g.winnerUid=solo.uid;
+    awardWinStreak(g,solo);
     addLog(g,solo.name+' 모두 다이 승리 ('+fmt(g.pot)+'냥)');
     aiSpeak(g,solo,'win');
     g.pot=0;g.phase='done';
@@ -1159,7 +1199,7 @@ function resolve(g){
     n.folded=true;
     setLastPlay(n,'나르기(8광+검2)');
     g.nareugiQueue.push(n.uid);
-    g.specialEffect={type:'nareugi',winnerName:n.name,winnerUid:n.uid,refundAmount:refund,label:'나르기(8광+검2)'};
+    g.specialEffect={type:'nareugi',winnerName:n.name,winnerUid:n.uid,refundAmount:refund,label:'나르기(8광+검2)',quote:'"이 판은 내 판이 아니다, 판돈 챙겨 빠진다!"'};
     addLog(g,`🦅 ${n.name} 나르기 발동! 투입금 ${fmt(refund)}냥 회수`);
   }
 
@@ -1169,6 +1209,7 @@ function resolve(g){
     solo.chips+=g.pot;
     solo.chipDelta=(solo.chipDelta||0)+g.pot;
     g.winnerUid=solo.uid;
+    awardWinStreak(g,solo);
     addLog(g,solo.name+' 단독 생존 승리 ('+fmt(g.pot)+'냥)');
     g.pot=0;g.phase='done';
     g.dealer=g.players.indexOf(solo);
@@ -1207,7 +1248,7 @@ function resolve(g){
       halfAmount,
       nareugiNames:(g.nareugiQueue||[]).map(id=>g.players.find(x=>x.uid===id)?.name).filter(Boolean)
     };
-    addLog(g,`🚨💥 [다시하기 발동!] ${restarts[0].name}(${restarts[0].score.name}) · 잔여 판돈 ${fmt(g.carryPot)}냥 이월 · 재참여비(1/2) ${fmt(halfAmount)}냥 (참여/불참 선택 가능)`);
+    addLog(g,`🚨💥 [다시하기 발동!] ${restarts[0].name}(${restarts[0].score.name}) · 잔여 판돈 ${fmt(g.carryPot)}냥 이월 · 재참여비(1/2) ${fmt(halfAmount)}냥`);
     g.phase='done';
     return;
   }
@@ -1219,7 +1260,7 @@ function resolve(g){
       tj.score.score=350;
       tj.score.name='땡잡이(포획 성공)';
       setLastPlay(tj,'땡잡이(포획 성공)');
-      g.specialEffect={type:'ttangjabi',winnerName:tj.name,winnerUid:tj.uid,targets:targets.map(t=>t.name),label:'땡잡이(3광+검7)'};
+      g.specialEffect={type:'ttangjabi',winnerName:tj.name,winnerUid:tj.uid,targets:targets.map(t=>t.name),label:'땡잡이(3광+검7)',quote:'"광땡과 땡은 내가 전부 접수한다!"'};
       addLog(g,`🎯 ${tj.name} 땡잡이 발동! (${targets.map(t=>t.name).join(', ')} 포획)`);
     }else{
       tj.score.score=0;
@@ -1238,14 +1279,15 @@ function resolve(g){
   winner.chips+=g.pot;
   winner.chipDelta=(winner.chipDelta||0)+g.pot;
   g.winnerUid=winner.uid;
+  awardWinStreak(g,winner);
   addLog(g,`🏆 승자: ${winner.name} · ${winner.score.name} · ${fmt(g.pot)}칩`);
   g.specialEffect=null;
   if(winner.score?.key==='chogwang'){
     collectBonus(g,winner,20000,'초광땡');
-    g.specialEffect={type:'chogwang',winnerName:winner.name,winnerUid:winner.uid,bonusPerHead:20000,label:'초광땡(1·3·8광)'};
+    g.specialEffect={type:'chogwang',winnerName:winner.name,winnerUid:winner.uid,bonusPerHead:20000,label:'초광땡(1·3·8광)',quote:'"하늘이 내린 패다! 전원 칩 내놔!"'};
   }else if(winner.score?.key==='jangddaeng'){
     collectBonus(g,winner,10000,'장땡');
-    g.specialEffect={type:'jangddaeng',winnerName:winner.name,winnerUid:winner.uid,bonusPerHead:10000,label:'장땡(10+10)'};
+    g.specialEffect={type:'jangddaeng',winnerName:winner.name,winnerUid:winner.uid,bonusPerHead:10000,label:'장땡(10+10)',quote:'"장땡 앞에서는 모두 고개 숙여라!"'};
   }
   aiSpeak(g,winner,'win');
   g.pot=0;g.phase='done';
@@ -1261,7 +1303,7 @@ function publicView(g){
     players:g.players.map(p=>({
       uid:p.uid,name:p.name,isAI:p.isAI,avatar:p.avatar||'vip_goni',chips:p.chips,bet:p.bet,folded:p.folded,allIn:p.allIn,
       bankrupt:!!p.bankrupt,acted:p.acted,loanAmount:p.loanAmount||0,opened:p.opened,score:p.opened?p.score:null,lastPlay:p.lastPlay||null,
-      chipDelta:p.chipDelta||0,
+      chipDelta:p.chipDelta||0,winStreak:p.winStreak||0,
       cardCount:p.cards.length,cards:(!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover'))?p.cards:null
     }))
   };
@@ -1513,6 +1555,7 @@ function resetMatchState(g){
     p.cards=[];
     p.lastPlay=null;
     p.chipDelta=0;
+    p.winStreak=0;
   });
   addLog(g,'🔄 새 경기를 시작합니다. (보유 칩 100,000 / 대출 초기화)');
   startHand(g);
@@ -1553,7 +1596,7 @@ function playStateEffects(g){
   }
   if(topLog.includes('1번째 판 시작')){
     sfx.opening();
-    setTimeout(()=>sfx.deal(),420);
+    setTimeout(()=>sfx.deal(),440);
     return;
   }
   if(topLog.includes('번째 판 시작')){
@@ -1578,14 +1621,25 @@ function playStateEffects(g){
     sfx.check();
     return;
   }
-  if(topLog.includes('삥')||topLog.includes('콜')||topLog.includes('따블')||topLog.includes('하프')){
-    sfx.bet();
+  if(topLog.includes('삥')){
+    sfx.betLight();
+    return;
+  }
+  if(topLog.includes('콜')||topLog.includes('따블')||topLog.includes('하프')){
+    sfx.betHeavy();
   }
 }
 
 function renderGame(){
   let g=publicGame;if(!g)return;
   playStateEffects(g);
+
+  const tbl=$('gameTable');
+  if(tbl){
+    tbl.classList.remove('hot-pot','mega-pot');
+    if((g.pot||0)>=60000)tbl.classList.add('mega-pot');
+    else if((g.pot||0)>=20000)tbl.classList.add('hot-pot');
+  }
 
   $('pot').textContent=fmt(g.pot);
   $('round').textContent=g.phase==='bet'?`${g.round}판 (${g.betRound}/2)`:g.phase==='choose'?'패 선택':g.phase==='done'?'판 종료':g.phase==='gameover'?'최종 결산':'공개 중';
@@ -1601,7 +1655,6 @@ function renderGame(){
   let myTurn=g.players[g.turn]?.uid===uid;
   const isChooseTurn=(g.phase==='choose'&&myTurn);
 
-  // 내 차례가 새로 도래했을 때 짧은 알림음 재생
   const turnAlertSig=`${g.round}-${g.phase}-${g.betRound}-${g.turn}`;
   if((myTurn&&(g.phase==='bet'||g.phase==='choose'))&&turnAlertSig!==prevTurnAlertSig){
     prevTurnAlertSig=turnAlertSig;
@@ -1629,8 +1682,8 @@ function renderGame(){
     const specialClass=isSpecialWinner?(specialClassMap[g.specialEffect.type]||''):'';
 
     const avId=p.avatar||'vip_goni';
-    const avObj=AVATARS[avId]||AVATARS.vip_goni;
     const avRing=p.folded?'fold-ring':isWinner?'vip-ring':isAllIn?'allin-ring':'';
+    const titleLabel=getPlayerTitle(p);
 
     const reactObj=(g.reactions||{})[p.uid];
     const showReact=reactObj&&(nowTs-(reactObj.ts||0)<2600);
@@ -1651,7 +1704,7 @@ function renderGame(){
               ${hasLoan?`<span class="badge loan-tag">대출 ${fmt(p.loanAmount)}</span>`:''}
               ${isAllIn?'<span class="badge allin-badge">🔥 올인</span>':''}
             </div>
-            <div class="p-role">${safe(avObj.role)}</div>
+            <div class="title-chip">${safe(titleLabel)}</div>
           </div>
         </div>
         <div>
@@ -1715,7 +1768,7 @@ function renderGame(){
     }).sort((a,b)=>b.net-a.net||b.chips-a.chips);
     $('rankBody').innerHTML=ranked.map((p,idx)=>`<tr>
       <td><b>${idx+1}위</b></td>
-      <td style="display:flex;align-items:center;gap:6px">${avatarHtml(p.avatar||'vip_goni')} <span>${safe(p.name)} ${p.uid===uid?'(나)':''}</span></td>
+      <td style="display:flex;align-items:center;gap:6px">${avatarHtml(p.avatar||'vip_goni')} <span>${safe(p.name)} ${p.uid===uid?'(나)':''} <span class="badge">${safe(getPlayerTitle(p))}</span></span></td>
       <td>${fmt(p.chips)}</td>
       <td>${fmt(p.loanAmount||0)}</td>
       <td style="color:${p.net>=0?'#8ef5a4':'#ff8a8a'};font-weight:700">${p.net>=0?'+':''}${fmt(p.net)}</td>
@@ -1729,15 +1782,19 @@ function renderGame(){
     if(se.type==='chogwang'){
       $('bonusBannerTitle').textContent=`🔥✨ 초광땡(1·3·8광) 작렬!! ✨🔥`;
       $('bonusBannerSub').textContent=`${se.winnerName}님 초광땡 달성! 전 플레이어 각 ${fmt(se.bonusPerHead)}냥 보너스 징수!`;
+      $('bonusBannerQuote').textContent=se.quote||'"하늘이 내린 패다! 전원 칩 내놔!"';
     }else if(se.type==='jangddaeng'){
       $('bonusBannerTitle').textContent=`👑✨ 장땡(10+10) 달성!! ✨👑`;
       $('bonusBannerSub').textContent=`${se.winnerName}님 장땡 승리! 전 플레이어 각 ${fmt(se.bonusPerHead)}냥 보너스 징수!`;
+      $('bonusBannerQuote').textContent=se.quote||'"장땡 앞에서는 모두 고개 숙여라!"';
     }else if(se.type==='nareugi'){
       $('bonusBannerTitle').textContent=`🦅⚡ 나르기(8광+검2) 발동!! ⚡🦅`;
       $('bonusBannerSub').textContent=`${se.winnerName}님 나르기 발동! 투입금 ${fmt(se.refundAmount||0)}냥 회수!`;
+      $('bonusBannerQuote').textContent=se.quote||'"이 판은 내 판이 아니다, 판돈 챙겨 빠진다!"';
     }else if(se.type==='ttangjabi'){
       $('bonusBannerTitle').textContent=`🎯⚡ 땡잡이(3광+검7) 발동!! ⚡🎯`;
       $('bonusBannerSub').textContent=`${se.winnerName}님 땡잡이 발동! (${(se.targets||[]).join(', ')} 땡/광땡 포획!)`;
+      $('bonusBannerQuote').textContent=se.quote||'"광땡과 땡은 내가 전부 접수한다!"';
     }
   }
 
@@ -1746,7 +1803,7 @@ function renderGame(){
   if(showRestartBanner){
     const ri=g.restartInfo;
     const nareugiText=ri.nareugiNames?.length?` · 나르기(${ri.nareugiNames.join(', ')}) 포함`:'';
-    $('restartBannerSub').textContent=`${ri.by}님 [${ri.reason}] 발동! 잔여 판돈 ${fmt(ri.carryPot)}냥 이월 · 참여 시 잔여 판돈의 1/2(${fmt(ri.halfAmount)}냥) 납부 (잔액 부족 시 보유 칩 전액/0냥 참여 가능)${nareugiText}`;
+    $('restartBannerSub').textContent=`${ri.by}님 [${ri.reason}] 발동! 잔여 판돈 ${fmt(ri.carryPot)}냥 이월 · 참여 시 잔여 판돈의 1/2(${fmt(ri.halfAmount)}냥) 납부${nareugiText}`;
 
     const myPick=(g.rejoinChoices||{})[uid]||'yes';
     const myChips=mePlayer?.chips||0;
@@ -1790,7 +1847,7 @@ function renderGame(){
 
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>sendAction(b.dataset.action));
 document.querySelectorAll('[data-react]').forEach(b=>b.onclick=async()=>{
-  sfx.chip();
+  sfx.chipLight();
   if(isHost&&hostState){
     hostState.reactions=hostState.reactions||{};
     hostState.reactions[uid]={emoji:b.dataset.react,ts:Date.now()};
@@ -1828,13 +1885,13 @@ $('btnMode3').onclick=()=>handleModeSwitch(3);
 $('start').onclick=async()=>{
   if(!isHost)return;
   let ps=await dbApi.getVal('players')||{};
-  let human=Object.entries(ps).map(([id,p])=>({uid:id,name:p.name,isAI:false,avatar:p.avatar||(id===uid?selectedAvatarId:'vip_goni'),chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,personality:[.5,.5,.5],cards:[]}));
+  let human=Object.entries(ps).map(([id,p])=>({uid:id,name:p.name,isAI:false,avatar:p.avatar||(id===uid?selectedAvatarId:'vip_goni'),chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,winStreak:0,personality:[.5,.5,.5],cards:[]}));
   let seats=+$('seats').value;
   if(human.length>seats){alert('사람 수보다 총 인원이 적습니다.');return}
   let k=0;
   while(human.length<seats){
     let a=aiProfiles[k%aiProfiles.length];
-    human.push({uid:'AI'+(++k),name:a[0],avatar:a[1],isAI:true,chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,personality:a[2],lines:a[3],cards:[]});
+    human.push({uid:'AI'+(++k),name:a[0],avatar:a[1],isAI:true,chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,winStreak:0,personality:a[2],lines:a[3],cards:[]});
   }
   hostState={mode:+$('mode').value,round:0,betRound:1,phase:'bet',pot:0,currentBet:1000,turn:0,dealer:0,players:human,log:[],carryPot:0,nareugiQueue:[],restartOccurred:false,restartInfo:null,rejoinChoices:{},winnerUid:null,reactions:{}};
   startHand(hostState);
