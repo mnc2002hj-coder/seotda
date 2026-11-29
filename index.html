@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v44</title>
+<title>섯다: 신의 손 카지노 온라인 v45</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -169,11 +169,16 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .choice-btn{background:linear-gradient(180deg,#20513c,#153829);color:#fff7dc;border:1.5px solid var(--gold);padding:9px 8px;font-size:13px;border-radius:9px}
 
 .status{color:#fff0b8;min-height:36px;margin:8px 0;font-weight:800;font-size:14px;text-align:center;background:rgba(0,0,0,.42);padding:8px;border-radius:9px;border:1px solid rgba(255,240,184,.25)}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
-.actions button{padding:11px 4px;font-size:14px}
-.actions button[data-action="check"]{background:linear-gradient(180deg,#7dd3fc,#38bdf8);color:#062032;border-color:#bae6fd}
-.actions button[data-action="allin"]{background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;border-color:#fed7aa}
-.actions button[data-action="fold"]{background:linear-gradient(180deg,#64748b,#475569);color:#fff;border-color:#cbd5e1}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.actions button{padding:11px 4px;font-size:13px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;min-height:50px}
+.actions button .bet-sub{font-size:10px;font-weight:700;opacity:.88}
+.actions button[data-action="check"]{background:linear-gradient(180deg,#38bdf8,#0284c7);color:#f0f9ff;border-color:#7dd3fc;box-shadow:0 3px 0 #075985}
+.actions button[data-action="ping"]{background:linear-gradient(180deg,#fde68a,#eab308);color:#1c1402;border-color:#fef08a;box-shadow:0 3px 0 #854d0e}
+.actions button[data-action="call"]{background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16;border-color:#bbf7d0;box-shadow:0 3px 0 #14532d}
+.actions button[data-action="raise"]{background:linear-gradient(180deg,#fbbf24,#d97706);color:#1f1102;border-color:#fde68a;box-shadow:0 3px 0 #78350f}
+.actions button[data-action="half"]{background:linear-gradient(180deg,#c084fc,#9333ea);color:#faf5ff;border-color:#e9d5ff;box-shadow:0 3px 0 #581c87}
+.actions button[data-action="allin"]{background:linear-gradient(135deg,#f97316,#dc2626);color:#fff7ed;border-color:#fed7aa;box-shadow:0 3px 0 #7f1d1d}
+.actions button[data-action="fold"]{background:linear-gradient(180deg,#475569,#1e293b);color:#e2e8f0;border-color:#94a3b8;box-shadow:0 3px 0 #0f172a;grid-column:span 2}
 
 .btn-quick-2{background:linear-gradient(180deg,#4ade80,#16a34a)!important;color:#052110!important;border-color:#bbf7d0!important}
 .btn-quick-3{background:linear-gradient(180deg,#38bdf8,#0284c7)!important;color:#041b2b!important;border-color:#bae6fd!important}
@@ -550,7 +555,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v44</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v45</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -793,13 +798,13 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
       </div>
 
       <div id="betActions" class="actions">
-        <button data-action="check" id="btnCheck">체크</button>
-        <button data-action="ping">삥</button>
-        <button data-action="call" id="btnCall">콜</button>
-        <button data-action="raise">따블</button>
-        <button data-action="half">하프</button>
-        <button data-action="fold">다이</button>
-        <button data-action="allin">올인</button>
+        <button data-action="check" id="btnCheck"><span>체크</span><span class="bet-sub">무료 패스</span></button>
+        <button data-action="ping" id="btnPing"><span>삥</span><span class="bet-sub">+1,000</span></button>
+        <button data-action="call" id="btnCall"><span>콜</span><span class="bet-sub">받기</span></button>
+        <button data-action="raise" id="btnRaise"><span>따블</span><span class="bet-sub">25% 레이즈</span></button>
+        <button data-action="half" id="btnHalf"><span>하프</span><span class="bet-sub">50% 승부</span></button>
+        <button data-action="allin" id="btnAllin"><span>🔥 올인</span><span class="bet-sub">전 재산</span></button>
+        <button data-action="fold" id="btnFold"><span>🚫 다이</span><span class="bet-sub">패 접기</span></button>
       </div>
 
       <div class="row" style="padding-bottom:38px">
@@ -883,78 +888,115 @@ function playNoiseBurst(dur=0.06,delay=0,gainVal=0.08,highpass=1800){
 }
 
 const sfx={
-  chipLight:()=>{playTone(1950,'sine',0.05,0.00,0.09);playTone(2550,'triangle',0.055,0.03,0.09)},
+  chipLight:()=>{
+    playTone(2100,'sine',0.045,0.00,0.08);
+    playTone(2780,'sine',0.055,0.028,0.085);
+  },
   chipHeavy:()=>{
-    playTone(110,'sine',0.16,0.00,0.16,58);
-    playTone(1850,'triangle',0.06,0.01,0.12);
-    playTone(2420,'sine',0.065,0.04,0.12);
-    playTone(3120,'sine',0.075,0.08,0.11)
+    playTone(98,'sine',0.18,0.00,0.15,55);
+    playTone(1760,'sine',0.055,0.01,0.10);
+    playTone(2340,'sine',0.06,0.038,0.10);
+    playTone(3120,'sine',0.075,0.072,0.095);
   },
   opening:()=>{
-    playTone(73.42,'sine',0.55,0.00,0.24,46);
-    playNoiseBurst(0.20,0.02,0.14,1000);
-    playTone(146.83,'sawtooth',0.42,0.08,0.18);
-    playTone(220.00,'sawtooth',0.42,0.22,0.18);
-    playTone(293.66,'sawtooth',0.48,0.36,0.20);
-    playTone(587.33,'triangle',0.55,0.48,0.22)
+    playTone(73.42,'sine',0.65,0.00,0.20,48);
+    playTone(293.66,'triangle',0.45,0.06,0.14);
+    playTone(349.23,'triangle',0.45,0.14,0.14);
+    playTone(440.00,'triangle',0.50,0.22,0.15);
+    playTone(523.25,'sine',0.65,0.32,0.17);
+    playTone(659.25,'sine',0.70,0.40,0.15);
   },
-  deal:()=>{playNoiseBurst(0.06,0.00,0.14,1900);playTone(480,'triangle',0.07,0.01,0.13,260);playNoiseBurst(0.06,0.09,0.14,2100);playTone(560,'triangle',0.08,0.10,0.13,300)},
-  betLight:()=>{sfx.chipLight();playTone(146.83,'triangle',0.12,0.02,0.13,98)},
-  betHeavy:()=>{sfx.chipHeavy();playTone(110,'sine',0.18,0.02,0.18,62);playTone(293.66,'sawtooth',0.14,0.06,0.15);playTone(440,'triangle',0.18,0.14,0.16)},
-  check:()=>{playTone(520,'triangle',0.08,0,0.12);playTone(660,'sine',0.09,0.06,0.11)},
-  turnAlert:()=>{playTone(659.25,'triangle',0.09,0,0.12);playTone(880,'sine',0.13,0.07,0.13)},
-  fold:()=>{playTone(196,'sawtooth',0.18,0,0.13,98);playNoiseBurst(0.08,0.05,0.08,900)},
+  deal:()=>{
+    playNoiseBurst(0.05,0.00,0.11,2400);
+    playTone(520,'sine',0.065,0.01,0.10,310);
+    playNoiseBurst(0.05,0.085,0.11,2600);
+    playTone(620,'sine',0.07,0.095,0.10,360);
+  },
+  betLight:()=>{
+    sfx.chipLight();
+    playTone(293.66,'sine',0.14,0.02,0.11);
+    playTone(440.00,'triangle',0.16,0.06,0.10);
+  },
+  betHeavy:()=>{
+    sfx.chipHeavy();
+    playTone(110,'sine',0.22,0.01,0.16,65);
+    playTone(329.63,'triangle',0.20,0.05,0.13);
+    playTone(493.88,'sine',0.24,0.12,0.13);
+  },
+  check:()=>{
+    playTone(587.33,'sine',0.08,0,0.09);
+    playTone(783.99,'sine',0.10,0.055,0.09);
+  },
+  turnAlert:()=>{
+    playTone(659.25,'sine',0.10,0,0.10);
+    playTone(987.77,'sine',0.15,0.065,0.11);
+  },
+  fold:()=>{
+    playTone(246.94,'sine',0.22,0,0.11,130.81);
+    playTone(196.00,'triangle',0.25,0.08,0.09,110.00);
+  },
   allin:()=>{
     sfx.chipHeavy();
-    playTone(65.41,'sine',0.48,0.00,0.26,38);
-    playTone(196.00,'sawtooth',0.22,0.04,0.22,293.66);
-    playTone(392.00,'sawtooth',0.24,0.16,0.22,587.33);
-    playTone(783.99,'triangle',0.38,0.28,0.22)
+    playTone(65.41,'sine',0.55,0.00,0.24,41.20);
+    playTone(220.00,'triangle',0.32,0.04,0.17);
+    playTone(329.63,'triangle',0.34,0.12,0.17);
+    playTone(440.00,'sine',0.42,0.20,0.19);
+    playTone(659.25,'sine',0.52,0.28,0.18);
   },
   win:()=>{
     sfx.chipHeavy();
-    playTone(82.41,'sine',0.45,0.00,0.22,48);
-    playTone(261.63,'sawtooth',0.18,0.04,0.17);
-    playTone(392.00,'sawtooth',0.18,0.14,0.18);
-    playTone(523.25,'triangle',0.22,0.24,0.20);
-    playTone(783.99,'sine',0.45,0.34,0.22)
+    playTone(82.41,'sine',0.50,0.00,0.19,55);
+    playTone(261.63,'triangle',0.24,0.04,0.14);
+    playTone(329.63,'triangle',0.26,0.12,0.14);
+    playTone(392.00,'sine',0.30,0.20,0.15);
+    playTone(523.25,'sine',0.52,0.28,0.18);
+    playTone(1046.50,'sine',0.45,0.34,0.11);
   },
   chogwang:()=>{
     sfx.chipHeavy();
-    playTone(55.00,'sine',0.65,0.00,0.28,36);
-    playNoiseBurst(0.22,0.02,0.16,1200);
-    playTone(220.00,'sawtooth',0.24,0.05,0.22);
-    playTone(329.63,'sawtooth',0.24,0.15,0.22);
-    playTone(440.00,'sawtooth',0.26,0.25,0.24);
-    playTone(880.00,'triangle',0.55,0.36,0.24)
+    playTone(55.00,'sine',0.75,0.00,0.25,36.71);
+    playTone(220.00,'triangle',0.45,0.05,0.18);
+    playTone(329.63,'triangle',0.48,0.13,0.18);
+    playTone(440.00,'sine',0.52,0.21,0.20);
+    playTone(659.25,'sine',0.62,0.29,0.20);
+    playTone(880.00,'sine',0.72,0.37,0.18);
+    playTone(1318.51,'sine',0.65,0.44,0.13);
   },
   jangddaeng:()=>{
     sfx.chipHeavy();
-    playTone(65.41,'sine',0.58,0.00,0.25,40);
-    playTone(196.00,'sawtooth',0.22,0.04,0.20);
-    playTone(293.66,'sawtooth',0.22,0.14,0.21);
-    playTone(440.00,'triangle',0.26,0.24,0.22);
-    playTone(659.25,'sine',0.48,0.34,0.22)
+    playTone(65.41,'sine',0.65,0.00,0.22,43.65);
+    playTone(196.00,'triangle',0.38,0.05,0.16);
+    playTone(293.66,'triangle',0.40,0.13,0.17);
+    playTone(392.00,'sine',0.46,0.21,0.18);
+    playTone(587.33,'sine',0.58,0.30,0.18);
+    playTone(1174.66,'sine',0.50,0.38,0.12);
   },
   nareugi:()=>{
-    playTone(98.00,'sine',0.36,0.00,0.20,52);
-    playNoiseBurst(0.18,0.00,0.16,1500);
-    playTone(659.25,'sawtooth',0.14,0.04,0.18,220);
-    playTone(329.63,'triangle',0.24,0.14,0.18,164.81)
+    playTone(98.00,'sine',0.40,0.00,0.18,55);
+    playNoiseBurst(0.14,0.00,0.11,2200);
+    playTone(659.25,'sine',0.18,0.03,0.15,329.63);
+    playTone(493.88,'triangle',0.26,0.12,0.14,246.94);
+    playTone(987.77,'sine',0.22,0.20,0.10);
   },
   ttangjabi:()=>{
-    playTone(73.42,'sine',0.42,0.00,0.24,42);
-    playNoiseBurst(0.12,0.02,0.15,1800);
-    playTone(587.33,'sawtooth',0.12,0.04,0.22,880);
-    playTone(440.00,'square',0.14,0.14,0.20,783.99);
-    playTone(1174.66,'triangle',0.36,0.24,0.22)
+    playTone(73.42,'sine',0.48,0.00,0.21,46);
+    playTone(440.00,'triangle',0.16,0.04,0.17,659.25);
+    playTone(587.33,'sine',0.18,0.14,0.17,880.00);
+    playTone(880.00,'sine',0.44,0.24,0.19);
+    playTone(1318.51,'sine',0.38,0.30,0.13);
   },
   restart:()=>{
-    playTone(82.41,'sine',0.42,0.00,0.22,46);
-    playTone(246.94,'sawtooth',0.16,0.04,0.18,185.00);
-    playTone(329.63,'sawtooth',0.24,0.16,0.20,493.88)
+    playTone(82.41,'sine',0.45,0.00,0.19,49);
+    playTone(246.94,'triangle',0.22,0.04,0.15);
+    playTone(329.63,'triangle',0.24,0.14,0.15);
+    playTone(493.88,'sine',0.38,0.24,0.17);
   },
-  loan:()=>{sfx.chipHeavy();playTone(130.81,'sine',0.22,0.02,0.18,87.31);playTone(587.33,'triangle',0.16,0.08,0.16)}
+  loan:()=>{
+    sfx.chipHeavy();
+    playTone(130.81,'sine',0.25,0.02,0.15,87.31);
+    playTone(523.25,'sine',0.16,0.07,0.13);
+    playTone(659.25,'sine',0.22,0.14,0.14);
+  }
 };
 
 
@@ -1092,7 +1134,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v44';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v45';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1458,8 +1500,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v44';
-const MY_FCODE_KEY='seotda_my_fcode_v44';
+const FRIENDS_STORAGE_KEY='seotda_friends_v45';
+const MY_FCODE_KEY='seotda_my_fcode_v45';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2812,9 +2854,17 @@ function renderGame(){
 
   $('betActions').classList.toggle('hidden',g.phase!=='bet'||!myTurn);
   if(g.phase==='bet'&&myTurn){
+    const myChips=mePlayer?.chips||0;
+    const pingPay=Math.min(myChips,myCallNeed?myCallNeed:1000);
+    const raisePay=Math.min(myChips,myCallNeed+Math.max(2000,Math.ceil((g.pot||0)*.25/1000)*1000));
+    const halfPay=Math.min(myChips,myCallNeed+Math.max(1000,Math.ceil((g.pot||0)/2/1000)*1000));
     $('btnCheck').disabled=myCallNeed>0;
     $('btnCall').disabled=myCallNeed===0;
-    $('btnCall').textContent=myCallNeed>0?`콜 (${fmt(myCallNeed)})`:'콜';
+    $('btnCall').innerHTML=myCallNeed>0?`<span>콜</span><span class="bet-sub">${fmt(Math.min(myChips,myCallNeed))}</span>`:`<span>콜</span><span class="bet-sub">대기</span>`;
+    if($('btnPing'))$('btnPing').innerHTML=`<span>삥</span><span class="bet-sub">${fmt(pingPay)}</span>`;
+    if($('btnRaise'))$('btnRaise').innerHTML=`<span>따블</span><span class="bet-sub">${fmt(raisePay)}</span>`;
+    if($('btnHalf'))$('btnHalf').innerHTML=`<span>하프</span><span class="bet-sub">${fmt(halfPay)}</span>`;
+    if($('btnAllin'))$('btnAllin').innerHTML=`<span>🔥 올인</span><span class="bet-sub">${fmt(myChips)}</span>`;
   }
 
   const winObj = g.players.find(p=>p.uid===g.winnerUid);
