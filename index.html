@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v33</title>
+<title>섯다: 신의 손 카지노 온라인 v34</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -373,7 +373,7 @@ body.theme-banguseok .empty-room-box{background:rgba(36,21,12,.75);border-color:
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 카지노 온라인 v33</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 카지노 온라인 v34</h1>
   <div id="mainSubtitleText" class="muted">고급 카지노 &amp; 방구석 섯다 선택 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
   <div class="top-theme-switch" role="group" aria-label="버전 선택">
     <button type="button" id="hdrThemeCasino" class="active-theme">🎩 고급 카지노</button>
@@ -418,8 +418,11 @@ body.theme-banguseok .empty-room-box{background:rgba(36,21,12,.75);border-color:
 
     <div class="room-board-wrap">
       <div class="room-board-head">
-        <span class="room-board-title">📡 현재 열린 방 현황 (게임 중 / 대기 중)</span>
-        <button type="button" id="refreshRoomsBtn" style="padding:4px 9px;font-size:11px;width:auto;margin:0">새로고침</button>
+        <span class="room-board-title">📡 현재 열린 방 현황 (최근 활성 방)</span>
+        <div style="display:flex;gap:5px;align-items:center">
+          <button type="button" id="toggleMyRoomsOnlyBtn" style="padding:4px 9px;font-size:11px;width:auto;margin:0">내 방만: OFF</button>
+          <button type="button" id="refreshRoomsBtn" style="padding:4px 9px;font-size:11px;width:auto;margin:0">새로고침</button>
+        </div>
       </div>
       <div id="activeRoomsList" class="room-card-list"></div>
     </div>
@@ -757,7 +760,7 @@ function applyGameTheme(theme){
     btn.classList.toggle('selected',btn.dataset.themeId===gameTheme);
   });
   if($('mainTitleText')){
-    $('mainTitleText').textContent=isBang?'🛋️ 방구석 섯다 온라인 v33':'♠ 섯다: 신의 손 카지노 온라인 v33';
+    $('mainTitleText').textContent=isBang?'🛋️ 방구석 섯다 온라인 v34':'♠ 섯다: 신의 손 카지노 온라인 v34';
   }
   if($('mainSubtitleText')){
     $('mainSubtitleText').textContent=isBang
@@ -870,6 +873,8 @@ async function initBackend(mode='online_only'){
             if(!r||(r.status!=='waiting'&&r.status!=='playing'&&r.status!=='done'))continue;
             const ps=Object.values(r.players||{});
             const hostName=(r.players&&r.hostUid&&r.players[r.hostUid]?.name)||(ps[0]?.name)||'방장';
+            const lastActive=r.updatedAt||r.game?.updatedAt||r.createdAt||0;
+            const isMine=(r.hostUid===uid)||!!(r.players&&r.players[uid]);
             out.push({
               code,
               status:r.status,
@@ -878,7 +883,9 @@ async function initBackend(mode='online_only'){
               maxSeats:r.settings?.seats||r.game?.players?.length||3,
               mode:r.game?.mode||r.settings?.mode||2,
               pot:r.game?.pot||0,
-              round:r.game?.round||0
+              round:r.game?.round||0,
+              lastActive,
+              isMine
             });
           }
           return out;
@@ -937,6 +944,8 @@ function setupLocalDb(){
             if(r&&(r.status==='waiting'||r.status==='playing'||r.status==='done')){
               const ps=Object.values(r.players||{});
               const hostName=(r.players&&r.hostUid&&r.players[r.hostUid]?.name)||(ps[0]?.name)||'방장';
+              const lastActive=r.updatedAt||r.game?.updatedAt||r.createdAt||0;
+              const isMine=(r.hostUid===uid)||!!(r.players&&r.players[uid]);
               out.push({
                 code,
                 status:r.status,
@@ -945,7 +954,9 @@ function setupLocalDb(){
                 maxSeats:r.settings?.seats||r.game?.players?.length||3,
                 mode:r.game?.mode||r.settings?.mode||2,
                 pot:r.game?.pot||0,
-                round:r.game?.round||0
+                round:r.game?.round||0,
+                lastActive,
+                isMine
               });
             }
           }catch(_){}
@@ -1078,7 +1089,7 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
     }
     if(!c)throw Error('방 번호 생성 실패');
     await dbApi.createRoomDoc(c,{
-      hostUid:uid,status:'waiting',createdAt:Date.now(),
+      hostUid:uid,status:'waiting',createdAt:Date.now(),updatedAt:Date.now(),
       settings:{mode:modeVal,seats:seatsVal},
       players:{[uid]:{name:nick,avatar:selectedAvatarId,joinedAt:Date.now(),online:true}}
     });
@@ -1090,10 +1101,16 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
   }
 }
 
+let showMyRoomsOnly=false;
 async function renderActiveRoomsBoard(){
   const box=$('activeRoomsList');
   if(!box||!dbApi?.listActiveRooms)return;
-  const list=await dbApi.listActiveRooms();
+  const rawList=await dbApi.listActiveRooms();
+  const twoHoursMs=2*60*60*1000;
+  const now=Date.now();
+  let list=rawList.filter(r=>r.isMine||(r.lastActive>0&&(now-r.lastActive)<=twoHoursMs));
+  if(showMyRoomsOnly)list=list.filter(r=>r.isMine);
+  list.sort((a,b)=>(b.lastActive||0)-(a.lastActive||0));
   if(!list.length){
     box.innerHTML=`<div class="empty-room-box" style="grid-column:1/-1">
       <div class="empty-room-title">📭 현재 열린 방이 없습니다!</div>
@@ -1146,6 +1163,12 @@ async function renderActiveRoomsBoard(){
   });
 }
 
+$('toggleMyRoomsOnlyBtn').onclick=()=>{
+  showMyRoomsOnly=!showMyRoomsOnly;
+  $('toggleMyRoomsOnlyBtn').textContent=showMyRoomsOnly?'내 방만: ON':'내 방만: OFF';
+  sfx.chipLight();
+  renderActiveRoomsBoard();
+};
 $('refreshRoomsBtn').onclick=()=>{sfx.chipLight();renderActiveRoomsBoard()};
 $('create').onclick=async()=>{
   try{
@@ -1718,7 +1741,9 @@ function publicView(g){
 async function publish(){
   if(!isHost||!hostState)return;
   let g=hostState;
+  g.updatedAt=Date.now();
   await dbApi.setVal('game',publicView(g));
+  try{await dbApi.setVal('updatedAt',g.updatedAt)}catch(_){}
   for(const p of g.players){
     if(!p.isAI){
       await dbApi.setVal('private/'+p.uid,{cards:p.cards,chosen:p.chosen||null,updatedAt:Date.now()});
