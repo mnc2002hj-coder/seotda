@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v54</title>
+<title>섯다: 신의 손 카지노 온라인 v55</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -765,7 +765,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v54</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v55</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1283,7 +1283,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v54';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v55';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1656,8 +1656,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v54';
-const MY_FCODE_KEY='seotda_my_fcode_v54';
+const FRIENDS_STORAGE_KEY='seotda_friends_v55';
+const MY_FCODE_KEY='seotda_my_fcode_v55';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2268,6 +2268,7 @@ function startHand(g){
   const seonFrom=(g.dealer-1+g.players.length)%g.players.length;
   g.turn=nextTurn(g,seonFrom);
   if(g.turn===-1)g.turn=g.dealer%g.players.length;
+  g.actionSeq=(g.actionSeq||0)+1;
   addLog(g,`${g.round}번째 판 시작 · ${g.mode}장 · 총 판돈 ${fmt(g.pot)} (선: ${g.players[g.turn]?.name||'-'})`);
 }
 
@@ -2722,7 +2723,19 @@ async function hostStep(){
 }
 
 function listenGame(){
-  let a=dbApi.listenPath('game',v=>{if(v){publicGame=v;show('game');renderGame()}});
+  let a=dbApi.listenPath('game',async v=>{
+    if(v){
+      publicGame=v;
+      show('game');
+      if(!isHost&&!myPrivate&&uid&&dbApi.getVal){
+        try{
+          const pv=await dbApi.getVal('private/'+uid);
+          if(pv)myPrivate=pv;
+        }catch(_){}
+      }
+      renderGame();
+    }
+  });
   let b=dbApi.listenPath('private/'+uid,v=>{if(v){myPrivate=v;renderGame()}});
   gameStop=()=>{a();b()};
 }
@@ -2931,17 +2944,16 @@ function renderGame(){
     else if((g.pot||0)>=20000)tbl.classList.add('hot-pot');
   }
 
-  const prevPotNum=Number(($('pot')?.textContent||'0').replace(/[^0-9]/g,'')||0);
+  const potVal=Number(g.pot||0);
+  const prevPotNum=Number(($('centerPotSpot')?.textContent||'0').replace(/[^0-9]/g,'')||0);
   $('pot').innerHTML=`${fmt(g.pot)}${buildChipStackHtml(g.pot)}`;
-  if(hub&&Number(g.pot||0)!==prevPotNum){
+  if(hub&&potVal!==prevPotNum){
     hub.classList.remove('chip-hit-anim');
     void hub.offsetWidth;
     hub.classList.add('chip-hit-anim');
   }
-  const potVal=Number(g.pot||0);
   if($('centerPotSpot'))$('centerPotSpot').textContent=`${fmt(potVal)}냥`;
   if($('centerTableSub'))$('centerTableSub').textContent=`콜 ${fmt(g.currentBet)} · ${g.mode}장 테이블`;
-  const hub=$('piggyHub');
   const tBadge=$('piggyTierBadge');
   if(hub){
     hub.classList.remove('tier-2','tier-3','tier-4');
