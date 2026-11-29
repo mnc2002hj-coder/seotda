@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v66</title>
+<title>섯다: 신의 손 카지노 온라인 v67</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -825,6 +825,37 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
   pointer-events:none;
 }
 
+
+@keyframes cutinExitUp{
+  0%{opacity:1;transform:scale(1) translateY(0)}
+  100%{opacity:0;transform:scale(.94) translateY(-14px)}
+}
+.cutin-overlay:not(.active){
+  animation:cutinExitUp .22s ease-in forwards;
+}
+@keyframes piggySurgeBounce{
+  0%{transform:scale(1) translateY(0)}
+  28%{transform:scale(1.11) translateY(-5px) rotate(-1.5deg)}
+  60%{transform:scale(.96) translateY(2px) rotate(1deg)}
+  100%{transform:scale(1) translateY(0) rotate(0deg)}
+}
+.piggy-hub.chip-hit-anim{
+  animation:piggySurgeBounce .5s cubic-bezier(.22,.85,.35,1);
+}
+@keyframes keyCardRevealLift{
+  0%{transform:translateY(0) scale(1)}
+  45%{transform:translateY(-7px) scale(1.09)}
+  100%{transform:translateY(-3px) scale(1.05)}
+}
+.hwatu.key-card-highlight{
+  border-color:#fde047!important;
+  animation:keyCardRevealLift 1.2s ease-in-out infinite;
+  z-index:5;
+}
+.player.seat-card.anim-winner{
+  transform:translateY(-3px);
+}
+
 </style>
 </head>
 <body>
@@ -860,7 +891,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v66</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v67</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1386,7 +1417,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v66';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v67';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1895,8 +1926,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v66';
-const MY_FCODE_KEY='seotda_my_fcode_v66';
+const FRIENDS_STORAGE_KEY='seotda_friends_v67';
+const MY_FCODE_KEY='seotda_my_fcode_v67';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -3254,7 +3285,9 @@ function renderGame(){
     const tBadge=$('piggyTierBadge');
     const prevPotNum=Number(($('centerPotSpot')?.textContent||'0').replace(/[^0-9]/g,'')||0);
     $('pot').innerHTML=`${fmt(g.pot)}${buildChipStackHtml(g.pot)}`;
-    if(hub&&potVal!==prevPotNum){
+    const fxTriggerKey=`${g.round}-${g.phase}-${potVal}-${g.winnerUid||''}-${g.restartOccurred?1:0}`;
+    if(hub&&(potVal!==prevPotNum||(g.phase==='done'&&hub.dataset.lastFxKey!==fxTriggerKey))){
+      hub.dataset.lastFxKey=fxTriggerKey;
       hub.classList.remove('chip-hit-anim');
       void hub.offsetWidth;
       hub.classList.add('chip-hit-anim');
