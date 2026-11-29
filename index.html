@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v64</title>
+<title>섯다: 신의 손 카지노 온라인 v65</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -726,6 +726,58 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 }
 .cutin-card{position:relative;overflow:hidden}
 
+
+.dup-warning-box{
+  margin-top:6px;
+  padding:8px 10px;
+  border-radius:10px;
+  background:rgba(220,38,38,.18);
+  border:1.5px solid #f87171;
+  color:#fecaca;
+  font-size:12px;
+  font-weight:800;
+}
+.dup-suggest-row{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+.dup-suggest-row button{
+  padding:4px 9px;
+  font-size:11px;
+  width:auto;
+  margin:0;
+  border-radius:999px;
+}
+.room-return-banner{
+  background:linear-gradient(90deg,rgba(22,163,74,.22),rgba(242,207,118,.2));
+  border:1.5px solid var(--gold);
+  border-radius:12px;
+  padding:9px 11px;
+  margin:8px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.seat-adjust-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  background:rgba(4,16,12,.68);
+  border:1px solid rgba(242,207,118,.35);
+  border-radius:10px;
+  padding:7px 10px;
+  margin:6px 0;
+  font-size:12px;
+}
+.seat-adjust-btns{display:flex;gap:5px;align-items:center}
+.seat-adjust-btns button{padding:5px 10px;font-size:12px;width:auto;margin:0;border-radius:8px}
+
 </style>
 </head>
 <body>
@@ -761,13 +813,13 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v64</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v65</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
   <section id="login" class="panel">
     <b id="loginHeading">카지노 라운지 접속</b>
-    <input id="nick" maxlength="12" placeholder="닉네임 (예: 타짜)">
+    <input id="nick" maxlength="12" placeholder="닉네임 (미입력 시 플레이어)">
     <div class="muted" style="margin-top:6px;font-weight:700;color:#ffe699">🎭 내 카지노 아바타 선택</div>
     <div id="avatarPickerLogin" class="avatar-picker"></div>
     <label class="muted">접속 모드
@@ -778,6 +830,10 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
       </select>
     </label>
     <button id="loginBtn" style="width:100%;margin-top:6px">입장하기</button>
+    <div id="dupNameBox" class="dup-warning-box hidden">
+      <div id="dupNameText"></div>
+      <div id="dupSuggestRow" class="dup-suggest-row"></div>
+    </div>
     <div id="loginMsg" class="muted" style="margin-top:6px">아바타와 닉네임을 고른 뒤 입장하면 친구와 6자리 방 번호로 실시간 대전할 수 있습니다.</div>
   </section>
 
@@ -816,6 +872,10 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
   <section id="room" class="panel hidden">
     <b>카지노 VIP 대기실</b>
     <div class="code" id="roomCode"></div>
+    <div id="returnToGameBanner" class="room-return-banner hidden">
+      <span style="font-size:12px;font-weight:800;color:#fff4b8">🎮 진행 중인 게임방이 있습니다.</span>
+      <button type="button" id="returnToGameBtn" style="padding:6px 12px;font-size:12px;width:auto;margin:0">↩ 게임방으로 돌아가기</button>
+    </div>
     <div class="muted">친구에게 6자리 방 번호를 알려주세요. (빈자리는 AI 타짜가 자동으로 채웁니다)</div>
     <div style="margin-top:6px">
       <div class="muted" style="font-weight:700;color:#ffe699">🎭 대기실 아바타 변경</div>
@@ -863,6 +923,13 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
       <div class="dealer-callout">
         <span class="dlr-tag">DEALER</span>
         <span id="dealerCalloutText">VIP 테이블에 착석하셨습니다. 배팅과 수읽기로 판을 주도하세요.</span>
+      </div>
+      <div id="seatAdjustBar" class="seat-adjust-bar">
+        <span id="seatAdjustInfo">👥 테이블 정원: <b>-명</b> · 다음 판부터 반영</span>
+        <div id="seatAdjustBtns" class="seat-adjust-btns">
+          <button type="button" id="decSeatBtn">- 인원 줄이기</button>
+          <button type="button" id="incSeatBtn">+ 인원 늘리기</button>
+        </div>
       </div>
 
             <div id="bonusBanner" class="special-banner hidden">
@@ -1272,7 +1339,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v64';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v65';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1323,7 +1390,7 @@ function updateDealerCallout(g){
   }else if(g.phase==='choose'){
     el.textContent='패 공개 단계입니다. 승부할 조합을 신중히 선택해 주세요.';
   }else{
-    el.textContent=`[${nick||'민정'}] 님 · 테이블 승부가 이어지고 있습니다.`;
+    el.textContent=`[${nick||'플레이어'}] 님 · 테이블 승부가 이어지고 있습니다.`;
   }
 }
 
@@ -1346,8 +1413,129 @@ function renderAvatarPickers(){
         selectedAvatarId=card.dataset.avId;
         
 if($('nick')&&!$('nick').value.trim()){
-  $('nick').value='민정';
+  $('nick').value='플레이어';
 }
+
+
+function clearDupNameWarning(){
+  if($('dupNameBox'))$('dupNameBox').classList.add('hidden');
+  if($('dupSuggestRow'))$('dupSuggestRow').innerHTML='';
+}
+
+function showDupNameWarning(candidateName, existingNames){
+  const box=$('dupNameBox');
+  const txt=$('dupNameText');
+  const sugRow=$('dupSuggestRow');
+  if(!box||!txt||!sugRow)return;
+  const taken=new Set((existingNames||[]).map(x=>String(x||'').trim()).filter(Boolean));
+  const suggestions=[];
+  for(let idx=2;idx<=9&&suggestions.length<3;idx++){
+    const alt=`${candidateName}_${idx}`;
+    if(!taken.has(alt))suggestions.push(alt);
+  }
+  txt.textContent=`⚠️ "${candidateName}" 이름은 이미 사용 중입니다 (중복). 다른 이름으로 변경해 주세요!`;
+  sugRow.innerHTML=suggestions.map(s=>`<button type="button" data-pick-nick="${safe(s)}">추천: ${safe(s)}</button>`).join('');
+  sugRow.querySelectorAll('[data-pick-nick]').forEach(btn=>{
+    btn.onclick=()=>{
+      if($('nick')){$('nick').value=btn.dataset.pickNick;$('nick').focus();}
+      clearDupNameWarning();
+      sfx.chipLight();
+    };
+  });
+  box.classList.remove('hidden');
+  if($('nick'))$('nick').focus();
+}
+
+async function checkRoomNameDuplicate(targetCode, desiredName){
+  const clean=String(desiredName||'플레이어').trim()||'플레이어';
+  if(!targetCode||!dbApi?.getRoomInfo)return {dup:false,names:[]};
+  try{
+    const info=await dbApi.getRoomInfo(targetCode);
+    const names=[];
+    Object.entries(info.players||{}).forEach(([id,p])=>{
+      if(id!==uid&&p&&p.online!==false&&p.name)names.push(p.name);
+    });
+    if(hostState&&Array.isArray(hostState.players)){
+      hostState.players.forEach(p=>{
+        if(p&&p.uid!==uid&&p.name)names.push(p.name);
+      });
+    }
+    return {dup:names.includes(clean),names};
+  }catch(_){
+    return {dup:false,names:[]};
+  }
+}
+
+if($('returnToGameBtn')){
+  $('returnToGameBtn').onclick=()=>{
+    if(!room||(!publicGame&&!hostState))return;
+    sfx.chipLight();
+    show('game');
+    renderGame();
+  };
+}
+
+async function adjustGameSeats(delta){
+  if(!isHost||!hostState)return;
+  const g=hostState;
+  const humanCount=g.players.filter(p=>!p.isAI&&!p.replacedByHuman).length;
+  const curSeats=g.players.length;
+  const nextSeats=Math.min(5,Math.max(2,curSeats+delta));
+  if(nextSeats===curSeats){
+    addLog(g,delta>0?'⚠️ 최대 정원(5명)입니다.':'⚠️ 최소 정원(2명)입니다.');
+    await publish();
+    return;
+  }
+  if(delta<0&&nextSeats<humanCount){
+    addLog(g,`⚠️ 현재 입장 인원(${humanCount}명)보다 적게 줄일 수 없습니다.`);
+    await publish();
+    return;
+  }
+  if(delta>0){
+    while(g.players.length<nextSeats){
+      const idx=g.players.length;
+      const prof=aiProfiles[idx%aiProfiles.length];
+      g.players.push({
+        uid:'AI_ADD_'+g.round+'_'+idx+'_'+Math.random().toString(36).slice(2,5),
+        name:prof[0],avatar:prof[1],isAI:true,
+        chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,
+        folded:true,allIn:false,bet:0,acted:true,opened:false,openOrder:0,
+        score:null,chosen:null,cards:[],lastPlay:'다음 판부터 참여',
+        chipDelta:0,winStreak:0,personality:prof[2],lines:prof[3]
+      });
+    }
+    addLog(g,`➕ 인원 ${nextSeats}명으로 증원! 새 AI가 다음 판부터 합류합니다.`);
+  }else{
+    let removed=0;
+    while(g.players.length>nextSeats){
+      let remIdx=-1;
+      for(let i=g.players.length-1;i>=0;i--){
+        if(g.players[i].isAI&&i!==g.turn&&g.players[i].uid!==g.winnerUid){
+          remIdx=i;break;
+        }
+      }
+      if(remIdx===-1){
+        for(let i=g.players.length-1;i>=0;i--){
+          if(g.players[i].isAI){remIdx=i;break;}
+        }
+      }
+      if(remIdx===-1)break;
+      const gone=g.players.splice(remIdx,1)[0];
+      removed++;
+      if(typeof g.turn==='number'&&g.turn>=g.players.length)g.turn=0;
+      if(typeof g.dealer==='number'&&g.dealer>=g.players.length)g.dealer=0;
+      addLog(g,`➖ [${gone?.name||'AI'}] 좌석 정리 (${nextSeats}명 체제)`);
+    }
+    if(removed===0){
+      addLog(g,'⚠️ 현재 판 진행 중인 좌석과 겹쳐 다음 판 시작 시 정원 변경이 반영됩니다.');
+    }
+  }
+  try{await dbApi.updateRoot({settings:{mode:g.mode,seats:nextSeats},updatedAt:Date.now()});}catch(_){}
+  await publish();
+}
+
+if($('incSeatBtn'))$('incSeatBtn').onclick=()=>adjustGameSeats(1);
+if($('decSeatBtn'))$('decSeatBtn').onclick=()=>adjustGameSeats(-1);
 
 renderAvatarPickers();
         sfx.chipLight();
@@ -1552,7 +1740,7 @@ function backCardsHtml(count){
 }
 
 $('loginBtn').onclick=async()=>{
-  nick=$('nick').value.trim()||'민정';
+  nick=$('nick').value.trim()||'플레이어';
   const mode=$('netMode').value;
   $('loginBtn').disabled=true;
   $('loginMsg').textContent='온라인 서버 연결 중...';
@@ -1613,6 +1801,16 @@ async function joinRoomByCode(targetCode){
   try{
     const info=await dbApi.getRoomInfo(c);
     if(!info.status)throw Error('참가할 수 없는 방입니다.');
+    const curNick=($('nick')?.value.trim())||nick||'플레이어';
+    const dupRes=await checkRoomNameDuplicate(c,curNick);
+    if(dupRes.dup){
+      show('login');
+      showDupNameWarning(curNick,dupRes.names);
+      $('lobbyMsg').textContent=`"${curNick}" 이름이 중복되어 입장이 보류되었습니다.`;
+      return;
+    }
+    clearDupNameWarning();
+    nick=curNick;
     const ps=info.players||{};
     if(!ps[uid]&&Object.keys(ps).length>=5)throw Error('방이 가득 찼습니다.');
     room=c;
@@ -1650,8 +1848,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v64';
-const MY_FCODE_KEY='seotda_my_fcode_v64';
+const FRIENDS_STORAGE_KEY='seotda_friends_v65';
+const MY_FCODE_KEY='seotda_my_fcode_v65';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -1922,6 +2120,10 @@ function listenRoom(){
     }).join('');
     $('start').disabled=!isHost||data.status!=='waiting';
     $('start').textContent=isHost?'게임 시작 (AI 빈자리 참여)':'방장이 시작할 때까지 대기';
+    if($('returnToGameBanner')){
+      const hasActiveGame=!!(room&&(publicGame||hostState||data.status==='playing'||data.status==='done'));
+      $('returnToGameBanner').classList.toggle('hidden',!hasActiveGame);
+    }
     if(data.status==='playing'||data.status==='done'){
       show('game');
       if(!gameStop)listenGame();
@@ -2402,7 +2604,18 @@ function resolve(g){
     return;
   }
 
-  const restarts=alive.filter(p=>p.score?.key==='restart').sort((a,b)=>restartBeforeNareugi?(a.openOrder-b.openOrder):(b.openOrder-a.openOrder));
+  const hasJangddaeng=alive.some(p=>p.score?.key==='jangddaeng');
+  const restarts=hasJangddaeng?[]:alive.filter(p=>p.score?.key==='restart').sort((a,b)=>restartBeforeNareugi?(a.openOrder-b.openOrder):(b.openOrder-a.openOrder));
+  if(hasJangddaeng&&alive.some(p=>p.score?.key==='restart')){
+    alive.forEach(p=>{
+      if(p.score?.key==='restart'){
+        p.score.score=0;
+        p.score.name='다시하기 무효(장땡 우선)';
+        setLastPlay(p,'다시하기 무효(장땡 우선)');
+      }
+    });
+    addLog(g,'👑 장땡(10+10) 등장! 다시하기는 무효 처리되고 장땡 승부가 우선합니다.');
+  }
   if(restarts.length){
     const laterTrigger=restarts[0];
     g.carryPot=g.pot;
@@ -3237,7 +3450,15 @@ function renderGame(){
         $('choices').appendChild(b);
       });
     }
-    document.querySelectorAll('.casino-arena [data-quick-add-name]').forEach(btn=>{
+
+  if($('seatAdjustInfo')){
+    $('seatAdjustInfo').innerHTML=`👥 테이블 정원: <b>${g.players.length}명</b> · 다음 판부터 반영`;
+  }
+  if($('seatAdjustBtns')){
+    $('seatAdjustBtns').classList.toggle('hidden',!isHost);
+  }
+
+        document.querySelectorAll('.casino-arena [data-quick-add-name]').forEach(btn=>{
       btn.onclick=async(ev)=>{
         ev.stopPropagation();
         const qName=btn.dataset.quickAddName;
