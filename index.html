@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v32</title>
+<title>섯다: 신의 손 카지노 온라인 v33</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -334,6 +334,32 @@ body:not(.theme-banguseok) button:active{
 
 .spectator-pill{display:inline-block;font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(56,189,248,.22);color:#bae6fd;border:1px solid rgba(56,189,248,.6);font-weight:800;margin-left:4px}
 
+
+.room-board-wrap{margin-top:10px;padding-top:10px;border-top:1px solid rgba(242,207,118,.28)}
+.room-board-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.room-board-title{font-size:13px;font-weight:900;color:#ffe699}
+.room-card-list{display:grid;grid-template-columns:1fr;gap:7px;margin-top:6px}
+@media(min-width:680px){.room-card-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.room-live-card{background:rgba(6,22,16,.85);border:1.5px solid #4c7460;border-radius:11px;padding:9px 10px;display:flex;flex-direction:column;gap:6px}
+.room-live-card.playing{border-color:#f59e0b;box-shadow:0 0 10px rgba(245,158,11,.22)}
+.room-live-card.waiting{border-color:#4ade80}
+.rlc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rlc-code{font-size:15px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.rlc-st{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
+.rlc-st.playing{background:rgba(245,158,11,.25);color:#fde68a;border:1px solid #fbbf24}
+.rlc-st.waiting{background:rgba(34,197,94,.22);color:#86efac;border:1px solid #4ade80}
+.rlc-meta{font-size:12px;color:#d6e5da;line-height:1.4}
+.rlc-btn{width:100%;padding:8px;font-size:13px;margin:0}
+
+.empty-room-box{background:rgba(6,20,14,.72);border:1.5px dashed rgba(242,207,118,.45);border-radius:12px;padding:12px;text-align:center;margin-top:6px}
+.empty-room-title{font-size:14px;font-weight:900;color:#fff0b8}
+.empty-room-sub{font-size:12px;color:#c7d4c8;margin-top:3px;line-height:1.4}
+.quick-create-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+.quick-create-grid button{padding:8px 6px;font-size:12px;margin:0}
+
+body.theme-banguseok .room-live-card{background:rgba(42,25,15,.85);border-color:#966542}
+body.theme-banguseok .empty-room-box{background:rgba(36,21,12,.75);border-color:rgba(255,210,142,.45)}
+
 </style>
 </head>
 <body>
@@ -347,7 +373,7 @@ body:not(.theme-banguseok) button:active{
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 카지노 온라인 v32</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 카지노 온라인 v33</h1>
   <div id="mainSubtitleText" class="muted">고급 카지노 &amp; 방구석 섯다 선택 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
   <div class="top-theme-switch" role="group" aria-label="버전 선택">
     <button type="button" id="hdrThemeCasino" class="active-theme">🎩 고급 카지노</button>
@@ -389,6 +415,14 @@ body:not(.theme-banguseok) button:active{
     <input id="roomInput" inputmode="numeric" maxlength="6" placeholder="6자리 방 번호 (친구에게 공유/받기)">
     <button id="join" style="width:100%">방 참가</button>
     <div id="lobbyMsg" class="muted"></div>
+
+    <div class="room-board-wrap">
+      <div class="room-board-head">
+        <span class="room-board-title">📡 현재 열린 방 현황 (게임 중 / 대기 중)</span>
+        <button type="button" id="refreshRoomsBtn" style="padding:4px 9px;font-size:11px;width:auto;margin:0">새로고침</button>
+      </div>
+      <div id="activeRoomsList" class="room-card-list"></div>
+    </div>
   </section>
 
   <section id="room" class="panel hidden">
@@ -723,7 +757,7 @@ function applyGameTheme(theme){
     btn.classList.toggle('selected',btn.dataset.themeId===gameTheme);
   });
   if($('mainTitleText')){
-    $('mainTitleText').textContent=isBang?'🛋️ 방구석 섯다 온라인 v32':'♠ 섯다: 신의 손 카지노 온라인 v32';
+    $('mainTitleText').textContent=isBang?'🛋️ 방구석 섯다 온라인 v33':'♠ 섯다: 신의 손 카지노 온라인 v33';
   }
   if($('mainSubtitleText')){
     $('mainSubtitleText').textContent=isBang
@@ -825,7 +859,33 @@ async function initBackend(mode='online_only'){
         const [st,ps]=await Promise.all([dbGet(dbRef(db,'rooms/'+c+'/status')),dbGet(dbRef(db,'rooms/'+c+'/players'))]);
         return {status:st.exists()?st.val():null,players:ps.exists()?ps.val():{}};
       },
-      listenPath:(p,cb)=>dbOnValue(dbRef(db,'rooms/'+room+'/'+p),s=>cb(s.val()))
+      listenPath:(p,cb)=>dbOnValue(dbRef(db,'rooms/'+room+'/'+p),s=>cb(s.val())),
+      listActiveRooms:async()=>{
+        try{
+          const snap=await dbGet(dbRef(db,'rooms'));
+          if(!snap.exists())return [];
+          const all=snap.val()||{};
+          const out=[];
+          for(const [code,r] of Object.entries(all)){
+            if(!r||(r.status!=='waiting'&&r.status!=='playing'&&r.status!=='done'))continue;
+            const ps=Object.values(r.players||{});
+            const hostName=(r.players&&r.hostUid&&r.players[r.hostUid]?.name)||(ps[0]?.name)||'방장';
+            out.push({
+              code,
+              status:r.status,
+              hostName,
+              humanCount:ps.filter(x=>x&&x.online!==false).length,
+              maxSeats:r.settings?.seats||r.game?.players?.length||3,
+              mode:r.game?.mode||r.settings?.mode||2,
+              pot:r.game?.pot||0,
+              round:r.game?.round||0
+            });
+          }
+          return out;
+        }catch(_){
+          return [];
+        }
+      }
     };
     return {ok:true,online:true};
   }catch(e){
@@ -866,6 +926,33 @@ function setupLocalDb(){
     },
     checkRoomHost:async(c)=>{const r=localRooms.getRoom(c);return r?r.hostUid:null},
     createRoomDoc:async(c,doc)=>{localRooms.setRoom(c,doc);window.dispatchEvent(new CustomEvent('seotda_sync',{detail:{room:c}}))},
+    listActiveRooms:async()=>{
+      const out=[];
+      for(let i=0;i<localStorage.length;i++){
+        const k=localStorage.key(i);
+        if(k&&k.startsWith('seotda_room_')){
+          const code=k.replace('seotda_room_','');
+          try{
+            const r=JSON.parse(localStorage.getItem(k)||'null');
+            if(r&&(r.status==='waiting'||r.status==='playing'||r.status==='done')){
+              const ps=Object.values(r.players||{});
+              const hostName=(r.players&&r.hostUid&&r.players[r.hostUid]?.name)||(ps[0]?.name)||'방장';
+              out.push({
+                code,
+                status:r.status,
+                hostName,
+                humanCount:ps.filter(x=>x&&x.online!==false).length,
+                maxSeats:r.settings?.seats||r.game?.players?.length||3,
+                mode:r.game?.mode||r.settings?.mode||2,
+                pot:r.game?.pot||0,
+                round:r.game?.round||0
+              });
+            }
+          }catch(_){}
+        }
+      }
+      return out;
+    },
     getRoomInfo:async(c)=>{const r=localRooms.getRoom(c);return r?{status:r.status,players:r.players||{}}:{status:null,players:{}}},
     listenPath:(p,cb)=>{
       let active=true;
@@ -925,6 +1012,7 @@ $('loginBtn').onclick=async()=>{
 
   sfx.chipLight();
   show('lobby');
+  renderActiveRoomsBoard();
   if(res.online){
     $('connBadge').className='net-status online';
     $('connBadge').textContent=`🌐 온라인 실시간 연결됨 · ${nick} 님`;
@@ -956,6 +1044,109 @@ async function enterRoom(c){
   listenRoom();
 }
 
+
+async function joinRoomByCode(targetCode){
+  const c=String(targetCode||'').trim();
+  if(!/^\d{6}$/.test(c)){
+    $('lobbyMsg').textContent='6자리 방 번호를 입력하세요.';
+    return;
+  }
+  try{
+    const info=await dbApi.getRoomInfo(c);
+    if(!info.status)throw Error('참가할 수 없는 방입니다.');
+    const ps=info.players||{};
+    if(!ps[uid]&&Object.keys(ps).length>=5)throw Error('방이 가득 찼습니다.');
+    room=c;
+    const isMidGameJoin=(info.status==='playing'||info.status==='done')&&!ps[uid];
+    await dbApi.updateRoot({players:{...ps,[uid]:{name:nick,avatar:selectedAvatarId,joinedAt:Date.now(),online:true,pendingJoin:isMidGameJoin}}});
+    if(isMidGameJoin&&isHost&&hostState){
+      queueMidGameJoin(hostState,uid,nick,selectedAvatarId);
+      await publish();
+    }
+    await enterRoom(c);
+  }catch(e){
+    $('lobbyMsg').textContent='방 참가 오류: '+(e.code||e.message);
+  }
+}
+
+async function createRoomWithPreset(modeVal=2,seatsVal=3){
+  try{
+    let c='';
+    for(let i=0;i<12;i++){
+      const test=code6();
+      if(!(await dbApi.checkRoomHost(test))){c=test;break}
+    }
+    if(!c)throw Error('방 번호 생성 실패');
+    await dbApi.createRoomDoc(c,{
+      hostUid:uid,status:'waiting',createdAt:Date.now(),
+      settings:{mode:modeVal,seats:seatsVal},
+      players:{[uid]:{name:nick,avatar:selectedAvatarId,joinedAt:Date.now(),online:true}}
+    });
+    if($('mode'))$('mode').value=String(modeVal);
+    if($('seats'))$('seats').value=String(seatsVal);
+    await enterRoom(c);
+  }catch(e){
+    $('lobbyMsg').textContent='방 생성 오류: '+(e.code||e.message);
+  }
+}
+
+async function renderActiveRoomsBoard(){
+  const box=$('activeRoomsList');
+  if(!box||!dbApi?.listActiveRooms)return;
+  const list=await dbApi.listActiveRooms();
+  if(!list.length){
+    box.innerHTML=`<div class="empty-room-box" style="grid-column:1/-1">
+      <div class="empty-room-title">📭 현재 열린 방이 없습니다!</div>
+      <div class="empty-room-sub">누구도 방을 만들지 않았어요. 아래 버튼으로 바로 방을 만들어 게임을 시작해 보세요!</div>
+      <div class="quick-create-grid">
+        <button type="button" data-quick-room="2:3">⚡ 3인 · 2장 방 만들기</button>
+        <button type="button" data-quick-room="3:3">⚡ 3인 · 3장 방 만들기</button>
+        <button type="button" data-quick-room="2:2">⚡ 2인 맞고/섯다 방</button>
+        <button type="button" data-quick-room="3:5">⚡ 5인 풀방 · 3장 방</button>
+      </div>
+    </div>`;
+    box.querySelectorAll('[data-quick-room]').forEach(btn=>{
+      btn.onclick=()=>{
+        const [m,s]=btn.dataset.quickRoom.split(':').map(Number);
+        sfx.chipLight();
+        createRoomWithPreset(m,s);
+      };
+    });
+    return;
+  }
+
+  const playingRooms=list.filter(r=>r.status==='playing'||r.status==='done');
+  const waitingRooms=list.filter(r=>r.status==='waiting');
+  const headNotice=playingRooms.length
+    ? `<div class="muted" style="grid-column:1/-1;color:#fde68a;font-weight:700">🎮 현재 <b>${playingRooms.length}개 방이 게임 중</b>입니다! 도중 참여 시 현재 판 관전 후 다음 판부터 판돈이 가장 적은 AI 대신 10만냥으로 합류합니다.</div>`
+    : `<div class="muted" style="grid-column:1/-1;color:#86efac;font-weight:700">🟢 현재 게임 중인 방은 없고 <b>대기 중인 방 ${waitingRooms.length}개</b>가 있습니다. 바로 참가하거나 새 방을 만들어 보세요!</div>`;
+
+  box.innerHTML=headNotice+list.map(r=>{
+    const isPlaying=(r.status==='playing'||r.status==='done');
+    const stText=isPlaying?`🎮 게임 중 (${r.round||1}판)`:'🟢 대기 중';
+    const btnLabel=isPlaying?'👀 관전 후 다음 판 도중참여':'🚪 방 입장하기';
+    return `<div class="room-live-card ${isPlaying?'playing':'waiting'}">
+      <div class="rlc-top">
+        <span class="rlc-code">#${safe(r.code)}</span>
+        <span class="rlc-st ${isPlaying?'playing':'waiting'}">${stText}</span>
+      </div>
+      <div class="rlc-meta">
+        방장: <b>${safe(r.hostName)}</b> · ${r.mode}장 모드 · 최대 ${r.maxSeats}인<br>
+        ${isPlaying?`현재 판돈: <b>${fmt(r.pot)}냥</b> (도중참여 시 100,000냥 시작)`:'대기실에서 인원 세팅 후 시작'}
+      </div>
+      <button type="button" class="rlc-btn" data-join-code="${safe(r.code)}">${btnLabel}</button>
+    </div>`;
+  }).join('');
+
+  box.querySelectorAll('[data-join-code]').forEach(btn=>{
+    btn.onclick=()=>{
+      sfx.chipLight();
+      joinRoomByCode(btn.dataset.joinCode);
+    };
+  });
+}
+
+$('refreshRoomsBtn').onclick=()=>{sfx.chipLight();renderActiveRoomsBoard()};
 $('create').onclick=async()=>{
   try{
     let c='';
@@ -974,22 +1165,7 @@ $('create').onclick=async()=>{
 };
 
 $('join').onclick=async()=>{
-  try{
-    let c=$('roomInput').value.trim();
-    if(!/^\d{6}$/.test(c))throw Error('6자리 방 번호를 입력하세요.');
-    const info=await dbApi.getRoomInfo(c);
-    if(!info.status)throw Error('참가할 수 없는 방입니다.');
-    const ps=info.players||{};
-    if(!ps[uid]&&Object.keys(ps).length>=5)throw Error('방이 가득 찼습니다.');
-    room=c;
-    const isMidGameJoin=(info.status==='playing'||info.status==='done')&&!ps[uid];
-    await dbApi.updateRoot({players:{...ps,[uid]:{name:nick,avatar:selectedAvatarId,joinedAt:Date.now(),online:true,pendingJoin:isMidGameJoin}}});
-    if(isMidGameJoin&&isHost&&hostState){
-      queueMidGameJoin(hostState,uid,nick,selectedAvatarId);
-      await publish();
-    }
-    await enterRoom(c);
-  }catch(e){$('lobbyMsg').textContent='방 참가 오류: '+(e.code||e.message)}
+  await joinRoomByCode($('roomInput').value.trim());
 };
 
 function listenRoom(){
@@ -2170,7 +2346,7 @@ $('endMatch').onclick=async()=>{if(!isHost||!hostState)return;hostState.phase='g
 $('leave').onclick=async()=>{
   await stopListeners();
   if(room){const ps=await dbApi.getVal('players')||{};if(ps[uid])ps[uid].online=false;await dbApi.updateRoot({players:ps})}
-  room='';show('lobby');
+  room='';show('lobby');renderActiveRoomsBoard();
 };
 $('toRoom').onclick=()=>show('room');
 renderAvatarPickers();
