@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v55</title>
+<title>섯다: 신의 손 카지노 온라인 v56</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -765,7 +765,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v55</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v56</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1283,7 +1283,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v55';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v56';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1656,8 +1656,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v55';
-const MY_FCODE_KEY='seotda_my_fcode_v55';
+const FRIENDS_STORAGE_KEY='seotda_friends_v56';
+const MY_FCODE_KEY='seotda_my_fcode_v56';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2945,6 +2945,8 @@ function renderGame(){
   }
 
   const potVal=Number(g.pot||0);
+  const hub=$('piggyHub');
+  const tBadge=$('piggyTierBadge');
   const prevPotNum=Number(($('centerPotSpot')?.textContent||'0').replace(/[^0-9]/g,'')||0);
   $('pot').innerHTML=`${fmt(g.pot)}${buildChipStackHtml(g.pot)}`;
   if(hub&&potVal!==prevPotNum){
@@ -2954,7 +2956,6 @@ function renderGame(){
   }
   if($('centerPotSpot'))$('centerPotSpot').textContent=`${fmt(potVal)}냥`;
   if($('centerTableSub'))$('centerTableSub').textContent=`콜 ${fmt(g.currentBet)} · ${g.mode}장 테이블`;
-  const tBadge=$('piggyTierBadge');
   if(hub){
     hub.classList.remove('tier-2','tier-3','tier-4');
     let tierNum=1;
