@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v75</title>
+<title>섯다: 신의 손 카지노 온라인 v76</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -922,7 +922,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 .btn-loan-skip{background:#374151!important;color:#f3f4f6!important;border-color:#9ca3af!important}
 
 
-/* v75 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
+/* v76 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
 .wrap{padding:5px 7px}
 header{padding:6px 8px}
 h1{font-size:18px}
@@ -992,7 +992,7 @@ h1{font-size:18px}
 .actions button{min-height:42px;padding:7px 3px;font-size:12px;border-radius:9px}
 
 
-/* v75 진행 순서 바 & 다음 턴 뱃지 */
+/* v76 진행 순서 바 & 다음 턴 뱃지 */
 .turn-order-strip{
   display:flex;
   align-items:center;
@@ -1121,7 +1121,7 @@ h1{font-size:18px}
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v75</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v76</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1669,7 +1669,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v75';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v76';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -2035,6 +2035,39 @@ function setupLocalDb(){
 }
 
 
+
+const AI_LEARN_KEY='seotda_ai_player_style_v76';
+function loadPlayerStyle(){
+  try{
+    const d=JSON.parse(localStorage.getItem(AI_LEARN_KEY)||'null');
+    if(d&&typeof d==='object')return d;
+  }catch(_){}
+  return {totalBets:0,aggroBets:0,allinCount:0,foldCount:0,specialPicks:0,restartPicks:0};
+}
+function recordPlayerStyle(actionType,specialKey=''){
+  const st=loadPlayerStyle();
+  if(actionType==='bet'){
+    st.totalBets=(st.totalBets||0)+1;
+    if(['raise','half','allin'].includes(specialKey))st.aggroBets=(st.aggroBets||0)+1;
+    if(specialKey==='allin')st.allinCount=(st.allinCount||0)+1;
+    if(specialKey==='fold')st.foldCount=(st.foldCount||0)+1;
+  }else if(actionType==='choose'){
+    if(['nareugi','ttangjabi','restart'].includes(specialKey))st.specialPicks=(st.specialPicks||0)+1;
+    if(specialKey==='restart')st.restartPicks=(st.restartPicks||0)+1;
+  }
+  try{localStorage.setItem(AI_LEARN_KEY,JSON.stringify(st))}catch(_){}
+}
+function getLearnedAggressionBoost(){
+  const st=loadPlayerStyle();
+  if((st.totalBets||0)<3)return 0.12;
+  const ratio=(st.aggroBets||0)/Math.max(1,st.totalBets);
+  return Math.min(0.32,Math.max(0.05,ratio*0.35));
+}
+function getLearnedSpecialBoost(){
+  const st=loadPlayerStyle();
+  return Math.min(0.28,(st.specialPicks||0)*0.04);
+}
+
 function pickUnusedAiProfile(existingPlayers, fallbackIdx=0){
   const usedAvatars=new Set(
     (existingPlayers||[])
@@ -2063,12 +2096,12 @@ function pickUnusedAiProfile(existingPlayers, fallbackIdx=0){
 }
 
 const aiProfiles=[
-  ['아귀','ai_agwi',[.95,.72,.08],{bet:['타짜의 눈엔 패가 보인다.','판 키워볼까?'],fold:['이 판은 접는다.','다음 판을 노리지.'],win:['내 손은 눈보다 빠르다.']}],
-  ['짝귀','ai_jjak',[.62,.95,.28],{bet:['소리만 들어도 알겠구만.','천천히 가보자고.'],fold:['귀가 영 찝찝하네.','물러서야 할 때지.'],win:['한 수 배웠을 거요.']}],
-  ['평경장','ai_pyeong',[.25,.12,.95],{bet:['무리하지 않고 정석대로 갑니다.','차분히 지켜봅시다.'],fold:['승산이 낮으니 내려놓겠습니다.','욕심은 금물입니다.'],win:['기본에 충실했을 뿐입니다.']}],
-  ['고니','ai_goni',[.82,.82,.38],{bet:['한 번 붙어볼 만하네!','기세 한번 올려보자.'],fold:['여기선 접는 게 맞겠다.','아쉽지만 다음 기회에!'],win:['운도 실력 아니겠어?']}],
-  ['곽철용','ai_kwak',[.76,.52,.58],{bet:['묻고 더블로 가!','돈 냄새가 나는데?'],fold:['허허, 오늘은 살려주마.','판이 맘에 안 드네.'],win:['이 판의 주인공은 나야!']}],
-  ['정마담','vip_madam',[.48,.72,.82],{bet:['조심스럽게 가볼까요?','분위기가 무르익었네요.'],fold:['오늘은 한 발 물러날게요.','곱게 접어드릴게요.'],win:['역시 끝까지 봐야 알죠.']}]
+  ['아귀','ai_agwi',[.96,.85,.82],{bet:['타짜의 눈엔 패가 보인다.','판 키워볼까?'],fold:['이 판은 접는다.','다음 판을 노리지.'],win:['내 손은 눈보다 빠르다.']}],
+  ['짝귀','ai_jjak',[.86,.96,.84],{bet:['소리만 들어도 알겠구만.','판 흐름이 읽힌다.'],fold:['귀가 영 찝찝하네.','물러서야 할 때지.'],win:['한 수 배웠을 거요.']}],
+  ['평경장','ai_pyeong',[.78,.82,.96],{bet:['수읽기는 끝났습니다. 판 키우죠.','정석대로 압박합니다.'],fold:['승산이 낮으니 내려놓겠습니다.','욕심은 금물입니다.'],win:['기본과 수읽기에 충실했을 뿐입니다.']}],
+  ['고니','ai_goni',[.92,.88,.80],{bet:['한 번 붙어볼 만하네!','기세 한번 올려보자.'],fold:['여기선 접는 게 맞겠다.','아쉽지만 다음 기회에!'],win:['운도 실력 아니겠어?']}],
+  ['곽철용','ai_kwak',[.94,.80,.85],{bet:['묻고 더블로 가!','돈 냄새가 나는데?'],fold:['허허, 오늘은 살려주마.','판이 맘에 안 드네.'],win:['이 판의 주인공은 나야!']}],
+  ['정마담','vip_madam',[.84,.90,.88],{bet:['판돈을 더 키워볼까요?','분위기가 무르익었네요.'],fold:['오늘은 한 발 물러날게요.','곱게 접어드릴게요.'],win:['역시 끝까지 봐야 알죠.']}]
 ];
 
 const show=id=>['login','lobby','room','game'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
@@ -2204,8 +2237,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v75';
-const MY_FCODE_KEY='seotda_my_fcode_v75';
+const FRIENDS_STORAGE_KEY='seotda_friends_v76';
+const MY_FCODE_KEY='seotda_my_fcode_v76';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2562,9 +2595,11 @@ function optionsFor(p){
 }
 
 function aiChoice(p,g){
+  if(p.chosen)return p.chosen;
   let opts=optionsFor(p).sort((a,b)=>b.score-a.score);
   let opened=g.players.filter(x=>x.opened&&x.score&&!x.folded);
   const maxOpenedScore=opened.length?Math.max(...opened.map(x=>x.score.score)):0;
+  const specBoost=getLearnedSpecialBoost();
 
   // 초광땡(600) 또는 장땡(400) 최우선
   const chogwangOpt=opts.find(x=>x.key==='chogwang');
@@ -2572,7 +2607,7 @@ function aiChoice(p,g){
   const jangddaengOpt=opts.find(x=>x.key==='jangddaeng');
   if(jangddaengOpt)return jangddaengOpt;
 
-  // 38광땡(330) 및 일반 광땡(310~320): 초광땡·장땡이 열리지 않았으면 나르기보다 광땡 정면 승부 우선
+  // 38광땡(330) 및 일반 광땡(310~320): 초광땡·장땡이 열리지 않았으면 광땡 정면 승부 우선
   const gwangOpt=opts.find(x=>x.key==='gwangddaeng');
   if(gwangOpt&&maxOpenedScore<400){
     return gwangOpt;
@@ -2581,7 +2616,7 @@ function aiChoice(p,g){
   // 나르기(8광+검2): 광땡이 없고, 장땡(400)이나 강한 땡/광땡 압박이 있을 때 판돈 회수 및 재경기 유도
   const nareugiOpt=opts.find(x=>x.key==='nareugi');
   if(nareugiOpt){
-    const hasThreat=maxOpenedScore>=310||(g.pot||0)>=50000;
+    const hasThreat=maxOpenedScore>=310||(g.pot||0)>=(45000-specBoost*40000);
     if(maxOpenedScore<400&&hasThreat){
       return nareugiOpt;
     }
@@ -2605,11 +2640,12 @@ function aiChoice(p,g){
     if(safeAlt)return safeAlt;
   }
 
+  // 4+6 또는 4+9 다시하기: 이미 10끗보다 높은 패(땡·광땡 등)가 공개되었거나 큰 판돈(3.5만+)에서 10끗 미만일 때만 다시하기 선택
   const restartOpt=opts.find(x=>x.key==='restart');
   if(restartOpt){
     const highOpened=opened.some(x=>x.score.score>best.score);
-    const strongPot=(g.pot||0)>=40000;
-    if(highOpened||(strongPot&&best.score<200)){
+    const strongPot=(g.pot||0)>=(35000-specBoost*30000);
+    if(highOpened||(strongPot&&best.score<10)){
       return restartOpt;
     }
   }
@@ -3008,7 +3044,7 @@ function resolve(g){
       if(isOptional){
         optionalUids.push(p.uid);
         const canAfford=p.chips>=halfAmount+2000;
-        rejoinChoices[p.uid]=p.isAI?((canAfford&&Math.random()<.55)?'yes':'no'):'yes';
+        rejoinChoices[p.uid]=p.isAI?((canAfford&&Math.random()<.78)?'yes':'no'):'yes';
       }else{
         rejoinChoices[p.uid]='yes';
       }
@@ -3219,31 +3255,34 @@ async function hostStep(){
           const bestOpt=optionsFor(p).sort((a,b)=>b.score-a.score)[0];
           const rank=bestOpt?.score||0;
           const tenCount=(p.cards||[]).filter(c=>c.n===10).length;
+          const hasSpecialEscape=optionsFor(p).some(o=>['nareugi','ttangjabi','restart'].includes(o.key));
           const hasPremiumLock=(tenCount>=2)||hasChoGwangDdaeng(p.cards||[])||(rank>=310);
-          const [aggr,tricky,steady]=p.personality||[.6,.6,.5];
+          const [aggr,tricky,steady]=p.personality||[.88,.85,.82];
+          const mimicBoost=getLearnedAggressionBoost();
           const chipRatio=p.chips/Math.max(10000,(g.pot||10000)+need);
           const isBigPressure=need>=(g.pot||1000)*0.45||p.chips<=need;
           let act='call';
           if(hasPremiumLock){
-            if(need===0)act=Math.random()<0.65?'raise':'ping';
-            else act=(p.chips<=need*1.4&&Math.random()<0.45)?'allin':(Math.random()<0.4?'raise':'call');
+            if(need===0)act=Math.random()<(0.72+mimicBoost*0.4)?'half':'raise';
+            else act=(p.chips<=need*1.45&&Math.random()<0.52)?'allin':(Math.random()<0.55?'raise':'call');
           }else if(need===0){
-            if(rank>=200&&Math.random()<(0.45+aggr*0.35))act='raise';
-            else if(Math.random()<(0.25+tricky*0.35))act='raise';
-            else act=Math.random()<(0.35+steady*0.25)?'check':'ping';
+            if(rank>=200&&Math.random()<(0.65+aggr*0.25))act=Math.random()<0.45?'half':'raise';
+            else if((hasSpecialEscape||rank>=7)&&Math.random()<(0.42+tricky*0.3+mimicBoost))act='raise';
+            else if(Math.random()<(0.26+mimicBoost*0.6))act='raise';
+            else act=Math.random()<0.45?'ping':'check';
           }else if(isBigPressure){
-            if(rank>=200||(chipRatio>=0.85&&Math.random()<(0.35+aggr*0.35))){
-              act=(p.chips<=need*1.35&&Math.random()<(0.25+aggr*0.3))?'allin':'call';
-            }else if(chipRatio>=0.55&&Math.random()<(0.32+tricky*0.28)){
+            if(rank>=200||hasSpecialEscape||(chipRatio>=0.75&&Math.random()<(0.48+aggr*0.25+mimicBoost))){
+              act=(p.chips<=need*1.35&&Math.random()<(0.35+aggr*0.25))?'allin':'call';
+            }else if(rank>=7&&chipRatio>=0.45&&Math.random()<(0.45+tricky*0.25)){
               act='call';
-            }else if(Math.random()<(0.14+steady*0.14)){
+            }else if(Math.random()<(0.22+steady*0.15)){
               act='call';
             }else{
               act='fold';
             }
           }else{
-            if(rank>=200&&chipRatio>0.6&&Math.random()<(0.22+aggr*0.25))act='raise';
-            else if(Math.random()<(0.78+aggr*0.14))act='call';
+            if((rank>=200||rank>=8)&&chipRatio>0.45&&Math.random()<(0.42+aggr*0.25+mimicBoost))act=Math.random()<0.35?'half':'raise';
+            else if(Math.random()<(0.84+aggr*0.1))act='call';
             else act='fold';
           }
           if(act==='allin'&&p.chips<=0)act='call';
@@ -3474,7 +3513,12 @@ function listenActions(){
   });
 }
 
-async function sendAction(type,extra={}){if(!room||!uid)return;await dbApi.setVal('actions/'+uid,{type,...extra,nonce:Date.now()+'-'+Math.random().toString(36).slice(2)})}
+async function sendAction(type,extra={}){
+  if(!room||!uid)return;
+  if(['check','ping','call','raise','half','allin','fold'].includes(type))recordPlayerStyle('bet',type);
+  else if(type==='choose'&&extra?.key)recordPlayerStyle('choose',extra.key);
+  await dbApi.setVal('actions/'+uid,{type,...extra,nonce:Date.now()+'-'+Math.random().toString(36).slice(2)});
+}
 
 function resetMatchState(g){
   g.round=0;g.betRound=1;g.phase='bet';g.pot=0;g.carryPot=0;g.nareugiQueue=[];
@@ -3869,7 +3913,8 @@ function renderGame(){
         const suffix=isCur?' ◀턴':isNxt?' ▶다음':'';
         return `<span class="${cls}">${tag}${safe(p.name)}${suffix}</span>`;
       }).join('<span style="color:#6d8978">→</span>');
-      $('turnOrderStrip').innerHTML=`<span class="turn-order-label">🔄 순서:</span>${stripHtml}`;
+      const rTag=g.phase==='bet'?`${g.betRound}R · 선부터 시계방향`:g.phase==='choose'?'패 선택':'대기';
+      $('turnOrderStrip').innerHTML=`<span class="turn-order-label">🔄 순서(${rTag}):</span>${stripHtml}`;
     }
 
     // 모바일 세로 길이를 줄이기 위해 상단 플레이어 슬롯은 상대 및 주요 현황을 컴팩트하게 렌더링
