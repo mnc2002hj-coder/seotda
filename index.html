@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v43</title>
+<title>섯다: 신의 손 카지노 온라인 v44</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -42,8 +42,8 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .av-opt .av-title{font-size:11px;font-weight:800;color:#fff4c4}
 
 /* 카지노 캐릭터 아바타 프레임 */
-.avatar-frame{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;border:2px solid var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.5);background:radial-gradient(circle at 30% 30%,#274d3d,#0b1d16)}
-.avatar-frame svg{width:31px;height:31px;display:block}
+.avatar-frame{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;border:2.5px solid var(--gold);box-shadow:0 3px 10px rgba(0,0,0,.6);background:radial-gradient(circle at 30% 30%,#274d3d,#0b1d16);overflow:hidden}
+.avatar-frame svg{width:40px;height:40px;display:block}
 .avatar-frame.vip-ring{border-color:#fde047;box-shadow:0 0 12px rgba(253,224,71,.7)}
 .avatar-frame.allin-ring{border-color:#fb923c;box-shadow:0 0 12px rgba(249,115,22,.85)}
 .avatar-frame.fold-ring{filter:grayscale(0.8);opacity:.65;border-color:#991b1b}
@@ -544,12 +544,13 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 
 <div class="audio-dock">
   <button id="soundToggle">🔊 ON</button>
+  <button id="bgmToggle">🎶 BGM</button>
   <button id="soundStyleBtn">🎵 풀</button>
   <input id="soundVol" type="range" min="0" max="100" value="80" title="볼륨">
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v43</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v44</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -956,11 +957,78 @@ const sfx={
   loan:()=>{sfx.chipHeavy();playTone(130.81,'sine',0.22,0.02,0.18,87.31);playTone(587.33,'triangle',0.16,0.08,0.16)}
 };
 
+
+let bgmEnabled=true;
+let bgmTimer=null;
+let bgmStep=0;
+// 세련된 VIP 카지노 라운지 코드 진행 (Dm9 -> Gm9 -> Em7b5 -> A7alt)
+const BGM_CHORDS=[
+  {bass:73.42,notes:[146.83,174.61,220.00,261.63,329.63]},
+  {bass:98.00,notes:[196.00,233.08,293.66,349.23,440.00]},
+  {bass:82.41,notes:[164.81,196.00,233.08,293.66]},
+  {bass:110.00,notes:[220.00,277.18,329.63,392.00,466.16]}
+];
+function playBgmStep(){
+  if(!bgmEnabled||!soundEnabled||masterVolume<=0.01)return;
+  const ctx=ensureAudio();
+  if(!ctx)return;
+  const chord=BGM_CHORDS[bgmStep%BGM_CHORDS.length];
+  const isHotPot=(publicGame&&(publicGame.pot||0)>=50000);
+  const bgmGain=(calmSoundMode?0.024:0.036)*masterVolume*(isHotPot?1.2:1.0);
+  const now=ctx.currentTime;
+
+  // 따뜻한 서브 베이스 펄스
+  const bOsc=ctx.createOscillator();
+  const bGain=ctx.createGain();
+  bOsc.type='sine';
+  bOsc.frequency.setValueAtTime(chord.bass,now);
+  bGain.gain.setValueAtTime(0.0001,now);
+  bGain.gain.exponentialRampToValueAtTime(Math.max(0.0005,bgmGain*1.45),now+0.08);
+  bGain.gain.exponentialRampToValueAtTime(0.0001,now+1.45);
+  bOsc.connect(bGain);bGain.connect(ctx.destination);
+  bOsc.start(now);bOsc.stop(now+1.5);
+
+  // 라운지 일렉트릭 패드 코드
+  chord.notes.forEach((freq,idx)=>{
+    const osc=ctx.createOscillator();
+    const g=ctx.createGain();
+    osc.type='triangle';
+    osc.frequency.setValueAtTime(freq,now+idx*0.04);
+    g.gain.setValueAtTime(0.0001,now+idx*0.04);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0004,bgmGain*0.55),now+idx*0.04+0.12);
+    g.gain.exponentialRampToValueAtTime(0.0001,now+1.55);
+    osc.connect(g);g.connect(ctx.destination);
+    osc.start(now+idx*0.04);osc.stop(now+1.6);
+  });
+
+  // 2박째 부드러운 림샷/브러시 리듬
+  playNoiseBurst(0.045,0.75,bgmGain*0.65,3200);
+  bgmStep++;
+}
+function startCasinoBgm(){
+  if(bgmTimer)return;
+  playBgmStep();
+  bgmTimer=setInterval(playBgmStep,1550);
+}
+function stopCasinoBgm(){
+  if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
+}
+
 $('soundToggle').onclick=()=>{
   soundEnabled=!soundEnabled;
   $('soundToggle').textContent=soundEnabled?'🔊 ON':'🔇 OFF';
-  if(soundEnabled)sfx.chipLight();
+  if(soundEnabled){sfx.chipLight();if(bgmEnabled)startCasinoBgm();}
+  else stopCasinoBgm();
 };
+$('bgmToggle').onclick=()=>{
+  bgmEnabled=!bgmEnabled;
+  $('bgmToggle').textContent=bgmEnabled?'🎶 BGM':'🚫 BGM';
+  if(bgmEnabled&&soundEnabled){sfx.chipLight();startCasinoBgm();}
+  else stopCasinoBgm();
+};
+document.addEventListener('pointerdown',()=>{
+  if(soundEnabled&&bgmEnabled&&!bgmTimer)startCasinoBgm();
+},{passive:true});
 $('soundStyleBtn').onclick=()=>{
   calmSoundMode=!calmSoundMode;
   $('soundStyleBtn').textContent=calmSoundMode?'🌙 차분':'🎵 풀';
@@ -1004,15 +1072,15 @@ function spawnParticles(emojis,count=20){
 
 /* 아바타 프리셋 */
 const AVATARS={
-  vip_goni:{id:'vip_goni',name:'선글라스 타짜',role:'프로 승부사',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#17382b"/><circle cx="32" cy="26" r="12" fill="#f3c69f"/><path d="M20 22c0-7 24-7 24 0v2H20z" fill="#1b1b1b"/><rect x="21" y="23" width="9" height="5" rx="1.5" fill="#111" stroke="#f2cf76" stroke-width="1.2"/><rect x="34" y="23" width="9" height="5" rx="1.5" fill="#111" stroke="#f2cf76" stroke-width="1.2"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#1f2937"/></svg>`},
-  vip_madam:{id:'vip_madam',name:'카지노 마담',role:'VIP 라운지',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3b162b"/><circle cx="32" cy="26" r="11" fill="#f7d1b0"/><path d="M28 31q4 3 8 0" stroke="#e11d48" stroke-width="2.2" fill="none"/><path d="M15 56c3-10 9-15 17-15s14 5 17 15" fill="#9f1239"/></svg>`},
-  vip_dealer:{id:'vip_dealer',name:'마스터 딜러',role:'하우스 딜러',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#102c3d"/><circle cx="32" cy="26" r="11" fill="#f1c29b"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#0f172a"/></svg>`},
-  vip_boss:{id:'vip_boss',name:'황금 큰손',role:'하이롤러',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3a270c"/><rect x="21" y="10" width="22" height="8" rx="2" fill="#1c1917" stroke="#f2cf76" stroke-width="1.3"/><circle cx="32" cy="27" r="11" fill="#eab88f"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#78350f"/></svg>`},
-  ai_agwi:{id:'ai_agwi',name:'아귀',role:'전설의 타짜',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2d1313"/><circle cx="32" cy="26" r="11" fill="#dfa982"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#18181b"/></svg>`},
-  ai_jjak:{id:'ai_jjak',name:'짝귀',role:'소리의 달인',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1b2c24"/><circle cx="32" cy="26" r="11" fill="#e7b892"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#1e3a2f"/></svg>`},
-  ai_pyeong:{id:'ai_pyeong',name:'평경장',role:'정석의 고수',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f2937"/><circle cx="32" cy="26" r="11" fill="#e5b896"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#334155"/></svg>`},
-  ai_goni:{id:'ai_goni',name:'고니',role:'승부사',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#133326"/><circle cx="32" cy="26" r="11" fill="#f3c69f"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#065f46"/></svg>`},
-  ai_kwak:{id:'ai_kwak',name:'곽철용',role:'묻고 더블',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#332211"/><circle cx="32" cy="26" r="11" fill="#e2ae86"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#292524"/></svg>`}
+  vip_goni:{id:'vip_goni',name:'선글라스 타짜',role:'프로 승부사',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0f5132"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#111827"/><polygon points="27,40 32,48 37,40" fill="#facc15"/><circle cx="32" cy="25" r="12" fill="#f5c9a6"/><path d="M20 22c1-9 23-9 24 0v2H20z" fill="#18181b"/><rect x="20" y="22" width="10" height="6" rx="2" fill="#090d16" stroke="#fde047" stroke-width="1.5"/><rect x="34" y="22" width="10" height="6" rx="2" fill="#090d16" stroke="#fde047" stroke-width="1.5"/><line x1="30" y1="24" x2="34" y2="24" stroke="#fde047" stroke-width="1.5"/><path d="M28 31q4 3 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/></svg>`},
+  vip_madam:{id:'vip_madam',name:'카지노 마담',role:'VIP 라운지',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#701a3c"/><path d="M16 32c0-14 32-14 32 0v12H16z" fill="#27121c"/><path d="M14 58c3-12 10-17 18-17s15 5 18 17" fill="#be123c"/><circle cx="32" cy="26" r="11" fill="#fde0c8"/><circle cx="27" cy="24" r="1.6" fill="#1f2937"/><circle cx="37" cy="24" r="1.6" fill="#1f2937"/><path d="M28 31q4 3.5 8 0" stroke="#e11d48" stroke-width="2.4" fill="none"/><circle cx="32" cy="44" r="3" fill="#fde047"/></svg>`},
+  vip_dealer:{id:'vip_dealer',name:'마스터 딜러',role:'하우스 딜러',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0c4a6e"/><path d="M13 58c3-13 10-18 19-18s16 5 19 18" fill="#0f172a"/><polygon points="26,41 32,46 38,41 38,47 32,44 26,47" fill="#ef4444"/><circle cx="32" cy="25" r="11" fill="#f3c6a3"/><path d="M21 20h22l-3-6H24z" fill="#0284c7" stroke="#bae6fd" stroke-width="1.2"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M28 30q4 2.5 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/></svg>`},
+  vip_boss:{id:'vip_boss',name:'황금 큰손',role:'하이롤러',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#78350f"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#451a03"/><path d="M23 41q9 9 18 0" stroke="#facc15" stroke-width="3" fill="none"/><circle cx="32" cy="27" r="11" fill="#eab88f"/><rect x="20" y="9" width="24" height="8" rx="2" fill="#1c1917" stroke="#fde047" stroke-width="1.5"/><rect x="16" y="16" width="32" height="3" rx="1.5" fill="#fde047"/><circle cx="28" cy="26" r="1.7" fill="#111"/><circle cx="36" cy="26" r="1.7" fill="#111"/></svg>`},
+  ai_agwi:{id:'ai_agwi',name:'아귀',role:'전설의 타짜',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#7f1d1d"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#18181b"/><path d="M27 40l5 10 5-10" fill="#dc2626"/><circle cx="32" cy="25" r="11.5" fill="#e0a882"/><path d="M20 21c2-8 22-8 24 0l-2 2H22z" fill="#09090b"/><line x1="24" y1="22" x2="30" y2="24" stroke="#111" stroke-width="2"/><line x1="40" y1="22" x2="34" y2="24" stroke="#111" stroke-width="2"/><circle cx="27" cy="25" r="1.7" fill="#111"/><circle cx="37" cy="25" r="1.7" fill="#111"/><path d="M27 32q5-2.5 10 0" stroke="#450a0a" stroke-width="2" fill="none"/></svg>`},
+  ai_jjak:{id:'ai_jjak',name:'짝귀',role:'소리의 달인',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#065f46"/><path d="M13 58c3-13 10-18 19-18s16 5 19 18" fill="#134e4a"/><circle cx="32" cy="25" r="11" fill="#ebc09b"/><path d="M21 20c2-7 20-7 22 0" fill="#27272a"/><circle cx="19" cy="26" r="3.5" fill="#facc15" stroke="#fef08a" stroke-width="1.2"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M28 31q4 2 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/></svg>`},
+  ai_pyeong:{id:'ai_pyeong',name:'평경장',role:'정석의 고수',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#1e3a8a"/><path d="M13 58c3-13 10-18 19-18s16 5 19 18" fill="#1e293b"/><polygon points="30,40 34,40 33,52 31,52" fill="#93c5fd"/><circle cx="32" cy="25" r="11" fill="#ecc29e"/><path d="M21 20c3-6 19-6 22 0" fill="#9ca3af"/><circle cx="27" cy="25" r="4.2" fill="none" stroke="#e2e8f0" stroke-width="1.5"/><circle cx="37" cy="25" r="4.2" fill="none" stroke="#e2e8f0" stroke-width="1.5"/><line x1="31.2" y1="25" x2="32.8" y2="25" stroke="#e2e8f0" stroke-width="1.5"/></svg>`},
+  ai_goni:{id:'ai_goni',name:'고니',role:'승부사',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#047857"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#064e3b"/><circle cx="32" cy="25" r="11.5" fill="#f5c9a6"/><path d="M20 22c1-9 23-9 24 0l-3-2-4 2-5-2-5 2-4-2z" fill="#1f2937"/><circle cx="27" cy="25" r="1.7" fill="#111"/><circle cx="37" cy="25" r="1.7" fill="#111"/><path d="M28 31q4 3 8 0" stroke="#7c2d12" stroke-width="2" fill="none"/></svg>`},
+  ai_kwak:{id:'ai_kwak',name:'곽철용',role:'묻고 더블',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#92400e"/><path d="M11 58c3-13 11-18 21-18s18 5 21 18" fill="#292524"/><path d="M24 41q8 7 16 0" stroke="#fde047" stroke-width="2.6" fill="none"/><circle cx="32" cy="25" r="12" fill="#e5b28c"/><rect x="22" y="15" width="20" height="5" rx="2" fill="#1c1917"/><circle cx="27" cy="25" r="1.8" fill="#111"/><circle cx="37" cy="25" r="1.8" fill="#111"/><path d="M27 32h10" stroke="#451a03" stroke-width="2.2"/></svg>`}
 };
 const HUMAN_AVATAR_LIST=['vip_goni','vip_madam','vip_dealer','vip_boss'];
 
@@ -1024,7 +1092,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v43';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v44';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1390,8 +1458,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v43';
-const MY_FCODE_KEY='seotda_my_fcode_v43';
+const FRIENDS_STORAGE_KEY='seotda_friends_v44';
+const MY_FCODE_KEY='seotda_my_fcode_v44';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2238,13 +2306,31 @@ async function publish(){
   }
   publicGame=publicView(g);
   renderGame();
-  if(g.phase==='done'&&!g.restartOccurred)scheduleAiWinnerNextHand(g);
+  if(g.phase==='done')scheduleAiWinnerNextHand(g);
 }
 
 function scheduleAiWinnerNextHand(g){
   if(!isHost||!hostState)return;
   if(aiAutoNextTimer){clearTimeout(aiAutoNextTimer);aiAutoNextTimer=null}
-  if(g.phase!=='done'||g.restartOccurred)return;
+  if(g.phase!=='done')return;
+
+  if(g.restartOccurred){
+    const optList=g.restartInfo?.optionalUids||[];
+    const humanNeedsChoice=optList.some(id=>{
+      const pl=g.players.find(x=>x.uid===id);
+      return pl&&!pl.isAI&&!pl.bankrupt;
+    });
+    if(humanNeedsChoice)return;
+    aiAutoNextTimer=setTimeout(async()=>{
+      aiAutoNextTimer=null;
+      if(!isHost||!hostState||hostState.phase!=='done'||!hostState.restartOccurred)return;
+      startHand(hostState);
+      await publish();
+      await hostStep();
+    },2000);
+    return;
+  }
+
   const winPlayer=g.players.find(p=>p.uid===g.winnerUid);
   if(!winPlayer||!winPlayer.isAI)return;
 
@@ -2814,7 +2900,7 @@ function renderGame(){
     g.phase==='bet'?(myTurn?'👉 내 베팅 차례입니다!':(turnPlayer?`⏳ ${turnPlayer.name}님 베팅 중...`:'⏳ 베팅 정산 중...')):
     g.phase==='choose'?(myTurn?'🃏 승부할 패 조합을 선택하세요!':`⏳ ${turnPlayer?.name||'상대'} 패 선택 중...`):
     g.phase==='done'?(
-      g.restartOccurred?'♻️ 다시하기 발동! 참여 여부를 선택하세요.':
+      g.restartOccurred?((g.restartInfo?.optionalUids?.length)?'♻️ 다시하기 발동! 다이·나르기 인원은 참여 여부를 선택하세요.':'♻️ 다시하기 발동! 전원 생존 자동 참여 · 잠시 후 재경기 시작...'):
       (g.players.find(p=>p.uid===g.winnerUid)?.isAI
         ? `🤖 선(${safe(g.players.find(p=>p.uid===g.winnerUid)?.name||'AI')}) 승리! 자동 다음 판 진행 중...`
         : '🏆 승리! [2장 시작] / [3장 시작]으로 바로 다음 판을 시작하세요.')
