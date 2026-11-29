@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v53</title>
+<title>섯다: 신의 손 카지노 온라인 v54</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -723,6 +723,26 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
   box-shadow:0 0 12px rgba(253,224,71,.75);
 }
 
+
+@keyframes keyCardPulse{
+  0%,100%{transform:translateY(-2px) scale(1.04);box-shadow:0 0 14px rgba(250,204,21,.88),0 0 4px #fffbeb}
+  50%{transform:translateY(-5px) scale(1.08);box-shadow:0 0 22px rgba(254,240,138,1),0 0 8px rgba(249,115,22,.75)}
+}
+.hwatu.key-card-highlight{
+  border-color:#fde047!important;
+  animation:keyCardPulse 1.15s ease-in-out infinite;
+  z-index:5;
+}
+@keyframes piggyChipHit{
+  0%{transform:scale(1)}
+  30%{transform:scale(1.09) translateY(-4px)}
+  65%{transform:scale(.97) translateY(2px)}
+  100%{transform:scale(1) translateY(0)}
+}
+.piggy-hub.chip-hit-anim{
+  animation:piggyChipHit .45s ease-out;
+}
+
 </style>
 </head>
 <body>
@@ -745,7 +765,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v53</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v54</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1182,6 +1202,19 @@ const sfx={
     playTone(130.81,'sine',0.25,0.02,0.15,87.31);
     playTone(523.25,'sine',0.16,0.07,0.13);
     playTone(659.25,'sine',0.22,0.14,0.14);
+  },
+  settleClear:()=>{
+    playTone(523.25,'sine',0.14,0.00,0.13);
+    playTone(659.25,'sine',0.16,0.07,0.14);
+    playTone(783.99,'sine',0.18,0.14,0.15);
+    playTone(1046.50,'triangle',0.32,0.22,0.16);
+  },
+  cardFlip:()=>{
+    playNoiseBurst(0.035,0,0.09,2400);
+    playTone(540,'triangle',0.06,0.01,0.08,720);
+  },
+  chatPop:()=>{
+    playTone(740,'sine',0.055,0.00,0.08,960);
   }
 };
 
@@ -1250,7 +1283,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v53';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v54';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1508,11 +1541,12 @@ function aiSpeak(g,p,kind){if(!p?.isAI||!p.lines?.[kind]?.length)return;const li
 
 let lastDealAnimKey='';
 let shouldAnimateDeal=false;
-function cardHtml(c,idx=0){
+function cardHtml(c,idx=0,highlightKey=false){
   const isGwang=c.kind==='광';
   const animCls=shouldAnimateDeal?'deal-anim':'';
+  const keyCls=highlightKey?'key-card-highlight':'';
   const delayStyle=shouldAnimateDeal?`style="animation-delay:${(idx*0.075).toFixed(2)}s"`:'';
-  return `<div class="hwatu ${isGwang?'gwang':''} ${animCls}" ${delayStyle}>
+  return `<div class="hwatu ${isGwang?'gwang':''} ${animCls} ${keyCls}" ${delayStyle}>
     <div class="num">${c.n}</div>
     ${isGwang?'<div class="kind">★광</div>':''}
   </div>`;
@@ -1622,8 +1656,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v53';
-const MY_FCODE_KEY='seotda_my_fcode_v53';
+const FRIENDS_STORAGE_KEY='seotda_friends_v54';
+const MY_FCODE_KEY='seotda_my_fcode_v54';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2293,6 +2327,7 @@ function autoRepayLoanOnWin(g,winner){
     winner.loanAmount=0;
     winner.repaidAmount=(winner.repaidAmount||0)+loan;
     addLog(g,`💳✨ ${winner.name} 승리 후 보유 칩이 대출금(${fmt(loan)}냥) 이상이 되어 자동 상환 완료! (남은 칩 ${fmt(winner.chips)}냥)`);
+    if(typeof sfx!=='undefined'&&sfx.settleClear)sfx.settleClear();
   }
 }
 
@@ -2338,6 +2373,12 @@ function resolve(g){
     p.opened=true;
   }
 
+  // 공개 순서(openOrder) 기준으로 다시하기와 나르기의 선후 관계를 판별:
+  // 2장 판에서 다시하기가 먼저 공개되고 나르기가 나중에 나온 경우, 먼저 선언된 다시하기를 주축으로 이월/재경기 흐름을 정렬
+  const firstRestart=alive.filter(p=>p.score?.key==='restart').sort((a,b)=>a.openOrder-b.openOrder)[0]||null;
+  const firstNareugi=alive.filter(p=>p.score?.key==='nareugi').sort((a,b)=>a.openOrder-b.openOrder)[0]||null;
+  const restartBeforeNareugi=!!(firstRestart&&firstNareugi&&firstRestart.openOrder<firstNareugi.openOrder);
+
   const nareugis=alive.filter(p=>p.score?.key==='nareugi').sort((a,b)=>a.openOrder-b.openOrder);
   for(const n of nareugis){
     const refund=Math.min(g.pot,n.stake||0);
@@ -2366,8 +2407,7 @@ function resolve(g){
     return;
   }
 
-  // 4+6 다시하기와 4+9 다시하기가 순서대로 나오면 뒤에 공개된 사람(openOrder가 큰 사람)이 최종 발동자 및 선이 됨
-  const restarts=alive.filter(p=>p.score?.key==='restart').sort((a,b)=>b.openOrder-a.openOrder);
+  const restarts=alive.filter(p=>p.score?.key==='restart').sort((a,b)=>restartBeforeNareugi?(a.openOrder-b.openOrder):(b.openOrder-a.openOrder));
   if(restarts.length){
     const laterTrigger=restarts[0];
     g.carryPot=g.pot;
@@ -2386,9 +2426,8 @@ function resolve(g){
       if(isOptional){
         optionalUids.push(p.uid);
         const canAfford=p.chips>=halfAmount+2000;
-        rejoinChoices[p.uid]=p.isAI?((canAfford&&Math.random()<.45)?'yes':'no'):'no';
+        rejoinChoices[p.uid]=p.isAI?((canAfford&&Math.random()<.55)?'yes':'no'):'yes';
       }else{
-        // 살아남아 있던 사람은 자동 참여 + 1/2 비용 면제
         rejoinChoices[p.uid]='yes';
       }
     }
@@ -2402,13 +2441,13 @@ function resolve(g){
     g.restartInfo={
       by:laterTrigger.name,
       triggerUid:laterTrigger.uid,
-      reason:'다시하기',
+      reason:restartBeforeNareugi?'선행 다시하기(나르기 후속)':'다시하기',
       carryPot:g.carryPot,
       halfAmount,
       optionalUids,
       nareugiNames:(g.nareugiQueue||[]).map(id=>g.players.find(x=>x.uid===id)?.name).filter(Boolean)
     };
-    addLog(g,`🚨💥 [다시하기 발동!] ${laterTrigger.name}(뒤늦은 다시하기 → 다음 판 선) · 생존자 1/2 비용 면제 · 다이/나르기 ${optionalUids.length}명 재참여 선택`);
+    addLog(g,`🚨💥 [다시하기 발동!] ${laterTrigger.name}(${g.restartInfo.reason} → 다음 판 선) · 생존자 자동 참여 · 이월 판돈 ${fmt(g.carryPot)}냥`);
     g.phase='done';
     return;
   }
@@ -2892,7 +2931,13 @@ function renderGame(){
     else if((g.pot||0)>=20000)tbl.classList.add('hot-pot');
   }
 
+  const prevPotNum=Number(($('pot')?.textContent||'0').replace(/[^0-9]/g,'')||0);
   $('pot').innerHTML=`${fmt(g.pot)}${buildChipStackHtml(g.pot)}`;
+  if(hub&&Number(g.pot||0)!==prevPotNum){
+    hub.classList.remove('chip-hit-anim');
+    void hub.offsetWidth;
+    hub.classList.add('chip-hit-anim');
+  }
   const potVal=Number(g.pot||0);
   if($('centerPotSpot'))$('centerPotSpot').textContent=`${fmt(potVal)}냥`;
   if($('centerTableSub'))$('centerTableSub').textContent=`콜 ${fmt(g.currentBet)} · ${g.mode}장 테이블`;
@@ -2944,7 +2989,8 @@ function renderGame(){
     let me=p.uid===uid,turn=(i===g.turn)&&!p.folded&&!p.bankrupt,shown=!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover');
     let isFirst=(i===seonIdx)&&!p.bankrupt;
     let displayCards=p.folded?null:(shown&&p.cards?p.cards:(me&&mine.length?mine:null));
-    let cardsHtml=displayCards?displayCards.map((c,cIdx)=>cardHtml(c,cIdx)).join(''):backCardsHtml(p.cardCount||0);
+    const isKeyCardOwner=!!((isWinner||isSpecialWinner||(p.score&&p.score.score>=200))&&shown);
+    let cardsHtml=displayCards?displayCards.map((c,cIdx)=>cardHtml(c,cIdx,isKeyCardOwner)).join(''):backCardsHtml(p.cardCount||0);
 
     const isWinner=!!(g.winnerUid&&g.winnerUid===p.uid&&(g.phase==='done'||g.phase==='gameover'));
     const isAllIn=!!(p.allIn&&!p.folded&&!p.bankrupt);
@@ -3002,7 +3048,9 @@ function renderGame(){
   $('playerCards').innerHTML=renderedSeats.join('');
 
   $('myHandPanel').classList.toggle('my-turn-glow',myTurn&&(g.phase==='bet'||g.phase==='choose'));
-  $('myCards').innerHTML=mine.length?mine.map((c,cIdx)=>cardHtml(c,cIdx)).join(''):'<div class="muted">카드 배분 대기 중...</div>';
+  const myPubScore=g.players.find(p=>p.uid===uid)?.score;
+  const myCardHighlight=!!(myPubScore&&(myPubScore.score>=200||g.winnerUid===uid));
+  $('myCards').innerHTML=mine.length?mine.map((c,cIdx)=>cardHtml(c,cIdx,myCardHighlight)).join(''):'<div class="muted">카드 배분 대기 중...</div>';
 
   if(!mine.length){
     $('myBestHint').textContent='패 배분 대기';
@@ -3241,6 +3289,14 @@ async function triggerNextHandAsHost(overrideMode=null){
   if(overrideMode===2||overrideMode===3)hostState.mode=overrideMode;
   if(hostState.phase==='gameover'){resetMatchState(hostState);await publish();await hostStep();return}
   if(hostState.phase!=='done')return;
+  if(hostState.restartOccurred){
+    hostState.rejoinChoices=hostState.rejoinChoices||{};
+    hostState.players.forEach(p=>{
+      if(!p.bankrupt&&!hostState.rejoinChoices[p.uid]){
+        hostState.rejoinChoices[p.uid]='yes';
+      }
+    });
+  }
   startHand(hostState);
   await publish();
   await hostStep();
