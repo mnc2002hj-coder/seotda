@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v30</title>
+<title>섯다: 신의 손 카지노 온라인 v31</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -216,6 +216,107 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .player.anim-ttangjabi{border-color:#f5d0fe!important;box-shadow:0 0 20px rgba(245,208,254,.9)}
 
 @keyframes shimmerBg{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+
+.theme-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.theme-opt{background:#091d15;border:2px solid #486b59;border-radius:12px;padding:10px 8px;text-align:left;cursor:pointer;color:#f8f4e8;transition:all .16s}
+.theme-opt .th-name{font-size:14px;font-weight:900;color:#ffe89e}
+.theme-opt .th-desc{font-size:11px;color:#c7d4c8;margin-top:2px;line-height:1.35}
+.theme-opt.selected{border-color:var(--gold);background:linear-gradient(180deg,#1d4736,#0d241b);box-shadow:0 0 14px rgba(242,207,118,.4)}
+
+.top-theme-switch{display:inline-flex;gap:4px;margin-top:6px;background:rgba(0,0,0,.35);padding:3px;border-radius:999px;border:1px solid rgba(242,207,118,.35)}
+.top-theme-switch button{padding:4px 10px;font-size:11px;border-radius:999px;width:auto;margin:0;background:transparent;color:#e7f3ec;border:none;font-weight:800}
+.top-theme-switch button.active-theme{background:linear-gradient(180deg,#f7da88,#dfb452);color:#1a1706}
+
+/* 방구석 섯다 테마 오버라이드 */
+body.theme-banguseok{
+  background:radial-gradient(circle at top,#382519,#1e130c 78%);
+  color:#fff8ee;
+}
+body.theme-banguseok header{
+  background:linear-gradient(180deg,#3a2417,#26170e);
+  border-bottom:2px solid #e09f5a;
+  box-shadow:0 4px 16px rgba(0,0,0,.45);
+}
+body.theme-banguseok h1{
+  color:#ffd28e;
+  text-shadow:0 2px 8px rgba(0,0,0,.45);
+}
+body.theme-banguseok .panel{
+  background:#2e1d13;
+  border-color:#7c5337;
+}
+body.theme-banguseok input,
+body.theme-banguseok select{
+  background:#1d120b;
+  border-color:#8c5e3e;
+  color:#fff8ee;
+}
+body.theme-banguseok button{
+  background:linear-gradient(180deg,#ffb86c,#e68a3e);
+  color:#241105;
+  border-color:#ffd59e;
+  box-shadow:0 3px 0 #8c4614;
+}
+body.theme-banguseok button:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 #8c4614;
+}
+body.theme-banguseok .table{
+  background:radial-gradient(ellipse at center,#4c6b45 0%,#354d30 62%,#22331e 100%);
+  border:5px solid #9c6234;
+  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 28px rgba(0,0,0,.35),0 0 0 2px #dfb07a;
+}
+body.theme-banguseok .top-bar,
+body.theme-banguseok .slim-bar,
+body.theme-banguseok .social-compact,
+body.theme-banguseok .status{
+  background:rgba(34,20,12,.72);
+  border-color:rgba(255,210,142,.35);
+}
+body.theme-banguseok .player{
+  background:linear-gradient(180deg,#3b2518,#27170e);
+  border-color:#966542;
+}
+body.theme-banguseok .player.me{
+  border-color:#ffd28e;
+  background:linear-gradient(180deg,#4a2e1d,#311d11);
+}
+body.theme-banguseok .my-hand-panel{
+  background:linear-gradient(180deg,#432b1c,#2a190f);
+  border-color:#ffd28e;
+}
+body.theme-banguseok .hwatu{
+  background:linear-gradient(145deg,#fffaf0,#f3e5cb);
+  border-color:#c9a679;
+  box-shadow:0 2px 5px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.65);
+}
+body.theme-banguseok .hwatu.back{
+  background:repeating-linear-gradient(45deg,#9e3528,#9e3528 5px,#b84637 5px,#b84637 10px);
+  border-color:#ffd28e;
+  color:#ffe9bf;
+}
+body.theme-banguseok .audio-dock{
+  background:rgba(42,25,15,.96);
+  border-color:#ffb86c;
+}
+body.theme-banguseok .theme-opt{
+  background:#23150d;
+  border-color:#7c5337;
+}
+body.theme-banguseok .theme-opt.selected{
+  background:linear-gradient(180deg,#52321e,#331e11);
+  border-color:#ffd28e;
+}
+
+/* 고급 카지노 3D 버튼 입체감 강화 */
+body:not(.theme-banguseok) button{
+  box-shadow:0 3px 0 #8a651c;
+}
+body:not(.theme-banguseok) button:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 #8a651c;
+}
+
 </style>
 </head>
 <body>
@@ -229,12 +330,27 @@ button:disabled{opacity:.35;cursor:not-allowed}
 </div>
 
 <header>
-  <h1>♠ 섯다: 신의 손 카지노 온라인 v30</h1>
-  <div class="muted">모바일 최적화 3단 레이아웃 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 카지노 온라인 v31</h1>
+  <div id="mainSubtitleText" class="muted">고급 카지노 &amp; 방구석 섯다 선택 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
+  <div class="top-theme-switch" role="group" aria-label="버전 선택">
+    <button type="button" id="hdrThemeCasino" class="active-theme">🎩 고급 카지노</button>
+    <button type="button" id="hdrThemeBang">🛋️ 방구석 섯다</button>
+  </div>
 </header>
 <main class="wrap">
   <section id="login" class="panel">
-    <b>카지노 라운지 접속</b>
+    <b id="loginHeading">카지노 라운지 접속</b>
+    <div class="muted" style="margin-top:6px;font-weight:700;color:#ffe699">✨ 버전 선택 (고급 카지노 / 방구석 섯다)</div>
+    <div class="theme-picker" id="themePickerLogin">
+      <button type="button" class="theme-opt selected" data-theme-id="casino">
+        <div class="th-name">🎩 고급 카지노 버전</div>
+        <div class="th-desc">VIP 펠트 &amp; 골드 조명 · 3D 버튼 · 화려한 컷인</div>
+      </button>
+      <button type="button" class="theme-opt" data-theme-id="banguseok">
+        <div class="th-name">🛋️ 방구석 섯다 버전</div>
+        <div class="th-desc">따뜻한 방바닥 무드 · 집콕 칭호 · 유쾌한 티키타카</div>
+      </button>
+    </div>
     <input id="nick" maxlength="12" placeholder="닉네임 (예: 타짜)">
     <div class="muted" style="margin-top:6px;font-weight:700;color:#ffe699">🎭 내 카지노 아바타 선택</div>
     <div id="avatarPickerLogin" class="avatar-picker"></div>
@@ -508,6 +624,11 @@ const sfx={
   loan:()=>{sfx.chipHeavy();playTone(740,'sine',0.11,0.03,0.15);playTone(987.77,'sine',0.18,0.11,0.16)}
 };
 
+$('hdrThemeCasino').onclick=()=>{applyGameTheme('casino');sfx.chipLight()};
+$('hdrThemeBang').onclick=()=>{applyGameTheme('banguseok');sfx.chipLight()};
+document.querySelectorAll('#themePickerLogin [data-theme-id]').forEach(btn=>{
+  btn.onclick=(e)=>{e.preventDefault();applyGameTheme(btn.dataset.themeId);sfx.chipLight()};
+});
 $('soundToggle').onclick=()=>{
   soundEnabled=!soundEnabled;
   $('soundToggle').textContent=soundEnabled?'🔊 ON':'🔇 OFF';
@@ -573,14 +694,47 @@ function avatarHtml(avatarId,extraClass=''){
   return `<div class="avatar-frame ${extraClass}" title="${safe(av.name)}">${av.svg}</div>`;
 }
 
+
+let gameTheme='casino'; // 'casino' | 'banguseok'
+function applyGameTheme(theme){
+  gameTheme=(theme==='banguseok')?'banguseok':'casino';
+  const isBang=gameTheme==='banguseok';
+  document.body.classList.toggle('theme-banguseok',isBang);
+  $('hdrThemeCasino')?.classList.toggle('active-theme',!isBang);
+  $('hdrThemeBang')?.classList.toggle('active-theme',isBang);
+  document.querySelectorAll('#themePickerLogin [data-theme-id]').forEach(btn=>{
+    btn.classList.toggle('selected',btn.dataset.themeId===gameTheme);
+  });
+  if($('mainTitleText')){
+    $('mainTitleText').textContent=isBang?'🛋️ 방구석 섯다 온라인 v31':'♠ 섯다: 신의 손 카지노 온라인 v31';
+  }
+  if($('mainSubtitleText')){
+    $('mainSubtitleText').textContent=isBang
+      ?'방바닥 집룰 섯다 · 오늘도 한 판? · 20장 커스텀 룰'
+      :'VIP 카지노 섯다 · 3D 테이블 & 컷인 · 20장 커스텀 룰';
+  }
+  if($('loginHeading')){
+    $('loginHeading').textContent=isBang?'방구석 모임 입장':'카지노 라운지 접속';
+  }
+  if(publicGame)renderGame();
+}
+function triggerHaptic(pattern){
+  try{
+    if(navigator&&typeof navigator.vibrate==='function'){
+      navigator.vibrate(pattern);
+    }
+  }catch(_){}
+}
+
 function getPlayerTitle(p){
   const streak=p.winStreak||0;
-  if(streak>=2)return `🔥 ${streak}연승`;
-  if((p.loanAmount||0)>=LOAN_MAX)return '💳 대출MAX';
-  if(p.allIn)return '⚡ 올인승부';
-  if((p.chips||0)>=200000)return '💎 칩부자';
+  const isBang=gameTheme==='banguseok';
+  if(streak>=2)return isBang?`🔥 ${streak}연승 폼미쳤다`:`🔥 ${streak}연승`;
+  if((p.loanAmount||0)>=LOAN_MAX)return isBang?'🍜 빚잔치 타짜':'💳 대출MAX';
+  if(p.allIn)return isBang?'🛋️ 배째라 승부사':'⚡ 올인승부';
+  if((p.chips||0)>=200000)return isBang?'💰 용돈부자':'💎 칩부자';
   const av=AVATARS[p.avatar||'vip_goni']||AVATARS.vip_goni;
-  return `🎭 ${av.role}`;
+  return isBang?`🏠 방구석 ${av.role}`:`🎭 ${av.role}`;
 }
 
 function renderAvatarPickers(){
@@ -600,7 +754,8 @@ function renderAvatarPickers(){
       card.onclick=async(ev)=>{
         ev.preventDefault();
         selectedAvatarId=card.dataset.avId;
-        renderAvatarPickers();
+        applyGameTheme('casino');
+renderAvatarPickers();
         sfx.chipLight();
         if($('loginMsg'))$('loginMsg').textContent=`선택된 아바타: ${(AVATARS[selectedAvatarId]||AVATARS.vip_goni).name}`;
         if(room&&uid&&dbApi){
@@ -1537,7 +1692,7 @@ function playStateEffects(g){
   if(fxSig===lastFxSignature)return;
   lastFxSignature=fxSig;
 
-  if(g.restartOccurred&&(g.phase==='done'||g.phase==='gameover')){sfx.restart();triggerFlash(false);spawnParticles(['♻️','🔄','⚡','💥'],18);return}
+  if(g.restartOccurred&&(g.phase==='done'||g.phase==='gameover')){sfx.restart();triggerHaptic([40,40,40]);triggerFlash(false);spawnParticles(['♻️','🔄','⚡','💥'],18);return}
   if(g.specialEffect&&(g.phase==='done'||g.phase==='gameover')){
     const spType=g.specialEffect.type;
     if(spType==='chogwang'){sfx.chogwang();triggerFlash(true)}
@@ -1548,11 +1703,11 @@ function playStateEffects(g){
     spawnParticles(map[spType]||['✨','🏆'],22);
     return;
   }
-  if(g.winnerUid&&(g.phase==='done'||g.phase==='gameover')){sfx.win();triggerFlash(false);spawnParticles(['🏆','🎉','💰','✨'],14);return}
+  if(g.winnerUid&&(g.phase==='done'||g.phase==='gameover')){sfx.win();triggerHaptic([35,50,70]);triggerFlash(false);spawnParticles(['🏆','🎉','💰','✨'],14);return}
   if(topLog.includes('1번째 판 시작')){sfx.opening();setTimeout(()=>sfx.deal(),500);return}
   if(topLog.includes('번째 판 시작')){sfx.deal();return}
   if(topLog.includes('대출')){sfx.loan();return}
-  if(topLog.includes('올인')){sfx.allin();triggerFlash(false);spawnParticles(['🔥','💥','⚡'],14);return}
+  if(topLog.includes('올인')){sfx.allin();triggerHaptic([60,30,60]);triggerFlash(false);spawnParticles(['🔥','💥','⚡'],14);return}
   if(topLog.includes('다이')){sfx.fold();return}
   if(topLog.includes('체크')){sfx.check();return}
   if(topLog.includes('삥')){sfx.betLight();return}
