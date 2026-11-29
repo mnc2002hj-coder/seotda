@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 온라인 마스터 v21</title>
+<title>섯다: 신의 손 온라인 마스터 v22</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -378,83 +378,6 @@ let prevTurnAlertSig='';
 let selectedAvatarId='vip_goni';
 const START_CHIPS=100000,LOAN_UNIT=100000,LOAN_MAX=200000;
 
-/* 카지노 캐릭터 아바타 프리셋 (고화질 SVG 초상화) */
-const AVATARS={
-  vip_goni:{
-    id:'vip_goni',name:'선글라스 타짜',role:'프로 승부사',
-    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#17382b"/><circle cx="32" cy="26" r="12" fill="#f3c69f"/><path d="M20 22c0-7 24-7 24 0v2H20z" fill="#1b1b1b"/><rect x="21" y="23" width="9" height="5" rx="1.5" fill="#111" stroke="#f2cf76" stroke-width="1.2"/><rect x="34" y="23" width="9" height="5" rx="1.5" fill="#111" stroke="#f2cf76" stroke-width="1.2"/><line x1="30" y1="25" x2="34" y2="25" stroke="#f2cf76" stroke-width="1.3"/><path d="M27 32q5 3 10 0" stroke="#7c2d12" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#1f2937"/><polygon points="32,41 28,48 32,54 36,48" fill="#dc2626"/></svg>`
-  },
-  vip_madam:{
-    id:'vip_madam',name:'카지노 마담',role:'VIP 라운지',
-    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3b162b"/><path d="M18 36c0-14 28-14 28 0v10H18z" fill="#2a1215"/><circle cx="32" cy="26" r="11" fill="#f7d1b0"/><circle cx="28" cy="25" r="1.6" fill="#1f2937"/><circle cx="36" cy="25" r="1.6" fill="#1f2937"/><path d="M28 31q4 3 8 0" stroke="#e11d48" stroke-width="2.2" fill="none"/><path d="M15 56c3-10 9-15 17-15s14 5 17 15" fill="#9f1239"/><circle cx="32" cy="43" r="2.5" fill="#fde047"/></svg>`
-  },
-  vip_dealer:{
-    id:'vip_dealer',name:'마스터 딜러',role:'하우스 딜러',
-    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#102c3d"/><circle cx="32" cy="26" r="11" fill="#f1c29b"/><path d="M21 21c2-6 20-6 22 0" fill="#1e293b"/><circle cx="28" cy="25" r="1.6" fill="#0f172a"/><circle cx="36" cy="25" r="1.6" fill="#0f172a"/><path d="M28 31q4 2.5 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#0f172a"/><polygon points="26,42 32,45 26,48" fill="#f2cf76"/><polygon points="38,42 32,45 38,48" fill="#f2cf76"/></svg>`
-  },
-  vip_boss:{
-    id:'vip_boss',name:'황금 큰손',role:'하이롤러',
-    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3a270c"/><rect x="21" y="10" width="22" height="8" rx="2" fill="#1c1917" stroke="#f2cf76" stroke-width="1.3"/><rect x="17" y="17" width="30" height="3" rx="1.5" fill="#f2cf76"/><circle cx="32" cy="27" r="11" fill="#eab88f"/><circle cx="28" cy="26" r="1.6" fill="#111"/><circle cx="36" cy="26" r="1.6" fill="#111"/><path d="M26 31h12" stroke="#451a03" stroke-width="2.4"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#78350f"/><circle cx="32" cy="46" r="3.5" fill="#fde047"/></svg>`
-  },
-  ai_agwi:{
-    id:'ai_agwi',name:'아귀',role:'전설의 타짜',
-    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2d1313"/><circle cx="32" cy="26" r="11" fill="#dfa982"/><path d="M22 22l7 2M42 22l-7 2" stroke="#111" stroke-width="2.2"/><circle cx="28" cy="26" r="1.7" fill="#dc2626"/><circle cx="36" cy="26" r="1.7" fill="#dc2626"/><path d="M27 33q5-2 10 0" stroke="#450a0a" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#18181b"/></svg>`
-  },
-  ai_jjak:{
-    id:'ai_jjak',name:'짝귀',role:'소리의 달인',
-    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1b2c24"/><circle cx="32" cy="26" r="11" fill="#e7b892"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M28 31q4 2 8 0" stroke="#7c2d12" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#1e3a2f"/></svg>`
-  },
-  ai_pyeong:{
-    id:'ai_pyeong',name:'평경장',role:'정석의 고수',
-    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f2937"/><circle cx="32" cy="26" r="11" fill="#e5b896"/><path d="M21 21c3-5 19-5 22 0" fill="#e5e7eb"/><circle cx="28" cy="26" r="1.5" fill="#111"/><circle cx="36" cy="26" r="1.5" fill="#111"/><path d="M27 31h10" stroke="#6b7280" stroke-width="2"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#334155"/></svg>`
-  },
-  ai_goni:{
-    id:'ai_goni',name:'고니',role:'승부사',
-    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#133326"/><circle cx="32" cy="26" r="11" fill="#f3c69f"/><path d="M21 22c2-7 20-7 22 0" fill="#1f2937"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M27 31q5 3.5 10 0" stroke="#7c2d12" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#065f46"/></svg>`
-  },
-  ai_kwak:{
-    id:'ai_kwak',name:'곽철용',role:'묻고 더블',
-    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#332211"/><circle cx="32" cy="26" r="11" fill="#e2ae86"/><circle cx="28" cy="25" r="1.7" fill="#111"/><circle cx="36" cy="25" r="1.7" fill="#111"/><path d="M26 32q6 2 12 0" stroke="#451a03" stroke-width="2.3" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#292524"/></svg>`
-  }
-};
-const HUMAN_AVATAR_LIST=['vip_goni','vip_madam','vip_dealer','vip_boss'];
-
-function avatarHtml(avatarId,extraClass=''){
-  const av=AVATARS[avatarId]||AVATARS.vip_goni;
-  return `<div class="avatar-frame ${extraClass}" title="${safe(av.name)}">${av.svg}</div>`;
-}
-
-function renderAvatarPickers(){
-  const html=HUMAN_AVATAR_LIST.map(id=>{
-    const av=AVATARS[id];
-    const sel=selectedAvatarId===id?'selected':'';
-    return `<div class="av-opt ${sel}" data-av-id="${id}">
-      ${avatarHtml(id)}
-      <div class="av-title">${safe(av.name)}</div>
-    </div>`;
-  }).join('');
-  ['avatarPickerLogin','avatarPickerRoom'].forEach(elId=>{
-    const el=$(elId);
-    if(!el)return;
-    el.innerHTML=html;
-    el.querySelectorAll('[data-av-id]').forEach(card=>{
-      card.onclick=async()=>{
-        selectedAvatarId=card.dataset.avId;
-        renderAvatarPickers();
-        sfx.chip();
-        if(room&&uid&&dbApi){
-          const ps=await dbApi.getVal('players')||{};
-          if(ps[uid]){
-            ps[uid].avatar=selectedAvatarId;
-            await dbApi.updateRoot({players:ps});
-          }
-        }
-      };
-    });
-  });
-}
-renderAvatarPickers();
-
 /* Web Audio 다이나믹 카지노 사운드 엔진 */
 let soundEnabled=true;
 let masterVolume=0.8;
@@ -468,46 +391,54 @@ function ensureAudio(){
   return audioCtx;
 }
 function playTone(freq,type='triangle',dur=0.14,delay=0,gainVal=0.16,slideTo=null){
-  const ctx=ensureAudio();
-  if(!ctx)return;
-  const now=ctx.currentTime+delay;
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-  osc.type=type;
-  osc.frequency.setValueAtTime(freq,now);
-  if(slideTo)osc.frequency.exponentialRampToValueAtTime(slideTo,now+dur);
-  const peak=Math.max(0.001,gainVal*masterVolume);
-  gain.gain.setValueAtTime(0.0001,now);
-  gain.gain.exponentialRampToValueAtTime(peak,now+0.015);
-  gain.gain.exponentialRampToValueAtTime(0.0001,now+dur);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now+dur+0.025);
+  try{
+    const ctx=ensureAudio();
+    if(!ctx)return;
+    const now=ctx.currentTime+delay;
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.type=type;
+    osc.frequency.setValueAtTime(freq,now);
+    if(slideTo)osc.frequency.exponentialRampToValueAtTime(slideTo,now+dur);
+    const peak=Math.max(0.001,gainVal*masterVolume);
+    gain.gain.setValueAtTime(0.0001,now);
+    gain.gain.exponentialRampToValueAtTime(peak,now+0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001,now+dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now+dur+0.025);
+  }catch(_){}
 }
 function playNoiseBurst(dur=0.06,delay=0,gainVal=0.08,highpass=1800){
-  const ctx=ensureAudio();
-  if(!ctx)return;
-  const now=ctx.currentTime+delay;
-  const bufferSize=Math.floor(ctx.sampleRate*dur);
-  const buffer=ctx.createBuffer(1,bufferSize,ctx.sampleRate);
-  const data=buffer.getChannelData(0);
-  for(let i=0;i<bufferSize;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(bufferSize*0.45));
-  const noise=ctx.createBufferSource();
-  noise.buffer=buffer;
-  const filter=ctx.createBiquadFilter();
-  filter.type='highpass';
-  filter.frequency.value=highpass;
-  const gain=ctx.createGain();
-  gain.gain.setValueAtTime(Math.max(0.001,gainVal*masterVolume),now);
-  noise.connect(filter);
-  filter.connect(gain);
-  gain.connect(ctx.destination);
-  noise.start(now);
+  try{
+    const ctx=ensureAudio();
+    if(!ctx)return;
+    const now=ctx.currentTime+delay;
+    const bufferSize=Math.floor(ctx.sampleRate*dur);
+    const buffer=ctx.createBuffer(1,bufferSize,ctx.sampleRate);
+    const data=buffer.getChannelData(0);
+    for(let i=0;i<bufferSize;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(bufferSize*0.45));
+    const noise=ctx.createBufferSource();
+    noise.buffer=buffer;
+    const filter=ctx.createBiquadFilter();
+    filter.type='highpass';
+    filter.frequency.value=highpass;
+    const gain=ctx.createGain();
+    gain.gain.setValueAtTime(Math.max(0.001,gainVal*masterVolume),now);
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+  }catch(_){}
 }
 
 const sfx={
-  // 카지노 라운지 오프닝 팡파레 + 카드 셔플
+  chip:()=>{
+    playTone(2200,'sine',0.05,0.00,0.10);
+    playTone(2850,'sine',0.06,0.035,0.11);
+    playTone(3400,'sine',0.07,0.07,0.09);
+  },
   opening:()=>{
     playNoiseBurst(0.12,0.00,0.10,1600);
     playNoiseBurst(0.12,0.11,0.10,2000);
@@ -517,18 +448,11 @@ const sfx={
     playTone(783.99,'sine',0.38,0.49,0.22);
     playTone(987.77,'triangle',0.38,0.49,0.14);
   },
-  // 화투패 찰싹 내려놓는 소리
   deal:()=>{
     playNoiseBurst(0.055,0.00,0.13,2200);
     playTone(560,'triangle',0.06,0.01,0.12,340);
     playNoiseBurst(0.055,0.09,0.13,2400);
     playTone(640,'triangle',0.07,0.10,0.12,380);
-  },
-  // 카지노 칩 찰랑임 소리
-  chip:()=>{
-    playTone(2200,'sine',0.05,0.00,0.10);
-    playTone(2850,'sine',0.06,0.035,0.11);
-    playTone(3400,'sine',0.07,0.07,0.09);
   },
   bet:()=>{
     sfx.chip();
@@ -636,6 +560,86 @@ function spawnParticles(emojis,count=22){
   }
 }
 
+/* 카지노 캐릭터 아바타 프리셋 (고화질 SVG 초상화) */
+const AVATARS={
+  vip_goni:{
+    id:'vip_goni',name:'선글라스 타짜',role:'프로 승부사',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#17382b"/><circle cx="32" cy="26" r="12" fill="#f3c69f"/><path d="M20 22c0-7 24-7 24 0v2H20z" fill="#1b1b1b"/><rect x="21" y="23" width="9" height="5" rx="1.5" fill="#111" stroke="#f2cf76" stroke-width="1.2"/><rect x="34" y="23" width="9" height="5" rx="1.5" fill="#111" stroke="#f2cf76" stroke-width="1.2"/><line x1="30" y1="25" x2="34" y2="25" stroke="#f2cf76" stroke-width="1.3"/><path d="M27 32q5 3 10 0" stroke="#7c2d12" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#1f2937"/><polygon points="32,41 28,48 32,54 36,48" fill="#dc2626"/></svg>`
+  },
+  vip_madam:{
+    id:'vip_madam',name:'카지노 마담',role:'VIP 라운지',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3b162b"/><path d="M18 36c0-14 28-14 28 0v10H18z" fill="#2a1215"/><circle cx="32" cy="26" r="11" fill="#f7d1b0"/><circle cx="28" cy="25" r="1.6" fill="#1f2937"/><circle cx="36" cy="25" r="1.6" fill="#1f2937"/><path d="M28 31q4 3 8 0" stroke="#e11d48" stroke-width="2.2" fill="none"/><path d="M15 56c3-10 9-15 17-15s14 5 17 15" fill="#9f1239"/><circle cx="32" cy="43" r="2.5" fill="#fde047"/></svg>`
+  },
+  vip_dealer:{
+    id:'vip_dealer',name:'마스터 딜러',role:'하우스 딜러',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#102c3d"/><circle cx="32" cy="26" r="11" fill="#f1c29b"/><path d="M21 21c2-6 20-6 22 0" fill="#1e293b"/><circle cx="28" cy="25" r="1.6" fill="#0f172a"/><circle cx="36" cy="25" r="1.6" fill="#0f172a"/><path d="M28 31q4 2.5 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#0f172a"/><polygon points="26,42 32,45 26,48" fill="#f2cf76"/><polygon points="38,42 32,45 38,48" fill="#f2cf76"/></svg>`
+  },
+  vip_boss:{
+    id:'vip_boss',name:'황금 큰손',role:'하이롤러',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3a270c"/><rect x="21" y="10" width="22" height="8" rx="2" fill="#1c1917" stroke="#f2cf76" stroke-width="1.3"/><rect x="17" y="17" width="30" height="3" rx="1.5" fill="#f2cf76"/><circle cx="32" cy="27" r="11" fill="#eab88f"/><circle cx="28" cy="26" r="1.6" fill="#111"/><circle cx="36" cy="26" r="1.6" fill="#111"/><path d="M26 31h12" stroke="#451a03" stroke-width="2.4"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#78350f"/><circle cx="32" cy="46" r="3.5" fill="#fde047"/></svg>`
+  },
+  ai_agwi:{
+    id:'ai_agwi',name:'아귀',role:'전설의 타짜',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2d1313"/><circle cx="32" cy="26" r="11" fill="#dfa982"/><path d="M22 22l7 2M42 22l-7 2" stroke="#111" stroke-width="2.2"/><circle cx="28" cy="26" r="1.7" fill="#dc2626"/><circle cx="36" cy="26" r="1.7" fill="#dc2626"/><path d="M27 33q5-2 10 0" stroke="#450a0a" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#18181b"/></svg>`
+  },
+  ai_jjak:{
+    id:'ai_jjak',name:'짝귀',role:'소리의 달인',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1b2c24"/><circle cx="32" cy="26" r="11" fill="#e7b892"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M28 31q4 2 8 0" stroke="#7c2d12" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#1e3a2f"/></svg>`
+  },
+  ai_pyeong:{
+    id:'ai_pyeong',name:'평경장',role:'정석의 고수',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f2937"/><circle cx="32" cy="26" r="11" fill="#e5b896"/><path d="M21 21c3-5 19-5 22 0" fill="#e5e7eb"/><circle cx="28" cy="26" r="1.5" fill="#111"/><circle cx="36" cy="26" r="1.5" fill="#111"/><path d="M27 31h10" stroke="#6b7280" stroke-width="2"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#334155"/></svg>`
+  },
+  ai_goni:{
+    id:'ai_goni',name:'고니',role:'승부사',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#133326"/><circle cx="32" cy="26" r="11" fill="#f3c69f"/><path d="M21 22c2-7 20-7 22 0" fill="#1f2937"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M27 31q5 3.5 10 0" stroke="#7c2d12" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#065f46"/></svg>`
+  },
+  ai_kwak:{
+    id:'ai_kwak',name:'곽철용',role:'묻고 더블',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#332211"/><circle cx="32" cy="26" r="11" fill="#e2ae86"/><circle cx="28" cy="25" r="1.7" fill="#111"/><circle cx="36" cy="25" r="1.7" fill="#111"/><path d="M26 32q6 2 12 0" stroke="#451a03" stroke-width="2.3" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#292524"/></svg>`
+  }
+};
+const HUMAN_AVATAR_LIST=['vip_goni','vip_madam','vip_dealer','vip_boss'];
+
+function avatarHtml(avatarId,extraClass=''){
+  const av=AVATARS[avatarId]||AVATARS.vip_goni;
+  return `<div class="avatar-frame ${extraClass}" title="${safe(av.name)}">${av.svg}</div>`;
+}
+
+function renderAvatarPickers(){
+  const html=HUMAN_AVATAR_LIST.map(id=>{
+    const av=AVATARS[id];
+    const sel=selectedAvatarId===id?'selected':'';
+    return `<button type="button" class="av-opt ${sel}" data-av-id="${id}">
+      ${avatarHtml(id)}
+      <div class="av-title">${safe(av.name)}</div>
+    </button>`;
+  }).join('');
+  ['avatarPickerLogin','avatarPickerRoom'].forEach(elId=>{
+    const el=$(elId);
+    if(!el)return;
+    el.innerHTML=html;
+    el.querySelectorAll('[data-av-id]').forEach(card=>{
+      card.onclick=async(ev)=>{
+        ev.preventDefault();
+        selectedAvatarId=card.dataset.avId;
+        renderAvatarPickers();
+        sfx.chip();
+        if($('loginMsg'))$('loginMsg').textContent=`선택된 아바타: ${(AVATARS[selectedAvatarId]||AVATARS.vip_goni).name}`;
+        if(room&&uid&&dbApi){
+          try{
+            const ps=await dbApi.getVal('players')||{};
+            if(ps[uid]){
+              ps[uid].avatar=selectedAvatarId;
+              await dbApi.updateRoot({players:ps});
+            }
+          }catch(_){}
+        }
+      };
+    });
+  });
+}
+
 const localRooms={
   getRoom(c){try{return JSON.parse(localStorage.getItem('seotda_room_'+c)||'null')}catch{return null}},
   setRoom(c,v){if(v===null)localStorage.removeItem('seotda_room_'+c);else localStorage.setItem('seotda_room_'+c,JSON.stringify(v))},
@@ -732,7 +736,6 @@ function setupLocalDb(){
     }
   };
 }
-
 const aiProfiles=[
   ['아귀','ai_agwi',[.95,.72,.08],{bet:['타짜의 눈엔 패가 보인다.','판 키워볼까?'],fold:['이 판은 접는다.','다음 판을 노리지.'],win:['내 손은 눈보다 빠르다.']}],
   ['짝귀','ai_jjak',[.62,.95,.28],{bet:['소리만 들어도 알겠구만.','천천히 가보자고.'],fold:['귀가 영 찝찝하네.','물러서야 할 때지.'],win:['한 수 배웠을 거요.']}],
@@ -1860,6 +1863,7 @@ $('leave').onclick=async()=>{
   room='';show('lobby');
 };
 $('toRoom').onclick=()=>show('room');
+renderAvatarPickers();
 </script>
 </body>
 </html>
