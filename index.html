@@ -3,66 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 온라인 마스터 v20</title>
+<title>섯다: 신의 손 온라인 마스터 v21</title>
 <style>
-:root{--gold:#f2cf76;--felt:#07513a;--panel:#10271f;--danger:#e55353}
+:root{
+  --gold:#f2cf76;
+  --gold-bright:#ffe89e;
+  --felt:#08573f;
+  --felt-dark:#031c14;
+  --panel:#0e231c;
+  --danger:#e55353;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#06140f;color:#f8f4e8;font-family:system-ui,'Noto Sans KR',sans-serif;font-size:16px}
-.wrap{max-width:1040px;margin:auto;padding:12px}
-header{text-align:center;padding:14px 10px;background:#09130f;border-bottom:2px solid #8a6b2d}
-h1{margin:0;color:var(--gold);font-size:24px;letter-spacing:-0.5px}
+body{margin:0;background:radial-gradient(circle at top,#0b241b,#040e0a 75%);color:#f8f4e8;font-family:system-ui,'Noto Sans KR',sans-serif;font-size:16px}
+.wrap{max-width:1080px;margin:auto;padding:12px}
+header{text-align:center;padding:14px 10px;background:linear-gradient(180deg,#0c1914,#07110d);border-bottom:2px solid #9c7932;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+h1{margin:0;color:var(--gold);font-size:24px;letter-spacing:-0.5px;text-shadow:0 2px 10px rgba(242,207,118,.35)}
 .muted{font-size:13px;color:#c7d4c8;line-height:1.5}
-.panel{background:var(--panel);border:1.5px solid #486b59;border-radius:14px;padding:14px;margin:10px 0}
+.panel{background:var(--panel);border:1.5px solid #486b59;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 input,select,button{font:inherit;border-radius:10px;padding:12px;border:1.5px solid #6d8978}
 input,select{background:#071b12;color:#fff;width:100%;margin:6px 0;font-size:16px}
-button{background:var(--gold);color:#1a1706;font-weight:800;cursor:pointer;font-size:16px;transition:transform .08s,opacity .15s}
+button{background:linear-gradient(180deg,#f7da88,#dfb452);color:#1a1706;font-weight:800;cursor:pointer;font-size:16px;transition:transform .08s,opacity .15s,box-shadow .15s}
 button:active{transform:scale(0.98)}
 button:disabled{opacity:.35;cursor:not-allowed}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1;min-width:100px}
 .hidden{display:none!important}
-.code{font-size:34px;text-align:center;color:var(--gold);font-weight:900;letter-spacing:6px;padding:8px 0}
+.code{font-size:34px;text-align:center;color:var(--gold);font-weight:900;letter-spacing:6px;padding:8px 0;text-shadow:0 0 14px rgba(242,207,118,.4)}
 
 .net-status{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;margin:6px 0}
 .net-status.online{background:rgba(22,163,74,.25);color:#86efac;border:1px solid #4ade80}
 .net-status.local{background:rgba(245,158,11,.22);color:#fde68a;border:1px solid #fbbf24}
 
-/* 사운드 토글 버튼 */
-.sound-toggle{position:fixed;right:14px;bottom:14px;z-index:90;background:#132e24;color:#fff3b0;border:2px solid var(--gold);border-radius:999px;padding:10px 14px;font-size:13px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.6);width:auto;margin:0}
+/* 아바타 선택 그리드 (로그인/대기실) */
+.avatar-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin:8px 0}
+.av-opt{background:#091d15;border:2px solid #3f6351;border-radius:12px;padding:8px 6px;text-align:center;cursor:pointer;color:#e7f3ec;transition:all .14s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.av-opt:hover{border-color:#c9a959;background:#102b20}
+.av-opt.selected{border-color:var(--gold);background:linear-gradient(180deg,#1a4232,#0e261d);box-shadow:0 0 14px rgba(242,207,118,.45)}
+.av-opt .av-title{font-size:12px;font-weight:800;color:#fff4c4}
 
-/* 화면 흔들림 & 플래시 VFX */
+/* 카지노 캐릭터 아바타 배지 & SVG 프레임 */
+.avatar-frame{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;border:2.5px solid var(--gold);box-shadow:0 3px 10px rgba(0,0,0,.55);background:radial-gradient(circle at 30% 30%,#274d3d,#0b1d16)}
+.avatar-frame svg{width:38px;height:38px;display:block}
+.avatar-frame.vip-ring{border-color:#fde047;box-shadow:0 0 14px rgba(253,224,71,.7)}
+.avatar-frame.allin-ring{border-color:#fb923c;box-shadow:0 0 14px rgba(249,115,22,.85)}
+.avatar-frame.fold-ring{filter:grayscale(0.8);opacity:.65;border-color:#991b1b}
+
+/* 사운드 컨트롤 바 (우측 하단 플로팅) */
+.audio-dock{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;align-items:center;gap:6px;background:rgba(12,30,23,.94);border:2px solid var(--gold);border-radius:999px;padding:6px 12px;box-shadow:0 8px 24px rgba(0,0,0,.65)}
+.audio-dock button{padding:6px 10px;font-size:12px;border-radius:999px;width:auto;margin:0;background:#183a2d;color:#fff3b0;border:1px solid #9c7932}
+.audio-dock input[type="range"]{width:64px;margin:0;padding:0;accent-color:#f2cf76;cursor:pointer}
+
+/* 카지노 테이블 레이어 & 스포트라이트 / 파티클 VFX */
 .fx-layer{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
 .fx-flash{position:fixed;inset:0;pointer-events:none;z-index:75;opacity:0}
-.fx-flash.go{animation:screenFlash .55s ease-out}
-@keyframes screenFlash{0%{opacity:.55;background:radial-gradient(circle,rgba(255,244,180,.9),rgba(245,158,11,.35) 60%,transparent)}100%{opacity:0}}
-.fx-particle{position:fixed;top:-24px;font-size:22px;font-weight:900;pointer-events:none;z-index:82;animation:particleFall var(--dur,1.4s) cubic-bezier(.22,.75,.35,1) forwards}
-@keyframes particleFall{
-  0%{transform:translate3d(0,0,0) rotate(0deg) scale(.7);opacity:1}
-  80%{opacity:1}
-  100%{transform:translate3d(var(--drift,0px),102vh,0) rotate(var(--rot,360deg)) scale(1.2);opacity:0}
+.fx-flash.go{animation:screenFlash .6s ease-out}
+.fx-flash.jackpot{animation:jackpotFlash .85s ease-out}
+@keyframes screenFlash{0%{opacity:.5;background:radial-gradient(circle,rgba(255,244,180,.85),rgba(245,158,11,.3) 60%,transparent)}100%{opacity:0}}
+@keyframes jackpotFlash{
+  0%{opacity:.75;background:radial-gradient(circle,rgba(255,250,205,.95),rgba(250,204,21,.45) 55%,transparent)}
+  35%{opacity:.4}
+  65%{opacity:.65;background:radial-gradient(circle,rgba(255,215,0,.8),rgba(234,88,12,.3) 65%,transparent)}
+  100%{opacity:0}
 }
-.shake-light{animation:shakeLight .32s ease-in-out}
-.shake-heavy{animation:shakeHeavy .52s ease-in-out}
-@keyframes shakeLight{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,2px)}50%{transform:translate(4px,-2px)}75%{transform:translate(-2px,-2px)}}
-@keyframes shakeHeavy{0%,100%{transform:translate(0,0)}15%{transform:translate(-9px,5px)}30%{transform:translate(9px,-6px)}45%{transform:translate(-8px,-4px)}60%{transform:translate(8px,5px)}75%{transform:translate(-5px,3px)}}
+.fx-particle{position:fixed;top:-28px;font-size:24px;font-weight:900;pointer-events:none;z-index:82;animation:particleFall var(--dur,1.5s) cubic-bezier(.22,.75,.35,1) forwards}
+@keyframes particleFall{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(.65);opacity:1}
+  80%{opacity:1}
+  100%{transform:translate3d(var(--drift,0px),104vh,0) rotate(var(--rot,360deg)) scale(1.25);opacity:0}
+}
+/* 칩 획득 플로팅 텍스트 */
+.chip-float{position:absolute;top:14px;right:14px;font-size:17px;font-weight:900;color:#fde047;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 12px rgba(250,204,21,.8);pointer-events:none;z-index:20;animation:chipFloatUp 1.8s ease-out forwards}
+@keyframes chipFloatUp{
+  0%{transform:translateY(8px) scale(.85);opacity:0}
+  18%{transform:translateY(0) scale(1.08);opacity:1}
+  80%{opacity:1}
+  100%{transform:translateY(-26px) scale(1);opacity:0}
+}
 
-.table{background:radial-gradient(circle at center,var(--felt),#052017);border:5px solid #593e1d;border-radius:20px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.top-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(0,0,0,.45);padding:10px 12px;border-radius:12px;margin-bottom:10px;text-align:center;border:1px solid rgba(242,207,118,.25)}
-.mode-switch-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(0,0,0,.35);padding:8px 12px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(242,207,118,.22);font-size:13px}
-.mode-switch-btns{display:flex;gap:6px}
-.mode-switch-btns button{padding:7px 12px;font-size:13px;border-radius:8px;width:auto;margin:0}
-.mode-switch-btns button.active-mode{background:#22c55e;color:#052012;border-color:#bbf7d0;box-shadow:0 0 10px rgba(34,197,94,.5)}
+/* 카지노 테이블 & 펠트 조명 */
+.table{background:radial-gradient(ellipse at center,#0b694d 0%,#064331 58%,#031f16 100%);border:6px solid #6e4c23;border-radius:24px;padding:15px;box-shadow:0 14px 40px rgba(0,0,0,.65),inset 0 0 40px rgba(0,0,0,.55),0 0 0 2px #b68d40;position:relative}
+.top-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(4,16,12,.68);padding:10px 12px;border-radius:14px;margin-bottom:10px;text-align:center;border:1.5px solid rgba(242,207,118,.35);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
 .top-bar div{font-size:13px;color:#cde0d3}
-.top-bar b{display:block;font-size:18px;margin-top:2px}
+.top-bar b{display:block;font-size:19px;margin-top:2px;color:#ffe699}
 
-.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.player{background:#0e241c;border:2px solid #6d8c78;border-radius:14px;padding:12px;position:relative;transition:all .15s;overflow:hidden}
-.player.me{border:2.5px solid var(--gold);background:#132e24}
-.player.turn{box-shadow:0 0 0 3px #fff0a0,0 0 18px rgba(255,240,160,.45);transform:translateY(-2px)}
+.mode-switch-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(4,16,12,.52);padding:8px 12px;border-radius:11px;margin-bottom:12px;border:1px solid rgba(242,207,118,.28);font-size:13px}
+.mode-switch-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mode-switch-btns button{padding:7px 12px;font-size:13px;border-radius:8px;width:auto;margin:0}
+.mode-switch-btns button.active-mode{background:linear-gradient(180deg,#4ade80,#16a34a);color:#041c0e;border-color:#bbf7d0;box-shadow:0 0 12px rgba(34,197,94,.55)}
+
+/* 빠른 테이블 리액션 바 */
+.reaction-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.reaction-bar button{background:#123125;color:#fff;border:1px solid #5c8370;padding:5px 9px;font-size:15px;border-radius:999px;width:auto;margin:0}
+.reaction-bar button:hover{border-color:var(--gold);transform:translateY(-1px)}
+.reaction-bubble{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(10,28,21,.95);border:2px solid var(--gold);color:#fff;padding:4px 12px;border-radius:999px;font-size:15px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.6);z-index:18;animation:bubblePop 2.2s ease-out forwards;pointer-events:none;white-space:nowrap}
+@keyframes bubblePop{
+  0%{transform:translate(-50%,6px) scale(.7);opacity:0}
+  15%{transform:translate(-50%,0) scale(1.06);opacity:1}
+  80%{opacity:1}
+  100%{transform:translate(-50%,-14px) scale(.95);opacity:0}
+}
+
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px}
+.player{background:linear-gradient(180deg,#112c22,#0a1d16);border:2px solid #5c7d6a;border-radius:15px;padding:12px;position:relative;transition:border-color .2s,box-shadow .2s,background .2s;overflow:hidden}
+.player.me{border:2.5px solid var(--gold);background:linear-gradient(180deg,#16382b,#0d241c)}
+/* 2번 반영: 흔들림/움찔거림 없이 깔끔하고 안정적인 카지노 턴 하이라이트 */
+.player.turn{border-color:#fff0a0;box-shadow:0 0 0 2.5px #fff0a0,0 0 22px rgba(255,240,160,.45)}
 .player.bankrupt{opacity:.5;border-color:#7a3838}
-.p-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
-.p-name{font-size:17px;font-weight:800;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
-.p-money{font-size:14px;color:#d6e5da;margin-bottom:8px}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.p-profile{display:flex;align-items:center;gap:9px;min-width:0}
+.p-name-wrap{display:flex;flex-direction:column;min-width:0}
+.p-name{font-size:16px;font-weight:800;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.p-role{font-size:11px;color:#b8d0c0;font-weight:700}
+.p-money{font-size:14px;color:#d6e5da;margin-bottom:8px;background:rgba(0,0,0,.28);padding:5px 8px;border-radius:8px}
 .p-money b{color:#fff}
 .badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:#2f4f3e;color:#e7f3ec;font-weight:700}
 .badge.dealer{background:#e5a933;color:#1a1200;font-weight:900}
@@ -71,93 +123,80 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .badge.loan-tag{background:#7c3aed;color:#f5e9ff;font-weight:900;border:1px solid #d8b4fe}
 
 /* 다이 표시 */
-.badge.fold-big{display:inline-block;background:#dc2626;color:#ffffff;border:2.5px solid #fecaca;font-size:18px;font-weight:900;padding:6px 16px;border-radius:10px;letter-spacing:2px;box-shadow:0 0 18px rgba(220,38,38,.7)}
-.player.folded-card{opacity:.72;border-color:#b91c1c;background:#1a0d0d}
-.fold-stamp{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);background:rgba(185,28,28,.94);color:#fff;border:3px solid #fecaca;font-size:22px;font-weight:900;padding:6px 20px;border-radius:12px;letter-spacing:3px;box-shadow:0 6px 18px rgba(0,0,0,.75);pointer-events:none;z-index:5}
+.badge.fold-big{display:inline-block;background:#dc2626;color:#ffffff;border:2.5px solid #fecaca;font-size:17px;font-weight:900;padding:5px 14px;border-radius:10px;letter-spacing:2px;box-shadow:0 0 16px rgba(220,38,38,.7)}
+.player.folded-card{opacity:.74;border-color:#b91c1c;background:#1a0d0d}
+.fold-stamp{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);background:rgba(185,28,28,.94);color:#fff;border:3px solid #fecaca;font-size:21px;font-weight:900;padding:6px 18px;border-radius:12px;letter-spacing:3px;box-shadow:0 6px 18px rgba(0,0,0,.75);pointer-events:none;z-index:5}
 
-/* 올인 표시 및 애니메이션 */
-.badge.allin-badge{background:linear-gradient(90deg,#ea580c,#dc2626);color:#fff7ed;border:1.5px solid #fdba74;font-size:12px;font-weight:900;padding:2px 8px;animation:allinBadgePulse .75s ease-in-out infinite alternate}
-.allin-stamp{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;border:2px solid #fed7aa;font-size:13px;font-weight:900;padding:3px 10px;border-radius:999px;letter-spacing:1px;box-shadow:0 0 16px rgba(249,115,22,.85);animation:allinStampFire .75s ease-in-out infinite alternate;z-index:4}
-.player.anim-allin{border-color:#fb923c!important;animation:cardGlowAllin .85s ease-in-out infinite alternate}
-@keyframes allinBadgePulse{0%{transform:scale(1)}100%{transform:scale(1.08)}}
-@keyframes allinStampFire{0%{transform:scale(1) rotate(-2deg);box-shadow:0 0 12px rgba(249,115,22,.7)}100%{transform:scale(1.09) rotate(2deg);box-shadow:0 0 24px rgba(254,215,170,1)}}
-@keyframes cardGlowAllin{0%{box-shadow:0 0 12px rgba(249,115,22,.5),inset 0 0 10px rgba(234,88,12,.25)}100%{box-shadow:0 0 26px rgba(251,146,60,.95),inset 0 0 18px rgba(234,88,12,.45)}}
+/* 올인 표시 (카드는 흔들리지 않고 배지·스탬프·테두리 글로우로 강조) */
+.badge.allin-badge{background:linear-gradient(90deg,#ea580c,#dc2626);color:#fff7ed;border:1.5px solid #fdba74;font-size:11px;font-weight:900;padding:2px 7px}
+.allin-stamp{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;border:2px solid #fed7aa;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;letter-spacing:1px;box-shadow:0 0 16px rgba(249,115,22,.85);z-index:4}
+.player.anim-allin{border-color:#fb923c!important;box-shadow:0 0 22px rgba(249,115,22,.75),inset 0 0 14px rgba(234,88,12,.35)}
 
-/* 승리 플레이어 표시 및 애니메이션 */
-.win-banner-tag{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(90deg,#facc15,#f59e0b);color:#1c1200;border:2px solid #fef08a;font-size:15px;font-weight:900;padding:4px 12px;border-radius:9px;letter-spacing:1px;box-shadow:0 0 18px rgba(250,204,21,.85);animation:winTagPop .8s ease-in-out infinite alternate;margin-left:6px}
-.player.anim-winner{border-color:#fde047!important;background:linear-gradient(160deg,#1a3c2b,#2a3b18)!important;animation:winnerCardGlow .95s ease-in-out infinite alternate}
-@keyframes winTagPop{0%{transform:scale(1)}100%{transform:scale(1.08)}}
-@keyframes winnerCardGlow{0%{box-shadow:0 0 14px rgba(250,204,21,.55),0 0 28px rgba(234,179,8,.3)}100%{box-shadow:0 0 28px rgba(254,240,138,1),0 0 48px rgba(245,158,11,.65)}}
+/* 승리 플레이어 표시 (카드 위치 고정 + 황금 스포트라이트 글로우) */
+.win-banner-tag{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(90deg,#facc15,#f59e0b);color:#1c1200;border:2px solid #fef08a;font-size:14px;font-weight:900;padding:4px 11px;border-radius:9px;letter-spacing:1px;box-shadow:0 0 18px rgba(250,204,21,.85);margin-left:4px}
+.player.anim-winner{border-color:#fde047!important;background:linear-gradient(160deg,#1a3c2b,#2e4219)!important;box-shadow:0 0 28px rgba(254,240,138,.95),0 0 48px rgba(245,158,11,.55)}
 
+/* 카드 스타일 (2번 반영: 선택 중 흔들리거나 멈추는 부자연스러운 모션 제거, 깔끔한 정적 카드 렌더링) */
 .cards{display:flex;gap:8px;flex-wrap:wrap;min-height:74px;align-items:center;margin:6px 0}
-.hwatu{width:52px;height:74px;border-radius:8px;display:inline-flex;flex-direction:column;justify-content:space-between;padding:5px 6px;box-shadow:0 3px 8px rgba(0,0,0,.45);border:2px solid #d8ceb8;background:linear-gradient(145deg,#fffdf7,#efe6d2);color:#161616;font-weight:900;user-select:none;animation:cardDealPop .26s ease-out}
+.hwatu{width:52px;height:74px;border-radius:8px;display:inline-flex;flex-direction:column;justify-content:space-between;padding:5px 6px;box-shadow:0 3px 8px rgba(0,0,0,.45);border:2px solid #d8ceb8;background:linear-gradient(145deg,#fffdf7,#efe6d2);color:#161616;font-weight:900;user-select:none}
 .hwatu.gwang{background:linear-gradient(145deg,#fff0f0,#ffd6d6);border-color:#e05252;color:#b81414}
 .hwatu.back{background:repeating-linear-gradient(45deg,#8b1e1e,#8b1e1e 6px,#a82828 6px,#a82828 12px);border-color:#f2cf76;color:#ffd98e;align-items:center;justify-content:center;font-size:20px}
 .hwatu .num{font-size:20px;line-height:1}
 .hwatu .kind{font-size:12px;text-align:right;opacity:.9}
-@keyframes cardDealPop{0%{transform:translateY(-10px) scale(.9);opacity:.3}100%{transform:translateY(0) scale(1);opacity:1}}
 .p-rank{font-size:15px;font-weight:800;color:#ffe19a;margin-top:4px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 
-.my-hand-panel{background:linear-gradient(180deg,#143327,#0c2119);border:2.5px solid var(--gold);border-radius:16px;padding:14px;margin:12px 0}
+.my-hand-panel{background:linear-gradient(180deg,#15382b,#0b2018);border:2.5px solid var(--gold);border-radius:16px;padding:14px;margin:12px 0;box-shadow:inset 0 0 20px rgba(0,0,0,.45)}
+.my-hand-panel.my-turn-glow{box-shadow:0 0 0 2px #fff0a0,0 0 24px rgba(255,240,160,.4),inset 0 0 20px rgba(0,0,0,.45)}
 .my-hand-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.my-hand-title{font-size:18px;font-weight:900;color:var(--gold)}
-.my-best{font-size:15px;font-weight:800;color:#9ef7b5;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:8px}
+.my-hand-title{font-size:18px;font-weight:900;color:var(--gold);display:flex;align-items:center;gap:8px}
+.my-best{font-size:15px;font-weight:800;color:#9ef7b5;background:rgba(0,0,0,.4);padding:4px 10px;border-radius:8px;border:1px solid rgba(158,247,181,.25)}
 .my-cards-row{display:flex;gap:12px;flex-wrap:wrap;min-height:106px;align-items:center;justify-content:center;padding:6px 0}
 .my-cards-row .hwatu{width:76px;height:106px;border-radius:11px;padding:8px 10px;border-width:2.5px}
 .my-cards-row .hwatu .num{font-size:30px}
 .my-cards-row .hwatu .kind{font-size:15px}
 .choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
-.choice-btn{background:#1b4332;color:#fff7dc;border:2px solid var(--gold);padding:12px 10px;font-size:15px;border-radius:10px}
-.choice-btn:hover{background:#265b44}
+.choice-btn{background:linear-gradient(180deg,#20513c,#153829);color:#fff7dc;border:2px solid var(--gold);padding:12px 10px;font-size:15px;border-radius:10px}
+.choice-btn:hover{background:linear-gradient(180deg,#29684d,#1b4634)}
 
-.status{color:#fff0b8;min-height:44px;margin:10px 0;font-weight:800;font-size:16px;text-align:center;background:rgba(0,0,0,.38);padding:11px;border-radius:10px;border:1px solid rgba(255,240,184,.2)}
+.status{color:#fff0b8;min-height:44px;margin:10px 0;font-weight:800;font-size:16px;text-align:center;background:rgba(0,0,0,.42);padding:11px;border-radius:10px;border:1px solid rgba(255,240,184,.25)}
 .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
 .actions button{padding:14px 4px;font-size:16px}
-.actions button[data-action="check"]{background:#38bdf8;color:#062032;border-color:#bae6fd}
+.actions button[data-action="check"]{background:linear-gradient(180deg,#7dd3fc,#38bdf8);color:#062032;border-color:#bae6fd}
 .actions button[data-action="allin"]{background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;border-color:#fed7aa}
-.actions button[data-action="fold"]{background:#64748b;color:#fff;border-color:#cbd5e1}
+.actions button[data-action="fold"]{background:linear-gradient(180deg,#64748b,#475569);color:#fff;border-color:#cbd5e1}
 
-.log{background:#06130e;border-radius:10px;padding:10px;max-height:190px;overflow:auto;white-space:pre-wrap;font-size:13px;line-height:1.65}
+.log{background:#06130e;border-radius:10px;padding:10px;max-height:190px;overflow:auto;white-space:pre-wrap;font-size:13px;line-height:1.65;border:1px solid #2b4739}
 .rank-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
 .rank-table th,.rank-table td{border-bottom:1px solid #355243;padding:9px 6px;text-align:left}
 .rank-table th{color:var(--gold)}
 .rule-box{font-size:13px;color:#cfe0d4;line-height:1.65;background:#081c14;padding:12px;border-radius:10px;margin-top:10px}
-.restart-banner{background:linear-gradient(90deg,#7a1c1c,#b8292f,#7a1c1c);border:3px solid var(--gold);border-radius:16px;padding:14px 16px;margin:12px 0;text-align:center;box-shadow:0 0 24px rgba(242,207,118,.45),0 8px 20px rgba(0,0,0,.55);animation:pulseBanner .9s ease-in-out infinite alternate}
+.restart-banner{background:linear-gradient(90deg,#7a1c1c,#b8292f,#7a1c1c);border:3px solid var(--gold);border-radius:16px;padding:14px 16px;margin:12px 0;text-align:center;box-shadow:0 0 24px rgba(242,207,118,.45),0 8px 20px rgba(0,0,0,.55)}
 .restart-banner .rb-title{font-size:22px;font-weight:900;color:#fff4b8;letter-spacing:1px}
 .restart-banner .rb-sub{font-size:14px;font-weight:700;color:#ffe6e6;margin-top:4px}
 .rejoin-box{margin-top:12px;padding:12px;border-radius:12px;background:rgba(0,0,0,.42);border:1.5px solid rgba(255,244,184,.55)}
 .rejoin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.btn-join-yes{background:#16a34a;color:#ffffff;border:2px solid #86efac;padding:13px 8px;font-size:16px}
-.btn-join-no{background:#4b5563;color:#f3f4f6;border:2px solid #9ca3af;padding:13px 8px;font-size:16px}
+.btn-join-yes{background:linear-gradient(180deg,#22c55e,#16a34a);color:#ffffff;border:2px solid #86efac;padding:13px 8px;font-size:16px}
+.btn-join-no{background:linear-gradient(180deg,#6b7280,#4b5563);color:#f3f4f6;border:2px solid #9ca3af;padding:13px 8px;font-size:16px}
 .rejoin-status-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .rejoin-pill{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff}
 .rejoin-pill.yes{background:rgba(22,163,74,.35);border-color:#86efac;color:#dcfce7}
 .rejoin-pill.no{background:rgba(107,114,128,.35);border-color:#9ca3af;color:#e5e7eb}
-@keyframes pulseBanner{from{transform:scale(1)}to{transform:scale(1.015)}}
 
 .special-banner{border-radius:16px;padding:15px 18px;margin:12px 0;text-align:center;position:relative;overflow:hidden}
-.special-banner.chogwang{background:linear-gradient(120deg,#5b1313,#b8860b,#5b1313);background-size:220% 220%;border:3px solid #fff3a1;box-shadow:0 0 28px rgba(255,223,90,.75),0 0 50px rgba(255,70,70,.35);animation:chogwangFlow 1.2s ease-in-out infinite alternate,shimmerBg 2.4s linear infinite}
-.special-banner.jangddaeng{background:linear-gradient(120deg,#183b2c,#b47b14,#183b2c);background-size:220% 220%;border:3px solid var(--gold);box-shadow:0 0 22px rgba(242,207,118,.6);animation:jangddaengPulse 1.1s ease-in-out infinite alternate,shimmerBg 2.6s linear infinite}
+.special-banner.chogwang{background:linear-gradient(120deg,#5b1313,#b8860b,#5b1313);background-size:220% 220%;border:3px solid #fff3a1;box-shadow:0 0 32px rgba(255,223,90,.85),0 0 56px rgba(255,70,70,.4);animation:shimmerBg 2.2s linear infinite}
+.special-banner.jangddaeng{background:linear-gradient(120deg,#183b2c,#b47b14,#183b2c);background-size:220% 220%;border:3px solid var(--gold);box-shadow:0 0 26px rgba(242,207,118,.7);animation:shimmerBg 2.4s linear infinite}
 .special-banner .sb-title{font-size:23px;font-weight:900;color:#fffbe0;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.65)}
 .special-banner .sb-sub{font-size:14px;font-weight:800;color:#fff2c6;margin-top:5px}
 
-.special-banner.nareugi{background:linear-gradient(120deg,#16385c,#0ea5e9,#16385c);background-size:220% 220%;border:3px solid #7dd3fc;box-shadow:0 0 24px rgba(56,189,248,.65),0 8px 22px rgba(0,0,0,.55);animation:nareugiGlide 1s ease-in-out infinite alternate,shimmerBg 2.4s linear infinite}
-.special-banner.ttangjabi{background:linear-gradient(120deg,#4a154b,#d946ef,#4a154b);background-size:220% 220%;border:3px solid #f5d0fe;box-shadow:0 0 26px rgba(217,70,239,.7),0 8px 22px rgba(0,0,0,.55);animation:ttangjabiStrike .85s ease-in-out infinite alternate,shimmerBg 2.2s linear infinite}
+.special-banner.nareugi{background:linear-gradient(120deg,#16385c,#0ea5e9,#16385c);background-size:220% 220%;border:3px solid #7dd3fc;box-shadow:0 0 26px rgba(56,189,248,.7),0 8px 22px rgba(0,0,0,.55);animation:shimmerBg 2.2s linear infinite}
+.special-banner.ttangjabi{background:linear-gradient(120deg,#4a154b,#d946ef,#4a154b);background-size:220% 220%;border:3px solid #f5d0fe;box-shadow:0 0 28px rgba(217,70,239,.75),0 8px 22px rgba(0,0,0,.55);animation:shimmerBg 2s linear infinite}
 
-.player.anim-chogwang{border-color:#fff3a1!important;animation:cardGlowCho 1s ease-in-out infinite alternate}
-.player.anim-jangddaeng{border-color:#f2cf76!important;animation:cardGlowJang 1.1s ease-in-out infinite alternate}
-.player.anim-nareugi{border-color:#7dd3fc!important;animation:cardGlowNareugi .95s ease-in-out infinite alternate}
-.player.anim-ttangjabi{border-color:#f5d0fe!important;animation:cardGlowTtangjabi .85s ease-in-out infinite alternate}
+.player.anim-chogwang{border-color:#fff3a1!important;box-shadow:0 0 26px rgba(255,245,170,.95),0 0 46px rgba(255,190,40,.65)}
+.player.anim-jangddaeng{border-color:#f2cf76!important;box-shadow:0 0 24px rgba(242,207,118,.9)}
+.player.anim-nareugi{border-color:#7dd3fc!important;box-shadow:0 0 24px rgba(125,211,252,.95)}
+.player.anim-ttangjabi{border-color:#f5d0fe!important;box-shadow:0 0 26px rgba(245,208,254,.95)}
 
-@keyframes chogwangFlow{0%{transform:scale(1) rotate(-0.5deg)}100%{transform:scale(1.022) rotate(0.5deg)}}
-@keyframes jangddaengPulse{0%{transform:scale(1)}100%{transform:scale(1.018)}}
-@keyframes nareugiGlide{0%{transform:translateX(-3px) scale(1)}100%{transform:translateX(3px) scale(1.02)}}
-@keyframes ttangjabiStrike{0%{transform:scale(1) rotate(-0.8deg)}100%{transform:scale(1.025) rotate(0.8deg)}}
 @keyframes shimmerBg{0%{background-position:0% 50%}100%{background-position:100% 50%}}
-@keyframes cardGlowCho{0%{box-shadow:0 0 12px rgba(255,235,130,.55),0 0 24px rgba(255,90,90,.35)}100%{box-shadow:0 0 24px rgba(255,245,170,.95),0 0 42px rgba(255,190,40,.65)}}
-@keyframes cardGlowJang{0%{box-shadow:0 0 10px rgba(242,207,118,.45)}100%{box-shadow:0 0 22px rgba(242,207,118,.9)}}
-@keyframes cardGlowNareugi{0%{box-shadow:0 0 12px rgba(56,189,248,.5)}100%{box-shadow:0 0 24px rgba(125,211,252,.95)}}
-@keyframes cardGlowTtangjabi{0%{box-shadow:0 0 12px rgba(217,70,239,.55)}100%{box-shadow:0 0 26px rgba(245,208,254,.95)}}
 @media(max-width:520px){
   .players{grid-template-columns:1fr}
   h1{font-size:20px}
@@ -169,16 +208,22 @@ button:disabled{opacity:.35;cursor:not-allowed}
 <body>
 <div id="fxFlash" class="fx-flash"></div>
 <div id="fxLayer" class="fx-layer"></div>
-<button id="soundToggle" class="sound-toggle">🔊 사운드 ON</button>
+
+<div class="audio-dock">
+  <button id="soundToggle">🔊 사운드 ON</button>
+  <input id="soundVol" type="range" min="0" max="100" value="80" title="효과음 볼륨">
+</div>
 
 <header>
-  <h1>♠ 섯다: 신의 손 온라인 마스터</h1>
-  <div class="muted">20장 커스텀 룰 · 온라인 실시간 멀티플레이 · 2장 / 3장 선택 · 2~5명 대전</div>
+  <h1>♠ 섯다: 신의 손 카지노 온라인</h1>
+  <div class="muted">20장 커스텀 룰 · 카지노 아바타 · 실시간 멀티플레이 · 2장 / 3장 선택</div>
 </header>
 <main class="wrap">
   <section id="login" class="panel">
-    <b>온라인 접속</b>
+    <b>카지노 라운지 접속</b>
     <input id="nick" maxlength="12" placeholder="닉네임 (예: 타짜)">
+    <div class="muted" style="margin-top:6px;font-weight:700;color:#ffe699">🎭 내 카지노 아바타 선택</div>
+    <div id="avatarPickerLogin" class="avatar-picker"></div>
     <label class="muted">접속 모드
       <select id="netMode">
         <option value="online_only" selected>온라인 전용 (Firebase 실시간 멀티플레이)</option>
@@ -186,8 +231,8 @@ button:disabled{opacity:.35;cursor:not-allowed}
         <option value="local">오프라인/로컬 모드 (단독/로컬 테스트)</option>
       </select>
     </label>
-    <button id="loginBtn" style="width:100%;margin-top:6px">접속하기</button>
-    <div id="loginMsg" class="muted" style="margin-top:6px">온라인 모드에서는 친구와 다른 기기/브라우저에서 같은 6자리 방 번호로 실시간 대전할 수 있습니다.</div>
+    <button id="loginBtn" style="width:100%;margin-top:6px">입장하기</button>
+    <div id="loginMsg" class="muted" style="margin-top:6px">아바타와 닉네임을 고른 뒤 입장하면 친구와 6자리 방 번호로 실시간 대전할 수 있습니다.</div>
   </section>
 
   <section id="lobby" class="panel hidden">
@@ -200,9 +245,13 @@ button:disabled{opacity:.35;cursor:not-allowed}
   </section>
 
   <section id="room" class="panel hidden">
-    <b>대기실</b>
+    <b>카지노 VIP 대기실</b>
     <div class="code" id="roomCode"></div>
-    <div class="muted">친구에게 6자리 방 번호를 알려주세요. (빈자리는 AI가 자동으로 채웁니다)</div>
+    <div class="muted">친구에게 6자리 방 번호를 알려주세요. (빈자리는 AI 타짜가 자동으로 채웁니다)</div>
+    <div style="margin-top:8px">
+      <div class="muted" style="font-weight:700;color:#ffe699">🎭 대기실 아바타 변경</div>
+      <div id="avatarPickerRoom" class="avatar-picker"></div>
+    </div>
     <div id="memberList"></div>
     <div class="row">
       <label>카드 방식
@@ -240,10 +289,16 @@ button:disabled{opacity:.35;cursor:not-allowed}
       </div>
 
       <div id="liveModeBar" class="mode-switch-bar">
-        <span id="liveModeLabel"><b>현재 모드:</b> 2장 섯다 (방 나가기 없이 전환 가능)</span>
-        <div id="liveModeBtns" class="mode-switch-btns">
+        <div class="mode-switch-btns">
+          <span id="liveModeLabel"><b>현재 방식:</b> 2장 섯다</span>
           <button id="btnMode2" data-set-mode="2">2장 모드</button>
           <button id="btnMode3" data-set-mode="3">3장 모드</button>
+        </div>
+        <div class="reaction-bar" title="테이블 빠른 리액션">
+          <button data-react="😎">😎</button>
+          <button data-react="🔥">🔥</button>
+          <button data-react="👏">👏</button>
+          <button data-react="😅">😅</button>
         </div>
       </div>
 
@@ -280,9 +335,9 @@ button:disabled{opacity:.35;cursor:not-allowed}
         </table>
       </div>
 
-      <div class="my-hand-panel">
+      <div id="myHandPanel" class="my-hand-panel">
         <div class="my-hand-head">
-          <span class="my-hand-title">🃏 내 손패</span>
+          <span class="my-hand-title" id="myHandTitle">🃏 내 손패</span>
           <span id="myBestHint" class="my-best">베팅 진행 중</span>
         </div>
         <div id="myCards" class="my-cards-row"></div>
@@ -319,20 +374,100 @@ const $=id=>document.getElementById(id);
 let uid='',nick='',room='',isHost=false,offlineMode=false;
 let roomStop=null,gameStop=null,actionStop=null,publicGame=null,myPrivate=null,hostState=null,processed={},busy=false,stepTimer=null;
 let lastFxSignature='';
+let prevTurnAlertSig='';
+let selectedAvatarId='vip_goni';
 const START_CHIPS=100000,LOAN_UNIT=100000,LOAN_MAX=200000;
 
-/* Web Audio 효과음 엔진 (외부 오디오 파일 없이 즉시 재생) */
+/* 카지노 캐릭터 아바타 프리셋 (고화질 SVG 초상화) */
+const AVATARS={
+  vip_goni:{
+    id:'vip_goni',name:'선글라스 타짜',role:'프로 승부사',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#17382b"/><circle cx="32" cy="26" r="12" fill="#f3c69f"/><path d="M20 22c0-7 24-7 24 0v2H20z" fill="#1b1b1b"/><rect x="21" y="23" width="9" height="5" rx="1.5" fill="#111" stroke="#f2cf76" stroke-width="1.2"/><rect x="34" y="23" width="9" height="5" rx="1.5" fill="#111" stroke="#f2cf76" stroke-width="1.2"/><line x1="30" y1="25" x2="34" y2="25" stroke="#f2cf76" stroke-width="1.3"/><path d="M27 32q5 3 10 0" stroke="#7c2d12" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#1f2937"/><polygon points="32,41 28,48 32,54 36,48" fill="#dc2626"/></svg>`
+  },
+  vip_madam:{
+    id:'vip_madam',name:'카지노 마담',role:'VIP 라운지',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3b162b"/><path d="M18 36c0-14 28-14 28 0v10H18z" fill="#2a1215"/><circle cx="32" cy="26" r="11" fill="#f7d1b0"/><circle cx="28" cy="25" r="1.6" fill="#1f2937"/><circle cx="36" cy="25" r="1.6" fill="#1f2937"/><path d="M28 31q4 3 8 0" stroke="#e11d48" stroke-width="2.2" fill="none"/><path d="M15 56c3-10 9-15 17-15s14 5 17 15" fill="#9f1239"/><circle cx="32" cy="43" r="2.5" fill="#fde047"/></svg>`
+  },
+  vip_dealer:{
+    id:'vip_dealer',name:'마스터 딜러',role:'하우스 딜러',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#102c3d"/><circle cx="32" cy="26" r="11" fill="#f1c29b"/><path d="M21 21c2-6 20-6 22 0" fill="#1e293b"/><circle cx="28" cy="25" r="1.6" fill="#0f172a"/><circle cx="36" cy="25" r="1.6" fill="#0f172a"/><path d="M28 31q4 2.5 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#0f172a"/><polygon points="26,42 32,45 26,48" fill="#f2cf76"/><polygon points="38,42 32,45 38,48" fill="#f2cf76"/></svg>`
+  },
+  vip_boss:{
+    id:'vip_boss',name:'황금 큰손',role:'하이롤러',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3a270c"/><rect x="21" y="10" width="22" height="8" rx="2" fill="#1c1917" stroke="#f2cf76" stroke-width="1.3"/><rect x="17" y="17" width="30" height="3" rx="1.5" fill="#f2cf76"/><circle cx="32" cy="27" r="11" fill="#eab88f"/><circle cx="28" cy="26" r="1.6" fill="#111"/><circle cx="36" cy="26" r="1.6" fill="#111"/><path d="M26 31h12" stroke="#451a03" stroke-width="2.4"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#78350f"/><circle cx="32" cy="46" r="3.5" fill="#fde047"/></svg>`
+  },
+  ai_agwi:{
+    id:'ai_agwi',name:'아귀',role:'전설의 타짜',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2d1313"/><circle cx="32" cy="26" r="11" fill="#dfa982"/><path d="M22 22l7 2M42 22l-7 2" stroke="#111" stroke-width="2.2"/><circle cx="28" cy="26" r="1.7" fill="#dc2626"/><circle cx="36" cy="26" r="1.7" fill="#dc2626"/><path d="M27 33q5-2 10 0" stroke="#450a0a" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#18181b"/></svg>`
+  },
+  ai_jjak:{
+    id:'ai_jjak',name:'짝귀',role:'소리의 달인',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1b2c24"/><circle cx="32" cy="26" r="11" fill="#e7b892"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M28 31q4 2 8 0" stroke="#7c2d12" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#1e3a2f"/></svg>`
+  },
+  ai_pyeong:{
+    id:'ai_pyeong',name:'평경장',role:'정석의 고수',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f2937"/><circle cx="32" cy="26" r="11" fill="#e5b896"/><path d="M21 21c3-5 19-5 22 0" fill="#e5e7eb"/><circle cx="28" cy="26" r="1.5" fill="#111"/><circle cx="36" cy="26" r="1.5" fill="#111"/><path d="M27 31h10" stroke="#6b7280" stroke-width="2"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#334155"/></svg>`
+  },
+  ai_goni:{
+    id:'ai_goni',name:'고니',role:'승부사',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#133326"/><circle cx="32" cy="26" r="11" fill="#f3c69f"/><path d="M21 22c2-7 20-7 22 0" fill="#1f2937"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M27 31q5 3.5 10 0" stroke="#7c2d12" stroke-width="2" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#065f46"/></svg>`
+  },
+  ai_kwak:{
+    id:'ai_kwak',name:'곽철용',role:'묻고 더블',
+    svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#332211"/><circle cx="32" cy="26" r="11" fill="#e2ae86"/><circle cx="28" cy="25" r="1.7" fill="#111"/><circle cx="36" cy="25" r="1.7" fill="#111"/><path d="M26 32q6 2 12 0" stroke="#451a03" stroke-width="2.3" fill="none"/><path d="M14 56c2-11 10-16 18-16s16 5 18 16" fill="#292524"/></svg>`
+  }
+};
+const HUMAN_AVATAR_LIST=['vip_goni','vip_madam','vip_dealer','vip_boss'];
+
+function avatarHtml(avatarId,extraClass=''){
+  const av=AVATARS[avatarId]||AVATARS.vip_goni;
+  return `<div class="avatar-frame ${extraClass}" title="${safe(av.name)}">${av.svg}</div>`;
+}
+
+function renderAvatarPickers(){
+  const html=HUMAN_AVATAR_LIST.map(id=>{
+    const av=AVATARS[id];
+    const sel=selectedAvatarId===id?'selected':'';
+    return `<div class="av-opt ${sel}" data-av-id="${id}">
+      ${avatarHtml(id)}
+      <div class="av-title">${safe(av.name)}</div>
+    </div>`;
+  }).join('');
+  ['avatarPickerLogin','avatarPickerRoom'].forEach(elId=>{
+    const el=$(elId);
+    if(!el)return;
+    el.innerHTML=html;
+    el.querySelectorAll('[data-av-id]').forEach(card=>{
+      card.onclick=async()=>{
+        selectedAvatarId=card.dataset.avId;
+        renderAvatarPickers();
+        sfx.chip();
+        if(room&&uid&&dbApi){
+          const ps=await dbApi.getVal('players')||{};
+          if(ps[uid]){
+            ps[uid].avatar=selectedAvatarId;
+            await dbApi.updateRoot({players:ps});
+          }
+        }
+      };
+    });
+  });
+}
+renderAvatarPickers();
+
+/* Web Audio 다이나믹 카지노 사운드 엔진 */
 let soundEnabled=true;
+let masterVolume=0.8;
 let audioCtx=null;
 function ensureAudio(){
-  if(!soundEnabled)return null;
+  if(!soundEnabled||masterVolume<=0.01)return null;
   const Ctx=window.AudioContext||window.webkitAudioContext;
   if(!Ctx)return null;
   if(!audioCtx)audioCtx=new Ctx();
   if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
   return audioCtx;
 }
-function playTone(freq,type='triangle',dur=0.14,delay=0,gainVal=0.16){
+function playTone(freq,type='triangle',dur=0.14,delay=0,gainVal=0.16,slideTo=null){
   const ctx=ensureAudio();
   if(!ctx)return;
   const now=ctx.currentTime+delay;
@@ -340,90 +475,164 @@ function playTone(freq,type='triangle',dur=0.14,delay=0,gainVal=0.16){
   const gain=ctx.createGain();
   osc.type=type;
   osc.frequency.setValueAtTime(freq,now);
+  if(slideTo)osc.frequency.exponentialRampToValueAtTime(slideTo,now+dur);
+  const peak=Math.max(0.001,gainVal*masterVolume);
   gain.gain.setValueAtTime(0.0001,now);
-  gain.gain.exponentialRampToValueAtTime(gainVal,now+0.015);
+  gain.gain.exponentialRampToValueAtTime(peak,now+0.015);
   gain.gain.exponentialRampToValueAtTime(0.0001,now+dur);
   osc.connect(gain);
   gain.connect(ctx.destination);
   osc.start(now);
-  osc.stop(now+dur+0.02);
+  osc.stop(now+dur+0.025);
 }
+function playNoiseBurst(dur=0.06,delay=0,gainVal=0.08,highpass=1800){
+  const ctx=ensureAudio();
+  if(!ctx)return;
+  const now=ctx.currentTime+delay;
+  const bufferSize=Math.floor(ctx.sampleRate*dur);
+  const buffer=ctx.createBuffer(1,bufferSize,ctx.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<bufferSize;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(bufferSize*0.45));
+  const noise=ctx.createBufferSource();
+  noise.buffer=buffer;
+  const filter=ctx.createBiquadFilter();
+  filter.type='highpass';
+  filter.frequency.value=highpass;
+  const gain=ctx.createGain();
+  gain.gain.setValueAtTime(Math.max(0.001,gainVal*masterVolume),now);
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+  noise.start(now);
+}
+
 const sfx={
+  // 카지노 라운지 오프닝 팡파레 + 카드 셔플
   opening:()=>{
-    playTone(392.00,'triangle',0.12,0.00,0.16);
-    playTone(493.88,'triangle',0.12,0.10,0.16);
-    playTone(587.33,'triangle',0.14,0.20,0.18);
-    playTone(783.99,'square',0.28,0.32,0.15);
+    playNoiseBurst(0.12,0.00,0.10,1600);
+    playNoiseBurst(0.12,0.11,0.10,2000);
+    playTone(392.00,'triangle',0.14,0.18,0.18);
+    playTone(493.88,'triangle',0.14,0.28,0.18);
+    playTone(587.33,'triangle',0.16,0.38,0.20);
+    playTone(783.99,'sine',0.38,0.49,0.22);
+    playTone(987.77,'triangle',0.38,0.49,0.14);
   },
-  deal:()=>{playTone(520,'triangle',0.07,0,0.1);playTone(680,'triangle',0.08,0.06,0.1)},
-  bet:()=>{playTone(440,'sine',0.09,0,0.12);playTone(587,'sine',0.1,0.06,0.12)},
-  check:()=>{playTone(660,'sine',0.08,0,0.1)},
-  fold:()=>{playTone(260,'sawtooth',0.16,0,0.1);playTone(190,'sawtooth',0.18,0.09,0.09)},
-  allin:()=>{playTone(330,'sawtooth',0.14,0,0.18);playTone(440,'sawtooth',0.14,0.1,0.18);playTone(660,'square',0.24,0.2,0.18)},
-  win:()=>{playTone(523.25,'triangle',0.14,0,0.16);playTone(659.25,'triangle',0.14,0.11,0.16);playTone(783.99,'triangle',0.22,0.22,0.18);playTone(1046.5,'sine',0.32,0.34,0.18)},
+  // 화투패 찰싹 내려놓는 소리
+  deal:()=>{
+    playNoiseBurst(0.055,0.00,0.13,2200);
+    playTone(560,'triangle',0.06,0.01,0.12,340);
+    playNoiseBurst(0.055,0.09,0.13,2400);
+    playTone(640,'triangle',0.07,0.10,0.12,380);
+  },
+  // 카지노 칩 찰랑임 소리
+  chip:()=>{
+    playTone(2200,'sine',0.05,0.00,0.10);
+    playTone(2850,'sine',0.06,0.035,0.11);
+    playTone(3400,'sine',0.07,0.07,0.09);
+  },
+  bet:()=>{
+    sfx.chip();
+    playTone(440,'triangle',0.09,0.02,0.13);
+    playTone(587.33,'triangle',0.11,0.08,0.14);
+  },
+  check:()=>{
+    playTone(720,'sine',0.07,0,0.11);
+    playTone(880,'sine',0.07,0.06,0.10);
+  },
+  turnAlert:()=>{
+    playTone(880,'sine',0.08,0,0.11);
+    playTone(1174.66,'sine',0.12,0.07,0.12);
+  },
+  fold:()=>{
+    playTone(280,'sawtooth',0.16,0,0.11,160);
+    playTone(190,'triangle',0.20,0.10,0.11,120);
+  },
+  allin:()=>{
+    sfx.chip();
+    playTone(196,'sawtooth',0.18,0.00,0.20,260);
+    playTone(330,'sawtooth',0.18,0.11,0.20,440);
+    playTone(587.33,'square',0.22,0.22,0.20);
+    playTone(880.00,'triangle',0.36,0.34,0.22);
+  },
+  win:()=>{
+    sfx.chip();
+    playTone(523.25,'triangle',0.14,0.02,0.18);
+    playTone(659.25,'triangle',0.14,0.12,0.18);
+    playTone(783.99,'triangle',0.18,0.22,0.20);
+    playTone(1046.50,'sine',0.38,0.33,0.22);
+    playTone(1318.51,'triangle',0.38,0.33,0.14);
+  },
   chogwang:()=>{
-    playTone(587.33,'square',0.11,0.00,0.17);
-    playTone(783.99,'square',0.11,0.09,0.17);
-    playTone(1046.50,'square',0.13,0.18,0.18);
-    playTone(1567.98,'triangle',0.42,0.29,0.20);
+    sfx.chip();
+    playTone(523.25,'square',0.12,0.00,0.18);
+    playTone(659.25,'square',0.12,0.09,0.18);
+    playTone(783.99,'square',0.12,0.18,0.18);
+    playTone(1046.50,'square',0.16,0.27,0.20);
+    playTone(1567.98,'sine',0.48,0.38,0.24);
+    playTone(2093.00,'triangle',0.48,0.38,0.15);
   },
   jangddaeng:()=>{
-    playTone(523.25,'triangle',0.12,0.00,0.16);
-    playTone(659.25,'triangle',0.12,0.10,0.16);
-    playTone(783.99,'triangle',0.14,0.20,0.17);
-    playTone(1046.50,'sine',0.36,0.31,0.19);
+    sfx.chip();
+    playTone(440,'triangle',0.12,0.00,0.18);
+    playTone(554.37,'triangle',0.12,0.10,0.18);
+    playTone(659.25,'triangle',0.14,0.20,0.20);
+    playTone(880.00,'sine',0.40,0.31,0.22);
   },
   nareugi:()=>{
-    playTone(659.25,'sawtooth',0.10,0.00,0.15);
-    playTone(880.00,'sawtooth',0.10,0.08,0.15);
-    playTone(1174.66,'triangle',0.14,0.16,0.17);
-    playTone(1318.51,'sine',0.28,0.26,0.17);
+    playNoiseBurst(0.10,0.00,0.14,2400);
+    playTone(587.33,'sawtooth',0.11,0.02,0.16,880);
+    playTone(880.00,'triangle',0.14,0.11,0.18,1318.5);
+    playTone(1567.98,'sine',0.30,0.22,0.18);
   },
   ttangjabi:()=>{
-    playTone(784.00,'sawtooth',0.09,0.00,0.17);
-    playTone(587.33,'square',0.09,0.08,0.17);
-    playTone(987.77,'square',0.12,0.16,0.18);
-    playTone(1318.51,'triangle',0.32,0.25,0.19);
+    playTone(784.00,'sawtooth',0.09,0.00,0.18,520);
+    playTone(587.33,'square',0.10,0.08,0.18);
+    playTone(987.77,'square',0.14,0.17,0.20);
+    playTone(1318.51,'triangle',0.35,0.27,0.22);
   },
-  special:()=>{playTone(587.33,'square',0.13,0,0.15);playTone(783.99,'square',0.13,0.1,0.15);playTone(987.77,'triangle',0.18,0.2,0.17);playTone(1174.66,'triangle',0.35,0.31,0.18)},
-  restart:()=>{playTone(493.88,'sawtooth',0.14,0,0.14);playTone(392.0,'sawtooth',0.16,0.12,0.14);playTone(587.33,'triangle',0.24,0.24,0.16)},
-  loan:()=>{playTone(740,'sine',0.1,0,0.14);playTone(987.77,'sine',0.16,0.08,0.14)}
+  restart:()=>{
+    playTone(493.88,'sawtooth',0.14,0,0.15,392);
+    playTone(392.00,'sawtooth',0.16,0.12,0.15,330);
+    playTone(587.33,'triangle',0.28,0.25,0.18);
+  },
+  loan:()=>{
+    sfx.chip();
+    playTone(740,'sine',0.11,0.03,0.15);
+    playTone(987.77,'sine',0.18,0.11,0.16);
+  }
 };
 
 $('soundToggle').onclick=()=>{
   soundEnabled=!soundEnabled;
   $('soundToggle').textContent=soundEnabled?'🔊 사운드 ON':'🔇 사운드 OFF';
-  if(soundEnabled)sfx.bet();
+  if(soundEnabled)sfx.chip();
+};
+$('soundVol').oninput=(e)=>{
+  masterVolume=Number(e.target.value)/100;
 };
 
-function triggerShake(heavy=false){
-  const el=$('gameTable');
-  if(!el)return;
-  el.classList.remove('shake-light','shake-heavy');
-  void el.offsetWidth;
-  el.classList.add(heavy?'shake-heavy':'shake-light');
+function triggerFlash(jackpot=false){
   const flash=$('fxFlash');
-  if(flash){
-    flash.classList.remove('go');
-    void flash.offsetWidth;
-    flash.classList.add('go');
-  }
+  if(!flash)return;
+  flash.classList.remove('go','jackpot');
+  void flash.offsetWidth;
+  flash.classList.add(jackpot?'jackpot':'go');
 }
 
-function spawnParticles(emojis,count=18){
+function spawnParticles(emojis,count=22){
   const layer=$('fxLayer');
   if(!layer)return;
   for(let i=0;i<count;i++){
     const span=document.createElement('span');
     span.className='fx-particle';
     span.textContent=emojis[i%emojis.length];
-    span.style.left=(6+Math.random()*88)+'vw';
-    span.style.setProperty('--drift',((Math.random()-0.5)*180)+'px');
+    span.style.left=(5+Math.random()*90)+'vw';
+    span.style.setProperty('--drift',((Math.random()-0.5)*210)+'px');
     span.style.setProperty('--rot',((Math.random()-0.5)*720)+'deg');
-    span.style.setProperty('--dur',(1.1+Math.random()*0.9)+'s');
+    span.style.setProperty('--dur',(1.15+Math.random()*0.95)+'s');
     span.style.animationDelay=(Math.random()*0.25)+'s';
     layer.appendChild(span);
-    setTimeout(()=>span.remove(),2300);
+    setTimeout(()=>span.remove(),2400);
   }
 }
 
@@ -525,19 +734,19 @@ function setupLocalDb(){
 }
 
 const aiProfiles=[
-  ['아귀','🦅',[.95,.72,.08],{bet:['타짜의 눈엔 패가 보인다.','판 키워볼까?'],fold:['이 판은 접는다.','다음 판을 노리지.'],win:['내 손은 눈보다 빠르다.']}],
-  ['짝귀','👂',[.62,.95,.28],{bet:['소리만 들어도 알겠구만.','천천히 가보자고.'],fold:['귀가 영 찝찝하네.','물러서야 할 때지.'],win:['한 수 배웠을 거요.']}],
-  ['평경장','🥋',[.25,.12,.95],{bet:['무리하지 않고 정석대로 갑니다.','차분히 지켜봅시다.'],fold:['승산이 낮으니 내려놓겠습니다.','욕심은 금물입니다.'],win:['기본에 충실했을 뿐입니다.']}],
-  ['고니','🃏',[.82,.82,.38],{bet:['한 번 붙어볼 만하네!','기세 한번 올려보자.'],fold:['여기선 접는 게 맞겠다.','아쉽지만 다음 기회에!'],win:['운도 실력 아니겠어?']}],
-  ['곽철용','💵',[.76,.52,.58],{bet:['묻고 더블로 가!','돈 냄새가 나는데?'],fold:['허허, 오늘은 살려주마.','판이 맘에 안 드네.'],win:['이 판의 주인공은 나야!']}],
-  ['정마담','💄',[.48,.72,.82],{bet:['조심스럽게 가볼까요?','분위기가 무르익었네요.'],fold:['오늘은 한 발 물러날게요.','곱게 접어드릴게요.'],win:['역시 끝까지 봐야 알죠.']}]
+  ['아귀','ai_agwi',[.95,.72,.08],{bet:['타짜의 눈엔 패가 보인다.','판 키워볼까?'],fold:['이 판은 접는다.','다음 판을 노리지.'],win:['내 손은 눈보다 빠르다.']}],
+  ['짝귀','ai_jjak',[.62,.95,.28],{bet:['소리만 들어도 알겠구만.','천천히 가보자고.'],fold:['귀가 영 찝찝하네.','물러서야 할 때지.'],win:['한 수 배웠을 거요.']}],
+  ['평경장','ai_pyeong',[.25,.12,.95],{bet:['무리하지 않고 정석대로 갑니다.','차분히 지켜봅시다.'],fold:['승산이 낮으니 내려놓겠습니다.','욕심은 금물입니다.'],win:['기본에 충실했을 뿐입니다.']}],
+  ['고니','ai_goni',[.82,.82,.38],{bet:['한 번 붙어볼 만하네!','기세 한번 올려보자.'],fold:['여기선 접는 게 맞겠다.','아쉽지만 다음 기회에!'],win:['운도 실력 아니겠어?']}],
+  ['곽철용','ai_kwak',[.76,.52,.58],{bet:['묻고 더블로 가!','돈 냄새가 나는데?'],fold:['허허, 오늘은 살려주마.','판이 맘에 안 드네.'],win:['이 판의 주인공은 나야!']}],
+  ['정마담','vip_madam',[.48,.72,.82],{bet:['조심스럽게 가볼까요?','분위기가 무르익었네요.'],fold:['오늘은 한 발 물러날게요.','곱게 접어드릴게요.'],win:['역시 끝까지 봐야 알죠.']}]
 ];
 
 const show=id=>['login','lobby','room','game'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
 const fmt=n=>Math.floor(n||0).toLocaleString('ko-KR');
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function say(s){$('log').textContent=s+'\n'+$('log').textContent}
-function aiSpeak(g,p,kind){if(!p?.isAI||!p.lines?.[kind]?.length)return;const list=p.lines[kind];const line=list[Math.floor(Math.random()*list.length)];addLog(g,`💬 ${p.face} ${p.name}: "${line}"`)}
+function aiSpeak(g,p,kind){if(!p?.isAI||!p.lines?.[kind]?.length)return;const list=p.lines[kind];const line=list[Math.floor(Math.random()*list.length)];addLog(g,`💬 ${p.name}: "${line}"`)}
 
 function cardHtml(c){
   const isGwang=c.kind==='광';
@@ -567,6 +776,7 @@ $('loginBtn').onclick=async()=>{
     return;
   }
 
+  sfx.chip();
   show('lobby');
   if(res.online){
     $('connBadge').className='net-status online';
@@ -594,6 +804,7 @@ async function enterRoom(c){
   isHost=h===uid;
   show('room');
   $('roomCode').textContent=room;
+  renderAvatarPickers();
   listenRoom();
 }
 
@@ -608,7 +819,7 @@ $('create').onclick=async()=>{
     await dbApi.createRoomDoc(c,{
       hostUid:uid,status:'waiting',createdAt:Date.now(),
       settings:{mode:2,seats:3},
-      players:{[uid]:{name:nick,joinedAt:Date.now(),online:true}}
+      players:{[uid]:{name:nick,avatar:selectedAvatarId,joinedAt:Date.now(),online:true}}
     });
     await enterRoom(c);
   }catch(e){$('lobbyMsg').textContent='방 생성 오류: '+(e.code||e.message)}
@@ -623,7 +834,7 @@ $('join').onclick=async()=>{
     const ps=info.players||{};
     if(!ps[uid]&&Object.keys(ps).length>=5)throw Error('방이 가득 찼습니다.');
     room=c;
-    await dbApi.updateRoot({players:{...ps,[uid]:{name:nick,joinedAt:Date.now(),online:true}}});
+    await dbApi.updateRoot({players:{...ps,[uid]:{name:nick,avatar:selectedAvatarId,joinedAt:Date.now(),online:true}}});
     await enterRoom(c);
   }catch(e){$('lobbyMsg').textContent='방 참가 오류: '+(e.code||e.message)}
 };
@@ -633,9 +844,19 @@ function listenRoom(){
   let data={};
   const draw=()=>{
     isHost=data.hostUid===uid;
-    $('memberList').innerHTML=Object.entries(data.players||{}).map(([id,p])=>`<div class="panel">${safe(p.name)} ${id===data.hostUid?'👑 방장':''} ${id===uid?'(나)':''}</div>`).join('');
+    $('memberList').innerHTML=Object.entries(data.players||{}).map(([id,p])=>{
+      const avId=p.avatar||'vip_goni';
+      const av=AVATARS[avId]||AVATARS.vip_goni;
+      return `<div class="panel" style="display:flex;align-items:center;gap:10px">
+        ${avatarHtml(avId)}
+        <div>
+          <div><b>${safe(p.name)}</b> ${id===data.hostUid?'👑 방장':''} ${id===uid?'(나)':''}</div>
+          <div class="muted" style="font-size:12px">${safe(av.name)} · ${safe(av.role)}</div>
+        </div>
+      </div>`;
+    }).join('');
     $('start').disabled=!isHost||data.status!=='waiting';
-    $('start').textContent=isHost?'게임 시작 (AI가 빈자리 참여)':'방장이 시작할 때까지 대기';
+    $('start').textContent=isHost?'게임 시작 (AI 빈자리 참여)':'방장이 시작할 때까지 대기';
     if(data.status==='playing'||data.status==='done'){
       show('game');
       if(!gameStop)listenGame();
@@ -770,7 +991,7 @@ function startHand(g){
 
   g.players.forEach(p=>{
     p.folded=p.bankrupt||p.chips<2000;
-    p.allIn=false;p.bet=0;p.stake=0;p.acted=false;p.opened=false;p.openOrder=0;p.score=null;p.chosen=null;p.cards=[];p.lastPlay=null;
+    p.allIn=false;p.bet=0;p.stake=0;p.acted=false;p.opened=false;p.openOrder=0;p.score=null;p.chosen=null;p.cards=[];p.lastPlay=null;p.chipDelta=0;
   });
 
   const choicesMap=g.rejoinChoices||{};
@@ -784,7 +1005,6 @@ function startHand(g){
         addLog(g,`⏭️ ${p.name} 다시하기 불참 선택 (이번 판 휴식)`);
         continue;
       }
-      // 돈이 부족해도(0원 포함) 다시하기 참여를 선택하면 가진 칩 전액(또는 0원이라도) 내고 참여 가능
       const fee=Math.min(p.chips,halfFee);
       p.chips-=fee;
       p.stake+=fee;
@@ -870,9 +1090,11 @@ function collectBonus(g,winner,amount,label){
     if(other===winner||other.bankrupt)continue;
     const take=Math.min(other.chips,amount);
     other.chips-=take;
+    other.chipDelta=(other.chipDelta||0)-take;
     collected+=take;
   }
   winner.chips+=collected;
+  winner.chipDelta=(winner.chipDelta||0)+collected;
   addLog(g,`💰 ${winner.name} ${label} 보너스 징수: 총 ${fmt(collected)}냥`);
 }
 
@@ -881,6 +1103,7 @@ function resolve(g){
   if(alive.length===1){
     const solo=alive[0];
     solo.chips+=g.pot;
+    solo.chipDelta=(solo.chipDelta||0)+g.pot;
     g.winnerUid=solo.uid;
     addLog(g,solo.name+' 모두 다이 승리 ('+fmt(g.pot)+'냥)');
     aiSpeak(g,solo,'win');
@@ -905,6 +1128,7 @@ function resolve(g){
   for(const n of nareugis){
     const refund=Math.min(g.pot,n.stake||0);
     n.chips+=refund;
+    n.chipDelta=(n.chipDelta||0)+refund;
     g.pot-=refund;
     n.folded=true;
     setLastPlay(n,'나르기(8광+검2)');
@@ -917,6 +1141,7 @@ function resolve(g){
   if(alive.length===1){
     const solo=alive[0];
     solo.chips+=g.pot;
+    solo.chipDelta=(solo.chipDelta||0)+g.pot;
     g.winnerUid=solo.uid;
     addLog(g,solo.name+' 단독 생존 승리 ('+fmt(g.pot)+'냥)');
     g.pot=0;g.phase='done';
@@ -945,7 +1170,6 @@ function resolve(g){
         const willing=isTrigger||(canAfford&&(wasNareugi?Math.random()<.8:wasFolded?Math.random()<.55:Math.random()<.85));
         rejoinChoices[p.uid]=willing?'yes':'no';
       }else{
-        // 인간 플레이어는 돈이 적어도 기본 'yes'로 두어 원할 때 언제든 참여 가능
         rejoinChoices[p.uid]='yes';
       }
     }
@@ -986,6 +1210,7 @@ function resolve(g){
 
   let winner=alive[0];
   winner.chips+=g.pot;
+  winner.chipDelta=(winner.chipDelta||0)+g.pot;
   g.winnerUid=winner.uid;
   addLog(g,`🏆 승자: ${winner.name} · ${winner.score.name} · ${fmt(g.pot)}칩`);
   g.specialEffect=null;
@@ -1006,9 +1231,11 @@ function publicView(g){
   return{
     mode:g.mode,round:g.round,betRound:g.betRound,phase:g.phase,pot:g.pot,carryPot:g.carryPot||0,currentBet:g.currentBet,
     turn:g.turn,dealer:g.dealer,log:g.log,winnerUid:g.winnerUid||null,restartOccurred:!!g.restartOccurred,restartInfo:g.restartInfo||null,rejoinChoices:g.rejoinChoices||{},specialEffect:g.specialEffect||null,
+    reactions:g.reactions||{},
     players:g.players.map(p=>({
-      uid:p.uid,name:p.name,isAI:p.isAI,face:p.face,chips:p.chips,bet:p.bet,folded:p.folded,allIn:p.allIn,
+      uid:p.uid,name:p.name,isAI:p.isAI,avatar:p.avatar||'vip_goni',chips:p.chips,bet:p.bet,folded:p.folded,allIn:p.allIn,
       bankrupt:!!p.bankrupt,acted:p.acted,loanAmount:p.loanAmount||0,opened:p.opened,score:p.opened?p.score:null,lastPlay:p.lastPlay||null,
+      chipDelta:p.chipDelta||0,
       cardCount:p.cards.length,cards:(!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover'))?p.cards:null
     }))
   };
@@ -1155,7 +1382,13 @@ function listenActions(){
       processed[who]=a.nonce;
       let g=hostState,p=g.players.find(x=>x.uid===who);
       if(!p)continue;
-      if(a.type==='nextHand'){
+      if(a.type==='react'){
+        g.reactions=g.reactions||{};
+        g.reactions[who]={emoji:String(a.emoji||'😎').slice(0,4),ts:Date.now()};
+        await dbApi.setVal('actions/'+who,null);
+        await publish();
+        continue;
+      }else if(a.type==='nextHand'){
         await triggerNextHandAsHost();
         await dbApi.setVal('actions/'+who,null);
         continue;
@@ -1189,15 +1422,14 @@ function listenActions(){
           p.bankrupt=false;
           addLog(g,`💳 ${p.name} ${fmt(LOAN_UNIT)}칩 대출 (누적 ${fmt(p.loanAmount)}/200,000)`);
         }
-
       }else if(a.type==='rejoin'&&g.phase==='done'&&g.restartOccurred){
         g.rejoinChoices=g.rejoinChoices||{};
         const chosenVal=a.choice==='no'?'no':'yes';
         g.rejoinChoices[p.uid]=chosenVal;
         addLog(g,`${p.name} 다시하기 [${chosenVal==='yes'?'참여':'불참'}] 선택`);
-        // 4번 요구사항: 다시하기일 경우 참여를 누르면 자동 다음판 시작
         if(chosenVal==='yes'){
           startHand(g);
+          await dbApi.setVal('actions/'+who,null);
           await publish();
           await hostStep();
           continue;
@@ -1254,6 +1486,7 @@ function resetMatchState(g){
     p.chosen=null;
     p.cards=[];
     p.lastPlay=null;
+    p.chipDelta=0;
   });
   addLog(g,'🔄 새 경기를 시작합니다. (보유 칩 100,000 / 대출 초기화)');
   startHand(g);
@@ -1267,36 +1500,34 @@ function playStateEffects(g){
 
   if(g.restartOccurred&&(g.phase==='done'||g.phase==='gameover')){
     sfx.restart();
-    triggerShake(true);
+    triggerFlash(false);
     spawnParticles(['♻️','🔄','⚡','💥'],18);
     return;
   }
   if(g.specialEffect&&(g.phase==='done'||g.phase==='gameover')){
     const spType=g.specialEffect.type;
-    if(spType==='chogwang')sfx.chogwang();
-    else if(spType==='jangddaeng')sfx.jangddaeng();
-    else if(spType==='nareugi')sfx.nareugi();
-    else if(spType==='ttangjabi')sfx.ttangjabi();
-    else sfx.special();
-    triggerShake(true);
+    if(spType==='chogwang'){sfx.chogwang();triggerFlash(true);}
+    else if(spType==='jangddaeng'){sfx.jangddaeng();triggerFlash(true);}
+    else if(spType==='nareugi'){sfx.nareugi();triggerFlash(false);}
+    else if(spType==='ttangjabi'){sfx.ttangjabi();triggerFlash(true);}
     const map={
       chogwang:['🔥','✨','👑','💎'],
       jangddaeng:['👑','✨','🏆','💰'],
       nareugi:['🦅','⚡','💨','🌊'],
       ttangjabi:['🎯','⚡','🔥','💥']
     };
-    spawnParticles(map[spType]||['✨','🏆'],22);
+    spawnParticles(map[spType]||['✨','🏆'],24);
     return;
   }
   if(g.winnerUid&&(g.phase==='done'||g.phase==='gameover')){
     sfx.win();
-    triggerShake(false);
-    spawnParticles(['🏆','🎉','💰','✨'],14);
+    triggerFlash(false);
+    spawnParticles(['🏆','🎉','💰','✨'],16);
     return;
   }
   if(topLog.includes('1번째 판 시작')){
     sfx.opening();
-    setTimeout(()=>sfx.deal(),360);
+    setTimeout(()=>sfx.deal(),420);
     return;
   }
   if(topLog.includes('번째 판 시작')){
@@ -1309,8 +1540,8 @@ function playStateEffects(g){
   }
   if(topLog.includes('올인')){
     sfx.allin();
-    triggerShake(true);
-    spawnParticles(['🔥','💥','⚡'],14);
+    triggerFlash(false);
+    spawnParticles(['🔥','💥','⚡'],15);
     return;
   }
   if(topLog.includes('다이')){
@@ -1344,6 +1575,14 @@ function renderGame(){
   let myTurn=g.players[g.turn]?.uid===uid;
   const isChooseTurn=(g.phase==='choose'&&myTurn);
 
+  // 내 차례가 새로 도래했을 때 짧은 알림음 재생
+  const turnAlertSig=`${g.round}-${g.phase}-${g.betRound}-${g.turn}`;
+  if((myTurn&&(g.phase==='bet'||g.phase==='choose'))&&turnAlertSig!==prevTurnAlertSig){
+    prevTurnAlertSig=turnAlertSig;
+    sfx.turnAlert();
+  }
+
+  const nowTs=Date.now();
   $('playerCards').innerHTML=g.players.map((p,i)=>{
     let me=p.uid===uid,turn=i===g.turn,shown=!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover');
     let isFirst=(g.phase==='bet'&&i===firstTurnIdx)||(i===(g.dealer+1)%g.players.length);
@@ -1363,14 +1602,31 @@ function renderGame(){
     const specialClassMap={chogwang:'anim-chogwang',jangddaeng:'anim-jangddaeng',nareugi:'anim-nareugi',ttangjabi:'anim-ttangjabi'};
     const specialClass=isSpecialWinner?(specialClassMap[g.specialEffect.type]||''):'';
 
+    const avId=p.avatar||'vip_goni';
+    const avObj=AVATARS[avId]||AVATARS.vip_goni;
+    const avRing=p.folded?'fold-ring':isWinner?'vip-ring':isAllIn?'allin-ring':'';
+
+    const reactObj=(g.reactions||{})[p.uid];
+    const showReact=reactObj&&(nowTs-(reactObj.ts||0)<2600);
+    const deltaVal=p.chipDelta||0;
+    const showDelta=(g.phase==='done'||g.phase==='gameover')&&deltaVal>0;
+
     return `<div class="player ${me?'me':''} ${turn?'turn':''} ${p.folded?'folded-card':''} ${p.bankrupt?'bankrupt':''} ${isAllIn?'anim-allin':''} ${isWinner?'anim-winner':''} ${specialClass}">
       ${p.folded&&!p.bankrupt?'<div class="fold-stamp">🚫 다이</div>':''}
       ${isAllIn?'<div class="allin-stamp">🔥 올인!</div>':''}
+      ${showReact?`<div class="reaction-bubble">${safe(reactObj.emoji)}</div>`:''}
+      ${showDelta?`<div class="chip-float">+${fmt(deltaVal)}냥</div>`:''}
       <div class="p-head">
-        <div class="p-name">
-          ${p.face||'👤'} ${safe(p.name)} ${me?'(나)':''}
-          ${hasLoan?`<span class="badge loan-tag">대출 ${fmt(p.loanAmount)}</span>`:''}
-          ${isAllIn?'<span class="badge allin-badge">🔥 올인</span>':''}
+        <div class="p-profile">
+          ${avatarHtml(avId,avRing)}
+          <div class="p-name-wrap">
+            <div class="p-name">
+              ${safe(p.name)} ${me?'(나)':''}
+              ${hasLoan?`<span class="badge loan-tag">대출 ${fmt(p.loanAmount)}</span>`:''}
+              ${isAllIn?'<span class="badge allin-badge">🔥 올인</span>':''}
+            </div>
+            <div class="p-role">${safe(avObj.role)}</div>
+          </div>
         </div>
         <div>
           ${turn?'<span class="badge turn-tag">차례</span>':''}
@@ -1384,6 +1640,7 @@ function renderGame(){
     </div>`;
   }).join('');
 
+  $('myHandPanel').classList.toggle('my-turn-glow',myTurn&&(g.phase==='bet'||g.phase==='choose'));
   $('myCards').innerHTML=mine.length?mine.map(c=>cardHtml(c)).join(''):'<div class="muted">카드 배분 대기 중...</div>';
 
   if(!mine.length){
@@ -1416,7 +1673,7 @@ function renderGame(){
   $('restartMatch').classList.toggle('hidden',g.phase!=='gameover'||!isHost);
   $('endMatch').classList.toggle('hidden',g.phase!=='done'||!isHost);
 
-  $('liveModeLabel').innerHTML=`<b>현재 카드 방식:</b> ${g.mode}장 섯다`;
+  $('liveModeLabel').innerHTML=`<b>현재 방식:</b> ${g.mode}장 섯다`;
   $('btnMode2').classList.toggle('active-mode',g.mode===2);
   $('btnMode3').classList.toggle('active-mode',g.mode===3);
 
@@ -1432,7 +1689,7 @@ function renderGame(){
     }).sort((a,b)=>b.net-a.net||b.chips-a.chips);
     $('rankBody').innerHTML=ranked.map((p,idx)=>`<tr>
       <td><b>${idx+1}위</b></td>
-      <td>${p.face||'👤'} ${safe(p.name)} ${p.uid===uid?'(나)':''}</td>
+      <td style="display:flex;align-items:center;gap:6px">${avatarHtml(p.avatar||'vip_goni')} <span>${safe(p.name)} ${p.uid===uid?'(나)':''}</span></td>
       <td>${fmt(p.chips)}</td>
       <td>${fmt(p.loanAmount||0)}</td>
       <td style="color:${p.net>=0?'#8ef5a4':'#ff8a8a'};font-weight:700">${p.net>=0?'+':''}${fmt(p.net)}</td>
@@ -1506,6 +1763,16 @@ function renderGame(){
 }
 
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>sendAction(b.dataset.action));
+document.querySelectorAll('[data-react]').forEach(b=>b.onclick=async()=>{
+  sfx.chip();
+  if(isHost&&hostState){
+    hostState.reactions=hostState.reactions||{};
+    hostState.reactions[uid]={emoji:b.dataset.react,ts:Date.now()};
+    await publish();
+  }else{
+    await sendAction('react',{emoji:b.dataset.react});
+  }
+});
 $('loan').onclick=()=>sendAction('loan');
 $('btnRejoinYes').onclick=()=>sendAction('rejoin',{choice:'yes'});
 $('btnRejoinNo').onclick=()=>sendAction('rejoin',{choice:'no'});
@@ -1535,15 +1802,15 @@ $('btnMode3').onclick=()=>handleModeSwitch(3);
 $('start').onclick=async()=>{
   if(!isHost)return;
   let ps=await dbApi.getVal('players')||{};
-  let human=Object.entries(ps).map(([id,p])=>({uid:id,name:p.name,isAI:false,face:'👤',chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,personality:[.5,.5,.5],cards:[]}));
+  let human=Object.entries(ps).map(([id,p])=>({uid:id,name:p.name,isAI:false,avatar:p.avatar||(id===uid?selectedAvatarId:'vip_goni'),chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,personality:[.5,.5,.5],cards:[]}));
   let seats=+$('seats').value;
   if(human.length>seats){alert('사람 수보다 총 인원이 적습니다.');return}
   let k=0;
   while(human.length<seats){
     let a=aiProfiles[k%aiProfiles.length];
-    human.push({uid:'AI'+(++k),name:a[0],face:a[1],isAI:true,chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,personality:a[2],lines:a[3],cards:[]});
+    human.push({uid:'AI'+(++k),name:a[0],avatar:a[1],isAI:true,chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,personality:a[2],lines:a[3],cards:[]});
   }
-  hostState={mode:+$('mode').value,round:0,betRound:1,phase:'bet',pot:0,currentBet:1000,turn:0,dealer:0,players:human,log:[],carryPot:0,nareugiQueue:[],restartOccurred:false,restartInfo:null,rejoinChoices:{},winnerUid:null};
+  hostState={mode:+$('mode').value,round:0,betRound:1,phase:'bet',pot:0,currentBet:1000,turn:0,dealer:0,players:human,log:[],carryPot:0,nareugiQueue:[],restartOccurred:false,restartInfo:null,rejoinChoices:{},winnerUid:null,reactions:{}};
   startHand(hostState);
   await dbApi.updateRoot({status:'playing',settings:{mode:hostState.mode,seats}});
   await publish();
