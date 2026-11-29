@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v48</title>
+<title>섯다: 신의 손 카지노 온라인 v49</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -713,7 +713,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v48</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v49</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -824,15 +824,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
         <span id="dealerCalloutText">VIP 테이블에 착석하셨습니다. 배팅과 수읽기로 판을 주도하세요.</span>
       </div>
 
-      <div id="liveModeBar" class="slim-bar">
-        <span id="liveModeLabel"><b>방식:</b> 2장 섯다</span>
-        <div class="mode-switch-btns">
-          <button id="btnMode2" data-set-mode="2">2장</button>
-          <button id="btnMode3" data-set-mode="3">3장</button>
-        </div>
-      </div>
-
-      <div id="bonusBanner" class="special-banner hidden">
+            <div id="bonusBanner" class="special-banner hidden">
         <div id="bonusBannerTitle" class="sb-title"></div>
         <div id="bonusBannerSub" class="sb-sub"></div>
         <div id="bonusBannerQuote" class="sb-quote"></div>
@@ -1224,7 +1216,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v48';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v49';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1594,8 +1586,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v48';
-const MY_FCODE_KEY='seotda_my_fcode_v48';
+const FRIENDS_STORAGE_KEY='seotda_friends_v49';
+const MY_FCODE_KEY='seotda_my_fcode_v49';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2890,8 +2882,8 @@ function renderGame(){
   }
   $('round').textContent=g.phase==='bet'?`${g.round}판 (${g.betRound}/2)`:g.phase==='choose'?'패 선택':g.phase==='done'?'판 종료':g.phase==='gameover'?'최종 결산':'공개 중';
   $('target').textContent=fmt(g.currentBet);
-  const firstTurnIdx=nextTurn(g,(g.dealer-1+g.players.length)%g.players.length);
-  const seonPlayer=g.players[firstTurnIdx>=0?firstTurnIdx:g.dealer];
+  const seonIdx=(typeof g.dealer==='number'&&g.dealer>=0&&g.dealer<g.players.length)?g.dealer:0;
+  const seonPlayer=g.players[seonIdx];
   const amISeon=!!(seonPlayer&&seonPlayer.uid===uid);
 
   let mine=myPrivate?.cards||[];
@@ -2913,8 +2905,8 @@ function renderGame(){
   const nowTs=Date.now();
   // 모바일 세로 길이를 줄이기 위해 상단 플레이어 슬롯은 상대 및 주요 현황을 컴팩트하게 렌더링
     const renderedSeats=g.players.map((p,i)=>{
-    let me=p.uid===uid,turn=i===g.turn,shown=!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover');
-    let isFirst=(g.phase==='bet'&&i===firstTurnIdx)||(i===(g.dealer+1)%g.players.length);
+    let me=p.uid===uid,turn=(i===g.turn)&&!p.folded&&!p.bankrupt,shown=!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover');
+    let isFirst=(i===seonIdx)&&!p.bankrupt;
     let displayCards=p.folded?null:(shown&&p.cards?p.cards:(me&&mine.length?mine:null));
     let cardsHtml=displayCards?displayCards.map((c,cIdx)=>cardHtml(c,cIdx)).join(''):backCardsHtml(p.cardCount||0);
 
@@ -2953,9 +2945,9 @@ function renderGame(){
             <div class="title-chip">${safe(titleLabel)}</div>
           </div>
         </div>
-        <div>
-          ${turn?'<span class="badge turn-tag">턴</span>':''}
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
           ${isFirst?`<span class="badge dealer ${g.restartOccurred?'dealer-spotlight':''}">선</span>`:''}
+          ${turn?'<span class="badge turn-tag">턴</span>':''}
           ${p.bankrupt?'<span class="badge out">파산</span>':''}
         </div>
       </div>
@@ -3016,13 +3008,8 @@ function renderGame(){
   $('endMatch').classList.toggle('hidden',g.phase!=='done'||!isHost);
 
   const seonName=seonPlayer?safe(seonPlayer.name):'선';
-  $('liveModeLabel').innerHTML=amISeon
     ? `<b>방식:</b> ${g.mode}장 <span class="badge dealer">내가 선</span>`
     : `<b>방식:</b> ${g.mode}장 <span class="muted">(선: ${seonName})</span>`;
-  $('btnMode2').classList.toggle('active-mode',g.mode===2);
-  $('btnMode3').classList.toggle('active-mode',g.mode===3);
-  $('btnMode2').disabled=!amISeon;
-  $('btnMode3').disabled=!amISeon;
 
   const usedLoan=mePlayer?.loanAmount||0;
   $('loan').textContent=`대출 (${fmt(usedLoan/10000)}/20만)`;
@@ -3168,7 +3155,6 @@ document.querySelectorAll('[data-react]').forEach(b=>b.onclick=async()=>{
 $('loan').onclick=()=>sendAction('loan');
 $('btnRejoinYes').onclick=()=>sendAction('rejoin',{choice:'yes'});
 $('btnRejoinNo').onclick=()=>sendAction('rejoin',{choice:'no'});
-async function handleModeSwitch(targetMode){
   if(!publicGame)return;
   const seonIdx=nextTurn(publicGame,(publicGame.dealer-1+publicGame.players.length)%publicGame.players.length);
   const seonPlayer=publicGame.players[seonIdx>=0?seonIdx:publicGame.dealer];
@@ -3193,8 +3179,6 @@ async function handleModeSwitch(targetMode){
     await sendAction('setMode',{mode:targetMode});
   }
 }
-$('btnMode2').onclick=()=>handleModeSwitch(2);
-$('btnMode3').onclick=()=>handleModeSwitch(3);
 $('start').onclick=async()=>{
   if(!isHost)return;
   let ps=await dbApi.getVal('players')||{};
