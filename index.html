@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v46</title>
+<title>섯다: 신의 손 카지노 온라인 v47</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -568,6 +568,79 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 .btn-modal-cancel{background:#374151!important;color:#f9fafb!important;border-color:#9ca3af!important}
 .btn-modal-confirm{background:linear-gradient(180deg,#f87171,#dc2626)!important;color:#fff!important;border-color:#fecaca!important}
 
+
+@keyframes cardDealFly{
+  0%{opacity:0;transform:translate3d(-36px,-22px,0) scale(0.72) rotate(-10deg)}
+  65%{opacity:1;transform:translate3d(3px,2px,0) scale(1.05) rotate(2deg)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+}
+.hwatu.deal-anim{
+  animation:cardDealFly .38s cubic-bezier(.22,.82,.35,1) both;
+}
+
+.allin-stamp{
+  position:absolute;
+  top:52%;
+  left:50%;
+  transform:translate(-50%,-50%) rotate(5deg);
+  background:linear-gradient(135deg,#f97316,#dc2626);
+  color:#fff;
+  border:2px solid #fde047;
+  font-size:16px;
+  font-weight:900;
+  padding:5px 13px;
+  border-radius:10px;
+  letter-spacing:2.5px;
+  pointer-events:none;
+  z-index:6;
+  box-shadow:0 6px 18px rgba(0,0,0,.7),0 0 16px rgba(249,115,22,.85);
+}
+
+@keyframes allinSurgePulse{
+  0%{transform:scale(1)}
+  25%{transform:translateX(-4px) scale(1.04)}
+  50%{transform:translateX(4px) scale(1.05)}
+  75%{transform:translateX(-2px) scale(1.03)}
+  100%{transform:scale(1)}
+}
+.player.anim-allin{
+  border-color:#fb923c!important;
+  box-shadow:0 0 22px rgba(249,115,22,.85),inset 0 0 14px rgba(251,146,60,.28);
+  animation:allinSurgePulse .55s ease-out;
+}
+
+@keyframes specialChogwangAura{
+  0%,100%{box-shadow:0 0 22px rgba(255,245,170,.95),0 0 42px rgba(220,38,38,.55)}
+  50%{box-shadow:0 0 34px rgba(255,250,205,1),0 0 56px rgba(250,204,21,.8)}
+}
+@keyframes specialJangddaengAura{
+  0%,100%{box-shadow:0 0 20px rgba(250,204,21,.9),0 0 34px rgba(245,158,11,.55)}
+  50%{box-shadow:0 0 30px rgba(254,240,138,1),0 0 48px rgba(250,204,21,.75)}
+}
+@keyframes specialTtangjabiSnap{
+  0%{transform:scale(1)}
+  30%{transform:scale(1.06) rotate(-1.5deg)}
+  60%{transform:scale(1.03) rotate(1.5deg)}
+  100%{transform:scale(1) rotate(0deg)}
+}
+@keyframes specialNareugiGlide{
+  0%{transform:translateX(0)}
+  35%{transform:translateX(7px) scale(1.03)}
+  70%{transform:translateX(-4px)}
+  100%{transform:translateX(0)}
+}
+@keyframes specialRestartSpin{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+
+.player.anim-chogwang{border-color:#fff3a1!important;animation:specialChogwangAura 1.1s ease-in-out infinite}
+.player.anim-jangddaeng{border-color:#f2cf76!important;animation:specialJangddaengAura 1.2s ease-in-out infinite}
+.player.anim-ttangjabi{border-color:#f5d0fe!important;box-shadow:0 0 24px rgba(217,70,239,.9)!important;animation:specialTtangjabiSnap .65s ease-out}
+.player.anim-nareugi{border-color:#7dd3fc!important;box-shadow:0 0 22px rgba(56,189,248,.9)!important;animation:specialNareugiGlide .6s ease-out}
+.restart-banner:not(.hidden){animation:specialRestartSpin .6s ease-out}
+
 </style>
 </head>
 <body>
@@ -590,7 +663,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v46</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v47</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -942,10 +1015,10 @@ const sfx={
     playTone(659.25,'sine',0.70,0.40,0.15);
   },
   deal:()=>{
-    playNoiseBurst(0.05,0.00,0.11,2400);
-    playTone(520,'sine',0.065,0.01,0.10,310);
-    playNoiseBurst(0.05,0.085,0.11,2600);
-    playTone(620,'sine',0.07,0.095,0.10,360);
+    [0,0.075,0.15,0.225].forEach((d,idx)=>{
+      playNoiseBurst(0.055,d,0.13,2100+idx*180);
+      playTone(460+idx*55,'sine',0.07,d+0.01,0.11,260+idx*35);
+    });
   },
   betLight:()=>{
     sfx.chipLight();
@@ -1099,7 +1172,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v46';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v47';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1355,9 +1428,13 @@ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 function say(s){$('log').textContent=s+'\n'+$('log').textContent}
 function aiSpeak(g,p,kind){if(!p?.isAI||!p.lines?.[kind]?.length)return;const list=p.lines[kind];const line=list[Math.floor(Math.random()*list.length)];addLog(g,`💬 ${p.name}: "${line}"`)}
 
-function cardHtml(c){
+let lastDealAnimKey='';
+let shouldAnimateDeal=false;
+function cardHtml(c,idx=0){
   const isGwang=c.kind==='광';
-  return `<div class="hwatu ${isGwang?'gwang':''}">
+  const animCls=shouldAnimateDeal?'deal-anim':'';
+  const delayStyle=shouldAnimateDeal?`style="animation-delay:${(idx*0.075).toFixed(2)}s"`:'';
+  return `<div class="hwatu ${isGwang?'gwang':''} ${animCls}" ${delayStyle}>
     <div class="num">${c.n}</div>
     <div class="kind">${isGwang?'★광':c.kind}</div>
   </div>`;
@@ -1465,8 +1542,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v46';
-const MY_FCODE_KEY='seotda_my_fcode_v46';
+const FRIENDS_STORAGE_KEY='seotda_friends_v47';
+const MY_FCODE_KEY='seotda_my_fcode_v47';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2707,6 +2784,9 @@ function updateLiveDialogue(g){
 
 function renderGame(){
   let g=publicGame;if(!g)return;
+  const dealKey=`${g.round}-${g.phase}-${g.betRound}`;
+  shouldAnimateDeal=(g.phase==='bet'&&g.betRound===1&&dealKey!==lastDealAnimKey);
+  if(shouldAnimateDeal)lastDealAnimKey=dealKey;
   playStateEffects(g);
   updateLiveDialogue(g);
   updateDealerCallout(g);
@@ -2769,7 +2849,7 @@ function renderGame(){
     let me=p.uid===uid,turn=i===g.turn,shown=!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover');
     let isFirst=(g.phase==='bet'&&i===firstTurnIdx)||(i===(g.dealer+1)%g.players.length);
     let displayCards=p.folded?null:(shown&&p.cards?p.cards:(me&&mine.length?mine:null));
-    let cardsHtml=displayCards?displayCards.map(c=>cardHtml(c)).join(''):backCardsHtml(p.cardCount||0);
+    let cardsHtml=displayCards?displayCards.map((c,cIdx)=>cardHtml(c,cIdx)).join(''):backCardsHtml(p.cardCount||0);
 
     const isWinner=!!(g.winnerUid&&g.winnerUid===p.uid&&(g.phase==='done'||g.phase==='gameover'));
     const isAllIn=!!(p.allIn&&!p.folded&&!p.bankrupt);
@@ -2823,7 +2903,7 @@ function renderGame(){
   $('playerCards').innerHTML=renderedSeats.join('');
 
   $('myHandPanel').classList.toggle('my-turn-glow',myTurn&&(g.phase==='bet'||g.phase==='choose'));
-  $('myCards').innerHTML=mine.length?mine.map(c=>cardHtml(c)).join(''):'<div class="muted">카드 배분 대기 중...</div>';
+  $('myCards').innerHTML=mine.length?mine.map((c,cIdx)=>cardHtml(c,cIdx)).join(''):'<div class="muted">카드 배분 대기 중...</div>';
 
   if(!mine.length){
     $('myBestHint').textContent='패 배분 대기';
