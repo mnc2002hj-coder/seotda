@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v35</title>
+<title>섯다: 신의 손 카지노 온라인 v36</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -383,6 +383,15 @@ body.theme-banguseok .empty-room-box{background:rgba(36,21,12,.75);border-color:
 .btn-add-friend{padding:2px 6px!important;font-size:10px!important;border-radius:6px!important;width:auto!important;margin:0!important;line-height:1.2}
 body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#966542}
 
+
+.vip-room-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:900;background:linear-gradient(90deg,rgba(242,207,118,.22),rgba(180,130,40,.22));color:#ffe89e;border:1px solid rgba(242,207,118,.55);margin-bottom:6px}
+.dealer-callout{background:linear-gradient(90deg,rgba(12,35,26,.92),rgba(28,58,44,.92),rgba(12,35,26,.92));border:1px solid rgba(242,207,118,.42);border-radius:10px;padding:6px 10px;margin-bottom:8px;font-size:12px;font-weight:800;color:#fff3bd;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dealer-callout .dlr-tag{background:var(--gold);color:#1b1302;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:900;flex-shrink:0}
+.table.casino-felt-ring{border:5px solid #8c6227;box-shadow:0 16px 42px rgba(0,0,0,.75),inset 0 0 42px rgba(0,0,0,.6),0 0 0 2px #dfb452}
+.player.seat-card{border-radius:14px;background:linear-gradient(180deg,#123125,#081913);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px rgba(0,0,0,.45)}
+.player.seat-card.anim-allin::after{content:"💸 전재산 투입";position:absolute;bottom:6px;right:8px;font-size:10px;font-weight:900;color:#fed7aa;background:rgba(194,65,12,.85);padding:2px 6px;border-radius:6px}
+.player.seat-card.anim-winner::after{content:"💰 판돈 쓸어담기";position:absolute;bottom:6px;right:8px;font-size:10px;font-weight:900;color:#fef08a;background:rgba(161,98,7,.9);padding:2px 6px;border-radius:6px}
+
 </style>
 </head>
 <body>
@@ -396,21 +405,13 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 카지노 온라인 v35</h1>
-  <div id="mainSubtitleText" class="muted">고급 카지노 &amp; 방구석 섯다 선택 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
-  <div class="top-theme-switch" role="group" aria-label="버전 선택">
-    <button type="button" id="hdrThemeCasino" class="active-theme">🎩 고급 카지노</button>
-    <button type="button" id="hdrThemeBang">🛋️ 방구석 섯다</button>
-  </div>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v36</h1>
+  <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
   <section id="login" class="panel">
     <b id="loginHeading">카지노 라운지 접속</b>
-    <div class="muted" style="margin-top:6px;font-weight:700;color:#ffe699">✨ 버전 선택 (고급 카지노 / 방구석 섯다)</div>
-    <div class="theme-picker" id="themePickerLogin">
-      <button type="button" class="theme-opt selected" data-theme-id="casino">
-        <div class="th-name">🎩 고급 카지노 버전</div>
-        <div class="th-desc">VIP 펠트 &amp; 골드 조명 · 3D 버튼 · 화려한 컷인</div>
+<div class="th-desc">VIP 펠트 &amp; 골드 조명 · 3D 버튼 · 화려한 컷인</div>
       </button>
       <button type="button" class="theme-opt" data-theme-id="banguseok">
         <div class="th-name">🛋️ 방구석 섯다 버전</div>
@@ -500,11 +501,19 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
   </section>
 
   <section id="game" class="hidden">
-    <div class="table" id="gameTable">
+    <div class="table casino-felt-ring" id="gameTable">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <span id="vipRoomTierBadge" class="vip-room-badge">🎩 VIP SALON · HIGH STAKES</span>
+        <span class="muted" style="font-size:11px;color:#ffe89e">동점 시 나중 공개 승리 · 올인/승리 칩 이동 연출</span>
+      </div>
       <div class="top-bar">
-        <div>총 판돈 <b id="pot">0</b></div>
+        <div>중앙 판돈(POT) <b id="pot">0</b></div>
         <div>진행 상태 <b id="round">-</b></div>
         <div>콜 기준액 <b id="target">0</b></div>
+      </div>
+      <div class="dealer-callout">
+        <span class="dlr-tag">DEALER</span>
+        <span id="dealerCalloutText">VIP 테이블에 착석하셨습니다. 배팅과 수읽기로 판을 주도하세요.</span>
       </div>
 
       <div id="liveModeBar" class="slim-bar">
@@ -713,11 +722,6 @@ const sfx={
   loan:()=>{sfx.chipHeavy();playTone(740,'sine',0.11,0.03,0.15);playTone(987.77,'sine',0.18,0.11,0.16)}
 };
 
-$('hdrThemeCasino').onclick=()=>{applyGameTheme('casino');sfx.chipLight()};
-$('hdrThemeBang').onclick=()=>{applyGameTheme('banguseok');sfx.chipLight()};
-document.querySelectorAll('#themePickerLogin [data-theme-id]').forEach(btn=>{
-  btn.onclick=(e)=>{e.preventDefault();applyGameTheme(btn.dataset.themeId);sfx.chipLight()};
-});
 $('soundToggle').onclick=()=>{
   soundEnabled=!soundEnabled;
   $('soundToggle').textContent=soundEnabled?'🔊 ON':'🔇 OFF';
@@ -784,28 +788,11 @@ function avatarHtml(avatarId,extraClass=''){
 }
 
 
-let gameTheme='casino'; // 'casino' | 'banguseok'
-function applyGameTheme(theme){
-  gameTheme=(theme==='banguseok')?'banguseok':'casino';
-  const isBang=gameTheme==='banguseok';
-  document.body.classList.toggle('theme-banguseok',isBang);
-  $('hdrThemeCasino')?.classList.toggle('active-theme',!isBang);
-  $('hdrThemeBang')?.classList.toggle('active-theme',isBang);
-  document.querySelectorAll('#themePickerLogin [data-theme-id]').forEach(btn=>{
-    btn.classList.toggle('selected',btn.dataset.themeId===gameTheme);
-  });
-  if($('mainTitleText')){
-    $('mainTitleText').textContent=isBang?'🛋️ 방구석 섯다 온라인 v35':'♠ 섯다: 신의 손 카지노 온라인 v35';
-  }
-  if($('mainSubtitleText')){
-    $('mainSubtitleText').textContent=isBang
-      ?'방바닥 집룰 섯다 · 오늘도 한 판? · 20장 커스텀 룰'
-      :'VIP 카지노 섯다 · 3D 테이블 & 컷인 · 20장 커스텀 룰';
-  }
-  if($('loginHeading')){
-    $('loginHeading').textContent=isBang?'방구석 모임 입장':'카지노 라운지 접속';
-  }
-  if(publicGame)renderGame();
+function applyGameTheme(){
+  document.body.classList.remove('theme-banguseok');
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v36';
+  if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
+  if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
 function triggerHaptic(pattern){
   try{
@@ -817,13 +804,45 @@ function triggerHaptic(pattern){
 
 function getPlayerTitle(p){
   const streak=p.winStreak||0;
-  const isBang=gameTheme==='banguseok';
-  if(streak>=2)return isBang?`🔥 ${streak}연승 폼미쳤다`:`🔥 ${streak}연승`;
-  if((p.loanAmount||0)>=LOAN_MAX)return isBang?'🍜 빚잔치 타짜':'💳 대출MAX';
-  if(p.allIn)return isBang?'🛋️ 배째라 승부사':'⚡ 올인승부';
-  if((p.chips||0)>=200000)return isBang?'💰 용돈부자':'💎 칩부자';
+  if(streak>=2)return `🔥 ${streak}연승 VIP`;
+  if((p.loanAmount||0)>=LOAN_MAX)return '💳 대출MAX';
+  if(p.allIn)return '⚡ 올인승부';
+  if((p.chips||0)>=200000)return '💎 하이롤러';
   const av=AVATARS[p.avatar||'vip_goni']||AVATARS.vip_goni;
-  return isBang?`🏠 방구석 ${av.role}`:`🎭 ${av.role}`;
+  return `🎭 ${av.role}`;
+}
+function updateDealerCallout(g){
+  const el=$('dealerCalloutText');
+  if(!el||!g)return;
+  const pot=g.pot||0;
+  const topLog=(g.log&&g.log[0])||'';
+  if($('vipRoomTierBadge')){
+    $('vipRoomTierBadge').textContent=pot>=100000?'👑 DIAMOND VIP TABLE':pot>=30000?'💎 HIGH ROLLER TABLE':'🎩 VIP SALON · HIGH STAKES';
+  }
+  if(g.restartOccurred&&g.phase==='done'){
+    el.textContent='다시하기가 선언되었습니다. 판돈이 이월되며 참여 여부를 결정해 주세요.';
+    return;
+  }
+  if(g.specialEffect&&(g.phase==='done'||g.phase==='gameover')){
+    el.textContent=`특수 연출 발동! ${g.specialEffect.winnerName} 님의 ${g.specialEffect.label} 승부가 테이블을 달궜습니다.`;
+    return;
+  }
+  if(g.winnerUid&&(g.phase==='done'||g.phase==='gameover')){
+    const w=g.players.find(p=>p.uid===g.winnerUid);
+    el.textContent=`${w?w.name:'승자'} 님이 중앙 판돈을 쓸어 담았습니다. 다음 판 준비를 해주세요.`;
+    return;
+  }
+  if(topLog.includes('올인')){
+    el.textContent='전 재산 올인! 테이블 중앙 판돈이 크게 치솟습니다.';
+    return;
+  }
+  if(g.phase==='bet'){
+    el.textContent=`${g.round}번째 판 ${g.betRound}라운드 베팅 진행 중 · 현재 판돈 ${fmt(pot)}냥`;
+  }else if(g.phase==='choose'){
+    el.textContent='패 공개 단계입니다. 승부할 조합을 신중히 선택해 주세요.';
+  }else{
+    el.textContent='테이블 승부가 이어지고 있습니다.';
+  }
 }
 
 function renderAvatarPickers(){
@@ -843,8 +862,7 @@ function renderAvatarPickers(){
       card.onclick=async(ev)=>{
         ev.preventDefault();
         selectedAvatarId=card.dataset.avId;
-        applyGameTheme('casino');
-renderAvatarPickers();
+        renderAvatarPickers();
         sfx.chipLight();
         if($('loginMsg'))$('loginMsg').textContent=`선택된 아바타: ${(AVATARS[selectedAvatarId]||AVATARS.vip_goni).name}`;
         if(room&&uid&&dbApi){
@@ -1138,8 +1156,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v35';
-const MY_FCODE_KEY='seotda_my_fcode_v35';
+const FRIENDS_STORAGE_KEY='seotda_friends_v36';
+const MY_FCODE_KEY='seotda_my_fcode_v36';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2024,8 +2042,33 @@ async function hostStep(){
           needNextStep=true;
         }else if(p.isAI){
           await new Promise(r=>setTimeout(r,550));
-          let need=Math.max(0,g.currentBet-p.bet),rank=optionsFor(p).sort((a,b)=>b.score-a.score)[0]?.score||0,person=p.personality||[.5,.5,.5];
-          let act=need>p.chips?'fold':(need>9000&&rank<100&&Math.random()>.3?'fold':need===0?(Math.random()<person[0]&&rank>180?'raise':(Math.random()<.5?'check':'ping')):(rank>180||Math.random()>.25?'call':'fold'));
+          const need=Math.max(0,g.currentBet-p.bet);
+          const bestOpt=optionsFor(p).sort((a,b)=>b.score-a.score)[0];
+          const rank=bestOpt?.score||0;
+          const [aggr,tricky,steady]=p.personality||[.6,.6,.5];
+          const chipRatio=p.chips/Math.max(10000,(g.pot||10000)+need);
+          const isBigPressure=need>=(g.pot||1000)*0.45||p.chips<=need;
+          let act='call';
+          if(need===0){
+            if(rank>=200&&Math.random()<(0.45+aggr*0.35))act='raise';
+            else if(Math.random()<(0.25+tricky*0.35))act='raise';
+            else act=Math.random()<(0.35+steady*0.25)?'check':'ping';
+          }else if(isBigPressure){
+            if(rank>=200||(chipRatio>=0.85&&Math.random()<(0.35+aggr*0.35))){
+              act=(p.chips<=need*1.35&&Math.random()<(0.25+aggr*0.3))?'allin':'call';
+            }else if(chipRatio>=0.55&&Math.random()<(0.32+tricky*0.28)){
+              act='call';
+            }else if(Math.random()<(0.14+steady*0.14)){
+              act='call';
+            }else{
+              act='fold';
+            }
+          }else{
+            if(rank>=200&&chipRatio>0.6&&Math.random()<(0.22+aggr*0.25))act='raise';
+            else if(Math.random()<(0.78+aggr*0.14))act='call';
+            else act='fold';
+          }
+          if(act==='allin'&&p.chips<=0)act='call';
           applyBet(g,p,act);
           g.turn=nextTurn(g,g.turn);
           needNextStep=true;
@@ -2257,6 +2300,7 @@ function renderGame(){
   let g=publicGame;if(!g)return;
   playStateEffects(g);
   updateLiveDialogue(g);
+  updateDealerCallout(g);
 
   const tbl=$('gameTable');
   if(tbl){
@@ -2318,7 +2362,7 @@ function renderGame(){
     const deltaVal=p.chipDelta||0;
     const showDelta=(g.phase==='done'||g.phase==='gameover')&&deltaVal>0;
 
-    return `<div class="player ${me?'me':''} ${turn?'turn':''} ${p.folded?'folded-card':''} ${p.bankrupt?'bankrupt':''} ${isAllIn?'anim-allin':''} ${isWinner?'anim-winner':''} ${specialClass}">
+    return `<div class="player seat-card ${me?'me':''} ${turn?'turn':''} ${p.folded?'folded-card':''} ${p.bankrupt?'bankrupt':''} ${isAllIn?'anim-allin':''} ${isWinner?'anim-winner':''} ${specialClass}">
       ${p.folded&&!p.bankrupt?'<div class="fold-stamp">🚫 다이</div>':''}
       ${isAllIn?'<div class="allin-stamp">🔥 올인</div>':''}
       ${showReact?`<div class="reaction-bubble">${safe(reactObj.emoji)}</div>`:''}
