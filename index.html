@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v70</title>
+<title>섯다: 신의 손 카지노 온라인 v71</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -35,7 +35,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .net-status.local{background:rgba(245,158,11,.22);color:#fde68a;border:1px solid #fbbf24}
 
 /* 아바타 선택 그리드 */
-.avatar-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px;margin:6px 0}
+.avatar-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}
 .av-opt{background:#091d15;border:2px solid #3f6351;border-radius:10px;padding:7px 4px;text-align:center;cursor:pointer;color:#e7f3ec;transition:all .14s;display:flex;flex-direction:column;align-items:center;gap:3px}
 .av-opt:hover{border-color:#c9a959;background:#102b20}
 .av-opt.selected{border-color:var(--gold);background:linear-gradient(180deg,#1a4232,#0e261d);box-shadow:0 0 12px rgba(242,207,118,.45)}
@@ -983,7 +983,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v70</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v71</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1259,8 +1259,9 @@ const $=id=>document.getElementById(id);
 let uid='',nick='',room='',isHost=false,offlineMode=false;
 let roomStop=null,gameStop=null,actionStop=null,publicGame=null,myPrivate=null,hostState=null,processed={},busy=false,stepTimer=null;
 let lastFxSignature='';
+let allinCutinShownRound=-1;
 let prevTurnAlertSig='';
-let selectedAvatarId='vip_goni';
+let selectedAvatarId='sp_hunter';
 let aiAutoNextTimer=null;
 const START_CHIPS=100000,LOAN_UNIT=100000,LOAN_MAX=200000;
 
@@ -1498,27 +1499,33 @@ function spawnParticles(emojis,count=20){
 
 /* 아바타 프리셋 */
 const AVATARS={
-  vip_goni:{id:'vip_goni',name:'선글라스 타짜',role:'프로 승부사',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0f5132"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#111827"/><polygon points="27,40 32,48 37,40" fill="#facc15"/><circle cx="32" cy="25" r="12" fill="#f5c9a6"/><path d="M20 22c1-9 23-9 24 0v2H20z" fill="#18181b"/><rect x="20" y="22" width="10" height="6" rx="2" fill="#090d16" stroke="#fde047" stroke-width="1.5"/><rect x="34" y="22" width="10" height="6" rx="2" fill="#090d16" stroke="#fde047" stroke-width="1.5"/><line x1="30" y1="24" x2="34" y2="24" stroke="#fde047" stroke-width="1.5"/><path d="M28 31q4 3 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/></svg>`},
-  vip_madam:{id:'vip_madam',name:'카지노 마담',role:'VIP 라운지',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#701a3c"/><path d="M16 32c0-14 32-14 32 0v12H16z" fill="#27121c"/><path d="M14 58c3-12 10-17 18-17s15 5 18 17" fill="#be123c"/><circle cx="32" cy="26" r="11" fill="#fde0c8"/><circle cx="27" cy="24" r="1.6" fill="#1f2937"/><circle cx="37" cy="24" r="1.6" fill="#1f2937"/><path d="M28 31q4 3.5 8 0" stroke="#e11d48" stroke-width="2.4" fill="none"/><circle cx="32" cy="44" r="3" fill="#fde047"/></svg>`},
-  vip_dealer:{id:'vip_dealer',name:'마스터 딜러',role:'하우스 딜러',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0c4a6e"/><path d="M13 58c3-13 10-18 19-18s16 5 19 18" fill="#0f172a"/><polygon points="26,41 32,46 38,41 38,47 32,44 26,47" fill="#ef4444"/><circle cx="32" cy="25" r="11" fill="#f3c6a3"/><path d="M21 20h22l-3-6H24z" fill="#0284c7" stroke="#bae6fd" stroke-width="1.2"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M28 30q4 2.5 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/></svg>`},
-  vip_boss:{id:'vip_boss',name:'황금 큰손',role:'하이롤러',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#78350f"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#451a03"/><path d="M23 41q9 9 18 0" stroke="#facc15" stroke-width="3" fill="none"/><circle cx="32" cy="27" r="11" fill="#eab88f"/><rect x="20" y="9" width="24" height="8" rx="2" fill="#1c1917" stroke="#fde047" stroke-width="1.5"/><rect x="16" y="16" width="32" height="3" rx="1.5" fill="#fde047"/><circle cx="28" cy="26" r="1.7" fill="#111"/><circle cx="36" cy="26" r="1.7" fill="#111"/></svg>`},
-  ai_agwi:{id:'ai_agwi',name:'아귀',role:'전설의 타짜',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#7f1d1d"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#18181b"/><path d="M27 40l5 10 5-10" fill="#dc2626"/><circle cx="32" cy="25" r="11.5" fill="#e0a882"/><path d="M20 21c2-8 22-8 24 0l-2 2H22z" fill="#09090b"/><line x1="24" y1="22" x2="30" y2="24" stroke="#111" stroke-width="2"/><line x1="40" y1="22" x2="34" y2="24" stroke="#111" stroke-width="2"/><circle cx="27" cy="25" r="1.7" fill="#111"/><circle cx="37" cy="25" r="1.7" fill="#111"/><path d="M27 32q5-2.5 10 0" stroke="#450a0a" stroke-width="2" fill="none"/></svg>`},
-  ai_jjak:{id:'ai_jjak',name:'짝귀',role:'소리의 달인',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#065f46"/><path d="M13 58c3-13 10-18 19-18s16 5 19 18" fill="#134e4a"/><circle cx="32" cy="25" r="11" fill="#ebc09b"/><path d="M21 20c2-7 20-7 22 0" fill="#27272a"/><circle cx="19" cy="26" r="3.5" fill="#facc15" stroke="#fef08a" stroke-width="1.2"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M28 31q4 2 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/></svg>`},
-  ai_pyeong:{id:'ai_pyeong',name:'평경장',role:'정석의 고수',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#1e3a8a"/><path d="M13 58c3-13 10-18 19-18s16 5 19 18" fill="#1e293b"/><polygon points="30,40 34,40 33,52 31,52" fill="#93c5fd"/><circle cx="32" cy="25" r="11" fill="#ecc29e"/><path d="M21 20c3-6 19-6 22 0" fill="#9ca3af"/><circle cx="27" cy="25" r="4.2" fill="none" stroke="#e2e8f0" stroke-width="1.5"/><circle cx="37" cy="25" r="4.2" fill="none" stroke="#e2e8f0" stroke-width="1.5"/><line x1="31.2" y1="25" x2="32.8" y2="25" stroke="#e2e8f0" stroke-width="1.5"/></svg>`},
-  ai_goni:{id:'ai_goni',name:'고니',role:'승부사',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#047857"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#064e3b"/><circle cx="32" cy="25" r="11.5" fill="#f5c9a6"/><path d="M20 22c1-9 23-9 24 0l-3-2-4 2-5-2-5 2-4-2z" fill="#1f2937"/><circle cx="27" cy="25" r="1.7" fill="#111"/><circle cx="37" cy="25" r="1.7" fill="#111"/><path d="M28 31q4 3 8 0" stroke="#7c2d12" stroke-width="2" fill="none"/></svg>`},
-  ai_kwak:{id:'ai_kwak',name:'곽철용',role:'묻고 더블',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#92400e"/><path d="M11 58c3-13 11-18 21-18s18 5 21 18" fill="#292524"/><path d="M24 41q8 7 16 0" stroke="#fde047" stroke-width="2.6" fill="none"/><circle cx="32" cy="25" r="12" fill="#e5b28c"/><rect x="22" y="15" width="20" height="5" rx="2" fill="#1c1917"/><circle cx="27" cy="25" r="1.8" fill="#111"/><circle cx="37" cy="25" r="1.8" fill="#111"/><path d="M27 32h10" stroke="#451a03" stroke-width="2.2"/></svg>`}
+  sp_hunter:{id:'sp_hunter',name:'특수패 승부사',role:'변칙 저격수',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#3b0764"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#18181b"/><polygon points="27,40 32,49 37,40" fill="#e879f9"/><circle cx="32" cy="25" r="11.5" fill="#f3c6a3"/><path d="M20 22c2-9 22-9 24 0l-3-2-4 2-5-2-5 2-4-2z" fill="#09090b"/><path d="M23 23h8l-2 4h-6z" fill="#dc2626"/><circle cx="37" cy="25" r="2" fill="#fde047"/><path d="M28 31q4 3 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/></svg>`},
+  rejoin_zombie:{id:'rejoin_zombie',name:'다시하기 좀비',role:'이월 집착자',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#14532d"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#1c1917"/><path d="M26 40l6 9 6-9" fill="#4ade80"/><circle cx="32" cy="25" r="11.5" fill="#86efac"/><path d="M21 21c2-8 20-8 22 0v2H21z" fill="#052e16"/><circle cx="27" cy="25" r="2.2" fill="#dc2626"/><circle cx="37" cy="25" r="2.2" fill="#dc2626"/><path d="M26 31h12" stroke="#14532d" stroke-width="2"/><line x1="29" y1="29" x2="29" y2="33" stroke="#14532d" stroke-width="1.4"/><line x1="35" y1="29" x2="35" y2="33" stroke="#14532d" stroke-width="1.4"/></svg>`},
+  third_eye:{id:'third_eye',name:'패를 읽는 제3의 눈',role:'심리전 고수',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0f172a"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#1e1b4b"/><circle cx="32" cy="26" r="11.5" fill="#fde0c8"/><path d="M20 23c2-9 22-9 24 0H20z" fill="#312e81"/><ellipse cx="32" cy="18" rx="4.5" ry="2.6" fill="#38bdf8" stroke="#fde047" stroke-width="1.2"/><circle cx="32" cy="18" r="1.4" fill="#fef08a"/><circle cx="27" cy="26" r="1.7" fill="#0f172a"/><circle cx="37" cy="26" r="1.7" fill="#0f172a"/><path d="M28 32q4 2.5 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/></svg>`},
+  hot_escape:{id:'hot_escape',name:'열불의 탈출',role:'나르기 탈출왕',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#9a3412"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#0c4a6e"/><path d="M18 18q6-7 14-3t14-3" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle cx="32" cy="26" r="11.5" fill="#f5c9a6"/><path d="M21 22c2-7 20-7 22 0z" fill="#1e293b"/><circle cx="27" cy="25" r="1.7" fill="#111"/><circle cx="37" cy="25" r="1.7" fill="#111"/><path d="M27 31q5 4 10 0" stroke="#dc2626" stroke-width="2.2" fill="none"/></svg>`},
+  allin_berserker:{id:'allin_berserker',name:'올인 광전사',role:'전 재산 승부사',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#7f1d1d"/><path d="M11 58c3-13 11-18 21-18s18 5 21 18" fill="#18181b"/><path d="M23 41q9 8 18 0" stroke="#f97316" stroke-width="3" fill="none"/><circle cx="32" cy="25" r="11.5" fill="#eab88f"/><path d="M19 22l4-8 5 5 4-6 4 6 5-5 4 8z" fill="#dc2626" stroke="#fde047" stroke-width="1.1"/><circle cx="27" cy="25" r="1.8" fill="#111"/><circle cx="37" cy="25" r="1.8" fill="#111"/><path d="M27 32q5-3 10 0" stroke="#450a0a" stroke-width="2.2" fill="none"/></svg>`},
+  vip_goni:{id:'vip_goni',name:'선글라스 타짜',role:'프로 승부사',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0f5132"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#111827"/><polygon points="27,40 32,48 37,40" fill="#facc15"/><circle cx="32" cy="25" r="12" fill="#f5c9a6"/><path d="M20 22c1-9 23-9 24 0v2H20z" fill="#18181b"/><rect x="20" y="22" width="10" height="6" rx="2" fill="#090d16" stroke="#fde047" stroke-width="1.5"/><rect x="34" y="22" width="10" height="6" rx="2" fill="#090d16" stroke="#fde047" stroke-width="1.5"/><line x1="30" y1="24" x2="34" y2="24" stroke="#fde047" stroke-width="1.5"/><path d="M28 31q4 3 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/></svg>`},
+  vip_madam:{id:'vip_madam',name:'카지노 마담',role:'VIP 라운지',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#701a3c"/><path d="M16 32c0-14 32-14 32 0v12H16z" fill="#27121c"/><path d="M14 58c3-12 10-17 18-17s15 5 18 17" fill="#be123c"/><circle cx="32" cy="26" r="11" fill="#fde0c8"/><circle cx="27" cy="24" r="1.6" fill="#1f2937"/><circle cx="37" cy="24" r="1.6" fill="#1f2937"/><path d="M28 31q4 3.5 8 0" stroke="#e11d48" stroke-width="2.4" fill="none"/><circle cx="32" cy="44" r="3" fill="#fde047"/></svg>`},
+  vip_dealer:{id:'vip_dealer',name:'마스터 딜러',role:'하우스 딜러',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0c4a6e"/><path d="M13 58c3-13 10-18 19-18s16 5 19 18" fill="#0f172a"/><polygon points="26,41 32,46 38,41 38,47 32,44 26,47" fill="#ef4444"/><circle cx="32" cy="25" r="11" fill="#f3c6a3"/><path d="M21 20h22l-3-6H24z" fill="#0284c7" stroke="#bae6fd" stroke-width="1.2"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M28 30q4 2.5 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/></svg>`},
+  vip_boss:{id:'vip_boss',name:'황금 큰손',role:'하이롤러',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#78350f"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#451a03"/><path d="M23 41q9 9 18 0" stroke="#facc15" stroke-width="3" fill="none"/><circle cx="32" cy="27" r="11" fill="#eab88f"/><rect x="20" y="9" width="24" height="8" rx="2" fill="#1c1917" stroke="#fde047" stroke-width="1.5"/><rect x="16" y="16" width="32" height="3" rx="1.5" fill="#fde047"/><circle cx="28" cy="26" r="1.7" fill="#111"/><circle cx="36" cy="26" r="1.7" fill="#111"/></svg>`},
+  ai_agwi:{id:'ai_agwi',name:'아귀',role:'전설의 타짜',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#7f1d1d"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#18181b"/><path d="M27 40l5 10 5-10" fill="#dc2626"/><circle cx="32" cy="25" r="11.5" fill="#e0a882"/><path d="M20 21c2-8 22-8 24 0l-2 2H22z" fill="#09090b"/><line x1="24" y1="22" x2="30" y2="24" stroke="#111" stroke-width="2"/><line x1="40" y1="22" x2="34" y2="24" stroke="#111" stroke-width="2"/><circle cx="27" cy="25" r="1.7" fill="#111"/><circle cx="37" cy="25" r="1.7" fill="#111"/><path d="M27 32q5-2.5 10 0" stroke="#450a0a" stroke-width="2" fill="none"/></svg>`},
+  ai_jjak:{id:'ai_jjak',name:'짝귀',role:'소리의 달인',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#065f46"/><path d="M13 58c3-13 10-18 19-18s16 5 19 18" fill="#134e4a"/><circle cx="32" cy="25" r="11" fill="#ebc09b"/><path d="M21 20c2-7 20-7 22 0" fill="#27272a"/><circle cx="19" cy="26" r="3.5" fill="#facc15" stroke="#fef08a" stroke-width="1.2"/><circle cx="28" cy="25" r="1.6" fill="#111"/><circle cx="36" cy="25" r="1.6" fill="#111"/><path d="M28 31q4 2 8 0" stroke="#7c2d12" stroke-width="1.8" fill="none"/></svg>`},
+  ai_pyeong:{id:'ai_pyeong',name:'평경장',role:'정석의 고수',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#1e3a8a"/><path d="M13 58c3-13 10-18 19-18s16 5 19 18" fill="#1e293b"/><polygon points="30,40 34,40 33,52 31,52" fill="#93c5fd"/><circle cx="32" cy="25" r="11" fill="#ecc29e"/><path d="M21 20c3-6 19-6 22 0" fill="#9ca3af"/><circle cx="27" cy="25" r="4.2" fill="none" stroke="#e2e8f0" stroke-width="1.5"/><circle cx="37" cy="25" r="4.2" fill="none" stroke="#e2e8f0" stroke-width="1.5"/><line x1="31.2" y1="25" x2="32.8" y2="25" stroke="#e2e8f0" stroke-width="1.5"/></svg>`},
+  ai_goni:{id:'ai_goni',name:'고니',role:'승부사',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#047857"/><path d="M12 58c3-13 11-18 20-18s17 5 20 18" fill="#064e3b"/><circle cx="32" cy="25" r="11.5" fill="#f5c9a6"/><path d="M20 22c1-9 23-9 24 0l-3-2-4 2-5-2-5 2-4-2z" fill="#1f2937"/><circle cx="27" cy="25" r="1.7" fill="#111"/><circle cx="37" cy="25" r="1.7" fill="#111"/><path d="M28 31q4 3 8 0" stroke="#7c2d12" stroke-width="2" fill="none"/></svg>`},
+  ai_kwak:{id:'ai_kwak',name:'곽철용',role:'묻고 더블',img:'',svg:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#92400e"/><path d="M11 58c3-13 11-18 21-18s18 5 21 18" fill="#292524"/><path d="M24 41q8 7 16 0" stroke="#fde047" stroke-width="2.6" fill="none"/><circle cx="32" cy="25" r="12" fill="#e5b28c"/><rect x="22" y="15" width="20" height="5" rx="2" fill="#1c1917"/><circle cx="27" cy="25" r="1.8" fill="#111"/><circle cx="37" cy="25" r="1.8" fill="#111"/><path d="M27 32h10" stroke="#451a03" stroke-width="2.2"/></svg>`}
 };
-const HUMAN_AVATAR_LIST=['vip_goni','vip_madam','vip_dealer','vip_boss'];
+const HUMAN_AVATAR_LIST=['sp_hunter','rejoin_zombie','third_eye','hot_escape','allin_berserker','vip_goni','vip_madam','vip_dealer','vip_boss'];
 
 function avatarHtml(avatarId,extraClass=''){
-  const av=AVATARS[avatarId]||AVATARS.vip_goni;
-  return `<div class="avatar-frame ${extraClass}" title="${safe(av.name)}">${av.svg}</div>`;
+  const av=AVATARS[avatarId]||AVATARS.sp_hunter||AVATARS.vip_goni;
+  const inner=av.img?`<img src="${safe(av.img)}" alt="${safe(av.name)}" style="width:100%;height:100%;object-fit:cover;display:block">`:av.svg;
+  return `<div class="avatar-frame ${extraClass}" title="${safe(av.name)}">${inner}</div>`;
 }
 
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v70';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v71';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1590,10 +1597,140 @@ function renderAvatarPickers(){
       card.onclick=async(ev)=>{
         ev.preventDefault();
         selectedAvatarId=card.dataset.avId;
-        
-if($('nick')&&!$('nick').value.trim()){
-  $('nick').value='플레이어';
+        if($('nick')&&!$('nick').value.trim())$('nick').value='플레이어';
+        renderAvatarPickers();
+        sfx.chipLight();
+        if($('loginMsg'))$('loginMsg').textContent=`선택된 아바타: ${(AVATARS[selectedAvatarId]||AVATARS.sp_hunter).name}`;
+        if(room&&uid&&dbApi){
+          try{
+            const ps=await dbApi.getVal('players')||{};
+            if(ps[uid]){ps[uid].avatar=selectedAvatarId;await dbApi.updateRoot({players:ps})}
+          }catch(_){}
+        }
+      };
+    });
+  });
 }
+
+function clearDupNameWarning(){
+  if($('dupNameBox'))$('dupNameBox').classList.add('hidden');
+  if($('dupSuggestRow'))$('dupSuggestRow').innerHTML='';
+}
+
+function showDupNameWarning(candidateName, existingNames){
+  const box=$('dupNameBox');
+  const txt=$('dupNameText');
+  const sugRow=$('dupSuggestRow');
+  if(!box||!txt||!sugRow)return;
+  const taken=new Set((existingNames||[]).map(x=>String(x||'').trim()).filter(Boolean));
+  const suggestions=[];
+  for(let idx=2;idx<=9&&suggestions.length<3;idx++){
+    const alt=`${candidateName}_${idx}`;
+    if(!taken.has(alt))suggestions.push(alt);
+  }
+  txt.textContent=`⚠️ "${candidateName}" 이름은 이미 사용 중입니다 (중복). 다른 이름으로 변경해 주세요!`;
+  sugRow.innerHTML=suggestions.map(s=>`<button type="button" data-pick-nick="${safe(s)}">추천: ${safe(s)}</button>`).join('');
+  sugRow.querySelectorAll('[data-pick-nick]').forEach(btn=>{
+    btn.onclick=()=>{
+      if($('nick')){$('nick').value=btn.dataset.pickNick;$('nick').focus();}
+      clearDupNameWarning();
+      sfx.chipLight();
+    };
+  });
+  box.classList.remove('hidden');
+  if($('nick'))$('nick').focus();
+}
+
+async function checkRoomNameDuplicate(targetCode, desiredName){
+  const clean=String(desiredName||'플레이어').trim()||'플레이어';
+  if(!targetCode||!dbApi?.getRoomInfo)return {dup:false,names:[]};
+  try{
+    const info=await dbApi.getRoomInfo(targetCode);
+    const names=[];
+    Object.entries(info.players||{}).forEach(([id,p])=>{
+      if(id!==uid&&p&&p.online!==false&&p.name)names.push(p.name);
+    });
+    if(hostState&&Array.isArray(hostState.players)){
+      hostState.players.forEach(p=>{
+        if(p&&p.uid!==uid&&p.name)names.push(p.name);
+      });
+    }
+    return {dup:names.includes(clean),names};
+  }catch(_){
+    return {dup:false,names:[]};
+  }
+}
+
+if($('returnToGameBtn')){
+  $('returnToGameBtn').onclick=()=>{
+    if(!room||(!publicGame&&!hostState))return;
+    sfx.chipLight();
+    show('game');
+    renderGame();
+  };
+}
+
+async function adjustGameSeats(delta){
+  if(!isHost||!hostState)return;
+  const g=hostState;
+  const humanCount=g.players.filter(p=>!p.isAI&&!p.replacedByHuman).length;
+  const curSeats=g.players.length;
+  const nextSeats=Math.min(5,Math.max(2,curSeats+delta));
+  if(nextSeats===curSeats){
+    addLog(g,delta>0?'⚠️ 최대 정원(5명)입니다.':'⚠️ 최소 정원(2명)입니다.');
+    await publish();
+    return;
+  }
+  if(delta<0&&nextSeats<humanCount){
+    addLog(g,`⚠️ 현재 입장 인원(${humanCount}명)보다 적게 줄일 수 없습니다.`);
+    await publish();
+    return;
+  }
+  if(delta>0){
+    while(g.players.length<nextSeats){
+      const idx=g.players.length;
+      const prof=aiProfiles[idx%aiProfiles.length];
+      g.players.push({
+        uid:'AI_ADD_'+g.round+'_'+idx+'_'+Math.random().toString(36).slice(2,5),
+        name:prof[0],avatar:prof[1],isAI:true,
+        chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,
+        folded:true,allIn:false,bet:0,acted:true,opened:false,openOrder:0,
+        score:null,chosen:null,cards:[],lastPlay:'다음 판부터 참여',
+        chipDelta:0,winStreak:0,personality:prof[2],lines:prof[3]
+      });
+    }
+    addLog(g,`➕ 인원 ${nextSeats}명으로 증원! 새 AI가 다음 판부터 합류합니다.`);
+  }else{
+    let removed=0;
+    while(g.players.length>nextSeats){
+      let remIdx=-1;
+      for(let i=g.players.length-1;i>=0;i--){
+        if(g.players[i].isAI&&i!==g.turn&&g.players[i].uid!==g.winnerUid){
+          remIdx=i;break;
+        }
+      }
+      if(remIdx===-1){
+        for(let i=g.players.length-1;i>=0;i--){
+          if(g.players[i].isAI){remIdx=i;break;}
+        }
+      }
+      if(remIdx===-1)break;
+      const gone=g.players.splice(remIdx,1)[0];
+      removed++;
+      if(typeof g.turn==='number'&&g.turn>=g.players.length)g.turn=0;
+      if(typeof g.dealer==='number'&&g.dealer>=g.players.length)g.dealer=0;
+      addLog(g,`➖ [${gone?.name||'AI'}] 좌석 정리 (${nextSeats}명 체제)`);
+    }
+    if(removed===0){
+      addLog(g,'⚠️ 현재 판 진행 중인 좌석과 겹쳐 다음 판 시작 시 정원 변경이 반영됩니다.');
+    }
+  }
+  try{await dbApi.updateRoot({settings:{mode:g.mode,seats:nextSeats},updatedAt:Date.now()});}catch(_){}
+  await publish();
+}
+
+if($('incSeatBtn'))$('incSeatBtn').onclick=()=>adjustGameSeats(1);
+if($('decSeatBtn'))$('decSeatBtn').onclick=()=>adjustGameSeats(-1);
 
 
 function clearDupNameWarning(){
@@ -2027,8 +2164,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v70';
-const MY_FCODE_KEY='seotda_my_fcode_v70';
+const FRIENDS_STORAGE_KEY='seotda_friends_v71';
+const MY_FCODE_KEY='seotda_my_fcode_v71';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -3427,7 +3564,17 @@ function playStateEffects(g){
   if(topLog.includes('1번째 판 시작')){sfx.opening();setTimeout(()=>{sfx.deal();sfx.cardToss();},500);return}
   if(topLog.includes('번째 판 시작')){sfx.deal();sfx.cardToss();return}
   if(topLog.includes('대출')){sfx.loan();return}
-  if(topLog.includes('올인')){sfx.allin();triggerHaptic([60,30,60]);triggerFlash(false);spawnParticles(['🔥','💥','⚡'],14);showCutinOverlay({type:'allin',badge:'ALL-IN SURGE',title:'🔥 전 재산 올인 승부!',sub:topLog,quote:'"모든 칩을 중앙 판돈에 쏟아붓는다!"'});return}
+  if(topLog.includes('올인')){
+    sfx.allin();
+    triggerHaptic([60,30,60]);
+    triggerFlash(false);
+    spawnParticles(['🔥','💥','⚡'],12);
+    if(allinCutinShownRound!==g.round){
+      allinCutinShownRound=g.round;
+      showCutinOverlay({type:'allin',badge:'ALL-IN SURGE',title:'🔥 전 재산 올인 승부!',sub:topLog,quote:'"모든 칩을 중앙 판돈에 쏟아붓는다!"'});
+    }
+    return;
+  }
   if(topLog.includes('다이')){sfx.fold();return}
   if(topLog.includes('체크')){sfx.check();return}
   if(topLog.includes('삥')){sfx.betLight();return}
@@ -3470,8 +3617,6 @@ function updateLiveDialogue(g){
       return;
     }
 
-    const curLoan=Number(mePlayer?.loanAmount||0);
-    const curChips=Number(mePlayer?.chips||0);
     const canTakeLoan=!!mePlayer&&!mePlayer.bankrupt&&(curLoan+LOAN_UNIT<=LOAN_MAX);
     const postAllinTurn=!!(g.phase==='bet'&&myTurn&&mePlayer&&(mePlayer.allIn||mePlayer.canReenterWithLoan||curChips===0));
     const allinKey=`${g.round}-${g.betRound}-${g.currentBet}-${curLoan}`;
@@ -3495,7 +3640,6 @@ function updateLiveDialogue(g){
     }
 
     const wonThisHand=!!(mePlayer&&g.winnerUid===mePlayer.uid&&(g.phase==='done'||g.phase==='gameover'));
-    const repayableUnits=Math.min(Math.floor(curLoan/LOAN_UNIT),Math.floor(curChips/LOAN_UNIT));
     const repayKey=`${g.round}-${g.phase}-${g.winnerUid||''}-${curLoan}-${curChips}`;
 
     if(wonThisHand&&repayableUnits>=1&&winRepayPromptShownKey!==repayKey){
