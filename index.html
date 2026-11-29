@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v69</title>
+<title>섯다: 신의 손 카지노 온라인 v70</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -983,7 +983,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v69</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v70</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1241,6 +1241,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 
       <div class="row" style="padding-bottom:38px">
         <button id="loan">대출 (0/20만)</button>
+        <button id="repayLoanBtn" class="hidden" style="background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16;border-color:#bbf7d0">10만냥 상환</button>
         <button id="nextHand">다음 판</button>
         <button id="quickStart2" class="btn-quick-2 hidden">▶ 2장 시작</button>
         <button id="quickStart3" class="btn-quick-3 hidden">▶ 3장 시작</button>
@@ -1441,6 +1442,14 @@ const sfx={
   },
   chatPop:()=>{
     playTone(740,'sine',0.055,0.00,0.08,960);
+  },
+  cardToss:()=>{
+    const cardCount=Math.max(2,Math.min(5,Number(publicGame?.players?.length||3)));
+    for(let k=0;k<cardCount;k++){
+      const d=k*0.065;
+      playNoiseBurst(0.04,d,0.12,2300+k*150);
+      playTone(520+k*45,'triangle',0.055,d+0.008,0.095,290+k*25);
+    }
   }
 };
 
@@ -1509,7 +1518,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v69';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v70';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -2018,8 +2027,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v69';
-const MY_FCODE_KEY='seotda_my_fcode_v69';
+const FRIENDS_STORAGE_KEY='seotda_friends_v70';
+const MY_FCODE_KEY='seotda_my_fcode_v70';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -3415,8 +3424,8 @@ function playStateEffects(g){
     return;
   }
   if(g.winnerUid&&(g.phase==='done'||g.phase==='gameover')){sfx.win();triggerHaptic([35,50,70]);triggerFlash(false);spawnParticles(['🏆','🎉','💰','✨'],14);return}
-  if(topLog.includes('1번째 판 시작')){sfx.opening();setTimeout(()=>sfx.deal(),500);return}
-  if(topLog.includes('번째 판 시작')){sfx.deal();return}
+  if(topLog.includes('1번째 판 시작')){sfx.opening();setTimeout(()=>{sfx.deal();sfx.cardToss();},500);return}
+  if(topLog.includes('번째 판 시작')){sfx.deal();sfx.cardToss();return}
   if(topLog.includes('대출')){sfx.loan();return}
   if(topLog.includes('올인')){sfx.allin();triggerHaptic([60,30,60]);triggerFlash(false);spawnParticles(['🔥','💥','⚡'],14);showCutinOverlay({type:'allin',badge:'ALL-IN SURGE',title:'🔥 전 재산 올인 승부!',sub:topLog,quote:'"모든 칩을 중앙 판돈에 쏟아붓는다!"'});return}
   if(topLog.includes('다이')){sfx.fold();return}
@@ -3441,7 +3450,25 @@ function updateLiveDialogue(g){
   function syncLoanPopups(g, mePlayer, myTurn){
     const allinModal=$('allinLoanConfirmModal');
     const repayModal=$('winRepayConfirmModal');
+    const repayBtn=$('repayLoanBtn');
     if(!allinModal||!repayModal)return;
+
+    const curLoan=Number(mePlayer?.loanAmount||0);
+    const curChips=Number(mePlayer?.chips||0);
+    const repayableUnits=Math.min(Math.floor(curLoan/LOAN_UNIT),Math.floor(curChips/LOAN_UNIT));
+
+    if(repayBtn){
+      repayBtn.classList.toggle('hidden',repayableUnits<1||g.phase==='gameover');
+      repayBtn.textContent=repayableUnits>=2?'10만냥 상환 (가능2회)':'10만냥 상환';
+      repayBtn.onclick=()=>sendAction('repayLoan',{units:1});
+    }
+
+    const cutinActive=!!($('cutinOverlay')&&!$('cutinOverlay').classList.contains('hidden')&&$('cutinOverlay').classList.contains('active'));
+    if(cutinActive){
+      allinModal.classList.add('hidden');
+      repayModal.classList.add('hidden');
+      return;
+    }
 
     const curLoan=Number(mePlayer?.loanAmount||0);
     const curChips=Number(mePlayer?.chips||0);
