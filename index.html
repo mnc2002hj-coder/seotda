@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v65</title>
+<title>섯다: 신의 손 카지노 온라인 v66</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -778,6 +778,53 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 .seat-adjust-btns{display:flex;gap:5px;align-items:center}
 .seat-adjust-btns button{padding:5px 10px;font-size:12px;width:auto;margin:0;border-radius:8px}
 
+
+@keyframes arenaLightSweep{
+  0%,100%{opacity:.45;transform:translateX(-12%) scale(1)}
+  50%{opacity:.85;transform:translateX(12%) scale(1.06)}
+}
+.casino-arena::before{
+  content:"";
+  position:absolute;
+  top:-30%;
+  left:15%;
+  width:70%;
+  height:90%;
+  background:radial-gradient(ellipse at center,rgba(255,244,190,.18),rgba(242,207,118,.05) 55%,transparent 75%);
+  pointer-events:none;
+  z-index:1;
+  animation:arenaLightSweep 4.2s ease-in-out infinite;
+}
+@keyframes activeSeatPulse{
+  0%,100%{transform:translateY(-2px);box-shadow:0 0 0 2px #fff0a0,0 12px 24px rgba(0,0,0,.65),0 0 18px rgba(255,240,160,.45)}
+  50%{transform:translateY(-5px);box-shadow:0 0 0 2.5px #fef08a,0 16px 30px rgba(0,0,0,.75),0 0 28px rgba(250,204,21,.72)}
+}
+.player.seat-card.turn{
+  animation:activeSeatPulse 1.5s ease-in-out infinite;
+}
+.hwatu{
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.my-cards-row .hwatu:hover{
+  transform:translateY(-6px) scale(1.04);
+  box-shadow:0 10px 20px rgba(0,0,0,.65),0 0 14px rgba(255,232,158,.45);
+}
+.dealer-callout{
+  position:relative;
+  overflow:hidden;
+}
+.dealer-callout::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-40%;
+  width:35%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,242,185,.18),transparent);
+  animation:cutinSheenSweep 3.2s ease-in-out infinite;
+  pointer-events:none;
+}
+
 </style>
 </head>
 <body>
@@ -813,7 +860,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v65</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v66</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1339,7 +1386,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v65';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v66';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1848,8 +1895,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v65';
-const MY_FCODE_KEY='seotda_my_fcode_v65';
+const FRIENDS_STORAGE_KEY='seotda_friends_v66';
+const MY_FCODE_KEY='seotda_my_fcode_v66';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -3252,6 +3299,11 @@ function renderGame(){
     if((myTurn&&(g.phase==='bet'||g.phase==='choose'))&&turnAlertSig!==prevTurnAlertSig){
       prevTurnAlertSig=turnAlertSig;
       sfx.turnAlert();
+      if($('myHandPanel')){
+        $('myHandPanel').classList.remove('chip-hit-anim');
+        void $('myHandPanel').offsetWidth;
+        $('myHandPanel').classList.add('chip-hit-anim');
+      }
     }
   
     const nowTs=Date.now();
