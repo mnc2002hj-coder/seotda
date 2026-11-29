@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 온라인 마스터 v18</title>
+<title>섯다: 신의 손 온라인 마스터 v19</title>
 <style>
 :root{--gold:#f2cf76;--felt:#07513a;--panel:#10271f;--danger:#e55353}
 *{box-sizing:border-box}
@@ -26,7 +26,25 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .net-status{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;margin:6px 0}
 .net-status.online{background:rgba(22,163,74,.25);color:#86efac;border:1px solid #4ade80}
 .net-status.local{background:rgba(245,158,11,.22);color:#fde68a;border:1px solid #fbbf24}
-.net-status.error{background:rgba(220,38,38,.25);color:#fca5a5;border:1px solid #f87171}
+
+/* 사운드 토글 버튼 */
+.sound-toggle{position:fixed;right:14px;bottom:14px;z-index:90;background:#132e24;color:#fff3b0;border:2px solid var(--gold);border-radius:999px;padding:10px 14px;font-size:13px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.6);width:auto;margin:0}
+
+/* 화면 흔들림 & 플래시 VFX */
+.fx-layer{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.fx-flash{position:fixed;inset:0;pointer-events:none;z-index:75;opacity:0}
+.fx-flash.go{animation:screenFlash .55s ease-out}
+@keyframes screenFlash{0%{opacity:.55;background:radial-gradient(circle,rgba(255,244,180,.9),rgba(245,158,11,.35) 60%,transparent)}100%{opacity:0}}
+.fx-particle{position:fixed;top:-24px;font-size:22px;font-weight:900;pointer-events:none;z-index:82;animation:particleFall var(--dur,1.4s) cubic-bezier(.22,.75,.35,1) forwards}
+@keyframes particleFall{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(.7);opacity:1}
+  80%{opacity:1}
+  100%{transform:translate3d(var(--drift,0px),102vh,0) rotate(var(--rot,360deg)) scale(1.2);opacity:0}
+}
+.shake-light{animation:shakeLight .32s ease-in-out}
+.shake-heavy{animation:shakeHeavy .52s ease-in-out}
+@keyframes shakeLight{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,2px)}50%{transform:translate(4px,-2px)}75%{transform:translate(-2px,-2px)}}
+@keyframes shakeHeavy{0%,100%{transform:translate(0,0)}15%{transform:translate(-9px,5px)}30%{transform:translate(9px,-6px)}45%{transform:translate(-8px,-4px)}60%{transform:translate(8px,5px)}75%{transform:translate(-5px,3px)}}
 
 .table{background:radial-gradient(circle at center,var(--felt),#052017);border:5px solid #593e1d;border-radius:20px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .top-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(0,0,0,.45);padding:10px 12px;border-radius:12px;margin-bottom:12px;text-align:center;border:1px solid rgba(242,207,118,.25)}
@@ -68,11 +86,12 @@ button:disabled{opacity:.35;cursor:not-allowed}
 @keyframes winnerCardGlow{0%{box-shadow:0 0 14px rgba(250,204,21,.55),0 0 28px rgba(234,179,8,.3)}100%{box-shadow:0 0 28px rgba(254,240,138,1),0 0 48px rgba(245,158,11,.65)}}
 
 .cards{display:flex;gap:8px;flex-wrap:wrap;min-height:74px;align-items:center;margin:6px 0}
-.hwatu{width:52px;height:74px;border-radius:8px;display:inline-flex;flex-direction:column;justify-content:space-between;padding:5px 6px;box-shadow:0 3px 8px rgba(0,0,0,.45);border:2px solid #d8ceb8;background:linear-gradient(145deg,#fffdf7,#efe6d2);color:#161616;font-weight:900;user-select:none}
+.hwatu{width:52px;height:74px;border-radius:8px;display:inline-flex;flex-direction:column;justify-content:space-between;padding:5px 6px;box-shadow:0 3px 8px rgba(0,0,0,.45);border:2px solid #d8ceb8;background:linear-gradient(145deg,#fffdf7,#efe6d2);color:#161616;font-weight:900;user-select:none;animation:cardDealPop .26s ease-out}
 .hwatu.gwang{background:linear-gradient(145deg,#fff0f0,#ffd6d6);border-color:#e05252;color:#b81414}
 .hwatu.back{background:repeating-linear-gradient(45deg,#8b1e1e,#8b1e1e 6px,#a82828 6px,#a82828 12px);border-color:#f2cf76;color:#ffd98e;align-items:center;justify-content:center;font-size:20px}
 .hwatu .num{font-size:20px;line-height:1}
 .hwatu .kind{font-size:12px;text-align:right;opacity:.9}
+@keyframes cardDealPop{0%{transform:translateY(-10px) scale(.9);opacity:.3}100%{transform:translateY(0) scale(1);opacity:1}}
 .p-rank{font-size:15px;font-weight:800;color:#ffe19a;margin-top:4px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 
 .my-hand-panel{background:linear-gradient(180deg,#143327,#0c2119);border:2.5px solid var(--gold);border-radius:16px;padding:14px;margin:12px 0}
@@ -144,6 +163,10 @@ button:disabled{opacity:.35;cursor:not-allowed}
 </style>
 </head>
 <body>
+<div id="fxFlash" class="fx-flash"></div>
+<div id="fxLayer" class="fx-layer"></div>
+<button id="soundToggle" class="sound-toggle">🔊 사운드 ON</button>
+
 <header>
   <h1>♠ 섯다: 신의 손 온라인 마스터</h1>
   <div class="muted">20장 커스텀 룰 · 온라인 실시간 멀티플레이 · 2장 / 3장 선택 · 2~5명 대전</div>
@@ -205,7 +228,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   </section>
 
   <section id="game" class="hidden">
-    <div class="table">
+    <div class="table" id="gameTable">
       <div class="top-bar">
         <div>총 판돈 <b id="pot" class="gold">0</b></div>
         <div>진행 상태 <b id="round">-</b></div>
@@ -283,7 +306,84 @@ button:disabled{opacity:.35;cursor:not-allowed}
 const $=id=>document.getElementById(id);
 let uid='',nick='',room='',isHost=false,offlineMode=false;
 let roomStop=null,gameStop=null,actionStop=null,publicGame=null,myPrivate=null,hostState=null,processed={},busy=false,stepTimer=null;
+let lastFxSignature='';
 const START_CHIPS=100000,LOAN_UNIT=100000,LOAN_MAX=200000;
+
+/* Web Audio 효과음 엔진 (외부 오디오 파일 없이 즉시 재생) */
+let soundEnabled=true;
+let audioCtx=null;
+function ensureAudio(){
+  if(!soundEnabled)return null;
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return null;
+  if(!audioCtx)audioCtx=new Ctx();
+  if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+  return audioCtx;
+}
+function playTone(freq,type='triangle',dur=0.14,delay=0,gainVal=0.16){
+  const ctx=ensureAudio();
+  if(!ctx)return;
+  const now=ctx.currentTime+delay;
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,now);
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.exponentialRampToValueAtTime(gainVal,now+0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+dur);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now+dur+0.02);
+}
+const sfx={
+  deal:()=>{playTone(520,'triangle',0.07,0,0.1);playTone(680,'triangle',0.08,0.06,0.1)},
+  bet:()=>{playTone(440,'sine',0.09,0,0.12);playTone(587,'sine',0.1,0.06,0.12)},
+  check:()=>{playTone(660,'sine',0.08,0,0.1)},
+  fold:()=>{playTone(260,'sawtooth',0.16,0,0.1);playTone(190,'sawtooth',0.18,0.09,0.09)},
+  allin:()=>{playTone(330,'sawtooth',0.14,0,0.18);playTone(440,'sawtooth',0.14,0.1,0.18);playTone(660,'square',0.24,0.2,0.18)},
+  win:()=>{playTone(523.25,'triangle',0.14,0,0.16);playTone(659.25,'triangle',0.14,0.11,0.16);playTone(783.99,'triangle',0.22,0.22,0.18);playTone(1046.5,'sine',0.32,0.34,0.18)},
+  special:()=>{playTone(587.33,'square',0.13,0,0.15);playTone(783.99,'square',0.13,0.1,0.15);playTone(987.77,'triangle',0.18,0.2,0.17);playTone(1174.66,'triangle',0.35,0.31,0.18)},
+  restart:()=>{playTone(493.88,'sawtooth',0.14,0,0.14);playTone(392.0,'sawtooth',0.16,0.12,0.14);playTone(587.33,'triangle',0.24,0.24,0.16)},
+  loan:()=>{playTone(740,'sine',0.1,0,0.14);playTone(987.77,'sine',0.16,0.08,0.14)}
+};
+
+$('soundToggle').onclick=()=>{
+  soundEnabled=!soundEnabled;
+  $('soundToggle').textContent=soundEnabled?'🔊 사운드 ON':'🔇 사운드 OFF';
+  if(soundEnabled)sfx.bet();
+};
+
+function triggerShake(heavy=false){
+  const el=$('gameTable');
+  if(!el)return;
+  el.classList.remove('shake-light','shake-heavy');
+  void el.offsetWidth;
+  el.classList.add(heavy?'shake-heavy':'shake-light');
+  const flash=$('fxFlash');
+  if(flash){
+    flash.classList.remove('go');
+    void flash.offsetWidth;
+    flash.classList.add('go');
+  }
+}
+
+function spawnParticles(emojis,count=18){
+  const layer=$('fxLayer');
+  if(!layer)return;
+  for(let i=0;i<count;i++){
+    const span=document.createElement('span');
+    span.className='fx-particle';
+    span.textContent=emojis[i%emojis.length];
+    span.style.left=(6+Math.random()*88)+'vw';
+    span.style.setProperty('--drift',((Math.random()-0.5)*180)+'px');
+    span.style.setProperty('--rot',((Math.random()-0.5)*720)+'deg');
+    span.style.setProperty('--dur',(1.1+Math.random()*0.9)+'s');
+    span.style.animationDelay=(Math.random()*0.25)+'s';
+    layer.appendChild(span);
+    setTimeout(()=>span.remove(),2300);
+  }
+}
 
 const localRooms={
   getRoom(c){try{return JSON.parse(localStorage.getItem('seotda_room_'+c)||'null')}catch{return null}},
@@ -302,7 +402,6 @@ async function initBackend(mode='online_only'){
   try{
     const {initializeApp}=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js');
     const {getAuth,signInAnonymously}=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js');
-    const {getDatabase,ref,set,get,update,onValue}=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js').catch(()=>({})) || {};
     const rtdbMod=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js');
     const {getDatabase:getRTDB,ref:dbRef,set:dbSet,get:dbGet,update:dbUpdate,onValue:dbOnValue}=rtdbMod;
 
@@ -643,14 +742,15 @@ function startHand(g){
         addLog(g,`⏭️ ${p.name} 다시하기 불참 선택 (이번 판 휴식)`);
         continue;
       }
+      // 돈이 부족해도(0원 포함) 다시하기 참여를 선택하면 가진 칩 전액(또는 0원이라도) 내고 참여 가능
       const fee=Math.min(p.chips,halfFee);
-      if(fee<=0&&p.chips<=0){p.folded=true;continue;}
       p.chips-=fee;
       p.stake+=fee;
       rejoinPot+=fee;
+      if(p.chips===0&&fee>0)p.allIn=true;
       p.folded=false;
       const wasNareugi=(g.nareugiQueue||[]).includes(p.uid);
-      addLog(g,`🔄 ${p.name} 다시하기 참여(${wasNareugi?'나르기':'재참여'}): 잔여 판돈 1/2 ${fmt(fee)} 납부`);
+      addLog(g,`🔄 ${p.name} 다시하기 참여(${wasNareugi?'나르기':'재참여'}): ${fee>0?`잔여 판돈 1/2 ${fmt(fee)} 납부`:'잔액 부족으로 0냥 참여'}`);
     }
   }
 
@@ -674,6 +774,7 @@ function startHand(g){
     }else{
       const ante=Math.min(p.chips,1000);
       p.chips-=ante;p.stake+=ante;g.pot+=ante;
+      if(p.chips===0&&ante>0)p.allIn=true;
     }
   }
   g.turn=nextTurn(g,g.dealer);
@@ -802,7 +903,8 @@ function resolve(g){
         const willing=isTrigger||(canAfford&&(wasNareugi?Math.random()<.8:wasFolded?Math.random()<.55:Math.random()<.85));
         rejoinChoices[p.uid]=willing?'yes':'no';
       }else{
-        rejoinChoices[p.uid]=(p.chips>=halfAmount+1000)?'yes':'no';
+        // 인간 플레이어는 돈이 적어도 기본 'yes'로 두어 원할 때 언제든 참여 가능
+        rejoinChoices[p.uid]='yes';
       }
     }
     g.rejoinChoices=rejoinChoices;
@@ -1017,20 +1119,13 @@ function listenActions(){
           p.chips+=LOAN_UNIT;
           p.loanAmount=curLoan+LOAN_UNIT;
           p.bankrupt=false;
-          if(g.restartOccurred&&g.rejoinChoices&&g.restartInfo){
-            if(p.chips>=(g.restartInfo.halfAmount||0)+1000)g.rejoinChoices[p.uid]='yes';
-          }
           addLog(g,`💳 ${p.name} ${fmt(LOAN_UNIT)}칩 대출 (누적 ${fmt(p.loanAmount)}/200,000)`);
         }
       }else if(a.type==='rejoin'&&g.phase==='done'&&g.restartOccurred){
         g.rejoinChoices=g.rejoinChoices||{};
-        const halfFee=g.restartInfo?.halfAmount||0;
-        if(a.choice==='yes'&&p.chips<halfFee+1000){
-          addLog(g,`⚠️ ${p.name} 보유 칩 부족으로 다시하기 참여 불가 (대출 후 참여 가능)`);
-        }else{
-          g.rejoinChoices[p.uid]=a.choice==='no'?'no':'yes';
-          addLog(g,`${p.name} 다시하기 [${g.rejoinChoices[p.uid]==='yes'?'참여':'불참'}] 선택`);
-        }
+        // 칩 부족 시에도 참여('yes')를 막지 않고 허용
+        g.rejoinChoices[p.uid]=a.choice==='no'?'no':'yes';
+        addLog(g,`${p.name} 다시하기 [${g.rejoinChoices[p.uid]==='yes'?'참여':'불참'}] 선택`);
       }else if(g.phase==='bet'&&g.players[g.turn]?.uid===who){
         applyBet(g,p,a.type);
         g.turn=nextTurn(g,g.turn);
@@ -1088,8 +1183,67 @@ function resetMatchState(g){
   startHand(g);
 }
 
+function playStateEffects(g){
+  const topLog=(g.log&&g.log[0])||'';
+  const fxSig=`${g.round}|${g.phase}|${g.betRound}|${g.pot}|${topLog}|${g.winnerUid||''}|${g.specialEffect?.type||''}|${g.restartOccurred?1:0}`;
+  if(fxSig===lastFxSignature)return;
+  lastFxSignature=fxSig;
+
+  if(g.restartOccurred&&(g.phase==='done'||g.phase==='gameover')){
+    sfx.restart();
+    triggerShake(true);
+    spawnParticles(['♻️','🔄','⚡','💥'],18);
+    return;
+  }
+  if(g.specialEffect&&(g.phase==='done'||g.phase==='gameover')){
+    sfx.special();
+    triggerShake(true);
+    const map={
+      chogwang:['🔥','✨','👑','💎'],
+      jangddaeng:['👑','✨','🏆','💰'],
+      nareugi:['🦅','⚡','💨','🌊'],
+      ttangjabi:['🎯','⚡','🔥','💥']
+    };
+    spawnParticles(map[g.specialEffect.type]||['✨','🏆'],22);
+    return;
+  }
+  if(g.winnerUid&&(g.phase==='done'||g.phase==='gameover')){
+    sfx.win();
+    triggerShake(false);
+    spawnParticles(['🏆','🎉','💰','✨'],14);
+    return;
+  }
+  if(topLog.includes('번째 판 시작')){
+    sfx.deal();
+    return;
+  }
+  if(topLog.includes('대출')){
+    sfx.loan();
+    return;
+  }
+  if(topLog.includes('올인')){
+    sfx.allin();
+    triggerShake(true);
+    spawnParticles(['🔥','💥','⚡'],14);
+    return;
+  }
+  if(topLog.includes('다이')){
+    sfx.fold();
+    return;
+  }
+  if(topLog.includes('체크')){
+    sfx.check();
+    return;
+  }
+  if(topLog.includes('삥')||topLog.includes('콜')||topLog.includes('따블')||topLog.includes('하프')){
+    sfx.bet();
+  }
+}
+
 function renderGame(){
   let g=publicGame;if(!g)return;
+  playStateEffects(g);
+
   $('pot').textContent=fmt(g.pot);
   $('round').textContent=g.phase==='bet'?`${g.round}판 (${g.betRound}/2)`:g.phase==='choose'?'패 선택':g.phase==='done'?'판 종료':g.phase==='gameover'?'최종 결산':'공개 중';
   $('target').textContent=fmt(g.currentBet);
@@ -1218,18 +1372,17 @@ function renderGame(){
   if(showRestartBanner){
     const ri=g.restartInfo;
     const nareugiText=ri.nareugiNames?.length?` · 나르기(${ri.nareugiNames.join(', ')}) 포함`:'';
-    $('restartBannerSub').textContent=`${ri.by}님 [${ri.reason}] 발동! 잔여 판돈 ${fmt(ri.carryPot)}냥 이월 · 참여 시 잔여 판돈의 1/2(${fmt(ri.halfAmount)}냥) 납부 (불참 선택 가능)${nareugiText}`;
+    $('restartBannerSub').textContent=`${ri.by}님 [${ri.reason}] 발동! 잔여 판돈 ${fmt(ri.carryPot)}냥 이월 · 참여 시 잔여 판돈의 1/2(${fmt(ri.halfAmount)}냥) 납부 (잔액 부족 시 보유 칩 전액/0냥 참여 가능)${nareugiText}`;
 
     const myPick=(g.rejoinChoices||{})[uid]||'yes';
-    const canAffordMyRejoin=(mePlayer?.chips||0)>=(ri.halfAmount||0)+1000;
+    const myChips=mePlayer?.chips||0;
+    const shortMsg=myChips<(ri.halfAmount||0)?` (현재 ${fmt(myChips)}냥 보유 · 보유 칩만큼 납부)`:'';
     $('rejoinControls').classList.toggle('hidden',!mePlayer||!!mePlayer.bankrupt);
     $('rejoinPromptText').textContent=myPick==='yes'
-      ? `현재 상태: ✅ 다음 판 참여 예정 (${fmt(ri.halfAmount)}냥 납부)`
+      ? `현재 상태: ✅ 다음 판 참여 예정${shortMsg}`
       : `현재 상태: ❌ 다음 판 불참 예정 (이번 판 쉬기)`;
-    $('btnRejoinYes').disabled=!canAffordMyRejoin;
-    $('btnRejoinYes').textContent=canAffordMyRejoin
-      ? (myPick==='yes'?`✅ 참여 선택됨 (${fmt(ri.halfAmount)}냥)`:`✅ 참여하기 (${fmt(ri.halfAmount)}냥 납부)`)
-      : `✅ 참여 불가 (칩 부족 · 대출 필요)`;
+    $('btnRejoinYes').disabled=false;
+    $('btnRejoinYes').textContent=myPick==='yes'?`✅ 참여 선택됨${shortMsg}`:`✅ 참여하기${shortMsg}`;
     $('btnRejoinNo').textContent=myPick==='no'?'❌ 불참 선택됨':'❌ 불참하기 (이번 판 쉼)';
 
     $('rejoinStatusList').innerHTML=g.players.map(p=>{
