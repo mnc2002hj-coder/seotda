@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v31</title>
+<title>섯다: 신의 손 카지노 온라인 v32</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -317,6 +317,23 @@ body:not(.theme-banguseok) button:active{
   box-shadow:0 1px 0 #8a651c;
 }
 
+
+.pot-stack-wrap{display:inline-flex;align-items:flex-end;gap:2px;margin-left:5px;vertical-align:middle;height:18px}
+.chip-tower{display:inline-flex;flex-direction:column-reverse;align-items:center}
+.c-disc{width:14px;height:5px;border-radius:999px;border:1px solid rgba(255,255,255,.55);box-shadow:0 1px 1px rgba(0,0,0,.6);margin-top:-2px}
+.c-disc:first-child{margin-top:0}
+.c-disc.c-1k{background:#e2e8f0}
+.c-disc.c-5k{background:#ef4444}
+.c-disc.c-10k{background:#22c55e}
+.c-disc.c-50k{background:#3b82f6}
+.c-disc.c-100k{background:#facc15;border-color:#fef08a}
+
+.avatar-frame.rich-state{border-color:#fde047;box-shadow:0 0 14px rgba(250,204,21,.85),0 0 4px #fff3a1}
+.avatar-frame.poor-state{border-color:#94a3b8;filter:saturate(0.45) brightness(0.88)}
+.av-wealth-tag{position:absolute;bottom:-3px;right:-4px;font-size:11px;line-height:1;background:rgba(10,20,16,.92);border-radius:999px;padding:1px 2px;border:1px solid rgba(242,207,118,.5)}
+
+.spectator-pill{display:inline-block;font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(56,189,248,.22);color:#bae6fd;border:1px solid rgba(56,189,248,.6);font-weight:800;margin-left:4px}
+
 </style>
 </head>
 <body>
@@ -330,7 +347,7 @@ body:not(.theme-banguseok) button:active{
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 카지노 온라인 v31</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 카지노 온라인 v32</h1>
   <div id="mainSubtitleText" class="muted">고급 카지노 &amp; 방구석 섯다 선택 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
   <div class="top-theme-switch" role="group" aria-label="버전 선택">
     <button type="button" id="hdrThemeCasino" class="active-theme">🎩 고급 카지노</button>
@@ -706,7 +723,7 @@ function applyGameTheme(theme){
     btn.classList.toggle('selected',btn.dataset.themeId===gameTheme);
   });
   if($('mainTitleText')){
-    $('mainTitleText').textContent=isBang?'🛋️ 방구석 섯다 온라인 v31':'♠ 섯다: 신의 손 카지노 온라인 v31';
+    $('mainTitleText').textContent=isBang?'🛋️ 방구석 섯다 온라인 v32':'♠ 섯다: 신의 손 카지노 온라인 v32';
   }
   if($('mainSubtitleText')){
     $('mainSubtitleText').textContent=isBang
@@ -961,11 +978,16 @@ $('join').onclick=async()=>{
     let c=$('roomInput').value.trim();
     if(!/^\d{6}$/.test(c))throw Error('6자리 방 번호를 입력하세요.');
     const info=await dbApi.getRoomInfo(c);
-    if(!info.status||info.status!=='waiting')throw Error('참가할 수 없는 방입니다.');
+    if(!info.status)throw Error('참가할 수 없는 방입니다.');
     const ps=info.players||{};
     if(!ps[uid]&&Object.keys(ps).length>=5)throw Error('방이 가득 찼습니다.');
     room=c;
-    await dbApi.updateRoot({players:{...ps,[uid]:{name:nick,avatar:selectedAvatarId,joinedAt:Date.now(),online:true}}});
+    const isMidGameJoin=(info.status==='playing'||info.status==='done')&&!ps[uid];
+    await dbApi.updateRoot({players:{...ps,[uid]:{name:nick,avatar:selectedAvatarId,joinedAt:Date.now(),online:true,pendingJoin:isMidGameJoin}}});
+    if(isMidGameJoin&&isHost&&hostState){
+      queueMidGameJoin(hostState,uid,nick,selectedAvatarId);
+      await publish();
+    }
     await enterRoom(c);
   }catch(e){$('lobbyMsg').textContent='방 참가 오류: '+(e.code||e.message)}
 };
@@ -1118,6 +1140,96 @@ function getLastPlayDisplay(p,me,mine){
   return '패 비공개';
 }
 
+
+function queueMidGameJoin(g,newUid,newName,newAvatar){
+  if(!g||!Array.isArray(g.players))return;
+  const existingIdx=g.players.findIndex(p=>p.uid===newUid);
+  if(existingIdx>=0){
+    g.players[existingIdx].name=newName||g.players[existingIdx].name;
+    g.players[existingIdx].avatar=newAvatar||g.players[existingIdx].avatar;
+    g.players[existingIdx].online=true;
+    return;
+  }
+  // 판돈(stake)이 가장 적은 AI 우선, 동률이면 보유 칩(chips)이 가장 적은 AI 교체
+  const aiCandidates=g.players
+    .map((p,idx)=>({p,idx}))
+    .filter(x=>x.p.isAI&&!x.p.replacedByHuman);
+  if(aiCandidates.length){
+    aiCandidates.sort((a,b)=>((a.p.stake||0)-(b.p.stake||0))||((a.p.chips||0)-(b.p.chips||0)));
+    const target=aiCandidates[0].p;
+    const oldAiName=target.name;
+    target.replacedByHuman=true;
+    target.pendingHuman={uid:newUid,name:newName||'플레이어',avatar:newAvatar||'vip_goni',chips:START_CHIPS};
+    addLog(g,`👀 ${newName||'플레이어'} 님 입장! 현재 판 관전 후 다음 판부터 [${oldAiName}] 자리(100,000냥 시작)로 참여합니다.`);
+  }else{
+    g.players.push({
+      uid:newUid,name:newName||'플레이어',isAI:false,avatar:newAvatar||'vip_goni',
+      chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,folded:true,allIn:false,
+      bet:0,acted:true,opened:false,openOrder:0,score:null,chosen:null,cards:[],
+      lastPlay:'다음 판부터 참여',chipDelta:0,winStreak:0,spectatingCurrentHand:true
+    });
+    addLog(g,`👀 ${newName||'플레이어'} 님 입장! 현재 판 관전 후 다음 판부터 함께합니다.`);
+  }
+}
+
+function promotePendingMidGameJoins(g){
+  if(!g||!Array.isArray(g.players))return;
+  for(let i=0;i<g.players.length;i++){
+    const p=g.players[i];
+    if(p.replacedByHuman&&p.pendingHuman){
+      const nh=p.pendingHuman;
+      g.players[i]={
+        uid:nh.uid,name:nh.name,isAI:false,avatar:nh.avatar||'vip_goni',
+        chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,folded:false,allIn:false,
+        bet:0,acted:false,opened:false,openOrder:0,score:null,chosen:null,cards:[],
+        lastPlay:null,chipDelta:0,winStreak:0,personality:[.5,.5,.5]
+      };
+      addLog(g,`🎉 ${nh.name} 님이 100,000냥으로 정식 합류했습니다!`);
+    }else if(p.spectatingCurrentHand){
+      p.spectatingCurrentHand=false;
+      p.folded=false;
+      p.chips=START_CHIPS;
+      p.loanAmount=0;
+      p.stake=0;
+      p.bankrupt=false;
+      addLog(g,`🎉 ${p.name} 님이 100,000냥으로 정식 합류했습니다!`);
+    }
+  }
+}
+
+function buildChipStackHtml(amount){
+  const v=Math.max(0,Number(amount||0));
+  if(v<=0)return '';
+  const discs=[];
+  const tiers=[
+    {min:100000,cls:'c-100k',count:v>=300000?3:v>=150000?2:1},
+    {min:50000,cls:'c-50k',count:1},
+    {min:10000,cls:'c-10k',count:v>=30000?2:1},
+    {min:5000,cls:'c-5k',count:1},
+    {min:1000,cls:'c-1k',count:1}
+  ];
+  for(const t of tiers){
+    if(v>=t.min){
+      for(let k=0;k<t.count&&discs.length<6;k++)discs.push(t.cls);
+    }
+  }
+  if(!discs.length)discs.push('c-1k');
+  return `<span class="pot-stack-wrap" aria-hidden="true"><span class="chip-tower">${discs.map(c=>`<span class="c-disc ${c}"></span>`).join('')}</span></span>`;
+}
+
+function getWealthClassAndBadge(p){
+  const chips=Number(p.chips||0);
+  const loan=Number(p.loanAmount||0);
+  const streak=Number(p.winStreak||0);
+  if(p.bankrupt||(chips<15000&&loan>=LOAN_UNIT)){
+    return {cls:'poor-state',badge:'🥀'};
+  }
+  if(chips>=180000||streak>=2){
+    return {cls:'rich-state',badge:'👑'};
+  }
+  return {cls:'',badge:''};
+}
+
 function awardWinStreak(g,winner){
   g.players.forEach(p=>{
     if(p.uid===winner.uid){
@@ -1150,6 +1262,7 @@ function checkBankruptcy(g){
 
 function startHand(g){
   if(aiAutoNextTimer){clearTimeout(aiAutoNextTimer);aiAutoNextTimer=null;}
+  promotePendingMidGameJoins(g);
   if(checkBankruptcy(g))return;
   g.round++;g.phase='bet';g.betRound=1;
   const isRestartRejoin=(g.carryPot||0)>0&&!!g.restartOccurred;
@@ -1418,7 +1531,7 @@ function publicView(g){
     turn:g.turn,dealer:g.dealer,log:g.log,winnerUid:g.winnerUid||null,restartOccurred:!!g.restartOccurred,restartTriggerUid:g.restartTriggerUid||null,restartInfo:g.restartInfo||null,rejoinChoices:g.rejoinChoices||{},specialEffect:g.specialEffect||null,
     reactions:g.reactions||{},chatLine:g.chatLine||null,
     players:g.players.map(p=>({
-      uid:p.uid,name:p.name,isAI:p.isAI,avatar:p.avatar||'vip_goni',chips:p.chips,bet:p.bet,folded:p.folded,allIn:p.allIn,
+      uid:p.uid,name:p.name,isAI:p.isAI,avatar:p.avatar||'vip_goni',chips:p.chips,bet:p.bet,folded:p.folded,allIn:p.allIn,spectatingCurrentHand:!!p.spectatingCurrentHand,replacedByHuman:!!p.replacedByHuman,pendingHumanUid:p.pendingHuman?.uid||null,
       bankrupt:!!p.bankrupt,acted:p.acted,loanAmount:p.loanAmount||0,opened:p.opened,score:p.opened?p.score:null,lastPlay:p.lastPlay||null,
       chipDelta:p.chipDelta||0,winStreak:p.winStreak||0,
       cardCount:p.cards.length,cards:(!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover'))?p.cards:null
@@ -1578,7 +1691,22 @@ function listenGame(){
   gameStop=()=>{a();b()};
 }
 
+let playersJoinStop=null;
 function listenActions(){
+  if(playersJoinStop){playersJoinStop();playersJoinStop=null;}
+  playersJoinStop=dbApi.listenPath('players',async psVal=>{
+    if(!isHost||!hostState||!psVal)return;
+    let added=false;
+    for(const [pid,pinfo] of Object.entries(psVal)){
+      if(!pinfo||pinfo.isAI)continue;
+      const alreadyIn=hostState.players.some(pl=>pl.uid===pid||(pl.pendingHuman&&pl.pendingHuman.uid===pid));
+      if(!alreadyIn&&pinfo.pendingJoin){
+        queueMidGameJoin(hostState,pid,pinfo.name,pinfo.avatar);
+        added=true;
+      }
+    }
+    if(added)await publish();
+  });
   actionStop=dbApi.listenPath('actions',async allVal=>{
     if(!isHost||!hostState)return;
     const all=allVal||{};
@@ -1735,7 +1863,7 @@ function renderGame(){
     else if((g.pot||0)>=20000)tbl.classList.add('hot-pot');
   }
 
-  $('pot').textContent=fmt(g.pot);
+  $('pot').innerHTML=`${fmt(g.pot)}${buildChipStackHtml(g.pot)}`;
   $('round').textContent=g.phase==='bet'?`${g.round}판 (${g.betRound}/2)`:g.phase==='choose'?'패 선택':g.phase==='done'?'판 종료':g.phase==='gameover'?'최종 결산':'공개 중';
   $('target').textContent=fmt(g.currentBet);
   const firstTurnIdx=nextTurn(g,(g.dealer-1+g.players.length)%g.players.length);
@@ -1748,7 +1876,8 @@ function renderGame(){
     if(meHost?.cards?.length)mine=meHost.cards;
   }
 
-  let myTurn=g.players[g.turn]?.uid===uid;
+  const mePubObj=g.players.find(p=>p.uid===uid);
+  let myTurn=!mePubObj?.spectatingCurrentHand&&(g.players[g.turn]?.uid===uid);
   const isChooseTurn=(g.phase==='choose'&&myTurn);
 
   const turnAlertSig=`${g.round}-${g.phase}-${g.betRound}-${g.turn}`;
@@ -1777,7 +1906,9 @@ function renderGame(){
     const specialClass=isSpecialWinner?(specialClassMap[g.specialEffect.type]||''):'';
 
     const avId=p.avatar||'vip_goni';
-    const avRing=p.folded?'fold-ring':isWinner?'vip-ring':isAllIn?'allin-ring':'';
+    const wealth=getWealthClassAndBadge(p);
+    const avRing=`${p.folded?'fold-ring':isWinner?'vip-ring':isAllIn?'allin-ring':''} ${wealth.cls}`.trim();
+    const isSpectator=!!p.spectatingCurrentHand;
     const titleLabel=getPlayerTitle(p);
 
     const reactObj=(g.reactions||{})[p.uid];
@@ -1792,9 +1923,9 @@ function renderGame(){
       ${showDelta?`<div class="chip-float">+${fmt(deltaVal)}</div>`:''}
       <div class="p-head">
         <div class="p-profile">
-          ${avatarHtml(avId,avRing)}
+          <span style="position:relative;display:inline-flex">${avatarHtml(avId,avRing)}${wealth.badge?`<span class="av-wealth-tag">${wealth.badge}</span>`:''}</span>
           <div class="p-name-wrap">
-            <div class="p-name">${safe(p.name)} ${me?'(나)':''}</div>
+            <div class="p-name">${safe(p.name)} ${me?'(나)':''} ${isSpectator?'<span class="spectator-pill">관전·다음판 참여</span>':''}</div>
             <div class="title-chip">${safe(titleLabel)}</div>
           </div>
         </div>
