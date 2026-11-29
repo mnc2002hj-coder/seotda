@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v34</title>
+<title>섯다: 신의 손 카지노 온라인 v35</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -360,6 +360,29 @@ body:not(.theme-banguseok) button:active{
 body.theme-banguseok .room-live-card{background:rgba(42,25,15,.85);border-color:#966542}
 body.theme-banguseok .empty-room-box{background:rgba(36,21,12,.75);border-color:rgba(255,210,142,.45)}
 
+
+.friend-box{margin-top:10px;padding-top:10px;border-top:1px solid rgba(242,207,118,.28)}
+.friend-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.friend-title{font-size:13px;font-weight:900;color:#ffe699}
+.my-fcode-pill{font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(242,207,118,.16);color:#fff3b8;border:1px solid rgba(242,207,118,.45);font-weight:800;cursor:pointer}
+.friend-add-row{display:flex;gap:6px;align-items:center;margin-bottom:7px}
+.friend-add-row input{margin:0;padding:8px 10px;font-size:13px;flex:1;min-width:120px}
+.friend-add-row button{margin:0;padding:8px 11px;font-size:12px;width:auto;flex:none}
+.friend-list{display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:680px){.friend-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.friend-card{background:rgba(7,24,18,.88);border:1.5px solid #456b58;border-radius:10px;padding:8px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.friend-info{min-width:0;flex:1}
+.friend-name-line{font-size:13px;font-weight:800;color:#fff8e7;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.friend-loc{font-size:11px;margin-top:2px;font-weight:700}
+.friend-loc.playing{color:#fde68a}
+.friend-loc.waiting{color:#86efac}
+.friend-loc.lobby{color:#bae6fd}
+.friend-loc.offline{color:#9ca3af}
+.friend-actions{display:flex;gap:4px;flex-shrink:0}
+.friend-actions button{padding:6px 8px;font-size:11px;margin:0;width:auto;border-radius:8px}
+.btn-add-friend{padding:2px 6px!important;font-size:10px!important;border-radius:6px!important;width:auto!important;margin:0!important;line-height:1.2}
+body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#966542}
+
 </style>
 </head>
 <body>
@@ -373,7 +396,7 @@ body.theme-banguseok .empty-room-box{background:rgba(36,21,12,.75);border-color:
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 카지노 온라인 v34</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 카지노 온라인 v35</h1>
   <div id="mainSubtitleText" class="muted">고급 카지노 &amp; 방구석 섯다 선택 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
   <div class="top-theme-switch" role="group" aria-label="버전 선택">
     <button type="button" id="hdrThemeCasino" class="active-theme">🎩 고급 카지노</button>
@@ -425,6 +448,18 @@ body.theme-banguseok .empty-room-box{background:rgba(36,21,12,.75);border-color:
         </div>
       </div>
       <div id="activeRoomsList" class="room-card-list"></div>
+    </div>
+
+    <div class="friend-box">
+      <div class="friend-head">
+        <span class="friend-title">👥 친구 목록 &amp; 실시간 방 위치</span>
+        <button type="button" id="myFriendCodeBtn" class="my-fcode-pill" title="클릭하여 복사">내 코드: 생성 중...</button>
+      </div>
+      <div class="friend-add-row">
+        <input id="friendCodeInput" maxlength="16" placeholder="친구 코드 또는 닉네임으로 추가">
+        <button type="button" id="addFriendBtn">+ 친구 추가</button>
+      </div>
+      <div id="friendList" class="friend-list"></div>
     </div>
   </section>
 
@@ -760,7 +795,7 @@ function applyGameTheme(theme){
     btn.classList.toggle('selected',btn.dataset.themeId===gameTheme);
   });
   if($('mainTitleText')){
-    $('mainTitleText').textContent=isBang?'🛋️ 방구석 섯다 온라인 v34':'♠ 섯다: 신의 손 카지노 온라인 v34';
+    $('mainTitleText').textContent=isBang?'🛋️ 방구석 섯다 온라인 v35':'♠ 섯다: 신의 손 카지노 온라인 v35';
   }
   if($('mainSubtitleText')){
     $('mainSubtitleText').textContent=isBang
@@ -1024,6 +1059,7 @@ $('loginBtn').onclick=async()=>{
   sfx.chipLight();
   show('lobby');
   renderActiveRoomsBoard();
+  renderFriendsBoard();
   if(res.online){
     $('connBadge').className='net-status online';
     $('connBadge').textContent=`🌐 온라인 실시간 연결됨 · ${nick} 님`;
@@ -1101,6 +1137,146 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
   }
 }
 
+
+const FRIENDS_STORAGE_KEY='seotda_friends_v35';
+const MY_FCODE_KEY='seotda_my_fcode_v35';
+function getMyFriendCode(){
+  let fc=localStorage.getItem(MY_FCODE_KEY);
+  if(!fc){
+    const seed=(uid||'USER').replace(/[^a-zA-Z0-9]/g,'').slice(-4).toUpperCase()||'GONI';
+    fc='FR-'+seed+'-'+String(Math.floor(100+Math.random()*900));
+    localStorage.setItem(MY_FCODE_KEY,fc);
+  }
+  return fc;
+}
+function loadFriends(){
+  try{
+    const arr=JSON.parse(localStorage.getItem(FRIENDS_STORAGE_KEY)||'[]');
+    return Array.isArray(arr)?arr:[];
+  }catch(_){return []}
+}
+function saveFriends(list){
+  try{localStorage.setItem(FRIENDS_STORAGE_KEY,JSON.stringify(list||[]))}catch(_){}
+}
+async function addFriendEntry({fcode,name,avatar,targetUid}){
+  const cleanCode=String(fcode||'').trim().toUpperCase();
+  const cleanName=String(name||'').trim();
+  if(!cleanCode&&!cleanName)return {ok:false,msg:'친구 코드 또는 닉네임을 입력하세요.'};
+  const finalCode=cleanCode||('NICK-'+cleanName);
+  if(finalCode===getMyFriendCode())return {ok:false,msg:'내 코드는 친구로 추가할 수 없습니다.'};
+  const list=loadFriends();
+  const exists=list.some(f=>(f.fcode&&f.fcode===finalCode)||(targetUid&&f.uid===targetUid));
+  if(exists)return {ok:false,msg:`${cleanName||finalCode} 님은 이미 친구 목록에 있습니다.`};
+  list.unshift({
+    fcode:finalCode,
+    uid:targetUid||null,
+    name:cleanName||finalCode,
+    avatar:avatar||'vip_goni',
+    addedAt:Date.now()
+  });
+  saveFriends(list);
+  if(dbApi?.syncPresence)await dbApi.syncPresence();
+  await renderFriendsBoard();
+  return {ok:true,msg:`${cleanName||finalCode} 님을 친구로 추가했습니다!`};
+}
+async function removeFriendEntry(fcode){
+  const list=loadFriends().filter(f=>f.fcode!==fcode);
+  saveFriends(list);
+  await renderFriendsBoard();
+}
+
+async function resolveFriendLocations(friends){
+  const activeRooms=(dbApi?.listActiveRooms)?await dbApi.listActiveRooms():[];
+  const roomMap=new Map(activeRooms.map(r=>[r.code,r]));
+  let remotePresence={};
+  if(dbApi?.getAllPresence){
+    try{remotePresence=await dbApi.getAllPresence()||{}}catch(_){}
+  }
+  const myCode=getMyFriendCode();
+  const myState=!room
+    ? {state:'lobby',label:'💤 로비 대기',roomCode:null,isPlaying:false}
+    : (publicGame&&(publicGame.phase==='playing'||publicGame.phase==='bet'||publicGame.phase==='choose'||publicGame.phase==='show'||publicGame.phase==='done')
+      ? {state:'playing',label:`🎮 #${room} · ${publicGame.round||1}판 게임 중`,roomCode:room,isPlaying:true}
+      : {state:'waiting',label:`🟢 #${room} · 대기실`,roomCode:room,isPlaying:false});
+
+  return friends.map(f=>{
+    if(f.fcode===myCode)return {...f,...myState};
+    const pEntry=Object.values(remotePresence||{}).find(pr=>pr&&(pr.fcode===f.fcode||(f.uid&&pr.uid===f.uid)||(f.name&&pr.name===f.name)));
+    if(pEntry&&pEntry.roomCode&&roomMap.has(pEntry.roomCode)){
+      const rm=roomMap.get(pEntry.roomCode);
+      const isPlaying=(rm.status==='playing'||rm.status==='done');
+      return {
+        ...f,
+        name:pEntry.name||f.name,
+        avatar:pEntry.avatar||f.avatar,
+        state:isPlaying?'playing':'waiting',
+        label:isPlaying?`🎮 #${rm.code} · ${rm.round||1}판 게임 중`:`🟢 #${rm.code} · 대기실`,
+        roomCode:rm.code,
+        isPlaying
+      };
+    }
+    if(pEntry&&pEntry.state==='lobby'){
+      return {...f,name:pEntry.name||f.name,avatar:pEntry.avatar||f.avatar,state:'lobby',label:'💤 로비 대기',roomCode:null,isPlaying:false};
+    }
+    const matchedRoom=activeRooms.find(r=>r.hostName===f.name);
+    if(matchedRoom){
+      const isPlaying=(matchedRoom.status==='playing'||matchedRoom.status==='done');
+      return {
+        ...f,
+        state:isPlaying?'playing':'waiting',
+        label:isPlaying?`🎮 #${matchedRoom.code} · ${matchedRoom.round||1}판 게임 중`:`🟢 #${matchedRoom.code} · 대기실`,
+        roomCode:matchedRoom.code,
+        isPlaying
+      };
+    }
+    return {...f,state:'offline',label:'⚫ 오프라인 / 자리 비움',roomCode:null,isPlaying:false};
+  });
+}
+
+async function renderFriendsBoard(){
+  if($('myFriendCodeBtn')){
+    $('myFriendCodeBtn').textContent=`내 코드: ${getMyFriendCode()}`;
+  }
+  const box=$('friendList');
+  if(!box)return;
+  const friends=loadFriends();
+  if(!friends.length){
+    box.innerHTML=`<div class="muted" style="grid-column:1/-1;padding:6px 2px">아직 등록된 친구가 없습니다. 같은 방이나 대기실 카드의 <b>+ 친구</b> 버튼을 누르거나 코드를 입력해 추가해 보세요.</div>`;
+    return;
+  }
+  const items=await resolveFriendLocations(friends);
+  box.innerHTML=items.map(fr=>{
+    const canJoin=!!fr.roomCode;
+    const btnText=fr.isPlaying?'👀 도중참여':'🚪 함께 입장';
+    return `<div class="friend-card">
+      <div style="display:flex;align-items:center;gap:7px;min-width:0">
+        ${avatarHtml(fr.avatar||'vip_goni')}
+        <div class="friend-info">
+          <div class="friend-name-line"><b>${safe(fr.name)}</b> <span class="muted" style="font-size:10px">${safe(fr.fcode)}</span></div>
+          <div class="friend-loc ${fr.state}">${safe(fr.label)}</div>
+        </div>
+      </div>
+      <div class="friend-actions">
+        ${canJoin?`<button type="button" data-friend-join="${safe(fr.roomCode)}">${btnText}</button>`:''}
+        <button type="button" style="background:#4b5563;color:#f3f4f6" data-friend-del="${safe(fr.fcode)}" title="친구 삭제">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  box.querySelectorAll('[data-friend-join]').forEach(btn=>{
+    btn.onclick=()=>{
+      sfx.chipLight();
+      joinRoomByCode(btn.dataset.friendJoin);
+    };
+  });
+  box.querySelectorAll('[data-friend-del]').forEach(btn=>{
+    btn.onclick=async()=>{
+      sfx.chipLight();
+      await removeFriendEntry(btn.dataset.friendDel);
+    };
+  });
+}
+
 let showMyRoomsOnly=false;
 async function renderActiveRoomsBoard(){
   const box=$('activeRoomsList');
@@ -1169,6 +1345,31 @@ $('toggleMyRoomsOnlyBtn').onclick=()=>{
   sfx.chipLight();
   renderActiveRoomsBoard();
 };
+
+$('myFriendCodeBtn').onclick=()=>{
+  const fc=getMyFriendCode();
+  navigator.clipboard?.writeText(fc).catch(()=>{});
+  sfx.chipLight();
+  $('lobbyMsg').textContent=`내 친구 코드 [${fc}]가 복사되었습니다. 친구에게 공유해 보세요!`;
+};
+$('addFriendBtn').onclick=async()=>{
+  const raw=$('friendCodeInput').value;
+  $('friendCodeInput').value='';
+  const res=await addFriendEntry({fcode:raw,name:raw});
+  sfx.chipLight();
+  $('lobbyMsg').textContent=res.msg;
+};
+$('friendCodeInput').onkeydown=async(e)=>{
+  if(e.key==='Enter'){
+    e.preventDefault();
+    const raw=$('friendCodeInput').value;
+    $('friendCodeInput').value='';
+    const res=await addFriendEntry({fcode:raw,name:raw});
+    sfx.chipLight();
+    $('lobbyMsg').textContent=res.msg;
+  }
+};
+
 $('refreshRoomsBtn').onclick=()=>{sfx.chipLight();renderActiveRoomsBoard()};
 $('create').onclick=async()=>{
   try{
@@ -2126,7 +2327,7 @@ function renderGame(){
         <div class="p-profile">
           <span style="position:relative;display:inline-flex">${avatarHtml(avId,avRing)}${wealth.badge?`<span class="av-wealth-tag">${wealth.badge}</span>`:''}</span>
           <div class="p-name-wrap">
-            <div class="p-name">${safe(p.name)} ${me?'(나)':''} ${isSpectator?'<span class="spectator-pill">관전·다음판 참여</span>':''}</div>
+            <div class="p-name">${safe(p.name)} ${me?'(나)':''} ${!me&&!p.isAI?`<button type="button" class="btn-add-friend" data-quick-add-name="${safe(p.name)}" data-quick-add-uid="${safe(p.uid)}" data-quick-add-av="${safe(p.avatar||'vip_goni')}">+ 친구</button>`:''} ${isSpectator?'<span class="spectator-pill">관전·다음판 참여</span>':''}</div>
             <div class="title-chip">${safe(titleLabel)}</div>
           </div>
         </div>
@@ -2269,6 +2470,17 @@ function renderGame(){
       $('choices').appendChild(b);
     });
   }
+  $('playerCards')?.querySelectorAll('[data-quick-add-name]').forEach(btn=>{
+    btn.onclick=async(ev)=>{
+      ev.stopPropagation();
+      const qName=btn.dataset.quickAddName;
+      const qUid=btn.dataset.quickAddUid;
+      const qAv=btn.dataset.quickAddAv;
+      const res=await addFriendEntry({fcode:'NICK-'+qName,name:qName,avatar:qAv,targetUid:qUid});
+      sfx.chipLight();
+      if($('liveTicker'))$('liveTicker').textContent=`👥 ${res.msg}`;
+    };
+  });
 }
 
 async function dispatchChatMessage(text){
@@ -2370,8 +2582,20 @@ $('restartMatch').onclick=async()=>{if(!isHost||!hostState)return;resetMatchStat
 $('endMatch').onclick=async()=>{if(!isHost||!hostState)return;hostState.phase='gameover';addLog(hostState,'🏁 방장이 경기를 종료하고 최종 순위를 결산했습니다.');await publish()};
 $('leave').onclick=async()=>{
   await stopListeners();
-  if(room){const ps=await dbApi.getVal('players')||{};if(ps[uid])ps[uid].online=false;await dbApi.updateRoot({players:ps})}
-  room='';show('lobby');renderActiveRoomsBoard();
+  if(room){
+    try{
+      const ps=await dbApi.getVal('players')||{};
+      if(ps[uid])ps[uid].online=false;
+      const anyOnline=Object.entries(ps).some(([k,v])=>k!==uid&&v&&v.online!==false);
+      if(isHost||!anyOnline){
+        await dbApi.updateRoot({status:'closed',updatedAt:Date.now()});
+      }else{
+        await dbApi.updateRoot({players:ps,updatedAt:Date.now()});
+      }
+    }catch(_){}
+  }
+  room='';publicGame=null;myPrivate=null;hostState=null;isHost=false;
+  show('lobby');renderActiveRoomsBoard();renderFriendsBoard();
 };
 $('toRoom').onclick=()=>show('room');
 renderAvatarPickers();
