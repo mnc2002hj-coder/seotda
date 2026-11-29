@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v52</title>
+<title>섯다: 신의 손 카지노 온라인 v53</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -110,12 +110,41 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .quick-phrases{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .quick-phrases button{margin:0;padding:4px 8px;font-size:12px;border-radius:999px;background:#132e23;color:#ffe99c;border:1px solid #5c8370;width:auto}
 
-.reaction-bubble{position:absolute;top:6px;right:8px;background:rgba(10,28,21,.96);border:2px solid var(--gold);color:#fff;padding:3px 9px;border-radius:999px;font-size:18px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.7);z-index:18;animation:bubblePop 2.4s ease-out forwards;pointer-events:none}
+.reaction-bubble{position:absolute;top:6px;right:8px;background:rgba(10,28,21,.96);border:2px solid var(--gold);color:#fff;padding:4px 11px;border-radius:999px;font-size:30px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.78);z-index:18;animation:bubblePop 4.8s ease-out forwards;pointer-events:none}
 @keyframes bubblePop{
-  0%{transform:translateY(4px) scale(.75);opacity:0}
-  15%{transform:translateY(0) scale(1.06);opacity:1}
-  82%{opacity:1}
+  0%{transform:translateY(4px) scale(.72);opacity:0}
+  10%{transform:translateY(0) scale(1.1);opacity:1}
+  86%{opacity:1}
   100%{transform:translateY(-10px) scale(.95);opacity:0}
+}
+.id-chat-bubble{
+  display:inline-flex;
+  align-items:center;
+  max-width:160px;
+  background:linear-gradient(180deg,#fffbe6,#fde68a);
+  color:#1c1303;
+  border:2px solid #f59e0b;
+  border-radius:999px;
+  padding:2px 9px;
+  font-size:14px;
+  font-weight:900;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  box-shadow:0 4px 12px rgba(0,0,0,.65);
+  animation:idChatPop 4.8s ease-out forwards;
+  pointer-events:none;
+}
+@keyframes idChatPop{
+  0%{transform:translateY(3px) scale(.85);opacity:0}
+  10%{transform:translateY(0) scale(1.05);opacity:1}
+  86%{opacity:1}
+  100%{transform:translateY(-6px) scale(.96);opacity:0}
+}
+.player.chat-speaking{
+  border-color:#fde047!important;
+  box-shadow:0 0 18px rgba(253,224,71,.65);
 }
 
 /* 테이블 좌석 배치 영역 */
@@ -148,11 +177,14 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .player.anim-winner{border-color:#fde047!important;background:linear-gradient(160deg,#1a3c2b,#2e4219)!important;box-shadow:0 0 20px rgba(254,240,138,.85)}
 
 .cards{display:flex;gap:5px;flex-wrap:wrap;min-height:52px;align-items:center;margin:4px 0}
-.hwatu{width:38px;height:54px;border-radius:6px;display:inline-flex;flex-direction:column;justify-content:space-between;padding:3px 4px;box-shadow:0 2px 6px rgba(0,0,0,.45);border:1.5px solid #d8ceb8;background:linear-gradient(145deg,#fffdf7,#efe6d2);color:#161616;font-weight:900;user-select:none}
+.hwatu{width:40px;height:56px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;position:relative;padding:3px;box-shadow:0 2px 6px rgba(0,0,0,.45);border:1.5px solid #d8ceb8;background:linear-gradient(145deg,#fffdf7,#efe6d2);color:#161616;font-weight:900;user-select:none}
 .hwatu.gwang{background:linear-gradient(145deg,#fff0f0,#ffd6d6);border-color:#e05252;color:#b81414}
 .hwatu.back{background:repeating-linear-gradient(45deg,#8b1e1e,#8b1e1e 5px,#a82828 5px,#a82828 10px);border-color:#f2cf76;color:#ffd98e;align-items:center;justify-content:center;font-size:15px}
-.hwatu .num{font-size:15px;line-height:1}
-.hwatu .kind{font-size:10px;text-align:right;opacity:.9}
+.hwatu .num{font-size:21px;line-height:1;letter-spacing:-0.5px;text-align:center}
+.hwatu .kind{position:absolute;top:2px;right:4px;font-size:9px;font-weight:900;line-height:1;color:#dc2626}
+.my-cards-row .hwatu{width:64px;height:90px;border-radius:10px;padding:6px;border-width:2px}
+.my-cards-row .hwatu .num{font-size:34px;line-height:1}
+.my-cards-row .hwatu .kind{top:4px;right:6px;font-size:11px}
 .p-rank{font-size:12px;font-weight:800;color:#ffe19a;margin-top:3px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 
 /* 하단 메인 내 손패 패널 (큰 카드 + 승부 조합 선택) */
@@ -713,7 +745,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v52</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v53</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1218,7 +1250,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v52';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v53';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1482,7 +1514,7 @@ function cardHtml(c,idx=0){
   const delayStyle=shouldAnimateDeal?`style="animation-delay:${(idx*0.075).toFixed(2)}s"`:'';
   return `<div class="hwatu ${isGwang?'gwang':''} ${animCls}" ${delayStyle}>
     <div class="num">${c.n}</div>
-    <div class="kind">${isGwang?'★광':c.kind}</div>
+    ${isGwang?'<div class="kind">★광</div>':''}
   </div>`;
 }
 function backCardsHtml(count){
@@ -1590,8 +1622,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v52';
-const MY_FCODE_KEY='seotda_my_fcode_v52';
+const FRIENDS_STORAGE_KEY='seotda_friends_v53';
+const MY_FCODE_KEY='seotda_my_fcode_v53';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2932,11 +2964,15 @@ function renderGame(){
     const titleLabel=getPlayerTitle(p);
 
     const reactObj=(g.reactions||{})[p.uid];
-    const showReact=reactObj&&(nowTs-(reactObj.ts||0)<2400);
+    const showReact=reactObj&&(nowTs-(reactObj.ts||0)<4800);
     const deltaVal=p.chipDelta||0;
     const showDelta=(g.phase==='done'||g.phase==='gameover')&&deltaVal>0;
 
-    return `<div class="player seat-card ${me?'me':''} ${turn?'turn':''} ${p.folded?'folded-card':''} ${p.bankrupt?'bankrupt':''} ${isAllIn?'anim-allin':''} ${isWinner?'anim-winner':''} ${specialClass}">
+    const chatObj=g.chatLine;
+    const showIdChat=!!(chatObj&&chatObj.who===p.uid&&chatObj.text&&(nowTs-(chatObj.ts||0)<4800));
+    const rawChat=String(chatObj?.text||'').trim();
+    const shortChatText=rawChat.length>10?(rawChat.slice(0,10)+'…'):rawChat;
+    return `<div class="player seat-card ${me?'me':''} ${turn?'turn':''} ${p.folded?'folded-card':''} ${p.bankrupt?'bankrupt':''} ${isAllIn?'anim-allin':''} ${isWinner?'anim-winner':''} ${specialClass} ${showIdChat?'chat-speaking':''}">
       ${p.folded&&!p.bankrupt?'<div class="fold-stamp">🚫 다이</div>':''}
       ${isAllIn?'<div class="allin-stamp">🔥 올인</div>':''}
       ${showReact?`<div class="reaction-bubble">${safe(reactObj.emoji)}</div>`:''}
@@ -2945,7 +2981,7 @@ function renderGame(){
         <div class="p-profile">
           <span style="position:relative;display:inline-flex">${avatarHtml(avId,avRing)}${wealth.badge?`<span class="av-wealth-tag">${wealth.badge}</span>`:''}</span>
           <div class="p-name-wrap">
-            <div class="p-name">${safe(p.name)} ${me?'(나)':''} ${!me&&!p.isAI?`<button type="button" class="btn-add-friend" data-quick-add-name="${safe(p.name)}" data-quick-add-uid="${safe(p.uid)}" data-quick-add-av="${safe(p.avatar||'vip_goni')}">+ 친구</button>`:''} ${isSpectator?'<span class="spectator-pill">관전·다음판 참여</span>':''}</div>
+            <div class="p-name">${safe(p.name)} ${me?'(나)':''} ${showIdChat?`<span class="id-chat-bubble">${safe(shortChatText)}</span>`:''} ${!me&&!p.isAI?`<button type="button" class="btn-add-friend" data-quick-add-name="${safe(p.name)}" data-quick-add-uid="${safe(p.uid)}" data-quick-add-av="${safe(p.avatar||'vip_goni')}">+ 친구</button>`:''} ${isSpectator?'<span class="spectator-pill">관전·다음판 참여</span>':''}</div>
             <div class="title-chip">${safe(titleLabel)}</div>
           </div>
         </div>
