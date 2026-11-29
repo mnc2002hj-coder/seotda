@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v37</title>
+<title>섯다: 신의 손 카지노 온라인 v39</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -386,37 +386,50 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 .table.casino-felt-ring{border:5px solid #8c6227;box-shadow:0 16px 42px rgba(0,0,0,.75),inset 0 0 42px rgba(0,0,0,.6),0 0 0 2px #dfb452}
 .casino-arena{
   position:relative;
-  background:radial-gradient(ellipse at center,#0e7a59 0%,#074e39 58%,#032419 100%);
-  border:6px solid #7d5420;
-  border-radius:36px;
-  padding:14px;
-  margin:8px 0;
-  box-shadow:inset 0 0 48px rgba(0,0,0,.68),inset 0 0 0 2px rgba(242,207,118,.32),0 12px 28px rgba(0,0,0,.65);
+  background:
+    radial-gradient(circle at center, rgba(16,118,86,.95) 0%, rgba(7,74,53,.96) 56%, rgba(3,33,23,.98) 100%);
+  border:8px solid #8b5e24;
+  border-radius:46px;
+  padding:18px 14px;
+  margin:10px 0;
+  box-shadow:
+    0 18px 40px rgba(0,0,0,.78),
+    inset 0 0 0 3px rgba(242,207,118,.42),
+    inset 0 0 58px rgba(0,0,0,.72);
 }
-.casino-arena::before{
-  content:"VIP CARD TABLE · SEOTDA";
+.casino-arena::after{
+  content:"";
   position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:3px;
-  color:rgba(255,232,158,.14);
+  inset:12px;
+  border:1.5px dashed rgba(255,232,158,.24);
+  border-radius:36px;
   pointer-events:none;
-  white-space:nowrap;
 }
-.table-center-spot{
-  margin:8px auto 10px;
-  max-width:340px;
-  background:radial-gradient(circle at top,rgba(18,48,36,.95),rgba(5,18,13,.96));
-  border:2px solid rgba(242,207,118,.65);
-  border-radius:999px;
-  padding:8px 16px;
-  text-align:center;
-  box-shadow:0 8px 22px rgba(0,0,0,.65),0 0 18px rgba(242,207,118,.22);
+.round-ring-layout{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
   position:relative;
   z-index:2;
+}
+.round-top-seats, .round-bottom-seats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+  gap:10px;
+  justify-items:stretch;
+}
+.table-center-spot{
+  margin:2px auto;
+  min-width:240px;
+  max-width:380px;
+  background:radial-gradient(circle at top,rgba(24,58,44,.98),rgba(5,18,13,.98));
+  border:2.5px solid rgba(255,232,158,.82);
+  border-radius:999px;
+  padding:10px 20px;
+  text-align:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.75),0 0 22px rgba(242,207,118,.3);
+  position:relative;
+  z-index:3;
 }
 .table-center-spot .pot-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#e6c675}
 .table-center-spot .pot-val{font-size:17px;font-weight:900;color:#fff3bd;display:flex;align-items:center;justify-content:center;gap:4px;margin-top:2px}
@@ -471,7 +484,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v37</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v39</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -624,12 +637,16 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
       </div>
 
       <div class="casino-arena">
-        <div class="table-center-spot">
-          <div class="pot-label">CENTER POT &amp; DEALER</div>
-          <div class="pot-val" id="centerPotSpot">0</div>
-          <div class="pot-sub" id="centerTableSub">좌석 착석 중</div>
+        <div class="round-ring-layout">
+          <div id="topRoundSeats" class="round-top-seats"></div>
+          <div class="table-center-spot">
+            <div class="pot-label">ROUND TABLE POT &amp; DEALER</div>
+            <div class="pot-val" id="centerPotSpot">0</div>
+            <div class="pot-sub" id="centerTableSub">원형 테이블 착석 중</div>
+          </div>
+          <div id="bottomRoundSeats" class="round-bottom-seats"></div>
+          <div id="playerCards" class="hidden"></div>
         </div>
-        <div id="playerCards" class="players"></div>
       </div>
 
       <div id="bonusBanner" class="special-banner hidden">
@@ -863,7 +880,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v37';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v39';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1229,8 +1246,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v37';
-const MY_FCODE_KEY='seotda_my_fcode_v37';
+const FRIENDS_STORAGE_KEY='seotda_friends_v39';
+const MY_FCODE_KEY='seotda_my_fcode_v39';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -1945,18 +1962,20 @@ function resolve(g){
     g.pot=0;
     g.restartOccurred=true;
     const halfAmount=Math.max(1000,Math.floor(g.carryPot*0.5));
+    const nonBankruptCount=g.players.filter(x=>!x.bankrupt).length;
+    const isHeadsUp=(nonBankruptCount<=2);
     const rejoinChoices={};
     for(const p of g.players){
       if(p.bankrupt){rejoinChoices[p.uid]='no';continue}
       const wasNareugi=(g.nareugiQueue||[]).includes(p.uid);
       const wasFolded=!!p.folded&&!wasNareugi;
       const isTrigger=(p.uid===restarts[0].uid);
-      if(p.isAI){
+      if(isHeadsUp||!p.isAI){
+        rejoinChoices[p.uid]='yes';
+      }else{
         const canAfford=p.chips>=halfAmount+2000;
         const willing=isTrigger||(canAfford&&(wasNareugi?Math.random()<.8:wasFolded?Math.random()<.55:Math.random()<.85));
         rejoinChoices[p.uid]=willing?'yes':'no';
-      }else{
-        rejoinChoices[p.uid]='yes';
       }
     }
     g.rejoinChoices=rejoinChoices;
@@ -2286,7 +2305,8 @@ function listenActions(){
         }
       }else if(a.type==='rejoin'&&g.phase==='done'&&g.restartOccurred){
         g.rejoinChoices=g.rejoinChoices||{};
-        const chosenVal=a.choice==='no'?'no':'yes';
+        const nonBankruptCount=g.players.filter(x=>!x.bankrupt).length;
+        const chosenVal=(nonBankruptCount<=2||a.choice!=='no')?'yes':'no';
         g.rejoinChoices[p.uid]=chosenVal;
         addLog(g,`${p.name} 다시하기 [${chosenVal==='yes'?'참여':'불참'}] 선택`);
         if(chosenVal==='yes'){
@@ -2409,7 +2429,7 @@ function renderGame(){
 
   const nowTs=Date.now();
   // 모바일 세로 길이를 줄이기 위해 상단 플레이어 슬롯은 상대 및 주요 현황을 컴팩트하게 렌더링
-  $('playerCards').innerHTML=g.players.map((p,i)=>{
+    const renderedSeats=g.players.map((p,i)=>{
     let me=p.uid===uid,turn=i===g.turn,shown=!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover');
     let isFirst=(g.phase==='bet'&&i===firstTurnIdx)||(i===(g.dealer+1)%g.players.length);
     let displayCards=p.folded?null:(shown&&p.cards?p.cards:(me&&mine.length?mine:null));
@@ -2460,7 +2480,11 @@ function renderGame(){
       ${me?'':'<div class="cards">'+cardsHtml+'</div>'}
       <div class="p-rank">${rankText}</div>
     </div>`;
-  }).join('');
+  });
+  const midSplit=Math.ceil(renderedSeats.length/2);
+  if($('topRoundSeats'))$('topRoundSeats').innerHTML=renderedSeats.slice(0,midSplit).join('');
+  if($('bottomRoundSeats'))$('bottomRoundSeats').innerHTML=renderedSeats.slice(midSplit).join('');
+  $('playerCards').innerHTML=renderedSeats.join('');
 
   $('myHandPanel').classList.toggle('my-turn-glow',myTurn&&(g.phase==='bet'||g.phase==='choose'));
   $('myCards').innerHTML=mine.length?mine.map(c=>cardHtml(c)).join(''):'<div class="muted">카드 배분 대기 중...</div>';
@@ -2589,7 +2613,7 @@ function renderGame(){
       $('choices').appendChild(b);
     });
   }
-  $('playerCards')?.querySelectorAll('[data-quick-add-name]').forEach(btn=>{
+  document.querySelectorAll('.casino-arena [data-quick-add-name]').forEach(btn=>{
     btn.onclick=async(ev)=>{
       ev.stopPropagation();
       const qName=btn.dataset.quickAddName;
