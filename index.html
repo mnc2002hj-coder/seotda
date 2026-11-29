@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 온라인 마스터 v19</title>
+<title>섯다: 신의 손 온라인 마스터 v20</title>
 <style>
 :root{--gold:#f2cf76;--felt:#07513a;--panel:#10271f;--danger:#e55353}
 *{box-sizing:border-box}
@@ -47,7 +47,11 @@ button:disabled{opacity:.35;cursor:not-allowed}
 @keyframes shakeHeavy{0%,100%{transform:translate(0,0)}15%{transform:translate(-9px,5px)}30%{transform:translate(9px,-6px)}45%{transform:translate(-8px,-4px)}60%{transform:translate(8px,5px)}75%{transform:translate(-5px,3px)}}
 
 .table{background:radial-gradient(circle at center,var(--felt),#052017);border:5px solid #593e1d;border-radius:20px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.top-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(0,0,0,.45);padding:10px 12px;border-radius:12px;margin-bottom:12px;text-align:center;border:1px solid rgba(242,207,118,.25)}
+.top-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(0,0,0,.45);padding:10px 12px;border-radius:12px;margin-bottom:10px;text-align:center;border:1px solid rgba(242,207,118,.25)}
+.mode-switch-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(0,0,0,.35);padding:8px 12px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(242,207,118,.22);font-size:13px}
+.mode-switch-btns{display:flex;gap:6px}
+.mode-switch-btns button{padding:7px 12px;font-size:13px;border-radius:8px;width:auto;margin:0}
+.mode-switch-btns button.active-mode{background:#22c55e;color:#052012;border-color:#bbf7d0;box-shadow:0 0 10px rgba(34,197,94,.5)}
 .top-bar div{font-size:13px;color:#cde0d3}
 .top-bar b{display:block;font-size:18px;margin-top:2px}
 
@@ -235,6 +239,14 @@ button:disabled{opacity:.35;cursor:not-allowed}
         <div>콜 기준액 <b id="target">0</b></div>
       </div>
 
+      <div id="liveModeBar" class="mode-switch-bar">
+        <span id="liveModeLabel"><b>현재 모드:</b> 2장 섯다 (방 나가기 없이 전환 가능)</span>
+        <div id="liveModeBtns" class="mode-switch-btns">
+          <button id="btnMode2" data-set-mode="2">2장 모드</button>
+          <button id="btnMode3" data-set-mode="3">3장 모드</button>
+        </div>
+      </div>
+
       <div id="playerCards" class="players"></div>
 
       <div id="bonusBanner" class="special-banner hidden">
@@ -337,12 +349,42 @@ function playTone(freq,type='triangle',dur=0.14,delay=0,gainVal=0.16){
   osc.stop(now+dur+0.02);
 }
 const sfx={
+  opening:()=>{
+    playTone(392.00,'triangle',0.12,0.00,0.16);
+    playTone(493.88,'triangle',0.12,0.10,0.16);
+    playTone(587.33,'triangle',0.14,0.20,0.18);
+    playTone(783.99,'square',0.28,0.32,0.15);
+  },
   deal:()=>{playTone(520,'triangle',0.07,0,0.1);playTone(680,'triangle',0.08,0.06,0.1)},
   bet:()=>{playTone(440,'sine',0.09,0,0.12);playTone(587,'sine',0.1,0.06,0.12)},
   check:()=>{playTone(660,'sine',0.08,0,0.1)},
   fold:()=>{playTone(260,'sawtooth',0.16,0,0.1);playTone(190,'sawtooth',0.18,0.09,0.09)},
   allin:()=>{playTone(330,'sawtooth',0.14,0,0.18);playTone(440,'sawtooth',0.14,0.1,0.18);playTone(660,'square',0.24,0.2,0.18)},
   win:()=>{playTone(523.25,'triangle',0.14,0,0.16);playTone(659.25,'triangle',0.14,0.11,0.16);playTone(783.99,'triangle',0.22,0.22,0.18);playTone(1046.5,'sine',0.32,0.34,0.18)},
+  chogwang:()=>{
+    playTone(587.33,'square',0.11,0.00,0.17);
+    playTone(783.99,'square',0.11,0.09,0.17);
+    playTone(1046.50,'square',0.13,0.18,0.18);
+    playTone(1567.98,'triangle',0.42,0.29,0.20);
+  },
+  jangddaeng:()=>{
+    playTone(523.25,'triangle',0.12,0.00,0.16);
+    playTone(659.25,'triangle',0.12,0.10,0.16);
+    playTone(783.99,'triangle',0.14,0.20,0.17);
+    playTone(1046.50,'sine',0.36,0.31,0.19);
+  },
+  nareugi:()=>{
+    playTone(659.25,'sawtooth',0.10,0.00,0.15);
+    playTone(880.00,'sawtooth',0.10,0.08,0.15);
+    playTone(1174.66,'triangle',0.14,0.16,0.17);
+    playTone(1318.51,'sine',0.28,0.26,0.17);
+  },
+  ttangjabi:()=>{
+    playTone(784.00,'sawtooth',0.09,0.00,0.17);
+    playTone(587.33,'square',0.09,0.08,0.17);
+    playTone(987.77,'square',0.12,0.16,0.18);
+    playTone(1318.51,'triangle',0.32,0.25,0.19);
+  },
   special:()=>{playTone(587.33,'square',0.13,0,0.15);playTone(783.99,'square',0.13,0.1,0.15);playTone(987.77,'triangle',0.18,0.2,0.17);playTone(1174.66,'triangle',0.35,0.31,0.18)},
   restart:()=>{playTone(493.88,'sawtooth',0.14,0,0.14);playTone(392.0,'sawtooth',0.16,0.12,0.14);playTone(587.33,'triangle',0.24,0.24,0.16)},
   loan:()=>{playTone(740,'sine',0.1,0,0.14);playTone(987.77,'sine',0.16,0.08,0.14)}
@@ -1113,7 +1155,33 @@ function listenActions(){
       processed[who]=a.nonce;
       let g=hostState,p=g.players.find(x=>x.uid===who);
       if(!p)continue;
-      if(a.type==='loan'){
+      if(a.type==='nextHand'){
+        await triggerNextHandAsHost();
+        await dbApi.setVal('actions/'+who,null);
+        continue;
+      }else if(a.type==='setMode'&&(a.mode===2||a.mode===3)){
+        if(g.mode!==a.mode){
+          g.mode=a.mode;
+          addLog(g,`🃏 ${p.name} 님이 카드 방식을 [${a.mode}장 섯다]로 변경했습니다. (다음 판부터 ${a.mode}장 적용)`);
+          if(g.phase==='bet'&&g.round>=1){
+            const usedIds=new Set();
+            g.players.forEach(pl=>pl.cards.forEach(c=>usedIds.add(c.id)));
+            const freshPool=makeDeck().filter(c=>!usedIds.has(c.id));
+            g.players.forEach(pl=>{
+              if(pl.folded)return;
+              while(pl.cards.length<g.mode&&freshPool.length){
+                pl.cards.push(freshPool.pop());
+              }
+              if(pl.cards.length>g.mode){
+                pl.cards=pl.cards.slice(0,g.mode);
+              }
+            });
+          }
+        }
+        await dbApi.setVal('actions/'+who,null);
+        await publish();
+        continue;
+      }else if(a.type==='loan'){
         const curLoan=p.loanAmount||0;
         if(curLoan+LOAN_UNIT<=LOAN_MAX){
           p.chips+=LOAN_UNIT;
@@ -1121,11 +1189,19 @@ function listenActions(){
           p.bankrupt=false;
           addLog(g,`💳 ${p.name} ${fmt(LOAN_UNIT)}칩 대출 (누적 ${fmt(p.loanAmount)}/200,000)`);
         }
+
       }else if(a.type==='rejoin'&&g.phase==='done'&&g.restartOccurred){
         g.rejoinChoices=g.rejoinChoices||{};
-        // 칩 부족 시에도 참여('yes')를 막지 않고 허용
-        g.rejoinChoices[p.uid]=a.choice==='no'?'no':'yes';
-        addLog(g,`${p.name} 다시하기 [${g.rejoinChoices[p.uid]==='yes'?'참여':'불참'}] 선택`);
+        const chosenVal=a.choice==='no'?'no':'yes';
+        g.rejoinChoices[p.uid]=chosenVal;
+        addLog(g,`${p.name} 다시하기 [${chosenVal==='yes'?'참여':'불참'}] 선택`);
+        // 4번 요구사항: 다시하기일 경우 참여를 누르면 자동 다음판 시작
+        if(chosenVal==='yes'){
+          startHand(g);
+          await publish();
+          await hostStep();
+          continue;
+        }
       }else if(g.phase==='bet'&&g.players[g.turn]?.uid===who){
         applyBet(g,p,a.type);
         g.turn=nextTurn(g,g.turn);
@@ -1196,7 +1272,12 @@ function playStateEffects(g){
     return;
   }
   if(g.specialEffect&&(g.phase==='done'||g.phase==='gameover')){
-    sfx.special();
+    const spType=g.specialEffect.type;
+    if(spType==='chogwang')sfx.chogwang();
+    else if(spType==='jangddaeng')sfx.jangddaeng();
+    else if(spType==='nareugi')sfx.nareugi();
+    else if(spType==='ttangjabi')sfx.ttangjabi();
+    else sfx.special();
     triggerShake(true);
     const map={
       chogwang:['🔥','✨','👑','💎'],
@@ -1204,13 +1285,18 @@ function playStateEffects(g){
       nareugi:['🦅','⚡','💨','🌊'],
       ttangjabi:['🎯','⚡','🔥','💥']
     };
-    spawnParticles(map[g.specialEffect.type]||['✨','🏆'],22);
+    spawnParticles(map[spType]||['✨','🏆'],22);
     return;
   }
   if(g.winnerUid&&(g.phase==='done'||g.phase==='gameover')){
     sfx.win();
     triggerShake(false);
     spawnParticles(['🏆','🎉','💰','✨'],14);
+    return;
+  }
+  if(topLog.includes('1번째 판 시작')){
+    sfx.opening();
+    setTimeout(()=>sfx.deal(),360);
     return;
   }
   if(topLog.includes('번째 판 시작')){
@@ -1324,10 +1410,15 @@ function renderGame(){
     $('btnCall').textContent=myCallNeed>0?`콜 (${fmt(myCallNeed)})`:'콜';
   }
 
-  $('nextHand').classList.toggle('hidden',!(g.phase==='done'||g.phase==='gameover')||!isHost);
+  const canStartNextHand = isHost || (!!g.winnerUid && g.winnerUid === uid);
+  $('nextHand').classList.toggle('hidden',!(g.phase==='done'||g.phase==='gameover')||!canStartNextHand);
   $('nextHand').textContent=g.phase==='gameover'?'새 경기로 다음 판 시작':'다음 판';
   $('restartMatch').classList.toggle('hidden',g.phase!=='gameover'||!isHost);
   $('endMatch').classList.toggle('hidden',g.phase!=='done'||!isHost);
+
+  $('liveModeLabel').innerHTML=`<b>현재 카드 방식:</b> ${g.mode}장 섯다`;
+  $('btnMode2').classList.toggle('active-mode',g.mode===2);
+  $('btnMode3').classList.toggle('active-mode',g.mode===3);
 
   const usedLoan=mePlayer?.loanAmount||0;
   $('loan').textContent=`10만 칩 대출 (${fmt(usedLoan)}/20만)`;
@@ -1418,6 +1509,29 @@ document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>sendAction(b
 $('loan').onclick=()=>sendAction('loan');
 $('btnRejoinYes').onclick=()=>sendAction('rejoin',{choice:'yes'});
 $('btnRejoinNo').onclick=()=>sendAction('rejoin',{choice:'no'});
+async function handleModeSwitch(targetMode){
+  if(isHost&&hostState){
+    if(hostState.mode!==targetMode){
+      hostState.mode=targetMode;
+      addLog(hostState,`🃏 방장이 카드 방식을 [${targetMode}장 섯다]로 변경했습니다.`);
+      if(hostState.phase==='bet'&&hostState.round>=1){
+        const usedIds=new Set();
+        hostState.players.forEach(pl=>pl.cards.forEach(c=>usedIds.add(c.id)));
+        const freshPool=makeDeck().filter(c=>!usedIds.has(c.id));
+        hostState.players.forEach(pl=>{
+          if(pl.folded)return;
+          while(pl.cards.length<hostState.mode&&freshPool.length)pl.cards.push(freshPool.pop());
+          if(pl.cards.length>hostState.mode)pl.cards=pl.cards.slice(0,hostState.mode);
+        });
+      }
+      await publish();
+    }
+  }else{
+    await sendAction('setMode',{mode:targetMode});
+  }
+}
+$('btnMode2').onclick=()=>handleModeSwitch(2);
+$('btnMode3').onclick=()=>handleModeSwitch(3);
 $('start').onclick=async()=>{
   if(!isHost)return;
   let ps=await dbApi.getVal('players')||{};
@@ -1436,7 +1550,7 @@ $('start').onclick=async()=>{
   listenActions();
   await hostStep();
 };
-$('nextHand').onclick=async()=>{
+async function triggerNextHandAsHost(){
   if(!isHost||!hostState)return;
   if(hostState.phase==='gameover'){
     resetMatchState(hostState);
@@ -1448,6 +1562,14 @@ $('nextHand').onclick=async()=>{
   startHand(hostState);
   await publish();
   await hostStep();
+}
+
+$('nextHand').onclick=async()=>{
+  if(isHost&&hostState){
+    await triggerNextHandAsHost();
+  }else{
+    await sendAction('nextHand');
+  }
 };
 $('restartMatch').onclick=async()=>{
   if(!isHost||!hostState)return;
