@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v60</title>
+<title>섯다: 신의 손 카지노 온라인 v62</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -259,87 +259,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .top-theme-switch{display:inline-flex;gap:4px;margin-top:6px;background:rgba(0,0,0,.35);padding:3px;border-radius:999px;border:1px solid rgba(242,207,118,.35)}
 .top-theme-switch button{padding:4px 10px;font-size:11px;border-radius:999px;width:auto;margin:0;background:transparent;color:#e7f3ec;border:none;font-weight:800}
 .top-theme-switch button.active-theme{background:linear-gradient(180deg,#f7da88,#dfb452);color:#1a1706}
-
-/* 방구석 섯다 테마 오버라이드 */
-body.theme-banguseok{
-  background:radial-gradient(circle at top,#382519,#1e130c 78%);
-  color:#fff8ee;
-}
-body.theme-banguseok header{
-  background:linear-gradient(180deg,#3a2417,#26170e);
-  border-bottom:2px solid #e09f5a;
-  box-shadow:0 4px 16px rgba(0,0,0,.45);
-}
-body.theme-banguseok h1{
-  color:#ffd28e;
-  text-shadow:0 2px 8px rgba(0,0,0,.45);
-}
-body.theme-banguseok .panel{
-  background:#2e1d13;
-  border-color:#7c5337;
-}
-body.theme-banguseok input,
-body.theme-banguseok select{
-  background:#1d120b;
-  border-color:#8c5e3e;
-  color:#fff8ee;
-}
-body.theme-banguseok button{
-  background:linear-gradient(180deg,#ffb86c,#e68a3e);
-  color:#241105;
-  border-color:#ffd59e;
-  box-shadow:0 3px 0 #8c4614;
-}
-body.theme-banguseok button:active{
-  transform:translateY(2px);
-  box-shadow:0 1px 0 #8c4614;
-}
-body.theme-banguseok .table{
-  background:radial-gradient(ellipse at center,#4c6b45 0%,#354d30 62%,#22331e 100%);
-  border:5px solid #9c6234;
-  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 28px rgba(0,0,0,.35),0 0 0 2px #dfb07a;
-}
-body.theme-banguseok .top-bar,
-body.theme-banguseok .slim-bar,
-body.theme-banguseok .social-compact,
-body.theme-banguseok .status{
-  background:rgba(34,20,12,.72);
-  border-color:rgba(255,210,142,.35);
-}
-body.theme-banguseok .player{
-  background:linear-gradient(180deg,#3b2518,#27170e);
-  border-color:#966542;
-}
-body.theme-banguseok .player.me{
-  border-color:#ffd28e;
-  background:linear-gradient(180deg,#4a2e1d,#311d11);
-}
-body.theme-banguseok .my-hand-panel{
-  background:linear-gradient(180deg,#432b1c,#2a190f);
-  border-color:#ffd28e;
-}
-body.theme-banguseok .hwatu{
-  background:linear-gradient(145deg,#fffaf0,#f3e5cb);
-  border-color:#c9a679;
-  box-shadow:0 2px 5px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.65);
-}
-body.theme-banguseok .hwatu.back{
-  background:repeating-linear-gradient(45deg,#9e3528,#9e3528 5px,#b84637 5px,#b84637 10px);
-  border-color:#ffd28e;
-  color:#ffe9bf;
-}
-body.theme-banguseok .audio-dock{
-  background:rgba(42,25,15,.96);
-  border-color:#ffb86c;
-}
-body.theme-banguseok .theme-opt{
-  background:#23150d;
-  border-color:#7c5337;
-}
-body.theme-banguseok .theme-opt.selected{
-  background:linear-gradient(180deg,#52321e,#331e11);
-  border-color:#ffd28e;
-}
 
 /* 고급 카지노 3D 버튼 입체감 강화 */
 body:not(.theme-banguseok) button{
@@ -765,22 +684,12 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v60</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v62</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
   <section id="login" class="panel">
     <b id="loginHeading">카지노 라운지 접속</b>
-    <div class="theme-picker">
-      <button type="button" class="theme-opt selected" data-theme-id="vip">
-        <div class="th-name">♠ VIP 카지노 버전</div>
-        <div class="th-desc">VIP 펠트 &amp; 골드 조명 · 3D 버튼 · 화려한 컷인</div>
-      </button>
-      <button type="button" class="theme-opt" data-theme-id="banguseok">
-        <div class="th-name">🛋️ 방구석 섯다 버전</div>
-        <div class="th-desc">따뜻한 방바닥 무드 · 집콕 칭호 · 유쾌한 티키타카</div>
-      </button>
-    </div>
     <input id="nick" maxlength="12" placeholder="닉네임 (예: 타짜)">
     <div class="muted" style="margin-top:6px;font-weight:700;color:#ffe699">🎭 내 카지노 아바타 선택</div>
     <div id="avatarPickerLogin" class="avatar-picker"></div>
@@ -1286,7 +1195,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v60';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v62';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1659,8 +1568,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v60';
-const MY_FCODE_KEY='seotda_my_fcode_v60';
+const FRIENDS_STORAGE_KEY='seotda_friends_v62';
+const MY_FCODE_KEY='seotda_my_fcode_v62';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -3206,9 +3115,6 @@ function renderGame(){
         if($('liveTicker'))$('liveTicker').textContent=`👥 ${res.msg}`;
       };
     });
-  }
-  
-  
   }catch(err){
     console.error("renderGame error:", err);
     if($('status'))$('status').textContent='화면 렌더 오류: '+(err&&err.message?err.message:String(err));
@@ -3383,21 +3289,6 @@ window.addEventListener('pagehide',()=>{
   }catch(_){}
 });
 $('toRoom').onclick=()=>show('room');
-
-document.querySelectorAll('[data-theme-id]').forEach(btn=>{
-  btn.onclick=()=>{
-    document.querySelectorAll('[data-theme-id]').forEach(x=>x.classList.remove('selected'));
-    btn.classList.add('selected');
-    if(btn.dataset.themeId==='banguseok'){
-      document.body.classList.add('theme-banguseok');
-      if($('mainTitleText'))$('mainTitleText').textContent='🛋️ 방구석 섯다 v60';
-      if($('mainSubtitleText'))$('mainSubtitleText').textContent='따뜻한 방바닥 무드 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
-    }else{
-      applyGameTheme();
-    }
-    sfx.chipLight();
-  };
-});
 
 renderAvatarPickers();
 </script>
