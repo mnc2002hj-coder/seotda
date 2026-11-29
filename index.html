@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v71</title>
+<title>섯다: 신의 손 카지노 온라인 v72</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -983,7 +983,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v71</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v72</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1525,7 +1525,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v71';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v72';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1733,139 +1733,7 @@ if($('incSeatBtn'))$('incSeatBtn').onclick=()=>adjustGameSeats(1);
 if($('decSeatBtn'))$('decSeatBtn').onclick=()=>adjustGameSeats(-1);
 
 
-function clearDupNameWarning(){
-  if($('dupNameBox'))$('dupNameBox').classList.add('hidden');
-  if($('dupSuggestRow'))$('dupSuggestRow').innerHTML='';
-}
 
-function showDupNameWarning(candidateName, existingNames){
-  const box=$('dupNameBox');
-  const txt=$('dupNameText');
-  const sugRow=$('dupSuggestRow');
-  if(!box||!txt||!sugRow)return;
-  const taken=new Set((existingNames||[]).map(x=>String(x||'').trim()).filter(Boolean));
-  const suggestions=[];
-  for(let idx=2;idx<=9&&suggestions.length<3;idx++){
-    const alt=`${candidateName}_${idx}`;
-    if(!taken.has(alt))suggestions.push(alt);
-  }
-  txt.textContent=`⚠️ "${candidateName}" 이름은 이미 사용 중입니다 (중복). 다른 이름으로 변경해 주세요!`;
-  sugRow.innerHTML=suggestions.map(s=>`<button type="button" data-pick-nick="${safe(s)}">추천: ${safe(s)}</button>`).join('');
-  sugRow.querySelectorAll('[data-pick-nick]').forEach(btn=>{
-    btn.onclick=()=>{
-      if($('nick')){$('nick').value=btn.dataset.pickNick;$('nick').focus();}
-      clearDupNameWarning();
-      sfx.chipLight();
-    };
-  });
-  box.classList.remove('hidden');
-  if($('nick'))$('nick').focus();
-}
-
-async function checkRoomNameDuplicate(targetCode, desiredName){
-  const clean=String(desiredName||'플레이어').trim()||'플레이어';
-  if(!targetCode||!dbApi?.getRoomInfo)return {dup:false,names:[]};
-  try{
-    const info=await dbApi.getRoomInfo(targetCode);
-    const names=[];
-    Object.entries(info.players||{}).forEach(([id,p])=>{
-      if(id!==uid&&p&&p.online!==false&&p.name)names.push(p.name);
-    });
-    if(hostState&&Array.isArray(hostState.players)){
-      hostState.players.forEach(p=>{
-        if(p&&p.uid!==uid&&p.name)names.push(p.name);
-      });
-    }
-    return {dup:names.includes(clean),names};
-  }catch(_){
-    return {dup:false,names:[]};
-  }
-}
-
-if($('returnToGameBtn')){
-  $('returnToGameBtn').onclick=()=>{
-    if(!room||(!publicGame&&!hostState))return;
-    sfx.chipLight();
-    show('game');
-    renderGame();
-  };
-}
-
-async function adjustGameSeats(delta){
-  if(!isHost||!hostState)return;
-  const g=hostState;
-  const humanCount=g.players.filter(p=>!p.isAI&&!p.replacedByHuman).length;
-  const curSeats=g.players.length;
-  const nextSeats=Math.min(5,Math.max(2,curSeats+delta));
-  if(nextSeats===curSeats){
-    addLog(g,delta>0?'⚠️ 최대 정원(5명)입니다.':'⚠️ 최소 정원(2명)입니다.');
-    await publish();
-    return;
-  }
-  if(delta<0&&nextSeats<humanCount){
-    addLog(g,`⚠️ 현재 입장 인원(${humanCount}명)보다 적게 줄일 수 없습니다.`);
-    await publish();
-    return;
-  }
-  if(delta>0){
-    while(g.players.length<nextSeats){
-      const idx=g.players.length;
-      const prof=aiProfiles[idx%aiProfiles.length];
-      g.players.push({
-        uid:'AI_ADD_'+g.round+'_'+idx+'_'+Math.random().toString(36).slice(2,5),
-        name:prof[0],avatar:prof[1],isAI:true,
-        chips:START_CHIPS,loanAmount:0,stake:0,bankrupt:false,
-        folded:true,allIn:false,bet:0,acted:true,opened:false,openOrder:0,
-        score:null,chosen:null,cards:[],lastPlay:'다음 판부터 참여',
-        chipDelta:0,winStreak:0,personality:prof[2],lines:prof[3]
-      });
-    }
-    addLog(g,`➕ 인원 ${nextSeats}명으로 증원! 새 AI가 다음 판부터 합류합니다.`);
-  }else{
-    let removed=0;
-    while(g.players.length>nextSeats){
-      let remIdx=-1;
-      for(let i=g.players.length-1;i>=0;i--){
-        if(g.players[i].isAI&&i!==g.turn&&g.players[i].uid!==g.winnerUid){
-          remIdx=i;break;
-        }
-      }
-      if(remIdx===-1){
-        for(let i=g.players.length-1;i>=0;i--){
-          if(g.players[i].isAI){remIdx=i;break;}
-        }
-      }
-      if(remIdx===-1)break;
-      const gone=g.players.splice(remIdx,1)[0];
-      removed++;
-      if(typeof g.turn==='number'&&g.turn>=g.players.length)g.turn=0;
-      if(typeof g.dealer==='number'&&g.dealer>=g.players.length)g.dealer=0;
-      addLog(g,`➖ [${gone?.name||'AI'}] 좌석 정리 (${nextSeats}명 체제)`);
-    }
-    if(removed===0){
-      addLog(g,'⚠️ 현재 판 진행 중인 좌석과 겹쳐 다음 판 시작 시 정원 변경이 반영됩니다.');
-    }
-  }
-  try{await dbApi.updateRoot({settings:{mode:g.mode,seats:nextSeats},updatedAt:Date.now()});}catch(_){}
-  await publish();
-}
-
-if($('incSeatBtn'))$('incSeatBtn').onclick=()=>adjustGameSeats(1);
-if($('decSeatBtn'))$('decSeatBtn').onclick=()=>adjustGameSeats(-1);
-
-renderAvatarPickers();
-        sfx.chipLight();
-        if($('loginMsg'))$('loginMsg').textContent=`선택된 아바타: ${(AVATARS[selectedAvatarId]||AVATARS.vip_goni).name}`;
-        if(room&&uid&&dbApi){
-          try{
-            const ps=await dbApi.getVal('players')||{};
-            if(ps[uid]){ps[uid].avatar=selectedAvatarId;await dbApi.updateRoot({players:ps})}
-          }catch(_){}
-        }
-      };
-    });
-  });
-}
 
 const localRooms={
   getRoom(c){try{return JSON.parse(localStorage.getItem('seotda_room_'+c)||'null')}catch{return null}},
@@ -2164,8 +2032,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v71';
-const MY_FCODE_KEY='seotda_my_fcode_v71';
+const FRIENDS_STORAGE_KEY='seotda_friends_v72';
+const MY_FCODE_KEY='seotda_my_fcode_v72';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
