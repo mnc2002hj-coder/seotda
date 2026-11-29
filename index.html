@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v57</title>
+<title>섯다: 신의 손 카지노 온라인 v58</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -765,7 +765,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v57</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v58</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1283,7 +1283,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v57';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v58';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -1656,8 +1656,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v57';
-const MY_FCODE_KEY='seotda_my_fcode_v57';
+const FRIENDS_STORAGE_KEY='seotda_friends_v58';
+const MY_FCODE_KEY='seotda_my_fcode_v58';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -3004,6 +3004,7 @@ function renderGame(){
     const isWinner=!!(g.winnerUid&&g.winnerUid===p.uid&&(g.phase==='done'||g.phase==='gameover'));
     const isAllIn=!!(p.allIn&&!p.folded&&!p.bankrupt);
 
+    const isSpecialWinner=!!(g.specialEffect&&g.specialEffect.winnerUid===p.uid&&(g.phase==='done'||g.phase==='gameover'));
     let displayCards=p.folded?null:(shown&&p.cards?p.cards:(me&&mine.length?mine:null));
     const isKeyCardOwner=!!((isWinner||isSpecialWinner||(p.score&&p.score.score>=200))&&shown);
     let cardsHtml=displayCards?displayCards.map((c,cIdx)=>cardHtml(c,cIdx,isKeyCardOwner)).join(''):backCardsHtml(p.cardCount||0);
