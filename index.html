@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v82</title>
+<title>섯다: 신의 손 카지노 온라인 v83</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -922,7 +922,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 .btn-loan-skip{background:#374151!important;color:#f3f4f6!important;border-color:#9ca3af!important}
 
 
-/* v82 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
+/* v83 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
 .wrap{padding:5px 7px}
 header{padding:6px 8px}
 h1{font-size:18px}
@@ -992,7 +992,7 @@ h1{font-size:18px}
 .actions button{min-height:42px;padding:7px 3px;font-size:12px;border-radius:9px}
 
 
-/* v82 진행 순서 바 & 다음 턴 뱃지 */
+/* v83 진행 순서 바 & 다음 턴 뱃지 */
 .turn-order-strip{
   display:flex;
   align-items:center;
@@ -1048,7 +1048,7 @@ h1{font-size:18px}
 }
 
 
-/* v82 심플 UI & 군더더기 제거 */
+/* v83 심플 UI & 군더더기 제거 */
 #game .vip-room-badge,
 #game .dealer-callout,
 #game .title-chip,
@@ -1084,7 +1084,7 @@ h1{font-size:18px}
 }
 
 
-/* v82 상단 중복 바 제거 · 대형 현재/다음 턴 뱃지 · 스피드 타이머 · 배팅 버튼 정리 */
+/* v83 상단 중복 바 제거 · 대형 현재/다음 턴 뱃지 · 스피드 타이머 · 배팅 버튼 정리 */
 #game .top-bar,
 #game .turn-order-strip{
   display:none!important;
@@ -1177,9 +1177,61 @@ h1{font-size:18px}
 }
 
 
-/* v82 로비 친구 영역 제거 · 선택 화면 타임아웃 최고 패 자동 선택 · 4+6 선/후공 AI 고도화 */
+/* v83 로비 친구 영역 제거 · 선택 화면 타임아웃 최고 패 자동 선택 · 4+6 선/후공 AI 고도화 */
 #lobby .friend-box{
   display:none!important;
+}
+
+
+/* v83 내 턴 전 배팅 버튼 블러 잠금 · 다이 즉시 전체 잠금 · 막바지 3초 손패 강조 · 명승부 뱃지 */
+#game .actions.turn-blurred{
+  position:relative;
+}
+#game .actions.turn-blurred > button{
+  filter:blur(2.4px);
+  opacity:.46;
+  pointer-events:none;
+}
+#game .actions.turn-blurred::after{
+  content:"⏳ 내 턴 대기 중...";
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(6,19,14,.92);
+  color:#fef08a;
+  border:1.5px solid rgba(250,204,21,.75);
+  border-radius:999px;
+  padding:5px 14px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.3px;
+  pointer-events:none;
+  z-index:8;
+  box-shadow:0 6px 18px rgba(0,0,0,.75);
+  white-space:nowrap;
+}
+#game .actions.fold-locked > button{
+  opacity:.35!important;
+  filter:grayscale(0.65)!important;
+  pointer-events:none!important;
+}
+#myHandPanel.urgent-turn .my-cards-row .hwatu{
+  border-color:#f87171!important;
+  box-shadow:0 0 14px rgba(248,113,113,.85);
+  animation:timerShake .26s ease-in-out infinite;
+}
+.highlight-moment-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:900;
+  background:rgba(250,204,21,.18);
+  color:#fde047;
+  border:1px solid rgba(250,204,21,.55);
 }
 
 </style>
@@ -1256,7 +1308,7 @@ h1{font-size:18px}
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v82</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v83</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1806,7 +1858,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v82';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v83';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -2173,7 +2225,7 @@ function setupLocalDb(){
 
 
 
-const AI_LEARN_KEY='seotda_ai_player_style_v82';
+const AI_LEARN_KEY='seotda_ai_player_style_v83';
 function loadPlayerStyle(){
   try{
     const d=JSON.parse(localStorage.getItem(AI_LEARN_KEY)||'null');
@@ -2376,8 +2428,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v82';
-const MY_FCODE_KEY='seotda_my_fcode_v82';
+const FRIENDS_STORAGE_KEY='seotda_friends_v83';
+const MY_FCODE_KEY='seotda_my_fcode_v83';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -4362,14 +4414,25 @@ function renderGame(){
     const mePlayer=g.players.find(p=>p.uid===uid);
     const myCallNeed=Math.max(0,(g.currentBet||0)-(mePlayer?.bet||0));
   
-    if($('betActions'))$('betActions').classList.toggle('hidden',g.phase!=='bet'||!myTurn);
+    const curTurnSig=`${g.round}-${g.betRound}-${g.turn}`;
+    if(foldLockedSig&&foldLockedSig!==curTurnSig){foldLockedSig='';}
+    const isFoldLocked=!!(foldLockedSig&&foldLockedSig===curTurnSig);
+    if($('betActions')){
+      const hiddenBet=(g.phase!=='bet');
+      $('betActions').classList.toggle('hidden',hiddenBet);
+      $('betActions').classList.toggle('turn-blurred',!hiddenBet&&!myTurn&&!isFoldLocked);
+      $('betActions').classList.toggle('fold-locked',!hiddenBet&&isFoldLocked);
+      $('betActions').querySelectorAll('button').forEach(btn=>{
+        btn.disabled=hiddenBet||!myTurn||isFoldLocked;
+      });
+    }
     if(g.phase==='bet'&&myTurn){
       const myChips=mePlayer?.chips||0;
       const pingPay=Math.min(myChips,myCallNeed?myCallNeed:1000);
       const raisePay=Math.min(myChips,myCallNeed+Math.max(2000,Math.ceil((g.pot||0)*.25/1000)*1000));
       const halfPay=Math.min(myChips,myCallNeed+Math.max(1000,Math.ceil((g.pot||0)/2/1000)*1000));
-      if($('btnCheck'))$('btnCheck').disabled=myCallNeed>0;
-      if($('btnCall'))$('btnCall').disabled=myCallNeed===0;
+      if($('btnCheck'))$('btnCheck').disabled=isFoldLocked||myCallNeed>0;
+      if($('btnCall'))$('btnCall').disabled=isFoldLocked||myCallNeed===0;
       if($('btnCall'))$('btnCall').innerHTML=myCallNeed>0?`<span>콜</span><span class="bet-sub">${fmt(Math.min(myChips,myCallNeed))}</span>`:`<span>콜</span><span class="bet-sub">대기</span>`;
       if($('btnPing'))$('btnPing').innerHTML=`<span>삥</span><span class="bet-sub">${fmt(pingPay)}</span>`;
       if($('btnRaise'))$('btnRaise').innerHTML=`<span>따블</span><span class="bet-sub">${fmt(raisePay)}</span>`;
@@ -4534,7 +4597,24 @@ $('chatSendBtn').onclick=async()=>{const val=$('chatInput').value;$('chatInput')
 $('chatInput').onkeydown=async(e)=>{if(e.key==='Enter'){e.preventDefault();const val=$('chatInput').value;$('chatInput').value='';await dispatchChatMessage(val)}};
 document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>dispatchChatMessage(b.dataset.say));
 
-document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>sendAction(b.dataset.action));
+let foldLockedSig='';
+function lockAllBetButtonsNow(msg='처리 중...'){
+  const box=$('betActions');
+  if(!box)return;
+  box.classList.add('fold-locked');
+  box.querySelectorAll('button').forEach(btn=>{btn.disabled=true;});
+  if($('status'))$('status').textContent=msg;
+}
+document.querySelectorAll('[data-action]').forEach(b=>{
+  b.onclick=async()=>{
+    const act=b.dataset.action;
+    if(act==='fold'&&publicGame){
+      foldLockedSig=`${publicGame.round}-${publicGame.betRound}-${publicGame.turn}`;
+    }
+    lockAllBetButtonsNow(act==='fold'?'🚫 다이 처리 중...':'⏳ 배팅 반영 중...');
+    await sendAction(act);
+  };
+});
 document.querySelectorAll('[data-react]').forEach(b=>b.onclick=async()=>{
   sfx.chipLight();
   b.classList.remove('react-pop');
