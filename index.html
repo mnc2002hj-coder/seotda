@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v76</title>
+<title>섯다: 신의 손 카지노 온라인 v77</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -922,7 +922,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 .btn-loan-skip{background:#374151!important;color:#f3f4f6!important;border-color:#9ca3af!important}
 
 
-/* v76 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
+/* v77 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
 .wrap{padding:5px 7px}
 header{padding:6px 8px}
 h1{font-size:18px}
@@ -992,7 +992,7 @@ h1{font-size:18px}
 .actions button{min-height:42px;padding:7px 3px;font-size:12px;border-radius:9px}
 
 
-/* v76 진행 순서 바 & 다음 턴 뱃지 */
+/* v77 진행 순서 바 & 다음 턴 뱃지 */
 .turn-order-strip{
   display:flex;
   align-items:center;
@@ -1045,6 +1045,42 @@ h1{font-size:18px}
   color:#e0f2fe;
   border:1px solid #7dd3fc;
   font-weight:900;
+}
+
+
+/* v77 심플 UI & 군더더기 제거 */
+#game .vip-room-badge,
+#game .dealer-callout,
+#game .title-chip,
+#game .piggy-tier-badge,
+#game #centerTableSub,
+#game #chipEffectTag{
+  display:none!important;
+}
+#game > .table > div:first-child{
+  display:none!important;
+}
+#game .piggy-hub{
+  padding:5px 12px!important;
+  max-width:250px!important;
+  border-radius:999px!important;
+}
+#game .piggy-svg{
+  width:42px!important;
+  height:36px!important;
+}
+#game .piggy-amount{
+  font-size:16px!important;
+  margin-top:0!important;
+}
+#game .p-head{
+  margin-bottom:2px!important;
+}
+#game .p-money{
+  margin-bottom:2px!important;
+}
+#game .player.seat-card.me .p-rank{
+  display:none!important;
 }
 
 </style>
@@ -1121,7 +1157,7 @@ h1{font-size:18px}
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v76</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v77</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1669,7 +1705,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v76';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v77';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -2036,7 +2072,7 @@ function setupLocalDb(){
 
 
 
-const AI_LEARN_KEY='seotda_ai_player_style_v76';
+const AI_LEARN_KEY='seotda_ai_player_style_v77';
 function loadPlayerStyle(){
   try{
     const d=JSON.parse(localStorage.getItem(AI_LEARN_KEY)||'null');
@@ -2237,8 +2273,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v76';
-const MY_FCODE_KEY='seotda_my_fcode_v76';
+const FRIENDS_STORAGE_KEY='seotda_friends_v77';
+const MY_FCODE_KEY='seotda_my_fcode_v77';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -2805,7 +2841,12 @@ function startHand(g){
   let rejoinPot=0;
 
   g.players.forEach(p=>{
-    p.folded=p.bankrupt||p.chips<2000;
+    if(isRestartRejoin){
+      p.bankrupt=false;
+      p.folded=false;
+    }else{
+      p.folded=p.bankrupt||p.chips<2000;
+    }
     p.allIn=false;p.bet=0;p.stake=0;p.acted=false;p.opened=false;p.openOrder=0;p.score=null;p.chosen=null;p.cards=[];p.lastPlay=null;p.chipDelta=0;
   });
 
@@ -2813,12 +2854,20 @@ function startHand(g){
   const optionalUids=new Set(g.restartInfo?.optionalUids||[]);
   if(isRestartRejoin){
     for(const p of g.players){
-      if(p.bankrupt){p.folded=true;continue;}
       const wasOptional=optionalUids.has(p.uid);
       if(!wasOptional){
-        // 살아남아 있던 인원은 다시하기 발동 시 자동 참여 + 1/2 참여비 면제
+        // 생존자(올인 포함): 미대출/한도 여유 상태에서 칩 부족 시 자동 대출 1단위 지원, 한도 소진(0냥)이어도 0냥으로 참여
+        p.bankrupt=false;
         p.folded=false;
-        addLog(g,`👑✨ ${p.name} 생존자 자동 참여 · 1/2 참여비 면제 (0냥)`);
+        if(p.chips<2000&&((p.loanAmount||0)+LOAN_UNIT<=LOAN_MAX)){
+          p.chips+=LOAN_UNIT;
+          p.loanAmount=(p.loanAmount||0)+LOAN_UNIT;
+          addLog(g,`💳♻️ ${p.name} 올인 후 다시하기 재경기 자동 대출 ${fmt(LOAN_UNIT)}냥 실행 (누적 ${fmt(p.loanAmount)}/200,000)`);
+        }else if(p.chips===0){
+          addLog(g,`👑♻️ ${p.name} 0냥 상태로 다시하기 재경기 참여 (1/2 참여비 면제)`);
+        }else{
+          addLog(g,`👑✨ ${p.name} 생존자 자동 참여 · 1/2 참여비 면제 (0냥)`);
+        }
         continue;
       }
       const pick=choicesMap[p.uid]||'no';
@@ -2844,10 +2893,10 @@ function startHand(g){
       p.chips-=fee;
       p.stake+=fee;
       rejoinPot+=fee;
-      if(p.chips===0&&fee>0)p.allIn=true;
+      p.bankrupt=false;
       p.folded=false;
       const wasNareugi=(g.nareugiQueue||[]).includes(p.uid);
-      addLog(g,`🔄 ${p.name} 다시하기 재참여(${wasNareugi?'나르기':'다이'}): ${fee>0?`잔여 판돈 1/2 ${fmt(fee)} 납부`:'잔액 및 대출 한도 부족으로 0냥 참여'}`);
+      addLog(g,`🔄 ${p.name} 다시하기 재참여(${wasNareugi?'나르기':'다이'}): ${fee>0?`잔여 판돈 1/2 ${fmt(fee)} 납부`:'0냥 무료 참여'}`);
     }
   }
 
@@ -2874,7 +2923,7 @@ function startHand(g){
     }else{
       const ante=Math.min(p.chips,1000);
       p.chips-=ante;p.stake+=ante;g.pot+=ante;
-      if(p.chips===0&&ante>0)p.allIn=true;
+      if(p.chips===0)p.allIn=true;
     }
   }
   const seonFrom=(g.dealer-1+g.players.length)%g.players.length;
@@ -2882,6 +2931,13 @@ function startHand(g){
   if(g.turn===-1)g.turn=g.dealer%g.players.length;
   g.actionSeq=(g.actionSeq||0)+1;
   addLog(g,`${g.round}번째 판 시작 · ${g.mode}장 · 총 판돈 ${fmt(g.pot)} (선: ${g.players[g.turn]?.name||'-'})`);
+}
+
+function getEffectiveBetCap(g,p){
+  const others=(g.players||[]).filter(q=>q!==p&&!q.folded&&!q.bankrupt);
+  if(!others.length)return Infinity;
+  const maxOtherCap=Math.max(...others.map(q=>(q.bet||0)+(q.chips||0)));
+  return Math.max(g.currentBet||0,maxOtherCap);
 }
 
 function applyBet(g,p,action){
@@ -2904,8 +2960,19 @@ function applyBet(g,p,action){
   if(action==='raise')pay=call+Math.max(2000,Math.ceil(g.pot*.25/1000)*1000);
   if(action==='half')pay=call+Math.max(1000,Math.ceil(g.pot/2/1000)*1000);
   if(action==='allin')pay=p.chips;
-  pay=Math.min(pay,p.chips);
-  p.chips-=pay;p.bet+=pay;p.stake=(p.stake||0)+pay;g.pot+=pay;p.allIn=p.chips===0;p.acted=true;
+
+  const rawPay=Math.min(pay,p.chips);
+  const betCap=getEffectiveBetCap(g,p);
+  const maxAddable=Math.max(0,betCap-(p.bet||0));
+  const matchedPay=Math.min(rawPay,maxAddable);
+  const excessReturned=Math.max(0,rawPay-matchedPay);
+
+  pay=matchedPay;
+  p.chips-=pay;p.bet+=pay;p.stake=(p.stake||0)+pay;g.pot+=pay;
+  const matchedOpponentAllIn=(p.chips>0&&excessReturned>0&&g.players.some(q=>q!==p&&!q.folded&&q.allIn));
+  p.allIn=(p.chips===0)||matchedOpponentAllIn;
+  p.acted=true;
+
   if(p.bet>g.currentBet){
     g.currentBet=p.bet;
     g.players.forEach(q=>{
@@ -2913,15 +2980,15 @@ function applyBet(g,p,action){
         if(!q.allIn){
           q.acted=false;
         }else if((q.loanAmount||0)+LOAN_UNIT<=LOAN_MAX){
-          // 적은 칩으로 올인한 뒤 더 큰 배팅이 올라오면 대출로 추가 배팅 턴 복귀 가능 상태로 표시
           q.canReenterWithLoan=true;
         }
       }
     });
   }
   const actLabel=action==='check'?'체크(콜)':action==='ping'?'삥':action==='call'?'콜':action==='raise'?'따블':action==='half'?'하프':'올인';
-  addLog(g,`${action==='allin'?'🔥 ':''}${p.name} ${actLabel} ${fmt(pay)}`);
-  if(action!=='allin')aiSpeak(g,p,'bet');
+  const excessNote=excessReturned>0?` (상대 올인 매칭 · 초과 ${fmt(excessReturned)} 반환)`:'';
+  addLog(g,`${(action==='allin'||matchedOpponentAllIn)?'🔥 ':''}${p.name} ${actLabel} ${fmt(pay)}${excessNote}`);
+  if(action!=='allin'&&!matchedOpponentAllIn)aiSpeak(g,p,'bet');
 }
 
 function bettingComplete(g){
@@ -3036,15 +3103,11 @@ function resolve(g){
     const rejoinChoices={};
     const optionalUids=[];
     for(const p of g.players){
-      if(p.bankrupt){
-        rejoinChoices[p.uid]='no';
-        continue;
-      }
       const isOptional=!!p.folded||nareugiSet.has(p.uid);
       if(isOptional){
         optionalUids.push(p.uid);
-        const canAfford=p.chips>=halfAmount+2000;
-        rejoinChoices[p.uid]=p.isAI?((canAfford&&Math.random()<.78)?'yes':'no'):'yes';
+        const canAfford=(p.chips+Math.max(0,LOAN_MAX-(p.loanAmount||0)))>=halfAmount;
+        rejoinChoices[p.uid]=p.isAI?((canAfford&&Math.random()<.82)?'yes':'no'):'yes';
       }else{
         rejoinChoices[p.uid]='yes';
       }
@@ -3795,7 +3858,7 @@ function updateLiveDialogue(g){
 
     const restartModal=$('restartRejoinConfirmModal');
     if(restartModal){
-      const showRestartModal=!!(g.restartOccurred&&g.restartInfo&&g.phase==='done'&&mePlayer&&!mePlayer.bankrupt&&(g.restartInfo.optionalUids||[]).includes(uid));
+      const showRestartModal=!!(g.restartOccurred&&g.restartInfo&&g.phase==='done'&&mePlayer&&(g.restartInfo.optionalUids||[]).includes(uid));
       if(showRestartModal){
         const ri=g.restartInfo;
         const curPick=(g.rejoinChoices||{})[uid]||'yes';
@@ -3913,8 +3976,8 @@ function renderGame(){
         const suffix=isCur?' ◀턴':isNxt?' ▶다음':'';
         return `<span class="${cls}">${tag}${safe(p.name)}${suffix}</span>`;
       }).join('<span style="color:#6d8978">→</span>');
-      const rTag=g.phase==='bet'?`${g.betRound}R · 선부터 시계방향`:g.phase==='choose'?'패 선택':'대기';
-      $('turnOrderStrip').innerHTML=`<span class="turn-order-label">🔄 순서(${rTag}):</span>${stripHtml}`;
+      const rTag=g.phase==='bet'?`${g.betRound}R`:g.phase==='choose'?'선택':'대기';
+      $('turnOrderStrip').innerHTML=`<span class="turn-order-label">🔄 ${rTag}:</span>${stripHtml}`;
     }
 
     // 모바일 세로 길이를 줄이기 위해 상단 플레이어 슬롯은 상대 및 주요 현황을 컴팩트하게 렌더링
@@ -4014,7 +4077,9 @@ function renderGame(){
       if($('btnPing'))$('btnPing').innerHTML=`<span>삥</span><span class="bet-sub">${fmt(pingPay)}</span>`;
       if($('btnRaise'))$('btnRaise').innerHTML=`<span>따블</span><span class="bet-sub">${fmt(raisePay)}</span>`;
       if($('btnHalf'))$('btnHalf').innerHTML=`<span>하프</span><span class="bet-sub">${fmt(halfPay)}</span>`;
-      if($('btnAllin'))$('btnAllin').innerHTML=`<span>🔥 올인</span><span class="bet-sub">${fmt(myChips)}</span>`;
+      const myCapAdd=Math.max(0,getEffectiveBetCap(g,mePlayer)-(mePlayer?.bet||0));
+      const dispAllin=Math.min(myChips,myCapAdd);
+      if($('btnAllin'))$('btnAllin').innerHTML=`<span>🔥 올인</span><span class="bet-sub">${fmt(dispAllin)}</span>`;
     }
   
     const winObj = g.players.find(p=>p.uid===g.winnerUid);
