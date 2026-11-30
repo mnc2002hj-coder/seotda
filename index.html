@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v79</title>
+<title>섯다: 신의 손 카지노 온라인 v80</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -922,7 +922,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 .btn-loan-skip{background:#374151!important;color:#f3f4f6!important;border-color:#9ca3af!important}
 
 
-/* v79 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
+/* v80 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
 .wrap{padding:5px 7px}
 header{padding:6px 8px}
 h1{font-size:18px}
@@ -992,7 +992,7 @@ h1{font-size:18px}
 .actions button{min-height:42px;padding:7px 3px;font-size:12px;border-radius:9px}
 
 
-/* v79 진행 순서 바 & 다음 턴 뱃지 */
+/* v80 진행 순서 바 & 다음 턴 뱃지 */
 .turn-order-strip{
   display:flex;
   align-items:center;
@@ -1048,7 +1048,7 @@ h1{font-size:18px}
 }
 
 
-/* v79 심플 UI & 군더더기 제거 */
+/* v80 심플 UI & 군더더기 제거 */
 #game .vip-room-badge,
 #game .dealer-callout,
 #game .title-chip,
@@ -1084,7 +1084,7 @@ h1{font-size:18px}
 }
 
 
-/* v79 상단 중복 바 제거 · 대형 현재/다음 턴 뱃지 · 스피드 타이머 · 배팅 버튼 정리 */
+/* v80 상단 중복 바 제거 · 대형 현재/다음 턴 뱃지 · 스피드 타이머 · 배팅 버튼 정리 */
 #game .top-bar,
 #game .turn-order-strip{
   display:none!important;
@@ -1250,7 +1250,7 @@ h1{font-size:18px}
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v79</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v80</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1800,7 +1800,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v79';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v80';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -2167,7 +2167,7 @@ function setupLocalDb(){
 
 
 
-const AI_LEARN_KEY='seotda_ai_player_style_v79';
+const AI_LEARN_KEY='seotda_ai_player_style_v80';
 function loadPlayerStyle(){
   try{
     const d=JSON.parse(localStorage.getItem(AI_LEARN_KEY)||'null');
@@ -2370,8 +2370,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v79';
-const MY_FCODE_KEY='seotda_my_fcode_v79';
+const FRIENDS_STORAGE_KEY='seotda_friends_v80';
+const MY_FCODE_KEY='seotda_my_fcode_v80';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -4091,6 +4091,10 @@ function syncTurnCountdown(g, myTurn){
 
 function renderGame(){
   try{
+    const setH=(id,val)=>{const el=$(id);if(el)el.innerHTML=val};
+    const setT=(id,val)=>{const el=$(id);if(el)el.textContent=val};
+    const setC=(id,cls,on)=>{const el=$(id);if(el)el.classList.toggle(cls,on)};
+    const setD=(id,dis)=>{const el=$(id);if(el)el.disabled=dis};
     let g=publicGame;if(!g)return;
     const dealKey=`${g.round}-${g.phase}-${g.betRound}`;
     shouldAnimateDeal=(g.phase==='bet'&&g.betRound===1&&dealKey!==lastDealAnimKey);
@@ -4110,7 +4114,7 @@ function renderGame(){
     const hub=$('piggyHub');
     const tBadge=$('piggyTierBadge');
     const prevPotNum=Number(($('centerPotSpot')?.textContent||'0').replace(/[^0-9]/g,'')||0);
-    $('pot').innerHTML=`${fmt(g.pot)}${buildChipStackHtml(g.pot)}`;
+    setH('pot',`${fmt(g.pot)}${buildChipStackHtml(g.pot)}`);
     const fxTriggerKey=`${g.round}-${g.phase}-${potVal}-${g.winnerUid||''}-${g.restartOccurred?1:0}`;
     if(hub&&(potVal!==prevPotNum||(g.phase==='done'&&hub.dataset.lastFxKey!==fxTriggerKey))){
       hub.dataset.lastFxKey=fxTriggerKey;
@@ -4118,8 +4122,8 @@ function renderGame(){
       void hub.offsetWidth;
       hub.classList.add('chip-hit-anim');
     }
-    if($('centerPotSpot'))$('centerPotSpot').textContent=`${fmt(potVal)}냥`;
-    if($('centerTableSub'))$('centerTableSub').textContent=`콜 ${fmt(g.currentBet)} · ${g.mode}장 테이블`;
+    if($('centerPotSpot'))setT('centerPotSpot',`${fmt(potVal)}냥`);
+    if($('centerTableSub'))setT('centerTableSub',`콜 ${fmt(g.currentBet)} · ${g.mode}장 테이블`);
     if(hub){
       hub.classList.remove('tier-2','tier-3','tier-4');
       let tierNum=1;
@@ -4133,13 +4137,13 @@ function renderGame(){
     }
     if($('chipEffectTag')){
       const topL=(g.log&&g.log[0])||'';
-      if(g.winnerUid&&(g.phase==='done'||g.phase==='gameover'))$('chipEffectTag').textContent='💰 저금통 판돈 승자 이동!';
-      else if(topL.includes('올인'))$('chipEffectTag').textContent='💸 전재산 저금통 투척!';
-      else if(topL.includes('대출'))$('chipEffectTag').textContent='💳 대출 칩 투입 · 턴 복귀';
-      else $('chipEffectTag').textContent=potVal>=50000?'🔥 묵직한 하이롤러 판돈':'✨ HEAVY CASINO IMPACT';
+      if(g.winnerUid&&(g.phase==='done'||g.phase==='gameover'))setT('chipEffectTag','💰 저금통 판돈 승자 이동!');
+      else if(topL.includes('올인'))setT('chipEffectTag','💸 전재산 저금통 투척!');
+      else if(topL.includes('대출'))setT('chipEffectTag','💳 대출 칩 투입 · 턴 복귀');
+      else setT('chipEffectTag',potVal>=50000?'🔥 묵직한 하이롤러 판돈':'✨ HEAVY CASINO IMPACT');
     }
-    $('round').textContent=g.phase==='bet'?`${g.round}판 (${g.betRound}/2)`:g.phase==='choose'?'패 선택':g.phase==='done'?'판 종료':g.phase==='gameover'?'최종 결산':'공개 중';
-    $('target').textContent=fmt(g.currentBet);
+    setT('round',g.phase==='bet'?`${g.round}판 (${g.betRound}/2)`:g.phase==='choose'?'패 선택':g.phase==='done'?'판 종료':g.phase==='gameover'?'최종 결산':'공개 중');
+    setT('target',fmt(g.currentBet));
     const seonIdx=(typeof g.dealer==='number'&&g.dealer>=0&&g.dealer<g.players.length)?g.dealer:0;
     const seonPlayer=g.players[seonIdx];
     const amISeon=!!(seonPlayer&&seonPlayer.uid===uid);
@@ -4186,7 +4190,7 @@ function renderGame(){
         return `<span class="${cls}">${tag}${safe(p.name)}${suffix}</span>`;
       }).join('<span style="color:#6d8978">→</span>');
       const rTag=g.phase==='bet'?`${g.betRound}R`:g.phase==='choose'?'선택':'대기';
-      $('turnOrderStrip').innerHTML=`<span class="turn-order-label">🔄 ${rTag}:</span>${stripHtml}`;
+      setH('turnOrderStrip',`<span class="turn-order-label">🔄 ${rTag}:</span>${stripHtml}`);
     }
 
     // 모바일 세로 길이를 줄이기 위해 상단 플레이어 슬롯은 상대 및 주요 현황을 컴팩트하게 렌더링
@@ -4248,71 +4252,71 @@ function renderGame(){
       </div>`;
     });
     const midSplit=Math.ceil(renderedSeats.length/2);
-    if($('topRoundSeats'))$('topRoundSeats').innerHTML=renderedSeats.slice(0,midSplit).join('');
-    if($('bottomRoundSeats'))$('bottomRoundSeats').innerHTML=renderedSeats.slice(midSplit).join('');
-    $('playerCards').innerHTML=renderedSeats.join('');
+    if($('topRoundSeats'))setH('topRoundSeats',renderedSeats.slice(0,midSplit).join(''));
+    if($('bottomRoundSeats'))setH('bottomRoundSeats',renderedSeats.slice(midSplit).join(''));
+    setH('playerCards',renderedSeats.join(''));
   
-    $('myHandPanel').classList.toggle('my-turn-glow',myTurn&&(g.phase==='bet'||g.phase==='choose'));
+    setC('myHandPanel','my-turn-glow',myTurn&&(g.phase==='bet'||g.phase==='choose'););
     const myPubScore=g.players.find(p=>p.uid===uid)?.score;
     const myCardHighlight=!!(myPubScore&&(myPubScore.score>=200||g.winnerUid===uid));
-    $('myCards').innerHTML=mine.length?mine.map((c,cIdx)=>cardHtml(c,cIdx,myCardHighlight)).join(''):'<div class="muted">카드 배분 대기 중...</div>';
+    setH('myCards',mine.length?mine.map((c,cIdx)=>cardHtml(c,cIdx,myCardHighlight)).join(''):'<div class="muted">카드 배분 대기 중...</div>');
   
     if(!mine.length){
-      $('myBestHint').textContent='패 배분 대기';
+      setT('myBestHint','패 배분 대기');
     }else if(g.phase==='bet'){
-      $('myBestHint').textContent=g.mode===3?'오픈 차례에서 패 선택':'베팅 진행 중';
+      setT('myBestHint',g.mode===3?'오픈 차례에서 패 선택':'베팅 진행 중');
     }else if(isChooseTurn){
-      $('myBestHint').textContent='👇 승부할 패 선택';
+      setT('myBestHint','👇 승부할 패 선택');
     }else if(g.phase==='done'||g.phase==='gameover'){
       const mePub=g.players.find(p=>p.uid===uid);
-      $('myBestHint').textContent=mePub?.score?.name?`족보: ${mePub.score.name}`:'판 종료';
+      setT('myBestHint',mePub?.score?.name?`족보: ${mePub.score.name}`:'판 종료');
     }else{
-      $('myBestHint').textContent='오픈 대기 중';
+      setT('myBestHint','오픈 대기 중');
     }
   
-    $('log').textContent=(g.log||[]).slice(0,40).join('\n');
+    setT('log',(g.log||[]).slice(0,40).join('\n'));
     const mePlayer=g.players.find(p=>p.uid===uid);
     const myCallNeed=Math.max(0,(g.currentBet||0)-(mePlayer?.bet||0));
   
-    $('betActions').classList.toggle('hidden',g.phase!=='bet'||!myTurn);
+    setC('betActions','hidden',g.phase!=='bet'||!myTurn);
     if(g.phase==='bet'&&myTurn){
       const myChips=mePlayer?.chips||0;
       const pingPay=Math.min(myChips,myCallNeed?myCallNeed:1000);
       const raisePay=Math.min(myChips,myCallNeed+Math.max(2000,Math.ceil((g.pot||0)*.25/1000)*1000));
       const halfPay=Math.min(myChips,myCallNeed+Math.max(1000,Math.ceil((g.pot||0)/2/1000)*1000));
-      $('btnCheck').disabled=myCallNeed>0;
-      $('btnCall').disabled=myCallNeed===0;
-      $('btnCall').innerHTML=myCallNeed>0?`<span>콜</span><span class="bet-sub">${fmt(Math.min(myChips,myCallNeed))}</span>`:`<span>콜</span><span class="bet-sub">대기</span>`;
-      if($('btnPing'))$('btnPing').innerHTML=`<span>삥</span><span class="bet-sub">${fmt(pingPay)}</span>`;
-      if($('btnRaise'))$('btnRaise').innerHTML=`<span>따블</span><span class="bet-sub">${fmt(raisePay)}</span>`;
-      if($('btnHalf'))$('btnHalf').innerHTML=`<span>하프</span><span class="bet-sub">${fmt(halfPay)}</span>`;
+      setD('btnCheck',myCallNeed>0);
+      setD('btnCall',myCallNeed===0);
+      setH('btnCall',myCallNeed>0?`<span>콜</span><span class="bet-sub">${fmt(Math.min(myChips,myCallNeed))}</span>`:`<span>콜</span><span class="bet-sub">대기</span>`);
+      if($('btnPing'))setH('btnPing',`<span>삥</span><span class="bet-sub">${fmt(pingPay)}</span>`);
+      if($('btnRaise'))setH('btnRaise',`<span>따블</span><span class="bet-sub">${fmt(raisePay)}</span>`);
+      if($('btnHalf'))setH('btnHalf',`<span>하프</span><span class="bet-sub">${fmt(halfPay)}</span>`);
       const myCapAdd=Math.max(0,getEffectiveBetCap(g,mePlayer)-(mePlayer?.bet||0));
       const dispAllin=Math.min(myChips,myCapAdd);
-      if($('btnAllin'))$('btnAllin').innerHTML=`<span>🔥 올인</span><span class="bet-sub">${fmt(dispAllin)}</span>`;
+      if($('btnAllin'))setH('btnAllin',`<span>🔥 올인</span><span class="bet-sub">${fmt(dispAllin)}</span>`);
     }
   
     const winObj = g.players.find(p=>p.uid===g.winnerUid);
     const canStartNextHand = g.phase==='gameover' ? true : (winObj ? (!winObj.isAI && winObj.uid===uid) : isHost);
     const showQuickModeStart = g.phase==='done' && !g.restartOccurred && canStartNextHand;
   
-    $('nextHand').classList.toggle('hidden',!(g.phase==='done'||g.phase==='gameover')||!canStartNextHand);
-    $('nextHand').textContent=g.phase==='gameover'?'새 경기로 다음 판':'다음 판';
-    $('quickStart2').classList.toggle('hidden',!showQuickModeStart);
-    $('quickStart3').classList.toggle('hidden',!showQuickModeStart);
-    $('restartMatch').classList.toggle('hidden',g.phase!=='gameover'||!isHost);
-    $('endMatch').classList.toggle('hidden',g.phase!=='done'||!isHost);
+    setC('nextHand','hidden',!(g.phase==='done'||g.phase==='gameover');||!canStartNextHand);
+    setT('nextHand',g.phase==='gameover'?'새 경기로 다음 판':'다음 판');
+    setC('quickStart2','hidden',!showQuickModeStart);
+    setC('quickStart3','hidden',!showQuickModeStart);
+    setC('restartMatch','hidden',g.phase!=='gameover'||!isHost);
+    setC('endMatch','hidden',g.phase!=='done'||!isHost);
   
   
   
     const usedLoan=mePlayer?.loanAmount||0;
     syncLoanPopups(g,mePlayer,myTurn);
-    $('loan').textContent=`대출 (${fmt(usedLoan/10000)}/20만)`;
-    $('loan').disabled=!mePlayer||usedLoan+LOAN_UNIT>LOAN_MAX||g.phase==='gameover';
+    setT('loan',`대출 (${fmt(usedLoan/10000)}/20만)`);
+    setD('loan',!mePlayer||usedLoan+LOAN_UNIT>LOAN_MAX||g.phase==='gameover');
   
-    $('gameoverBox').classList.toggle('hidden',g.phase!=='gameover');
+    setC('gameoverBox','hidden',g.phase!=='gameover');
     if(g.phase==='gameover'){
       const ranked=[...g.players].map(p=>({...p,net:p.chips-START_CHIPS-(p.loanAmount||0)})).sort((a,b)=>b.net-a.net||b.chips-a.chips);
-      $('rankBody').innerHTML=ranked.map((p,idx)=>`<tr>
+      setH('rankBody',ranked.map((p,idx)=>`<tr>);
         <td><b>${idx+1}위</b></td>
         <td>${safe(p.name)} ${p.uid===uid?'(나)':''}</td>
         <td>${fmt(p.chips)}</td>
@@ -4326,37 +4330,37 @@ function renderGame(){
     $('bonusBanner').className='special-banner'+(showBonusBanner?(' '+se.type):' hidden');
     if(showBonusBanner){
       if(se.type==='chogwang'){
-        $('bonusBannerTitle').textContent=`🔥✨ 초광땡(1·3·8광) 작렬!!`;
-        $('bonusBannerSub').textContent=`${se.winnerName} · 전 플레이어 각 ${fmt(se.bonusPerHead)}냥 징수`;
-        $('bonusBannerQuote').textContent=se.quote||'';
+        setT('bonusBannerTitle',`🔥✨ 초광땡(1·3·8광) 작렬!!`);
+        setT('bonusBannerSub',`${se.winnerName} · 전 플레이어 각 ${fmt(se.bonusPerHead)}냥 징수`);
+        setT('bonusBannerQuote',se.quote||'');
       }else if(se.type==='jangddaeng'){
-        $('bonusBannerTitle').textContent=`👑✨ 장땡(10+10) 달성!!`;
-        $('bonusBannerSub').textContent=`${se.winnerName} · 전 플레이어 각 ${fmt(se.bonusPerHead)}냥 징수`;
-        $('bonusBannerQuote').textContent=se.quote||'';
+        setT('bonusBannerTitle',`👑✨ 장땡(10+10) 달성!!`);
+        setT('bonusBannerSub',`${se.winnerName} · 전 플레이어 각 ${fmt(se.bonusPerHead)}냥 징수`);
+        setT('bonusBannerQuote',se.quote||'');
       }else if(se.type==='nareugi'){
-        $('bonusBannerTitle').textContent=`🦅⚡ 나르기(8광+검2) 발동!!`;
-        $('bonusBannerSub').textContent=`${se.winnerName} · 투입금 ${fmt(se.refundAmount||0)}냥 회수`;
-        $('bonusBannerQuote').textContent=se.quote||'';
+        setT('bonusBannerTitle',`🦅⚡ 나르기(8광+검2) 발동!!`);
+        setT('bonusBannerSub',`${se.winnerName} · 투입금 ${fmt(se.refundAmount||0)}냥 회수`);
+        setT('bonusBannerQuote',se.quote||'');
       }else if(se.type==='ttangjabi'){
-        $('bonusBannerTitle').textContent=`🎯⚡ 땡잡이(3광+검7) 발동!!`;
-        $('bonusBannerSub').textContent=`${se.winnerName} · (${(se.targets||[]).join(', ')}) 포획!`;
-        $('bonusBannerQuote').textContent=se.quote||'';
+        setT('bonusBannerTitle',`🎯⚡ 땡잡이(3광+검7) 발동!!`);
+        setT('bonusBannerSub',`${se.winnerName} · (${(se.targets||[]).join(', ')}) 포획!`);
+        setT('bonusBannerQuote',se.quote||'');
       }
     }
   
     const showRestartBanner=!!(g.restartOccurred&&g.restartInfo&&g.phase==='done');
-    $('restartBanner').classList.toggle('hidden',!showRestartBanner);
+    setC('restartBanner','hidden',!showRestartBanner);
     if(showRestartBanner){
       const ri=g.restartInfo;
       const iAmTrigger=(ri.triggerUid===uid)||(g.restartTriggerUid===uid);
-      $('restartBannerSub').textContent=`${ri.by}(${ri.reason}) · 이월 ${fmt(ri.carryPot)}냥 · ${iAmTrigger?'발동자 1/2 납부 면제! (참여자는 '+fmt(ri.halfAmount)+'냥 납부)':'참여 시 1/2 납부 '+fmt(ri.halfAmount)+'냥'}`;
+      setT('restartBannerSub',`${ri.by}(${ri.reason}) · 이월 ${fmt(ri.carryPot)}냥 · ${iAmTrigger?'발동자 1/2 납부 면제! (참여자는 '+fmt(ri.halfAmount)+'냥 납부)':'참여 시 1/2 납부 '+fmt(ri.halfAmount)+'냥'}`);
       const myPick=(g.rejoinChoices||{})[uid]||'no';
       const optSet=new Set(ri.optionalUids||[]);
       const canChooseRejoin=!!mePlayer&&!mePlayer.bankrupt&&optSet.has(uid);
       $('rejoinControls').classList.add('hidden');
-      $('restartBannerSub').textContent=`${ri.by}(${ri.reason}) · 이월 ${fmt(ri.carryPot)}냥 · 생존자 1/2 납부 면제! (다이·나르기 재참여 시 ${fmt(ri.halfAmount)}냥)`;
-      $('rejoinPromptText').textContent=myPick==='yes'?'재참여 예정 (1/2 납부)':'불참 예정 (이번 판 쉼)';
-      $('rejoinStatusList').innerHTML=g.players.map(p=>{
+      setT('restartBannerSub',`${ri.by}(${ri.reason}) · 이월 ${fmt(ri.carryPot)}냥 · 생존자 1/2 납부 면제! (다이·나르기 재참여 시 ${fmt(ri.halfAmount)}냥)`);
+      setT('rejoinPromptText',myPick==='yes'?'재참여 예정 (1/2 납부)':'불참 예정 (이번 판 쉼)');
+      setH('rejoinStatusList',g.players.map(p=>{);
         if(p.bankrupt)return `<span class="rejoin-pill no">${safe(p.name)}: 파산</span>`;
         const st=(g.rejoinChoices||{})[p.uid]||'yes';
         return `<span class="rejoin-pill ${st==='yes'?'yes':'no'}">${safe(p.name)}: ${st==='yes'?'참여':'불참'}</span>`;
@@ -4367,8 +4371,7 @@ function renderGame(){
     syncTurnCountdown(g,myTurn);
     const nextPlName=(g.phase==='bet'&&nextTurnIdx>=0)?g.players[nextTurnIdx]?.name:'';
     const nextHint=nextPlName?` · 다음: ${nextPlName}`:'';
-    $('status').textContent=
-      g.phase==='bet'?(myTurn?`👉 내 베팅 차례입니다!${nextHint}`:(turnPlayer?`⏳ ${turnPlayer.name}님 베팅 중...${nextHint}`:'⏳ 베팅 정산 중...')):
+    setT('status',g.phase==='bet'?(myTurn?`👉 내 베팅 차례입니다!${nextHint}`:(turnPlayer?`⏳ ${turnPlayer.name}님 베팅 중...${nextHint}`:'⏳ 베팅 정산 중...')):);
       g.phase==='choose'?(myTurn?'🃏 승부할 패 조합을 선택하세요!':`⏳ ${turnPlayer?.name||'상대'} 패 선택 중...`):
       g.phase==='done'?(
         g.restartOccurred?((g.restartInfo?.optionalUids?.length)?'♻️ 다시하기 발동! 다이·나르기 인원은 참여 여부를 선택하세요.':'♻️ 다시하기 발동! 전원 생존 자동 참여 · 잠시 후 재경기 시작...'):
@@ -4379,7 +4382,7 @@ function renderGame(){
       g.phase==='gameover'?'🏁 최종 결산 완료!':
       '패 공개 및 결과 처리 중...';
   
-    $('choices').innerHTML='';
+    setH('choices','');
     if(isChooseTurn){
       let pseudo={cards:mine};
       optionsFor(pseudo).forEach(o=>{
@@ -4394,10 +4397,10 @@ function renderGame(){
 
   if($('seatAdjustInfo')){
     const pendTxt=(typeof g.pendingSeats==='number'&&g.pendingSeats!==g.players.length)?` → <b>다음 판 ${g.pendingSeats}명 예약</b>`:' · 다음 판부터 반영';
-    $('seatAdjustInfo').innerHTML=`👥 현재 <b>${g.players.length}명</b>${pendTxt}`;
+    setH('seatAdjustInfo',`👥 현재 <b>${g.players.length}명</b>${pendTxt}`);
   }
   if($('seatAdjustBtns')){
-    $('seatAdjustBtns').classList.toggle('hidden',!isHost);
+    setC('seatAdjustBtns','hidden',!isHost);
   }
 
         document.querySelectorAll('.casino-arena [data-quick-add-name]').forEach(btn=>{
@@ -4408,12 +4411,12 @@ function renderGame(){
         const qAv=btn.dataset.quickAddAv;
         const res=await addFriendEntry({fcode:'NICK-'+qName,name:qName,avatar:qAv,targetUid:qUid});
         sfx.chipLight();
-        if($('liveTicker'))$('liveTicker').textContent=`👥 ${res.msg}`;
+        if($('liveTicker'))setT('liveTicker',`👥 ${res.msg}`);
       };
     });
   }catch(err){
     console.error("renderGame error:", err);
-    if($('status'))$('status').textContent='화면 렌더 오류: '+(err&&err.message?err.message:String(err));
+    if($('status'))setT('status','화면 렌더 오류: '+(err&&err.message?err.message:String(err)));
   }
 }
 let sendFeedbackTimer=null;
