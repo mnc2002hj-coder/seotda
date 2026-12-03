@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>섯다: 신의 손 카지노 온라인 v85</title>
+<title>섯다: 신의 손 카지노 온라인 v86</title>
 <style>
 :root{
   --gold:#f2cf76;
@@ -922,7 +922,7 @@ body.theme-banguseok .friend-card{background:rgba(42,25,15,.88);border-color:#96
 .btn-loan-skip{background:#374151!important;color:#f3f4f6!important;border-color:#9ca3af!important}
 
 
-/* v85 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
+/* v86 컴팩트 레이아웃 & 스탬프 줄바꿈 방지 */
 .wrap{padding:5px 7px}
 header{padding:6px 8px}
 h1{font-size:18px}
@@ -992,7 +992,7 @@ h1{font-size:18px}
 .actions button{min-height:42px;padding:7px 3px;font-size:12px;border-radius:9px}
 
 
-/* v85 진행 순서 바 & 다음 턴 뱃지 */
+/* v86 진행 순서 바 & 다음 턴 뱃지 */
 .turn-order-strip{
   display:flex;
   align-items:center;
@@ -1048,7 +1048,7 @@ h1{font-size:18px}
 }
 
 
-/* v85 심플 UI & 군더더기 제거 */
+/* v86 심플 UI & 군더더기 제거 */
 #game .vip-room-badge,
 #game .dealer-callout,
 #game .title-chip,
@@ -1084,7 +1084,7 @@ h1{font-size:18px}
 }
 
 
-/* v85 상단 중복 바 제거 · 대형 현재/다음 턴 뱃지 · 스피드 타이머 · 배팅 버튼 정리 */
+/* v86 상단 중복 바 제거 · 대형 현재/다음 턴 뱃지 · 스피드 타이머 · 배팅 버튼 정리 */
 #game .top-bar,
 #game .turn-order-strip{
   display:none!important;
@@ -1177,13 +1177,13 @@ h1{font-size:18px}
 }
 
 
-/* v85 로비 친구 영역 제거 · 선택 화면 타임아웃 최고 패 자동 선택 · 4+6 선/후공 AI 고도화 */
+/* v86 로비 친구 영역 제거 · 선택 화면 타임아웃 최고 패 자동 선택 · 4+6 선/후공 AI 고도화 */
 #lobby .friend-box{
   display:none!important;
 }
 
 
-/* v85 내 턴 전 배팅 버튼 블러 잠금 · 다이 즉시 전체 잠금 · 막바지 3초 손패 강조 · 명승부 뱃지 */
+/* v86 내 턴 전 배팅 버튼 블러 잠금 · 다이 즉시 전체 잠금 · 막바지 3초 손패 강조 · 명승부 뱃지 */
 #game .actions.turn-blurred{
   position:relative;
 }
@@ -1235,7 +1235,7 @@ h1{font-size:18px}
 }
 
 
-/* v85 광땡(5,000냥) & 동급 충돌 면제 일반 땡(2,000냥) 보너스 규칙 */
+/* v86 광땡(5,000냥) & 동급 충돌 면제 일반 땡(2,000냥) 보너스 규칙 */
 .special-banner.gwangddaeng{
   background:linear-gradient(120deg,#102a43,#b45309,#102a43);
   background-size:220% 220%;
@@ -1258,7 +1258,7 @@ h1{font-size:18px}
 }
 
 
-/* v85 실시간 승률(%) 시뮬레이션 표시 */
+/* v86 실시간 승률(%) 시뮬레이션 표시 */
 .winrate-pill{
   display:inline-flex;
   align-items:center;
@@ -1285,6 +1285,32 @@ h1{font-size:18px}
   background:rgba(148,163,184,.22);
   color:#e2e8f0;
   border-color:#94a3b8;
+}
+
+
+/* v86 승률 변화 알림 · 특수패 보유 뱃지 · 보너스/최대 연승 결산 */
+.wr-delta{
+  display:inline-block;
+  font-size:11px;
+  font-weight:900;
+  margin-left:4px;
+  padding:1px 5px;
+  border-radius:6px;
+}
+.wr-delta.up{background:rgba(34,197,94,.25);color:#86efac}
+.wr-delta.down{background:rgba(239,68,68,.25);color:#fca5a5}
+.special-hold-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:900;
+  background:rgba(168,85,247,.25);
+  color:#e9d5ff;
+  border:1px solid #c084fc;
+  margin-left:4px;
 }
 
 </style>
@@ -1361,7 +1387,7 @@ h1{font-size:18px}
 </div>
 
 <header>
-  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v85</h1>
+  <h1 id="mainTitleText">♠ 섯다: 신의 손 VIP 카지노 v86</h1>
   <div id="mainSubtitleText" class="muted">VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이</div>
 </header>
 <main class="wrap">
@@ -1503,7 +1529,7 @@ h1{font-size:18px}
         <div class="muted">순이익 = 최종 보유 칩 - 시작 자금(100,000) - 총 대출금</div>
         <table class="rank-table">
           <thead>
-            <tr><th>순위</th><th>플레이어</th><th>보유 칩</th><th>대출금</th><th>순이익</th></tr>
+            <tr><th>순위</th><th>플레이어</th><th>보유 칩</th><th>보너스/연승</th><th>순이익</th></tr>
           </thead>
           <tbody id="rankBody"></tbody>
         </table>
@@ -1911,7 +1937,7 @@ function avatarHtml(avatarId,extraClass=''){
 
 function applyGameTheme(){
   document.body.classList.remove('theme-banguseok');
-  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v85';
+  if($('mainTitleText'))$('mainTitleText').textContent='♠ 섯다: 신의 손 VIP 카지노 v86';
   if($('mainSubtitleText'))$('mainSubtitleText').textContent='VIP 그린 펠트 테이블 · 고난도 AI 승부 · 20장 커스텀 룰 · 실시간 멀티플레이';
   if($('loginHeading'))$('loginHeading').textContent='VIP 카지노 라운지 접속';
 }
@@ -2278,7 +2304,7 @@ function setupLocalDb(){
 
 
 
-const AI_LEARN_KEY='seotda_ai_player_style_v85';
+const AI_LEARN_KEY='seotda_ai_player_style_v86';
 function loadPlayerStyle(){
   try{
     const d=JSON.parse(localStorage.getItem(AI_LEARN_KEY)||'null');
@@ -2481,8 +2507,8 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3){
 }
 
 
-const FRIENDS_STORAGE_KEY='seotda_friends_v85';
-const MY_FCODE_KEY='seotda_my_fcode_v85';
+const FRIENDS_STORAGE_KEY='seotda_friends_v86';
+const MY_FCODE_KEY='seotda_my_fcode_v86';
 function getMyFriendCode(){
   let fc=localStorage.getItem(MY_FCODE_KEY);
   if(!fc){
@@ -3042,6 +3068,7 @@ function awardWinStreak(g,winner){
   g.players.forEach(p=>{
     if(p.uid===winner.uid){
       p.winStreak=(p.winStreak||0)+1;
+      p.maxStreak=Math.max(p.maxStreak||0,p.winStreak);
     }else{
       p.winStreak=0;
     }
@@ -3255,6 +3282,7 @@ function collectBonus(g,winner,amount,label){
   }
   winner.chips+=collected;
   winner.chipDelta=(winner.chipDelta||0)+collected;
+  winner.bonusEarned=(winner.bonusEarned||0)+collected;
   addLog(g,`💰 ${winner.name} ${label} 보너스 징수: 총 ${fmt(collected)}냥`);
 }
 
@@ -3434,7 +3462,7 @@ function publicView(g){
     players:g.players.map(p=>({
       uid:p.uid,name:p.name,isAI:p.isAI,avatar:p.avatar||'vip_goni',chips:p.chips,bet:p.bet,folded:p.folded,allIn:p.allIn,spectatingCurrentHand:!!p.spectatingCurrentHand,replacedByHuman:!!p.replacedByHuman,pendingHumanUid:p.pendingHuman?.uid||null,
       bankrupt:!!p.bankrupt,acted:p.acted,loanAmount:p.loanAmount||0,opened:p.opened,score:p.opened?p.score:null,lastPlay:p.lastPlay||null,
-      chipDelta:p.chipDelta||0,winStreak:p.winStreak||0,
+      chipDelta:p.chipDelta||0,winStreak:p.winStreak||0,maxStreak:p.maxStreak||0,bonusEarned:p.bonusEarned||0,
       cardCount:p.cards.length,cards:(!p.folded&&(p.opened||g.phase==='done'||g.phase==='gameover'))?p.cards:null
     }))
   };
@@ -3852,7 +3880,7 @@ function resetMatchState(g){
   g.players.forEach(p=>{
     p.chips=START_CHIPS;p.loanAmount=0;p.stake=0;p.bankrupt=false;p.folded=false;
     p.allIn=false;p.bet=0;p.acted=false;p.opened=false;p.openOrder=0;p.score=null;
-    p.chosen=null;p.cards=[];p.lastPlay=null;p.chipDelta=0;p.winStreak=0;
+    p.chosen=null;p.cards=[];p.lastPlay=null;p.chipDelta=0;p.winStreak=0;p.maxStreak=0;p.bonusEarned=0;
   });
   addLog(g,'🔄 새 경기를 시작합니다.');
   startHand(g);
@@ -4419,7 +4447,11 @@ function renderGame(){
     let g=publicGame;if(!g)return;
     const dealKey=`${g.round}-${g.phase}-${g.betRound}`;
     shouldAnimateDeal=(g.phase==='bet'&&g.betRound===1&&dealKey!==lastDealAnimKey);
-    if(shouldAnimateDeal)lastDealAnimKey=dealKey;
+    if(shouldAnimateDeal){
+      lastDealAnimKey=dealKey;
+      if($('chatDrawer'))$('chatDrawer').classList.add('hidden');
+      if($('logDrawer'))$('logDrawer').classList.add('hidden');
+    }
     playStateEffects(g);
     updateLiveDialogue(g);
     updateDealerCallout(g);
@@ -4585,14 +4617,28 @@ function renderGame(){
     if(!mine.length){
       if($('myBestHint'))$('myBestHint').textContent='패 배분 대기';
     }else if(g.phase==='bet'||isChooseTurn||g.phase==='show'){
+      if(isChooseTurn){
+        if($('chatDrawer'))$('chatDrawer').classList.add('hidden');
+        if($('logDrawer'))$('logDrawer').classList.add('hidden');
+      }
       const wr=estimateHandWinStats(mine,g);
       if(wr&&$('myBestHint')){
+        const roundKey=`${g.round}`;
+        if(window._lastWrRound!==roundKey){
+          window._lastWrRound=roundKey;
+          window._baseWrPct=wr.winPct;
+        }
+        const diff=wr.winPct-(window._baseWrPct??wr.winPct);
+        const deltaHtml=diff>=3?`<span class="wr-delta up">▲+${diff}%</span>`:(diff<=-3?`<span class="wr-delta down">▼${diff}%</span>`:'');
+        const myOpts=optionsFor({cards:mine});
+        const hasSpec=myOpts.some(o=>['chogwang','nareugi','ttangjabi','restart'].includes(o.key));
+        const specTag=hasSpec?`<span class="special-hold-tag">⚡특수패</span>`:'';
         const cls=wr.winPct>=65?'wr-high':wr.winPct>=38?'wr-mid':'wr-low';
         let extraTag='';
         if(wr.escapePct>=35)extraTag=` · 나르기 회수 ${wr.escapePct}%`;
         else if(wr.restartPct>=35)extraTag=` · 다시하기 ${wr.restartPct}%`;
         const phaseLabel=isChooseTurn?'👇 패 선택':(wr.bestName|| (g.mode===3?'3장 조합':'베팅 중'));
-        $('myBestHint').innerHTML=`${safe(phaseLabel)} <span class="winrate-pill ${cls}">📊 승률 ${wr.winPct}%${extraTag}</span>`;
+        $('myBestHint').innerHTML=`${safe(phaseLabel)}${specTag} <span class="winrate-pill ${cls}">📊 승률 ${wr.winPct}%${extraTag}</span>${deltaHtml}`;
       }
     }else if(g.phase==='done'||g.phase==='gameover'){
       const mePub=g.players.find(p=>p.uid===uid);
@@ -4656,9 +4702,9 @@ function renderGame(){
       const ranked=[...g.players].map(p=>({...p,net:p.chips-START_CHIPS-(p.loanAmount||0)})).sort((a,b)=>b.net-a.net||b.chips-a.chips);
       $('rankBody').innerHTML=ranked.map((p,idx)=>`<tr>
         <td><b>${idx+1}위</b></td>
-        <td>${safe(p.name)} ${p.uid===uid?'(나)':''}</td>
+        <td>${safe(p.name)} ${p.uid===uid?'(나)':''}${p.loanAmount?`<br><span class="muted" style="font-size:10px">대출 ${fmt(p.loanAmount)}</span>`:''}</td>
         <td>${fmt(p.chips)}</td>
-        <td>${fmt(p.loanAmount||0)}</td>
+        <td style="font-size:11px;color:#fde047">+${fmt(p.bonusEarned||0)}<br><span class="muted">최대 ${p.maxStreak||0}연승</span></td>
         <td style="color:${p.net>=0?'#8ef5a4':'#ff8a8a'};font-weight:700">${p.net>=0?'+':''}${fmt(p.net)}</td>
       </tr>`).join('');
     }
