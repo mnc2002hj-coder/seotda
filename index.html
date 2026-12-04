@@ -2417,13 +2417,15 @@ input,select,textarea{
 }
 @media(prefers-reduced-motion:reduce){
  #game:has(.player.show-final-reveal) .player.seat-card:not(.show-final-reveal){filter:none}
- .player.seat-card.show-final-reveal,.player.seat-card.show-final-reveal .cards.cards-reveal-seq .hwatu,
- .player.seat-card.show-final-reveal .p-rank{animation:none!important;opacity:1!important}
+ /* OS의 모션 줄이기 설정이 최종 카드 공개를 즉시 노출시키지 않도록
+    카드 순차 공개는 유지하고, 좌석/족보의 장식 애니메이션만 줄인다. */
+ .player.seat-card.show-final-reveal{animation:none!important}
+ .player.seat-card.show-final-reveal .p-rank{animation:none!important}
 }
 </style>
 
 
-<style id="v102-forced-sequential-final-open">
+<style id="v103-fix-reduced-motion-sequential-open">
 /* 최종 공개는 지연된 카드도 처음부터 숨겨 두고, 각 카드 애니메이션을 독립 실행 */
 .player.seat-card.show-final-reveal .cards.cards-reveal-seq .hwatu{
   animation-name:finalCardCinematic!important;
@@ -2431,6 +2433,7 @@ input,select,textarea{
   animation-timing-function:cubic-bezier(.16,.86,.2,1)!important;
   animation-fill-mode:both!important;
   animation-play-state:running!important;
+  opacity:0;
   backface-visibility:hidden!important;
   will-change:transform,opacity!important;
 }
@@ -2439,10 +2442,48 @@ input,select,textarea{
 .player.seat-card.show-final-reveal .cards.cards-reveal-seq .hwatu:nth-child(3){animation-delay:2.24s!important}
 .player.seat-card.show-final-reveal .p-rank{
   opacity:0!important;
-  animation:finalRankReveal .48s cubic-bezier(.15,.85,.2,1.25) 3.12s both!important;
+  animation:finalRankReveal .48s cubic-bezier(.15,.85,.2,1.25) 3.18s both!important;
 }
 @media(max-width:480px){
  .player.seat-card.show-final-reveal .cards.cards-reveal-seq .hwatu{animation-duration:.78s!important}
+}
+</style>
+
+<style id="v104-explicit-sequential-cards-and-faster-result">
+/* 마지막 공개: 각 카드의 지연을 카드 요소에 직접 지정해 한 장씩 확실히 공개 */
+.player.seat-card.show-final-reveal .cards.cards-reveal-seq .hwatu.final-open-card{
+  animation-name:finalCardCinematic!important;
+  animation-duration:.52s!important;
+  animation-timing-function:cubic-bezier(.16,.86,.2,1)!important;
+  animation-fill-mode:both!important;
+  animation-play-state:running!important;
+  backface-visibility:hidden!important;
+  will-change:transform,opacity!important;
+}
+.player.seat-card.show-final-reveal .cards.cards-reveal-seq .hwatu.final-open-card-0{animation-delay:0s!important}
+.player.seat-card.show-final-reveal .cards.cards-reveal-seq .hwatu.final-open-card-1{animation-delay:.62s!important}
+.player.seat-card.show-final-reveal .cards.cards-reveal-seq .hwatu.final-open-card-2{animation-delay:1.24s!important}
+.player.seat-card.show-final-reveal .p-rank{
+  animation-duration:.36s!important;
+}
+</style>
+
+<style id="v105-simultaneous-open-immediate-result">
+/* 최종 공개는 모든 카드를 동시에 표시하고, 족보도 지연 없이 노출 */
+.player.seat-card.show-final-reveal .cards .hwatu,
+.player.seat-card.show-final-reveal .cards.cards-reveal-seq .hwatu,
+.player.seat-card.show-final-reveal .cards .hwatu.final-open-card {
+  animation:none!important;
+  animation-delay:0s!important;
+  opacity:1!important;
+  transform:none!important;
+  visibility:visible!important;
+}
+.player.seat-card.show-final-reveal .p-rank {
+  animation:none!important;
+  animation-delay:0s!important;
+  opacity:1!important;
+  visibility:visible!important;
 }
 </style>
 </head>
@@ -3524,12 +3565,17 @@ function say(s){$('log').textContent=s+'\n'+$('log').textContent}
 
 let lastDealAnimKey='';
 let shouldAnimateDeal=false;
-function cardHtml(c,idx=0,highlightKey=false){
+function cardHtml(c,idx=0,highlightKey=false,finalRevealIndex=null){
   const isGwang=c.kind==='광';
   const animCls=shouldAnimateDeal?'deal-anim':'';
   const keyCls=highlightKey?'key-card-highlight':'';
-  const delayStyle=shouldAnimateDeal?`style="animation-delay:${(idx*0.075).toFixed(2)}s"`:'';
-  return `<div class="hwatu ${isGwang?'gwang':''} ${animCls} ${keyCls}" ${delayStyle}>
+  const styles=[];
+  if(shouldAnimateDeal)styles.push(`animation-delay:${(idx*0.075).toFixed(2)}s`);
+  // 마지막 공개는 카드별 지연값을 인라인으로 고정해 CSS 규칙 우선순위에 흔들리지 않게 한다.
+  if(finalRevealIndex!==null)styles.push(`animation-delay:${(finalRevealIndex*0.62).toFixed(2)}s!important;opacity:0`);
+  const delayStyle=styles.length?`style="${styles.join(';')}"`:'';
+  const revealCls=finalRevealIndex!==null?`final-open-card final-open-card-${finalRevealIndex}`:'';
+  return `<div class="hwatu ${isGwang?'gwang':''} ${animCls} ${keyCls} ${revealCls}" ${delayStyle}>
     <div class="num">${c.n}</div>
     ${isGwang?'<div class="kind">★광</div>':''}
   </div>`;
@@ -3541,13 +3587,17 @@ function backCardsHtml(count){
 }
 
 // 플레이어 직접 카드 공개: 승부 공개 단계에서 위로 쓸어 올려야 앞면이 보이는 화면 연출
-function manualRevealKey(g){return `${g?.round||0}:${uid||'player'}`;}
+function manualRevealKey(g){return `${g?.handKey||g?.round||0}:${uid||'player'}`;}
 function renderMyHandCards(mine,g,highlight){
   if(!mine?.length)return '<div class="muted">패 배분 대기 중...</div>';
   // 카드를 받은 직후부터 승부 종료까지 기본은 뒷면.
-  // 사용자가 직접 위로 밀어 공개한 카드만 이 라운드 동안 앞면을 유지한다.
+  // 매 판마다 고유 handKey를 사용해 이전 판의 공개 상태가 새 패에 이어지지 않게 한다.
   const key=manualRevealKey(g);
   window._manualFlipOpened=window._manualFlipOpened||{};
+  if(window._lastManualRevealKey!==key){
+    window._manualFlipOpened={};
+    window._lastManualRevealKey=key;
+  }
   return mine.map((c,i)=>{
     const flipped=!!window._manualFlipOpened[`${key}:${c.id}`];
     const face=cardHtml(c,i,highlight);
@@ -4303,6 +4353,8 @@ function checkBankruptcy(g){
 
 function startHand(g){
   if(aiAutoNextTimer){clearTimeout(aiAutoNextTimer);aiAutoNextTimer=null;}
+  // 라운드 번호는 새 경기에서 다시 1부터 시작하므로, 매 판 고유 키를 별도로 발급한다.
+  g.handKey=`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`;
   applyPendingSeatAdjustment(g);
   promotePendingMidGameJoins(g);
   if(checkBankruptcy(g))return;
@@ -4662,7 +4714,7 @@ function resolve(g){
 
 function publicView(g){
   return{
-    mode:g.mode,pendingSeats:g.pendingSeats??null,round:g.round,betRound:g.betRound,phase:g.phase,pot:g.pot,carryPot:g.carryPot||0,currentBet:g.currentBet,
+    mode:g.mode,pendingSeats:g.pendingSeats??null,round:g.round,handKey:g.handKey||null,betRound:g.betRound,phase:g.phase,pot:g.pot,carryPot:g.carryPot||0,currentBet:g.currentBet,
     turn:g.turn,dealer:g.dealer,openOrder:g.openOrder||0,revealQueue:g.revealQueue||[],log:g.log,lastBetEvent:g.lastBetEvent||null,winnerUid:g.winnerUid||null,restartOccurred:!!g.restartOccurred,restartTriggerUid:g.restartTriggerUid||null,restartInfo:g.restartInfo||null,rejoinChoices:g.rejoinChoices||{},specialEffect:g.specialEffect||null,
     reactions:g.reactions||{},chatLine:g.chatLine||null,
     players:g.players.map(p=>({
@@ -4894,7 +4946,8 @@ async function hostStep(){
         const remaining=(g.revealQueue||[]).filter(i=>g.players[i]&&!g.players[i].folded&&!g.players[i].opened).length;
         const justOpened=(g.players||[]).find(p=>p.opened&&p.openOrder===g.openOrder);
         const isFinalReveal=remaining===0&&!!justOpened;
-        revealDelay=isFinalReveal?(g.mode===3?4300:3200):1750;
+        // 마지막 참가자의 카드가 화면에 표시된 직후 바로 결과 계산 단계로 이동
+        revealDelay=isFinalReveal?280:1500;
       }
       scheduleNextStep(revealDelay);
     }
@@ -5966,8 +6019,12 @@ function renderGame(){
       const hasLoan=(p.loanAmount||0)>0;
     const isSpecialWinner=!!(g.specialEffect&&g.specialEffect.winnerUid===p.uid&&(g.phase==='done'||g.phase==='gameover'));
       let displayCards=p.folded?null:(shown&&p.cards?p.cards:(me&&mine.length?mine:null));
+      const revealRemaining=(g.revealQueue||[]).filter(i=>g.players[i]&&!g.players[i].folded&&!g.players[i].opened).length;
+      const isJustOpened=!!(shown&&!p.folded&&g.phase==='show'&&p.opened&&p.openOrder>0&&p.openOrder===g.openOrder);
+      const isFinalReveal=!!(isJustOpened&&revealRemaining===0);
       const isKeyCardOwner=!!((isWinner||isSpecialWinner||(p.score&&p.score.score>=200))&&shown);
-      let cardsHtml=displayCards?displayCards.map((c,cIdx)=>cardHtml(c,cIdx,isKeyCardOwner)).join(''):backCardsHtml(p.cardCount||0);
+      // 마지막 공개도 카드별 지연 없이 모든 카드를 동시에 앞면으로 표시
+      let cardsHtml=displayCards?displayCards.map((c,cIdx)=>cardHtml(c,cIdx,isKeyCardOwner,null)).join(''):backCardsHtml(p.cardCount||0);
   
       let rankText=p.bankrupt?'<span class="badge fold-big">파산</span>':getLastPlayDisplay(p,me,mine);
       if(isWinner&&!p.folded&&!p.bankrupt)rankText+=`<span class="win-banner-tag">🏆 승</span>`;
@@ -5991,9 +6048,6 @@ function renderGame(){
       const shortChatText='';
       // 공개 애니메이션은 이번 openOrder에 새로 공개된 좌석 한 곳에만 적용한다.
       // 이미 공개된 옆 좌석은 다음 플레이어 차례에 다시 뒤집히지 않는다.
-      const isJustOpened=!!(shown&&!p.folded&&g.phase==='show'&&p.opened&&p.openOrder>0&&p.openOrder===g.openOrder);
-      const revealRemaining=(g.revealQueue||[]).filter(i=>g.players[i]&&!g.players[i].folded&&!g.players[i].opened).length;
-      const isFinalReveal=!!(isJustOpened&&revealRemaining===0);
       const aiPersonaClass=p.isAI?({
         '아귀':'persona-agu','짝귀':'persona-jjag','평경장':'persona-pyeong',
         '고니':'persona-goni','곽철용':'persona-kwak','정마담':'persona-madam'
@@ -6024,7 +6078,7 @@ function renderGame(){
           <div class="p-money">보유 <b>${fmt(p.chips)}</b> · 벳 <b>${fmt(p.bet)}</b> ${hasLoan?`· <span style="color:#c4b5fd">대출${fmt(p.loanAmount/10000)}만</span>`:''}</div>
         </div>
         ${me?'':`<div class="cards ${isJustOpened?'cards-reveal-seq':''}">${cardsHtml}</div>`}
-        <div class="p-rank">${rankText}</div>
+        <div class="p-rank" ${isFinalReveal?`style="animation-delay:${g.mode===3?'1.92s':'1.30s'}!important"`:''}>${rankText}</div>
       </div>`;
     });
     // 화면 배치만 플레이어 시점으로 재구성: 상대는 맞은편, 내 좌석은 가까운 쪽 중앙.
