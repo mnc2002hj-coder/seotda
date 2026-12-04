@@ -2659,7 +2659,7 @@ input,select,textarea{
     <div class="rule-box">
       <b>핵심 커스텀 룰 요약</b><br>
       · <b>덱(20장):</b> 빨간 광(1, 3, 8) 3장 + 검은 패 17장 (1~10 구성)<br>
-      · <b>특수 보너스:</b> 초광땡(3장 모드 1·3·8광, 전원 2만냥 징수) / 장땡(10+10, 전원 1만냥 징수)<br>
+      · <b>특수 보너스:</b> 초광땡(3장 모드 1·3·8광, 다이 포함 전원 2만냥 징수) / 장땡(10+10, 다이 포함 전원 1만냥 징수)<br>
       · <b>특수패:</b> 나르기(8광+검2: 초광땡·장땡 제외 대상 판돈 회수 및 다시하기 재경기 유도, 광땡을 못 이기는 패일 때 유리) · 땡잡이(3광+검7: 1~9땡 및 일반 광땡 포획, 장땡은 포획 불가) · 4+6(10끗/다시하기 선택) · 4+9(다시하기)<br>
       · <b>대출:</b> 시작 10만냥 / 10만냥씩 최대 20만냥 대출 가능 (최종 순위는 순이익 기준 정산)
     </div>
@@ -4166,10 +4166,9 @@ function aiChoice(p,g){
         return restartOpt;
       }
     }else{
-      // 먼저 오픈: 4+6인 경우 다시하기 우선 (단, 초소액 판돈 3,000냥 미만은 일반 최고 패)
-      if(restartOpt&&(g.pot||0)>=3000){
-        return restartOpt;
-      }
+      // 먼저 오픈: 비교할 상대 패가 없으므로 10끗을 기본 선택한다.
+      // 다시하기는 이미 공개된 상대 패가 10끗을 넘는 경우에만 선택한다.
+      if(ten46Opt)return ten46Opt;
     }
   }
 
@@ -4531,19 +4530,32 @@ function autoRepayLoanOnWin(g,winner){
   }
 }
 
-function collectBonus(g,winner,amount,label){
-  let collected=0;
+function collectBonus(g,winner,amount,label,exemptKeys=[],includeFolded=false){
+  let collected=0, paidCount=0, exemptCount=0, foldedExemptCount=0;
+  const exempt=new Set(exemptKeys);
   for(const other of g.players){
     if(other===winner||other.bankrupt)continue;
-    const take=Math.min(other.chips,amount);
+    // 초광땡·장땡은 다이한 플레이어에게도 징수한다. 그 외 보너스는 생존자만 대상.
+    if(other.folded&&!includeFolded){
+      foldedExemptCount++;
+      continue;
+    }
+    // 동급 또는 상위 특수패는 보너스 징수 대상에서 제외한다.
+    if(other.score&&exempt.has(other.score.key)){
+      exemptCount++;
+      continue;
+    }
+    const take=Math.min(Math.max(0,Number(other.chips||0)),amount);
+    if(take<=0)continue;
     other.chips-=take;
     other.chipDelta=(other.chipDelta||0)-take;
     collected+=take;
+    paidCount++;
   }
   winner.chips+=collected;
   winner.chipDelta=(winner.chipDelta||0)+collected;
   winner.bonusEarned=(winner.bonusEarned||0)+collected;
-  addLog(g,`💰 ${winner.name} ${label} 보너스 징수: 총 ${fmt(collected)}냥`);
+  addLog(g,`💰 ${winner.name} ${label} 보너스: ${paidCount}명에게서 총 ${fmt(collected)}냥 수령${exemptCount?` · 동급 패 ${exemptCount}명 면제`:''}${foldedExemptCount?` · 다이 ${foldedExemptCount}명 면제`:''}`);
 }
 
 function resolve(g){
@@ -4690,18 +4702,18 @@ function resolve(g){
   autoRepayLoanOnWin(g,winner);
   g.specialEffect=null;
   if(winner.score?.key==='chogwang'){
-    collectBonus(g,winner,20000,'초광땡');
+    collectBonus(g,winner,20000,'초광땡',[],true);
     g.specialEffect={type:'chogwang',winnerName:winner.name,winnerUid:winner.uid,bonusPerHead:20000,label:'초광땡(1·3·8광)',quote:'"하늘이 내린 패다! 전원 칩 내놔!"'};
   }else if(winner.score?.key==='jangddaeng'){
-    collectBonus(g,winner,10000,'장땡');
+    collectBonus(g,winner,10000,'장땡',[],true);
     g.specialEffect={type:'jangddaeng',winnerName:winner.name,winnerUid:winner.uid,bonusPerHead:10000,label:'장땡(10+10)',quote:'"장땡 앞에서는 모두 고개 숙여라!"'};
   }else if(winner.score?.key==='gwangddaeng'){
-    collectBonus(g,winner,5000,'광땡');
+    collectBonus(g,winner,5000,'광땡',['ddaeng','gwangddaeng']);
     g.specialEffect={type:'gwangddaeng',winnerName:winner.name,winnerUid:winner.uid,bonusPerHead:5000,label:winner.score.name,quote:'"광땡의 위엄! 각 5,000냥 보너스!"'};
   }else if(winner.score?.key==='ddaeng'){
     const hasCompetingDdaeng=alive.some(p=>p!==winner&&p.score?.key==='ddaeng');
     if(!hasCompetingDdaeng){
-      collectBonus(g,winner,2000,'땡 승리');
+      collectBonus(g,winner,2000,'땡 승리',['ddaeng']);
       g.specialEffect={type:'ddaeng',winnerName:winner.name,winnerUid:winner.uid,bonusPerHead:2000,label:winner.score.name,quote:'"땡 압승 보너스! 각 2,000냥 징수!"'};
     }else{
       addLog(g,`⚔️ ${winner.name} ${winner.score.name} 승리 (동급 땡 대결로 2,000냥 보너스 면제)`);
@@ -4947,7 +4959,7 @@ async function hostStep(){
         const justOpened=(g.players||[]).find(p=>p.opened&&p.openOrder===g.openOrder);
         const isFinalReveal=remaining===0&&!!justOpened;
         // 마지막 참가자의 카드가 화면에 표시된 직후 바로 결과 계산 단계로 이동
-        revealDelay=isFinalReveal?280:1500;
+        revealDelay=isFinalReveal?180:480;
       }
       scheduleNextStep(revealDelay);
     }
@@ -6221,11 +6233,11 @@ function renderGame(){
         if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=se.quote||'';
       }else if(se.type==='gwangddaeng'){
         if($('bonusBannerTitle'))$('bonusBannerTitle').textContent=`🌟✨ ${se.label} 보너스 작렬!!`;
-        if($('bonusBannerSub'))$('bonusBannerSub').textContent=`${se.winnerName} · 전 플레이어 각 ${fmt(se.bonusPerHead||5000)}냥 징수`;
+        if($('bonusBannerSub'))$('bonusBannerSub').textContent=`${se.winnerName} · 땡·광땡 제외, 일반 패만 각 ${fmt(se.bonusPerHead||5000)}냥 납부`;
         if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=se.quote||'';
       }else if(se.type==='ddaeng'){
         if($('bonusBannerTitle'))$('bonusBannerTitle').textContent=`🔥💰 ${se.label} 압승 보너스!!`;
-        if($('bonusBannerSub'))$('bonusBannerSub').textContent=`${se.winnerName} · 전 플레이어 각 ${fmt(se.bonusPerHead||2000)}냥 징수`;
+        if($('bonusBannerSub'))$('bonusBannerSub').textContent=`${se.winnerName} · 다른 땡 제외, 일반 패만 각 ${fmt(se.bonusPerHead||2000)}냥 납부`;
         if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=se.quote||'';
       }else if(se.type==='ttangjabi'){
         if($('bonusBannerTitle'))$('bonusBannerTitle').textContent=`🎯⚡ 땡잡이(3광+검7) 발동!!`;
@@ -6506,3 +6518,5 @@ renderAvatarPickers();
 </script>
 </body>
 </html>
+\n<!-- v107: faster reveal/result, 4+6 AI default 10끗, per-opponent ddaeng/gwangddaeng bonus exemptions -->\n
+<!-- v108: folded players exempt from regular bonus collection; chogwang/jangddaeng collect from all -->
