@@ -2003,6 +2003,242 @@ input,select,textarea{
 }
 </style>
 
+
+<style id="premium-chip-upgrade">
+/* 프리미엄 카지노 칩: 두께, 사선 인레이, 금속 테두리 */
+.pot-stack-wrap{height:25px;gap:4px;margin-left:7px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}
+.chip-tower{padding:0 2px 2px}
+.c-disc{
+  position:relative;
+  display:block;
+  width:23px;
+  height:9px;
+  margin-top:-3px;
+  border:1.5px solid rgba(255,245,210,.9);
+  border-radius:50%;
+  box-shadow:
+    0 2px 1px rgba(0,0,0,.82),
+    0 3px 0 rgba(0,0,0,.28),
+    inset 0 1px 1px rgba(255,255,255,.85),
+    inset 0 -2px 2px rgba(0,0,0,.3);
+  background-image:repeating-conic-gradient(from 8deg,rgba(255,255,255,.82) 0deg 12deg,transparent 12deg 30deg);
+}
+.c-disc:first-child{margin-top:0}
+.c-disc::after{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  width:6px;height:3px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:rgba(255,255,255,.62);
+  box-shadow:0 1px 1px rgba(0,0,0,.5);
+}
+.c-disc.c-1k{
+  background-color:#dce5ed;
+  border-color:#fff;
+  background-image:repeating-conic-gradient(from 8deg,#fff 0deg 12deg,transparent 12deg 30deg),linear-gradient(180deg,#f8fafc,#94a3b8);
+}
+.c-disc.c-5k{
+  background-color:#c62828;border-color:#ffcaca;
+  background-image:repeating-conic-gradient(from 8deg,#ffe1e1 0deg 12deg,transparent 12deg 30deg),linear-gradient(180deg,#fb5353,#991b1b);
+}
+.c-disc.c-10k{
+  background-color:#15803d;border-color:#bbf7d0;
+  background-image:repeating-conic-gradient(from 8deg,#d1fae5 0deg 12deg,transparent 12deg 30deg),linear-gradient(180deg,#4ade80,#166534);
+}
+.c-disc.c-50k{
+  background-color:#1d4ed8;border-color:#bfdbfe;
+  background-image:repeating-conic-gradient(from 8deg,#dbeafe 0deg 12deg,transparent 12deg 30deg),linear-gradient(180deg,#60a5fa,#1e40af);
+}
+.c-disc.c-100k{
+  background-color:#d4a017;border-color:#fff0a6;
+  background-image:repeating-conic-gradient(from 8deg,#fff2b3 0deg 12deg,transparent 12deg 30deg),linear-gradient(180deg,#fde68a,#a16207);
+  box-shadow:0 2px 1px rgba(0,0,0,.82),0 3px 0 rgba(0,0,0,.28),inset 0 1px 1px #fff8d6,inset 0 -2px 2px rgba(90,45,0,.45),0 0 5px rgba(250,204,21,.32);
+}
+/* 날아가는 칩도 실제 포커칩처럼 보이도록 가장자리 슬롯과 중앙 엠블럼 추가 */
+.flying-chip-token{
+  width:38px;height:38px;
+  border:3px solid #f8e7b2;
+  outline:2px solid rgba(35,22,8,.85);
+  box-shadow:0 9px 18px rgba(0,0,0,.82),inset 0 0 0 3px rgba(255,255,255,.25),inset 0 -5px 7px rgba(0,0,0,.28),0 0 12px rgba(250,204,21,.42);
+  text-shadow:0 1px 0 rgba(255,255,255,.55),0 2px 3px rgba(0,0,0,.45);
+  letter-spacing:-.4px;
+}
+.flying-chip-token::before{
+  content:"";
+  position:absolute;inset:3px;
+  border:1.5px dashed rgba(255,255,255,.88);
+  border-radius:50%;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);
+  pointer-events:none;
+}
+.flying-chip-token::after{
+  content:"";
+  position:absolute;inset:11px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.35);
+  pointer-events:none;
+}
+@media(max-width:480px){
+  .pot-stack-wrap{height:22px;gap:3px}
+  .c-disc{width:19px;height:8px}
+  .c-disc::after{width:5px;height:3px}
+  .flying-chip-token{width:35px;height:35px;font-size:10px}
+}
+
+/* 플레이어와 AI 공통 보유 칩 트레이 */
+.wealth-bankroll{display:flex;flex-direction:column;align-items:center;gap:1px;margin:3px 0 4px;min-height:35px}
+.wealth-piles{height:25px;display:flex;align-items:flex-end;justify-content:center;gap:5px;padding:0 3px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.65))}
+.wealth-pile{display:flex;flex-direction:column-reverse;align-items:center;min-width:19px;padding:0 2px 2px;position:relative}
+.wealth-pile .c-disc{width:22px;height:8px;margin-top:-3px;flex:none}
+.wealth-pile .c-disc:first-child{margin-top:0}
+.wealth-pile.pile-2{transform:translateY(-1px) rotate(-3deg)}
+.wealth-pile.pile-3{transform:translateY(1px) rotate(2deg)}
+.wealth-pile.pile-4{transform:translateY(-2px) rotate(-2deg)}
+.wealth-bankroll .p-money{margin:0!important;max-width:100%;text-align:center}
+.empty-chip-tray{font-size:9px;color:#a8a29e;letter-spacing:.2px;padding:4px 9px;border:1px dashed rgba(255,255,255,.2);border-radius:7px}
+@media(max-width:480px){
+ .wealth-bankroll{min-height:31px;margin:2px 0 3px}
+ .wealth-piles{height:21px;gap:3px}
+ .wealth-pile{min-width:16px}
+ .wealth-pile .c-disc{width:17px;height:7px;margin-top:-2.5px}
+ .wealth-bankroll .p-money{font-size:clamp(7px,1.8vw,10px)!important;padding:2px 3px!important}
+}
+</style>
+
+
+<style id="premium-pot-and-compact-screen-v3">
+/* 중앙 황금 저금통: 카지노 잭팟 트로피처럼 강조 */
+#game .piggy-hub{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,239,178,.25),transparent 48%),
+    linear-gradient(145deg,#4a3515 0%,#21180b 28%,#090b08 68%,#3c2b10 100%)!important;
+  border:3px solid #f7d77e!important;border-radius:24px!important;
+  box-shadow:0 0 0 3px rgba(117,79,25,.85),0 0 0 5px rgba(255,226,143,.3),
+    0 14px 24px rgba(0,0,0,.82),inset 0 2px 4px rgba(255,250,218,.3),
+    inset 0 -10px 16px rgba(0,0,0,.72),0 0 30px rgba(255,196,55,.35)!important;
+}
+#game .piggy-hub:before{
+  content:"✦   JACKPOT   ✦";position:absolute;left:50%;top:-13px;transform:translateX(-50%);
+  white-space:nowrap;padding:3px 13px;border-radius:999px;border:1px solid #fff0b0;
+  background:linear-gradient(180deg,#ffe9a0,#a66a16 58%,#57320b);color:#281702;
+  font-size:9px;font-weight:1000;letter-spacing:2px;text-shadow:0 1px rgba(255,255,255,.45);
+  box-shadow:0 4px 9px rgba(0,0,0,.65);z-index:4;
+}
+#game .piggy-hub:after{
+  content:"✧  ✦  ✧";position:absolute;right:-9px;top:10px;color:#fff0a8;
+  font-size:15px;letter-spacing:2px;text-shadow:0 0 8px #ffcf48,0 2px 4px #000;
+  transform:rotate(12deg);pointer-events:none;z-index:4;
+}
+#game .piggy-visual-wrap{gap:7px!important;align-items:center!important}
+#game .piggy-svg{
+  width:76px!important;height:64px!important;
+  filter:drop-shadow(0 0 5px rgba(255,220,112,.65)) drop-shadow(0 7px 8px rgba(0,0,0,.8))!important;
+}
+#game .piggy-readout{text-align:center!important;min-width:0}
+#game .piggy-tier-badge{
+  color:#fff0b1!important;background:linear-gradient(180deg,rgba(255,220,125,.26),rgba(102,65,12,.45))!important;
+  border:1px solid rgba(255,224,145,.55)!important;border-radius:999px!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.2),0 3px 8px rgba(0,0,0,.5)!important;
+}
+#game .piggy-amount{
+  color:#fff1ad!important;font-size:clamp(17px,4.8vw,23px)!important;font-weight:1000!important;
+  line-height:1.12!important;letter-spacing:.2px!important;
+  text-shadow:0 2px 0 #75440b,0 0 8px rgba(255,211,89,.9),0 0 18px rgba(255,184,45,.45)!important;
+}
+#game .piggy-sub{color:#f4d99a!important;font-size:9px!important}
+#game .piggy-hub.tier-2,#game .piggy-hub.tier-3,#game .piggy-hub.tier-4{
+  border-color:#fff0a6!important;box-shadow:0 0 0 3px rgba(255,202,70,.35),0 0 34px rgba(255,190,42,.55),0 15px 26px rgba(0,0,0,.82),inset 0 2px 4px rgba(255,255,255,.28)!important;
+}
+
+/* 모바일 화면 압축: 카드와 테이블 높이를 줄여 세로 스크롤을 최소화 */
+@media(max-width:600px){
+  #game .casino-arena{
+    min-height:clamp(292px,72vw,340px)!important;
+    padding:18px 7px 14px!important;margin:8px 5px 10px!important;
+    border-width:6px!important;
+  }
+  #game .round-ring-layout{
+    min-height:clamp(264px,64vw,310px)!important;
+    gap:6px!important;
+  }
+  #game .round-top-seats{gap:2px!important}
+  #game .round-top-seats .seat-card{padding:4px 2px!important}
+  #game .round-top-seats .p-head{gap:3px!important}
+  #game .round-top-seats .avatar-frame{width:28px!important;height:28px!important}
+  #game .round-top-seats .avatar-frame svg{width:25px!important;height:25px!important}
+  #game .round-top-seats .p-name{font-size:8px!important}
+  #game .round-top-seats .p-money{font-size:7px!important}
+  #game .piggy-hub{
+    width:clamp(142px,39vw,180px)!important;max-width:180px!important;
+    padding:8px 9px 7px!important;margin:2px auto!important;border-radius:19px!important;
+  }
+  #game .piggy-svg{width:58px!important;height:49px!important}
+  #game .piggy-tier-badge{font-size:8px!important;padding:2px 6px!important}
+  #game .piggy-amount{font-size:17px!important}
+  #game .piggy-sub{font-size:8px!important;margin-top:1px!important}
+  #game #myHandPanel{
+    margin-top:8px!important;padding:8px 8px 10px!important;border-radius:15px!important;
+  }
+  #game #myHandPanel:before{margin:-2px 0 4px!important;font-size:7px!important;letter-spacing:2px!important}
+  #game #myCards{
+    min-height:clamp(82px,23vw,104px)!important;gap:7px!important;padding:1px 0 4px!important;
+  }
+  #game #myCards .manual-flip-card{
+    width:clamp(58px,16vw,72px)!important;height:clamp(92px,25vw,112px)!important;
+  }
+  #game #myCards .manual-swipe-hint{bottom:-17px!important;font-size:8px!important}
+  #game .my-hand-head{margin-bottom:2px!important}
+  #game .my-hand-title{font-size:12px!important}
+  #game .my-best{font-size:9px!important}
+  #game .choice-grid{gap:4px!important;margin-top:4px!important}
+  #game .choice-grid button{padding:5px 6px!important;font-size:10px!important}
+  #game .social-compact{margin-top:5px!important;padding:5px 7px!important}
+}
+@media(max-width:380px){
+  #game .casino-arena{min-height:280px!important}
+  #game .round-ring-layout{min-height:252px!important}
+  #game #myCards .manual-flip-card{width:56px!important;height:88px!important}
+  #game .round-top-seats .avatar-frame{width:25px!important;height:25px!important}
+}
+</style>
+
+
+<style id="v97-jackpot-compact-allin-threecards">
+/* v97: 중앙 잭팟 장식, 모바일 세로 공간 절약, 올인 배지 정렬, 3장 모드 전체 공개 */
+@keyframes jackpotGoldPulse{
+  0%,100%{filter:drop-shadow(0 0 3px rgba(255,210,91,.28));}
+  50%{filter:drop-shadow(0 0 13px rgba(255,211,83,.85)) brightness(1.12);}
+}
+.piggy-hub{position:relative;isolation:isolate;overflow:visible;animation:jackpotGoldPulse 2.8s ease-in-out infinite;}
+.piggy-hub:before{content:"✦  JACKPOT  ✦";position:absolute;left:50%;top:-13px;transform:translateX(-50%);white-space:nowrap;padding:3px 15px;border:1px solid #ffe39a;border-radius:999px;background:linear-gradient(180deg,#f8df9a,#9c6b23);color:#38220a;font-size:9px;font-weight:1000;letter-spacing:2px;box-shadow:0 3px 10px #0009,0 0 12px #f5ce70aa;z-index:4;}
+.piggy-hub:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,225,145,.42);border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 18px rgba(255,211,100,.12);}
+/* 올인 텍스트와 배경을 하나의 배지로 고정 */
+.player.seat-card .allin-stamp{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;box-sizing:border-box!important;width:max-content!important;min-width:68px!important;min-height:25px!important;padding:4px 10px!important;line-height:1!important;white-space:nowrap!important;text-align:center!important;font-size:11px!important;letter-spacing:.4px!important;border-radius:999px!important;transform:translate(-50%,-50%) rotate(-5deg)!important;z-index:8!important;}
+/* 3장 모드: AI 카드 3장을 한 줄에 전부 표시 */
+.player.seat-card.three-card-seat .cards{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:3px!important;width:100%!important;min-width:0!important;overflow:visible!important;}
+.player.seat-card.three-card-seat .cards .hwatu{display:inline-flex!important;flex:0 1 29px!important;width:29px!important;min-width:0!important;height:41px!important;margin:0!important;}
+.player.seat-card.three-card-seat .cards .hwatu .num{font-size:14px!important;}
+.player.seat-card.three-card-seat .cards .hwatu .kind{font-size:7px!important;}
+/* 세로 화면을 조금 더 압축하되 카드 숫자 가독성은 유지 */
+@media(max-width:600px){
+ .casino-arena{min-height:0!important;padding:8px 7px!important;margin-top:4px!important;margin-bottom:5px!important;}
+ .round-ring-layout{gap:6px!important;}
+ .round-top-seats,.round-bottom-seats{gap:5px!important;}
+ .player.seat-card{padding:5px 6px!important;}
+ .player.seat-card .p-head{margin-bottom:2px!important;}
+ .player.seat-card .wealth-bankroll{margin:2px 0!important;}
+ .player.seat-card .cards{margin:2px 0!important;min-height:39px!important;}
+ #myHandPanel{padding:7px!important;margin-top:5px!important;}
+ #myCards .manual-flip-card{width:clamp(58px,18vw,76px)!important;height:clamp(90px,28vw,116px)!important;}
+ .piggy-hub{margin-top:8px!important;margin-bottom:5px!important;}
+}
+@media(prefers-reduced-motion:reduce){.piggy-hub{animation:none!important}}
+</style>
+
 </head>
 <body>
 
@@ -3782,6 +4018,21 @@ function promotePendingMidGameJoins(g){
   }
 }
 
+function buildWealthPilesHtml(amount){
+  const v=Math.max(0,Number(amount||0));
+  if(v<=0)return '<span class="empty-chip-tray">빈 칩 트레이</span>';
+  // 보유금이 커질수록 더미의 개수와 높이가 함께 늘어나는 시각 표현
+  const pileCount=v>=300000?4:v>=150000?3:v>=50000?2:1;
+  const baseColor=v>=300000?'c-100k':v>=150000?'c-50k':v>=50000?'c-10k':v>=10000?'c-5k':'c-1k';
+  const colors=['c-1k','c-5k','c-10k','c-50k','c-100k'];
+  const level=Math.max(2,Math.min(8,2+Math.floor(v/40000)));
+  return Array.from({length:pileCount},(_,i)=>{
+    const count=Math.max(2,Math.min(9,level+(i%2===0?1:-1)));
+    const color=i===0?baseColor:colors[Math.min(4,Math.max(0,colors.indexOf(baseColor)+(i%2?1:-1)))];
+    return `<span class="wealth-pile pile-${i+1}">${Array.from({length:count},()=>`<i class="c-disc ${color}"></i>`).join('')}</span>`;
+  }).join('');
+}
+
 function buildChipStackHtml(amount){
   const v=Math.max(0,Number(amount||0));
   if(v<=0)return '';
@@ -5543,7 +5794,7 @@ function renderGame(){
         '아귀':'persona-agu','짝귀':'persona-jjag','평경장':'persona-pyeong',
         '고니':'persona-goni','곽철용':'persona-kwak','정마담':'persona-madam'
       }[p.name]||'persona-ai'):'';
-      return `<div data-seat-uid="${safe(p.uid)}" class="player seat-card ${aiPersonaClass} ${me?'me':''} ${turn?'turn':''} ${p.folded?'folded-card':''} ${p.bankrupt?'bankrupt':''} ${isAllIn?'anim-allin':''} ${isWinner?'anim-winner':''} ${isJustOpened?'show-reveal-pop':''} ${specialClass} ${showIdChat?'chat-speaking':''}">
+      return `<div data-seat-uid="${safe(p.uid)}" class="player seat-card ${g.mode===3?'three-card-seat':''} ${aiPersonaClass} ${me?'me':''} ${turn?'turn':''} ${p.folded?'folded-card':''} ${p.bankrupt?'bankrupt':''} ${isAllIn?'anim-allin':''} ${isWinner?'anim-winner':''} ${isJustOpened?'show-reveal-pop':''} ${specialClass} ${showIdChat?'chat-speaking':''}">
         ${p.folded&&!p.bankrupt?'<div class="fold-stamp">🚫 다이</div>':''}
         ${isAllIn?'<div class="allin-stamp">🔥 올인</div>':''}
         ${showReact?`<div class="reaction-bubble">${safe(reactObj.emoji)}</div>`:''}
@@ -5564,7 +5815,10 @@ function renderGame(){
             ${p.bankrupt?'<span class="badge out">파산</span>':''}
           </div>
         </div>
-        <div class="p-money">칩 <b>${fmt(p.chips)}</b> · 벳 <b>${fmt(p.bet)}</b> ${hasLoan?`· <span style="color:#c4b5fd">대출${fmt(p.loanAmount/10000)}만</span>`:''}</div>
+        <div class="wealth-bankroll" aria-label="보유 칩 더미">
+          <div class="wealth-piles">${buildWealthPilesHtml(p.chips)}</div>
+          <div class="p-money">보유 <b>${fmt(p.chips)}</b> · 벳 <b>${fmt(p.bet)}</b> ${hasLoan?`· <span style="color:#c4b5fd">대출${fmt(p.loanAmount/10000)}만</span>`:''}</div>
+        </div>
         ${me?'':'<div class="cards">'+cardsHtml+'</div>'}
         <div class="p-rank">${rankText}</div>
       </div>`;
