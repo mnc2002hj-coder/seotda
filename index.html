@@ -2239,6 +2239,90 @@ input,select,textarea{
 @media(prefers-reduced-motion:reduce){.piggy-hub{animation:none!important}}
 </style>
 
+
+<style id="v98-casino-showdown-complete">
+/* 카드 공개: 3장 모두 한 장씩 순서대로 뒤집히는 연출 */
+@keyframes seotdaRevealCard{
+  0%{opacity:0;transform:perspective(700px) rotateY(88deg) translateY(12px) scale(.88);filter:brightness(1.7)}
+  48%{opacity:1;transform:perspective(700px) rotateY(-12deg) translateY(-3px) scale(1.04);filter:brightness(1.35)}
+  72%{transform:perspective(700px) rotateY(5deg) translateY(0) scale(1.01)}
+  100%{opacity:1;transform:perspective(700px) rotateY(0) translateY(0) scale(1);filter:brightness(1)}
+}
+.player.seat-card .cards.cards-reveal-seq{perspective:900px}
+.player.seat-card .cards.cards-reveal-seq .hwatu{
+  transform-origin:center center;
+  backface-visibility:visible;
+  animation:seotdaRevealCard .68s cubic-bezier(.2,.8,.2,1) both;
+}
+.player.seat-card .cards.cards-reveal-seq .hwatu:nth-child(1){animation-delay:.06s}
+.player.seat-card .cards.cards-reveal-seq .hwatu:nth-child(2){animation-delay:.43s}
+.player.seat-card .cards.cards-reveal-seq .hwatu:nth-child(3){animation-delay:.80s}
+
+/* 최종 승부: 카드와 승자 배지 강조 */
+@keyframes seotdaWinnerPulse{
+  0%,100%{box-shadow:0 0 10px rgba(250,204,21,.35),0 10px 24px rgba(0,0,0,.65)}
+  50%{box-shadow:0 0 28px rgba(250,204,21,.95),0 0 48px rgba(245,158,11,.35),0 10px 24px rgba(0,0,0,.65)}
+}
+.player.seat-card.anim-winner{animation:seotdaWinnerPulse 1.35s ease-in-out 2 both}
+.player.seat-card.anim-winner .win-banner-tag{
+  animation:seotdaWinTag .7s cubic-bezier(.18,.89,.32,1.28) 1s both;
+  transform-origin:center;
+}
+@keyframes seotdaWinTag{0%{opacity:0;transform:translateY(8px) scale(.55)}75%{opacity:1;transform:translateY(-2px) scale(1.14)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+/* 족보별 효과 */
+.player.seat-card.anim-ddaeng .cards .hwatu,
+.player.seat-card.anim-jangddaeng .cards .hwatu{box-shadow:0 0 18px rgba(250,204,21,.9),0 8px 18px rgba(0,0,0,.6)!important}
+.player.seat-card.anim-gwangddaeng .cards .hwatu,
+.player.seat-card.anim-chogwang .cards .hwatu{box-shadow:0 0 22px rgba(255,231,130,.95),0 0 34px rgba(250,204,21,.55)!important}
+.player.seat-card.anim-ttangjabi .cards .hwatu{box-shadow:0 0 18px rgba(56,189,248,.9),0 8px 18px rgba(0,0,0,.6)!important}
+.player.seat-card.anim-nareugi .cards .hwatu{filter:drop-shadow(0 0 9px rgba(125,211,252,.9))}
+
+/* AI 타짜별 개성 있는 턴 반응 */
+.player.seat-card.turn.persona-agu{box-shadow:0 0 18px rgba(239,68,68,.5),0 10px 24px rgba(0,0,0,.65)}
+.player.seat-card.turn.persona-agu .p-profile{animation:personaAgu .48s ease-in-out 2}
+@keyframes personaAgu{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.player.seat-card.turn.persona-jjag{box-shadow:0 0 16px rgba(168,85,247,.48),0 10px 24px rgba(0,0,0,.65)}
+.player.seat-card.turn.persona-jjag .p-name{ text-shadow:0 0 8px rgba(216,180,254,.8)}
+.player.seat-card.turn.persona-pyeong{border-color:rgba(147,197,253,.85)!important;filter:saturate(.92)}
+.player.seat-card.turn.persona-goni{box-shadow:0 0 18px rgba(34,197,94,.5),0 10px 24px rgba(0,0,0,.65)}
+.player.seat-card.turn.persona-kwak{animation:personaKwak .55s ease-in-out 1}
+@keyframes personaKwak{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.player.seat-card.turn.persona-madam{border-color:rgba(244,114,182,.8)!important;box-shadow:0 0 16px rgba(244,114,182,.4)}
+
+/* 연승/올인/잭팟 시각 효과 */
+.player.seat-card.anim-allin .allin-stamp{animation:allinStampImpact .55s cubic-bezier(.18,.89,.32,1.28) both}
+@keyframes allinStampImpact{0%{transform:scale(.45) rotate(-12deg);opacity:0}70%{transform:scale(1.16) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.player.seat-card.anim-winner .wealth-piles .c-disc{filter:drop-shadow(0 0 5px rgba(250,204,21,.8))}
+.player.seat-card.anim-winner .p-rank{color:#fde68a;text-shadow:0 0 10px rgba(250,204,21,.75)}
+.piggy-hub.chip-hit-anim{animation:jackpotGoldPulse .48s ease-in-out 2,chipHubHit .62s cubic-bezier(.18,.89,.32,1.28) both}
+@keyframes chipHubHit{0%{transform:scale(1)}35%{transform:scale(1.075) rotate(-1deg)}70%{transform:scale(.985) rotate(1deg)}100%{transform:scale(1)}}
+.win-banner-tag{box-shadow:0 0 12px rgba(250,204,21,.7);border:1px solid rgba(255,239,170,.85)}
+@media(prefers-reduced-motion:reduce){
+ .player.seat-card .cards.cards-reveal-seq .hwatu,.player.seat-card.anim-winner,.player.seat-card.anim-winner .win-banner-tag,.player.seat-card.anim-allin .allin-stamp,.piggy-hub.chip-hit-anim{animation:none!important}
+}
+</style>
+
+
+<style id="v99-jackpot-readability-and-single-seat-reveal">
+/* 중앙 잭팟 금액을 최상단에 고정하고 별 장식은 금액 주변에서 제거 */
+#game .piggy-hub{isolation:isolate!important;}
+#game .piggy-hub:after{content:""!important;inset:5px!important;border:1px solid rgba(255,225,145,.34)!important;border-radius:inherit!important;z-index:0!important;pointer-events:none!important;}
+#game .piggy-visual-wrap{position:relative!important;z-index:2!important;display:flex!important;justify-content:center!important;}
+#game .piggy-svg{position:relative!important;z-index:1!important;flex:0 0 auto!important;}
+#game .piggy-readout{position:relative!important;z-index:5!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;}
+#game .piggy-amount{position:relative!important;z-index:7!important;display:block!important;white-space:nowrap!important;min-width:max-content!important;padding:2px 7px!important;border-radius:8px!important;background:linear-gradient(90deg,rgba(20,13,5,.18),rgba(20,13,5,.58),rgba(20,13,5,.18))!important;text-align:center!important;}
+#game .piggy-tier-badge{position:relative!important;z-index:6!important;}
+#game .piggy-hub:before{z-index:8!important;}
+/* 공개 순서 애니메이션은 renderGame에서 현재 openOrder의 AI 한 명에게만 부여 */
+.player.seat-card .cards.cards-reveal-seq .hwatu{will-change:transform,opacity,filter;}
+@media(max-width:480px){
+ #game .piggy-visual-wrap{gap:5px!important;}
+ #game .piggy-svg{width:52px!important;height:46px!important;}
+ #game .piggy-amount{font-size:clamp(15px,4.2vw,19px)!important;letter-spacing:0!important;padding:2px 4px!important;}
+}
+</style>
+
 </head>
 <body>
 
@@ -5789,7 +5873,9 @@ function renderGame(){
       const showIdChat=!!(chatObj&&chatObj.who===p.uid&&chatObj.text&&(nowTs-(chatObj.ts||0)<4800));
       const rawChat=String(chatObj?.text||'').trim();
       const shortChatText=rawChat.length>10?(rawChat.slice(0,10)+'…'):rawChat;
-      const isJustOpened=!!(shown&&!p.folded&&g.phase==='show');
+      // 공개 애니메이션은 이번 openOrder에 새로 공개된 좌석 한 곳에만 적용한다.
+      // 이미 공개된 옆 좌석은 다음 플레이어 차례에 다시 뒤집히지 않는다.
+      const isJustOpened=!!(shown&&!p.folded&&g.phase==='show'&&p.opened&&p.openOrder>0&&p.openOrder===g.openOrder);
       const aiPersonaClass=p.isAI?({
         '아귀':'persona-agu','짝귀':'persona-jjag','평경장':'persona-pyeong',
         '고니':'persona-goni','곽철용':'persona-kwak','정마담':'persona-madam'
@@ -5819,7 +5905,7 @@ function renderGame(){
           <div class="wealth-piles">${buildWealthPilesHtml(p.chips)}</div>
           <div class="p-money">보유 <b>${fmt(p.chips)}</b> · 벳 <b>${fmt(p.bet)}</b> ${hasLoan?`· <span style="color:#c4b5fd">대출${fmt(p.loanAmount/10000)}만</span>`:''}</div>
         </div>
-        ${me?'':'<div class="cards">'+cardsHtml+'</div>'}
+        ${me?'':`<div class="cards ${isJustOpened?'cards-reveal-seq':''}">${cardsHtml}</div>`}
         <div class="p-rank">${rankText}</div>
       </div>`;
     });
