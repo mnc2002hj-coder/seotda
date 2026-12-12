@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">섯다 - 신의 손</string>
+    <string name="menu_title">섯다</string>
+    <string name="menu_subtitle">신의 손 · MASTER EDITION</string>
+    <string name="menu_start">게임 시작</string>
+    <string name="menu_settings">규칙 · 사운드 설정</string>
+    <string name="menu_rules_demo">족보 엔진 테스트 (개발용)</string>
+    <string name="demo_title">족보 엔진 테스트</string>
+    <string name="demo_deal">다시 나누기</string>
+
+    <string name="setup_title">게임 설정</string>
+    <string name="setup_note">시작하면 모드와 상대는 바꿀 수 없습니다.</string>
+    <string name="setup_players">참가자 수</string>
+    <string name="setup_mode">게임 모드</string>
+    <string name="setup_difficulty">AI 난이도</string>
+    <string name="setup_opponents">상대 선택</string>
+    <string name="setup_random">랜덤 선택</string>
+    <string name="setup_start">게임 시작</string>
+
+    <string name="settings_title">규칙 · 사운드 설정</string>
+    <string name="settings_save">저장</string>
+    <string name="settings_default">기본값으로</string>
+
+    <string name="game_next">다음 판</string>
+    <string name="game_loan">대출</string>
+    <string name="game_history">기록</string>
+    <string name="game_quit">나가기</string>
+</resources>

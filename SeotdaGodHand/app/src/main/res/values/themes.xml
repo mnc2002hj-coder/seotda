@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Seotda" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/casino_black</item>
+        <item name="android:statusBarColor">@color/casino_black</item>
+        <item name="android:navigationBarColor">@color/casino_black</item>
+        <item name="colorPrimary">@color/casino_gold</item>
+        <item name="colorOnPrimary">@color/casino_black</item>
+    </style>
+</resources>

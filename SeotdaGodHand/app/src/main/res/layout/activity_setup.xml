@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/casino_black">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/setup_title"
+            android:textColor="@color/casino_gold"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/setup_note"
+            android:textColor="@color/casino_text"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/setup_players"
+            android:textColor="@color/casino_gold"
+            android:textSize="16sp" />
+
+        <RadioGroup
+            android:id="@+id/groupPlayers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/radioPlayers3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="3명"
+                android:textColor="@color/casino_text" />
+
+            <RadioButton
+                android:id="@+id/radioPlayers4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="4명"
+                android:textColor="@color/casino_text" />
+
+            <RadioButton
+                android:id="@+id/radioPlayers5"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="5명"
+                android:textColor="@color/casino_text" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/setup_mode"
+            android:textColor="@color/casino_gold"
+            android:textSize="16sp" />
+
+        <RadioGroup
+            android:id="@+id/groupMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/radioMode2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="2장 섯다"
+                android:textColor="@color/casino_text" />
+
+            <RadioButton
+                android:id="@+id/radioMode3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="3장 섯다"
+                android:textColor="@color/casino_text" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/setup_difficulty"
+            android:textColor="@color/casino_gold"
+            android:textSize="16sp" />
+
+        <RadioGroup
+            android:id="@+id/groupDifficulty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/radioEasy"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="쉬움"
+                android:textColor="@color/casino_text" />
+
+            <RadioButton
+                android:id="@+id/radioNormal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="보통"
+                android:textColor="@color/casino_text" />
+
+            <RadioButton
+                android:id="@+id/radioHard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="어려움"
+                android:textColor="@color/casino_text" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/textOpponentsTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/setup_opponents"
+            android:textColor="@color/casino_gold"
+            android:textSize="16sp" />
+
+        <CheckBox
+            android:id="@+id/checkOpp0"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/casino_text" />
+
+        <CheckBox
+            android:id="@+id/checkOpp1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/casino_text" />
+
+        <CheckBox
+            android:id="@+id/checkOpp2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/casino_text" />
+
+        <CheckBox
+            android:id="@+id/checkOpp3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/casino_text" />
+
+        <CheckBox
+            android:id="@+id/checkOpp4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/casino_text" />
+
+        <CheckBox
+            android:id="@+id/checkOpp5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/casino_text" />
+
+        <Button
+            android:id="@+id/buttonRandom"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/casino_black_light"
+            android:text="@string/setup_random"
+            android:textColor="@color/casino_gold" />
+
+        <Button
+            android:id="@+id/buttonStartGame"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/casino_gold"
+            android:text="@string/setup_start"
+            android:textColor="@color/casino_black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>
