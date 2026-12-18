@@ -1938,6 +1938,8 @@ body:has(#game:not(.hidden)) .audio-dock{top:auto;bottom:calc(296px + max(env(sa
 .account-btns .account-login-btn{background:linear-gradient(180deg,#3ecf8e,#12805c 60%,#0a5c40);color:#fff;border-color:#9ff0c8;box-shadow:0 3px 0 #063d29,0 6px 12px rgba(0,0,0,.45)}
 .account-status{margin-top:8px;font-size:12.5px;font-weight:800;line-height:1.5;color:#a7f3c9}
 .account-status.error{color:#fca5a5}
+.account-limit-notice{display:inline-flex;align-items:center;gap:6px;margin:0 0 4px;padding:5px 11px;border-radius:999px;background:rgba(242,207,118,.14);border:1px solid rgba(242,207,118,.55);color:#ffe9a9;font-size:12px;font-weight:900;line-height:1.4}
+.account-limit-notice.full{background:rgba(229,83,83,.16);border-color:rgba(252,165,165,.7);color:#fecaca}
 .account-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .account-row button{min-height:42px;font-size:12.5px;background:rgba(255,255,255,.08);color:#e8f2ea;border-color:rgba(255,255,255,.3);box-shadow:none}
 .account-id-line{margin-top:9px;font-size:12px;font-weight:800;color:#bcd7c5;text-align:center}
@@ -3035,19 +3037,63 @@ header.app-top-header h1{color:var(--cream)}
 .my-wallet-sub{margin-left:auto;font-size:10.5px;text-align:right;font-weight:800;color:#fde9c8;white-space:nowrap}
 .my-wallet-value.wallet-down{color:#fca5a5}
 .my-wallet-value.wallet-up{color:#86efac}
-/* 광 표시: 숫자와 겹치지 않게 반대쪽 아래 모서리로 */
+/* 광 표시: 숫자와 겹치지 않게 반대쪽 아래 모서리의 작은 배지로.
+   주의: 위쪽 규칙들의 top이 남아 있으면 top+bottom 동시 적용으로 배지가
+   카드 높이만큼 세로로 늘어나 그림을 덮으므로 모든 규칙에 top:auto 필수 */
 .hwatu .num{top:2px;left:2px;padding:0 4px;z-index:5;max-width:calc(100% - 4px);box-sizing:border-box}
-.hwatu .kind{top:auto;bottom:2px;right:2px;padding:0 3px;font-size:7px;line-height:1.5;z-index:5;white-space:nowrap}
+.hwatu .kind{top:auto;bottom:2px;right:2px;height:auto;padding:0 3px;font-size:7px;line-height:1.5;z-index:5;white-space:nowrap}
 .my-cards-row .hwatu .num{top:5px;left:5px;padding:1px 8px}
-.my-cards-row .hwatu .kind{bottom:5px;right:5px;padding:1px 5px;font-size:10px}
-.record-cards .hwatu .kind,.v111-result-cards .hwatu .kind,.reveal-cards .hwatu .kind,.cutin-side-cards .hwatu .kind{bottom:3px;right:3px;font-size:8px;padding:0 4px}
-.record-cards .hwatu.dim-card .kind,.v111-result-cards .hwatu.dim-card .kind,.reveal-cards .hwatu.dim-card .kind,.cutin-vs.many .cutin-side-cards .hwatu .kind{font-size:6.5px;padding:0 2px;bottom:2px;right:2px}
+.my-cards-row .hwatu .kind{top:auto;bottom:5px;right:5px;height:auto;padding:1px 5px;font-size:10px;line-height:1.5}
+.record-cards .hwatu .kind,.v111-result-cards .hwatu .kind,.reveal-cards .hwatu .kind,.cutin-side-cards .hwatu .kind{top:auto;bottom:3px;right:3px;height:auto;font-size:8px;padding:0 4px}
+.record-cards .hwatu.dim-card .kind,.v111-result-cards .hwatu.dim-card .kind,.reveal-cards .hwatu.dim-card .kind,.cutin-vs.many .cutin-side-cards .hwatu .kind{top:auto;font-size:6.5px;padding:0 2px;bottom:2px;right:2px;height:auto}
 @media (max-height:700px){
   .cutin-custom-art{max-height:20dvh}
   .cutin-title{font-size:26px}
   .cutin-side-cards .hwatu{width:40px;height:58px}
   .cutin-vs.many .cutin-side-cards .hwatu{width:30px;height:44px}
 }
+</style>
+<style id="hero-rpg">
+/* 대표 캐릭터 육성 + 아바타 수집 */
+#lobby .hero-top{display:flex;align-items:center;gap:9px}
+.hero-avatar-btn{position:relative;flex:0 0 auto;width:62px;height:62px;padding:0;border-radius:16px;background:none;border:3px solid rgba(242,207,118,.75);overflow:visible;cursor:pointer}
+.hero-avatar-btn .avatar-frame{width:100%;height:100%;border-radius:13px;overflow:hidden}
+.hero-avatar-btn .hero-lv-badge{position:absolute;right:-6px;bottom:-7px;background:linear-gradient(180deg,#f6d47c,#c9962e);color:#2a1a05;font-size:10px;font-weight:1000;padding:1px 7px;border-radius:999px;border:1.5px solid #fff3c4;z-index:2}
+.hero-avatar-btn.grade-1{border-color:#d6a05a}
+.hero-avatar-btn.grade-2{border-color:#cfd8e3;box-shadow:0 0 12px rgba(207,216,227,.55)}
+.hero-avatar-btn.grade-3{border-color:#f6d47c;box-shadow:0 0 16px rgba(246,212,124,.75)}
+.hero-avatar-btn.grade-4{border-color:#7ee2b8;box-shadow:0 0 18px rgba(126,226,184,.8)}
+.hero-avatar-btn.grade-5{border-color:#f0abfc;box-shadow:0 0 22px rgba(240,171,252,.9)}
+#lobby .hero-main{flex:1 1 auto;min-width:0}
+#lobby .hero-name-row{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
+#lobby .hero-name-row b{font-size:15px;color:#ffe9a9}
+#lobby .hero-stars{color:#f6d47c;font-size:12px;letter-spacing:1px}
+#lobby .hero-ability{font-size:10.5px;color:#cfe6d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+#lobby .hero-grow-btn{flex:0 0 auto;min-height:44px;padding:6px 12px;border-radius:11px;font-size:13px;font-weight:1000;background:linear-gradient(180deg,#f6d47c,#c9962e);color:#2a1a05;border:1.5px solid #fff3c4}
+.hero-modal-head{display:flex;gap:12px;align-items:center;text-align:left}
+.hero-modal-head .hero-avatar-btn{width:84px;height:84px;cursor:default}
+.hero-modal-head b{color:#ffe9a9;font-size:17px}
+.hero-modal-head p{margin:3px 0 0;font-size:12px;color:#d6e5da;line-height:1.55}
+.hero-exp-track{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:6px}
+.hero-exp-fill{height:100%;background:linear-gradient(90deg,#4ade80,#f6d47c);border-radius:99px}
+.hero-action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.hero-action-row button{min-height:52px;border-radius:12px;font-size:13px;font-weight:900;line-height:1.35}
+.hero-action-row button small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.hero-card{border:1.5px solid rgba(242,207,118,.4);border-radius:14px;padding:8px 5px;background:rgba(255,255,255,.05);text-align:center;color:#f8f3e4}
+.hero-card.main{border-color:#f6d47c;background:rgba(246,212,124,.14)}
+.hero-card.locked .avatar-frame{filter:grayscale(1) brightness(.55)}
+.hero-card .avatar-frame{width:56px;height:56px;margin:0 auto;border-radius:12px;overflow:hidden}
+.hero-card b{display:block;font-size:12px;margin-top:5px;color:#ffe9a9}
+.hero-card small{display:block;font-size:10.5px;color:#cfe6d8;line-height:1.4;margin-top:2px}
+.hero-card button{width:100%;min-height:34px;margin-top:6px;border-radius:9px;font-size:11.5px;font-weight:900;padding:4px 2px}
+.hero-card .hero-tag{display:inline-block;font-size:10px;font-weight:1000;padding:1px 8px;border-radius:999px;background:rgba(246,212,124,.25);color:#ffe9a9;margin-top:3px}
+@media (max-height:700px){
+  .hero-avatar-btn{width:52px;height:52px}
+  #lobby .hero-grow-btn{min-height:38px}
+}
+.restart-stack-banner{margin-top:5px;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,rgba(124,45,18,.95),rgba(185,28,28,.95));border:2px solid #f6d47c;color:#fff7e0;font-size:16px;font-weight:1000;letter-spacing:.2px;text-shadow:0 2px 6px rgba(0,0,0,.65);box-shadow:0 0 20px rgba(246,212,124,.55);white-space:nowrap}
+.restart-stack-banner.hidden{display:none}
 </style>
 </head>
 <body>
@@ -3173,9 +3219,11 @@ window.__startSeotdaFromTitle = function(){
     <div class="portal-login-hero"><div class="portal-logo-badge" aria-hidden="true">♠</div><div><b id="loginHeading">게임 입장</b><p>아이디와 비밀번호로 로그인하면 자본금·레벨·칭호가 계정에 저장됩니다.</p></div></div>
     <div class="account-box">
       <b>🔐 계정 로그인</b>
-      <p>처음이면 아이디와 비밀번호를 등록하세요. 아이디·비밀번호는 로그인 후 로비 환경설정에서 비밀번호 확인 후 바꿀 수 있고, 닉네임은 바꿀 수 없습니다. 계정과 기록은 이 기기에 저장됩니다.</p>
-      <input id="accountId" maxlength="16" autocomplete="username" placeholder="아이디 (영문·숫자 4~16자)" aria-label="아이디">
+      <p>처음이면 아이디와 비밀번호를 등록하세요. 아이디·닉네임은 계정에 하나만 있으며, 대표 캐릭터와 수집 아바타는 모두 이 계정 아래에 속합니다. 아이디·비밀번호는 로그인 후 로비 환경설정에서 비밀번호 확인 후 바꿀 수 있고, 닉네임은 바꿀 수 없습니다. 계정과 기록은 이 기기에 저장되며, <b>기기당 아이디 3개까지</b> 만들 수 있습니다.</p>
+      <div class="account-limit-notice" id="accountLimitNotice">아이디 0/3 · 기기당 아이디 3개까지 만들 수 있습니다.</div>
+      <input id="accountId" maxlength="16" autocomplete="username" placeholder="계정 아이디 (영문·숫자 4~16자)" aria-label="계정 아이디">
       <input id="accountPw" type="password" maxlength="32" autocomplete="current-password" placeholder="비밀번호 (6자 이상)" aria-label="비밀번호">
+      <input id="nick" maxlength="12" placeholder="계정 닉네임 (회원가입 시 한 번만 등록 · 이후 변경 불가)" aria-label="계정 닉네임">
       <div class="account-btns">
         <button type="button" id="accountRegisterBtn">회원가입</button>
         <button type="button" class="account-login-btn" id="accountLoginBtn">로그인</button>
@@ -3183,8 +3231,7 @@ window.__startSeotdaFromTitle = function(){
       <div class="account-status" id="accountStatus">로그인하면 게임에 입장할 수 있습니다.</div>
       <button type="button" class="account-delete-link" id="accountDeleteHintBtn">아이디 삭제는 어디서 하나요?</button>
     </div>
-    <input id="nick" maxlength="12" placeholder="닉네임 (회원가입 시 등록 · 이후 변경 불가)">
-    <div class="muted" style="margin-top:10px;font-weight:900;color:#ffe699">내 아바타 선택</div>
+    <div class="muted" id="avatarPickerLabel" style="margin-top:10px;font-weight:900;color:#ffe699">대표 캐릭터 선택 <span style="font-weight:700;color:#cfe6d8">(처음엔 1명만 사용 · 나머지는 같은 계정에서 성장하며 해금·수집)</span></div>
     <div id="avatarPickerLogin" class="avatar-picker"></div>
     <label class="muted">접속 모드
       <select id="netMode">
@@ -3244,13 +3291,17 @@ window.__startSeotdaFromTitle = function(){
     </div>
     <button type="button" id="portalQuickEnter" aria-hidden="true" tabindex="-1">⚡ 빠른입장</button>
     <div class="rpg-panel" aria-label="내 성장 정보">
-      <div class="rpg-top">
-        <div class="rpg-main">
-          <div class="rpg-title-row"><b id="rpgTitle">풋내기 타짜</b><span class="rpg-wallet"><small>자본금</small><span id="rpgWallet">100,000냥</span></span></div>
+      <div class="rpg-top hero-top">
+        <button type="button" class="hero-avatar-btn grade-0" id="heroAvatarBtn" aria-label="대표 캐릭터 성장 열기"><span id="heroAvatarSlot"></span><span class="hero-lv-badge" id="heroLvBadge">Lv.1</span></button>
+        <div class="rpg-main hero-main">
+          <div class="hero-name-row"><b id="heroNameLine">대표 캐릭터</b><span class="hero-stars" id="heroStars"></span></div>
+          <div class="hero-ability" id="heroAbilityLine">대표 캐릭터를 골라 키워 보세요</div>
           <div class="rpg-exp-track"><div class="rpg-exp-fill" id="rpgExpFill"></div></div>
           <div class="rpg-sub"><span id="rpgExpText">경험치 0 / 100</span><span id="rpgRecord">0판 · 0승 · 대회 우승 0회</span></div>
         </div>
+        <button type="button" class="hero-grow-btn" id="heroGrowBtn">성장</button>
       </div>
+      <div class="rpg-title-row" style="display:none"><b id="rpgTitle">풋내기 타짜</b><span class="rpg-wallet"><small>자본금</small><span id="rpgWallet">100,000냥</span></span></div>
       <div class="rpg-menu-grid">
         <button type="button" class="menu-quest" id="rpgQuestBtn"><span class="menu-ico" aria-hidden="true">🏆</span>퀘스트</button>
         <button type="button" class="menu-dex" id="rpgDexBtn"><span class="menu-ico" aria-hidden="true">📖</span>수집 도감</button>
@@ -3343,7 +3394,7 @@ window.__startSeotdaFromTitle = function(){
           <div id="speedTimerBox" class="speed-timer-box hidden">
             <span class="st-top" id="speedTimerLabel">⏱ 제한</span>
             <div class="st-track"><div id="speedTimerBar" class="st-fill"></div></div>
-            <span id="speedTimerSec" class="st-sec">10.0s</span>
+            <span id="speedTimerSec" class="st-sec">15.0s</span>
           </div>
           <div class="hud-pot-pill">콜 기준 <b id="target">0</b>냥</div>
         </div>
@@ -3439,6 +3490,7 @@ window.__startSeotdaFromTitle = function(){
                   <div class="piggy-amount" id="centerPotSpot">0냥</div>
                   <div class="center-chip-pile" id="centerChipPile" aria-hidden="true"></div>
                   <div class="piggy-sub" id="centerTableSub">중앙 판돈</div>
+                  <div class="restart-stack-banner hidden" id="restartStackBanner" role="status"></div>
                 </div>
               </div>
             </div>
@@ -4009,12 +4061,12 @@ function updateDealerCallout(g){
     return;
   }
   if(g.specialEffect&&(g.phase==='done'||g.phase==='gameover')){
-    el.textContent=`특수 연출 발동! ${g.specialEffect.winnerName} 님의 ${g.specialEffect.label} 승부가 테이블을 달궜습니다.`;
+    el.textContent=cleanHandText(`특수 연출 발동! ${g.specialEffect.winnerName} 님의 ${g.specialEffect.label} 승부가 테이블을 달궜습니다.`);
     return;
   }
   if(g.winnerUid&&(g.phase==='done'||g.phase==='gameover')){
     const w=g.players.find(p=>p.uid===g.winnerUid);
-    el.textContent=`${w?w.name:'승자'} 님이 중앙 판돈을 쓸어 담았습니다. 다음 판 준비를 해주세요.`;
+    el.textContent=cleanHandText(`${w?w.name:'승자'} 님이 중앙 판돈을 쓸어 담았습니다. 다음 판 준비를 해주세요.`);
     return;
   }
   triggerSeatChipFlightsFromLog(g);
@@ -4473,8 +4525,30 @@ const show=id=>{
   ['login','lobby','room','game'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
 };
 const fmt=n=>Math.floor(n||0).toLocaleString('ko-KR');
-const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function say(s){const el=$('log');if(!el)return;const d=document.createElement('div');d.className='log-line';d.textContent=s;el.prepend(d)}
+/* 합의한 족보 표기만 화면에 나가게 하는 정리 함수.
+   합의에 없는 전통 족보 이름이 옛 기록·온라인 상대·채팅·멘트 어디서 들어와도
+   합의한 끗/다시하기 표기로 바꿔서 표시한다. 규칙·점수는 건드리지 않는다. */
+const TRAD_HAND_LABELS=[
+  ['\uba4d\ud145\uad6c\ub9ac\uad6c\uc0ac','4+9 다시하기'],
+  ['\uc554\ud589\uc5b4\uc0ac','1끗'],
+  ['\uc138\ub959','4+6 10끗'],
+  ['\uad6c\uc0a5','망통'],
+  ['\uc54c\ub9ac','3끗'],
+  ['\ub3c5\uc0ac','5끗'],
+  ['\uc7a5\uc0a5','1끗'],
+  ['\uc7a5\uc0ac','4끗'],
+  ['\uad6c\uc0ac','4+9 다시하기'],
+  ['\uac11\uc624','9끗'],
+  ['\uc0a5\ub561','1땡']
+];
+function cleanHandText(s){
+  let out=String(s??'');
+  for(const [bad,good] of TRAD_HAND_LABELS) out=out.split(bad).join(good);
+  return out;
+}
+window.cleanHandText=cleanHandText;
+const safe=s=>cleanHandText(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function say(s){const el=$('log');if(!el)return;const d=document.createElement('div');d.className='log-line';d.textContent=cleanHandText(s);el.prepend(d)}
 function aiSpeak(g,p,kind){
   if(!p?.isAI||!p.lines?.[kind]?.length)return;
   const now=Date.now(), cur=g.speechLine;
@@ -4482,7 +4556,7 @@ function aiSpeak(g,p,kind){
   if(kind!=='win'&&cur&&now-(cur.ts||0)<3400)return;
   const list=p.lines[kind].filter(x=>!cur||x!==cur.text);
   const pool=list.length?list:p.lines[kind];
-  const line=pool[Math.floor(Math.random()*pool.length)];
+  const line=cleanHandText(pool[Math.floor(Math.random()*pool.length)]);
   g.speechLine={who:p.uid,name:p.name,text:line,ts:now};
   addLog(g,`💬 ${p.name}: "${line}"`);
 }
@@ -5084,6 +5158,7 @@ function makeDeck(){
 function isRedGwang(c,n){return c.n===n&&c.kind==='광'}
 function isBlackCard(c,n){return c.n===n&&c.kind!=='광'}
 
+/* 합의한 표기만 만든다: 끗·망통·땡·광땡·장땡·나르기·땡잡이·다시하기. 그 외 조합은 전부 끗이다. */
 function pairRank(pair){
   let [a,b]=pair,ns=[a.n,b.n],sum=(a.n+b.n)%10,product=a.n*b.n;
   const g1=pair.some(c=>isRedGwang(c,1)),g3=pair.some(c=>isRedGwang(c,3)),g8=pair.some(c=>isRedGwang(c,8));
@@ -5174,6 +5249,8 @@ function aiChoice(p,g){
   const ten46Opt=opts.find(x=>x.key==='ten46');
   const restartOpt=opts.find(x=>x.key==='restart');
   const hasOpenedAny=opened.length>0;
+  /* 장땡·초광땡이 이미 열렸으면 다시하기는 무효라 고르지 않는다 */
+  const restartBlocked=opened.some(x=>['jangddaeng','chogwang'].includes(x.score?.key));
 
   if(ten46Opt||restartOpt){
     if(hasOpenedAny){
@@ -5182,7 +5259,7 @@ function aiChoice(p,g){
         return ten46Opt;
       }
       // 10끗으로 이기기 어려운 강한 패가 이미 나온 상태면 다시하기 우선
-      if(restartOpt&&maxOpenedScore>10){
+      if(restartOpt&&!restartBlocked&&maxOpenedScore>10){
         return restartOpt;
       }
     }else{
@@ -5193,7 +5270,7 @@ function aiChoice(p,g){
     }
   }
 
-  if(restartOpt){
+  if(restartOpt&&!restartBlocked){
     const highOpened=opened.some(x=>x.score.score>best.score);
     const strongPot=(g.pot||0)>=(35000-specBoost*30000);
     if(highOpened||(strongPot&&best.score<10)){
@@ -5212,16 +5289,16 @@ function nextTurn(g,from){
   return -1;
 }
 
-function addLog(g,s){g.log.unshift(s);g.log=g.log.slice(0,160)}
-function setLastPlay(p,label){if(!p||!label)return;p.lastPlay=label;}
+function addLog(g,s){g.log.unshift(cleanHandText(s));g.log=g.log.slice(0,160)}
+function setLastPlay(p,label){if(!p||!label)return;p.lastPlay=cleanHandText(label);}
 function getLastPlayDisplay(p,me,mine){
   if(p.folded)return '다이';
-  if(p.lastPlay)return p.lastPlay;
-  if(p.score?.name)return p.score.name;
+  if(p.lastPlay)return cleanHandText(p.lastPlay);
+  if(p.score?.name)return cleanHandText(p.score.name);
   if(me&&mine?.length&&publicGame?.phase==='bet'&&!peekAllOpened(mine,publicGame))return '패 오픈 전';
   if(me&&mine?.length>=2){
     const top=optionsFor({cards:mine}).sort((a,b)=>b.score-a.score)[0];
-    if(top)return `보유 패 (${top.name})`;
+    if(top)return `보유 패 (${cleanHandText(top.name)})`;
   }
   return '패 비공개';
 }
@@ -5656,7 +5733,7 @@ function resolve(g){
     autoRepayLoanOnWin(g,solo);
     saveHandResult(g,solo,g.pot);
     aiSpeak(g,solo,'win');
-    g.pot=0;g.phase='done';
+    g.pot=0;g.phase='done';g.restartStack=0;
     g.dealer=g.players.indexOf(solo);
     checkBankruptcy(g);
     return;
@@ -5702,26 +5779,32 @@ function resolve(g){
     addLog(g,solo.name+' 단독 생존 승리 ('+fmt(g.pot)+'냥)');
     autoRepayLoanOnWin(g,solo);
     saveHandResult(g,solo,g.pot);
-    g.pot=0;g.phase='done';
+    g.pot=0;g.phase='done';g.restartStack=0;
     g.dealer=g.players.indexOf(solo);
     checkBankruptcy(g);
     return;
   }
 
-  const hasJangddaeng=alive.some(p=>p.score?.key==='jangddaeng');
-  const restarts=hasJangddaeng?[]:alive.filter(p=>p.score?.key==='restart').sort((a,b)=>restartBeforeNareugi?(a.openOrder-b.openOrder):(b.openOrder-a.openOrder));
-  if(hasJangddaeng&&alive.some(p=>p.score?.key==='restart')){
+  /* 장땡·초광땡이 있으면 다시하기 무효 (초광땡이 장땡보다 높은데 다시하기에
+     밀리면 안 되므로 둘 다 막는다) */
+  const restartBlocker=alive.find(p=>['jangddaeng','chogwang'].includes(p.score?.key));
+  const restarts=restartBlocker?[]:alive.filter(p=>p.score?.key==='restart').sort((a,b)=>restartBeforeNareugi?(a.openOrder-b.openOrder):(b.openOrder-a.openOrder));
+  if(restartBlocker&&alive.some(p=>p.score?.key==='restart')){
+    const blockerLabel=restartBlocker.score.key==='chogwang'?'초광땡':'장땡';
     alive.forEach(p=>{
       if(p.score?.key==='restart'){
         p.score.score=0;
-        p.score.name='다시하기 무효(장땡 우선)';
-        setLastPlay(p,'다시하기 무효(장땡 우선)');
+        p.score.name=`다시하기 무효(${blockerLabel} 우선)`;
+        setLastPlay(p,`다시하기 무효(${blockerLabel} 우선)`);
       }
     });
-    addLog(g,'👑 장땡(10+10) 등장! 다시하기는 무효 처리되고 장땡 승부가 우선합니다.');
+    addLog(g,`👑 ${blockerLabel} 등장! 다시하기는 무효 처리되고 ${blockerLabel} 승부가 우선합니다.`);
   }
   if(restarts.length){
     const laterTrigger=restarts[0];
+    /* 다시하기 중첩: 판돈은 이월되어 계속 쌓이고, 최종 승자가 전부 가져간다.
+       carryPot에는 이전 이월분이 이미 포함돼 있어 중복 계산 없이 그대로 넘긴다. */
+    g.restartStack=(g.restartStack||0)+1;
     g.carryPot=g.pot;
     g.pot=0;
     g.restartOccurred=true;
@@ -5751,11 +5834,12 @@ function resolve(g){
       triggerUid:laterTrigger.uid,
       reason:restartBeforeNareugi?'선행 다시하기(나르기 후속)':'다시하기',
       carryPot:g.carryPot,
+      stack:g.restartStack,
       halfAmount,
       optionalUids,
       nareugiNames:(g.nareugiQueue||[]).map(id=>g.players.find(x=>x.uid===id)?.name).filter(Boolean)
     };
-    addLog(g,`🚨💥 [다시하기 발동!] ${laterTrigger.name}(${g.restartInfo.reason} → 다음 판 선) · 생존자 자동 참여 · 이월 판돈 ${fmt(g.carryPot)}냥`);
+    addLog(g,`🚨💥 [다시하기 ${g.restartStack}중첩 발동!] ${laterTrigger.name}(${g.restartInfo.reason} → 다음 판 선) · 생존자 자동 참여 · 쌓인 판돈 ${fmt(g.carryPot)}냥 전부 이월`);
     saveHandResult(g,null,g.carryPot);
     g.lastResult.winnerName='다시하기';
     g.lastResult.winnerScore='다시하기 · 판돈 이월';
@@ -5814,14 +5898,31 @@ function resolve(g){
   }
   aiSpeak(g,winner,'win');
   saveHandResult(g,winner,g.pot);
-  g.pot=0;g.phase='done';
+  g.pot=0;g.phase='done';g.restartStack=0;
   g.dealer=g.players.indexOf(winner);
   checkBankruptcy(g);
 }
 
+function sanitizeGameText(g){
+  if(!g||typeof g!=='object')return g;
+  const cleanObj=(o,keys)=>{if(o&&typeof o==='object')for(const k of keys)if(typeof o[k]==='string')o[k]=cleanHandText(o[k]);};
+  if(Array.isArray(g.log))g.log=g.log.map(x=>cleanHandText(x));
+  cleanObj(g.speechLine,['name','text']);cleanObj(g.chatLine,['name','text']);
+  cleanObj(g.restartInfo,['by','reason']);
+  const cleanEffect=e=>{cleanObj(e,['label','quote','winnerName']);(e?.targetHands||[]).forEach(h=>cleanObj(h,['name','score']));};
+  cleanEffect(g.specialEffect);(g.specialEffects||[]).forEach(cleanEffect);
+  (g.allinEvents||[]).forEach(e=>cleanObj(e,['name']));
+  (g.players||[]).forEach(pl=>{cleanObj(pl,['name','lastPlay']);cleanObj(pl.score,['name']);cleanObj(pl.chosen,['name']);});
+  for(const r of [g.lastResult,g.prevResult]){
+    cleanObj(r,['winnerName','winnerScore']);
+    (r?.players||[]).forEach(pl=>cleanObj(pl,['name','score']));
+    cleanEffect(r?.specialEffect);(r?.specialEffects||[]).forEach(cleanEffect);
+  }
+  return g;
+}
 function publicView(g){
   return{
-    mode:g.mode,pendingSeats:g.pendingSeats??null,round:g.round,betRound:g.betRound,phase:g.phase,pot:g.pot,carryPot:g.carryPot||0,currentBet:g.currentBet,lastBetAmount:g.lastBetAmount||1000,allinEvents:g.allinEvents||[],
+    mode:g.mode,pendingSeats:g.pendingSeats??null,round:g.round,betRound:g.betRound,phase:g.phase,pot:g.pot,carryPot:g.carryPot||0,restartStack:g.restartStack||0,currentBet:g.currentBet,lastBetAmount:g.lastBetAmount||1000,allinEvents:g.allinEvents||[],
     turn:g.turn,dealer:g.dealer,log:g.log,lastBetEvent:g.lastBetEvent||null,winnerUid:g.winnerUid||null,restartOccurred:!!g.restartOccurred,restartTriggerUid:g.restartTriggerUid||null,restartInfo:g.restartInfo||null,rejoinChoices:g.rejoinChoices||{},specialEffect:g.specialEffect||null,specialEffects:Array.isArray(g.specialEffects)?g.specialEffects:[],lastResult:g.lastResult||null,prevResult:g.prevResult||null,tourneyMode:!!g.tourneyMode,
     reactions:g.reactions||{},chatLine:g.chatLine||null,speechLine:g.speechLine||null,
     players:g.players.map(p=>({
@@ -5845,7 +5946,7 @@ async function publish(){
       if(p.uid===uid)myPrivate={cards:p.cards,chosen:p.chosen||null,updatedAt:Date.now()};
     }
   }
-  publicGame=publicView(g);
+  publicGame=sanitizeGameText(publicView(g));
   renderGame();
   if(g.phase==='done')scheduleAiWinnerNextHand(g);
 }
@@ -6094,18 +6195,18 @@ async function hostStep(){
 function listenGame(){
   let a=dbApi.listenPath('game',async v=>{
     if(v){
-      publicGame=v;
+      publicGame=sanitizeGameText(v);
       show('game');
       if(!isHost&&!myPrivate&&uid&&dbApi.getVal){
         try{
           const pv=await dbApi.getVal('private/'+uid);
-          if(pv)myPrivate=pv;
+          if(pv){if(pv.chosen?.name)pv.chosen.name=cleanHandText(pv.chosen.name);myPrivate=pv;}
         }catch(_){}
       }
       renderGame();
     }
   });
-  let b=dbApi.listenPath('private/'+uid,v=>{if(v){myPrivate=v;renderGame()}});
+  let b=dbApi.listenPath('private/'+uid,v=>{if(v){if(v.chosen?.name)v.chosen.name=cleanHandText(v.chosen.name);myPrivate=v;renderGame()}});
   gameStop=()=>{a();b()};
 }
 
@@ -6170,7 +6271,7 @@ function listenActions(){
         await publish();
         continue;
       }else if(a.type==='chat'){
-        const msg=String(a.text||'').trim().slice(0,50);
+        const msg=cleanHandText(String(a.text||'').trim().slice(0,50));
         if(msg){g.chatLine={who,name:p.name,text:msg,ts:Date.now()};g.speechLine=g.chatLine;addLog(g,`🗣️ ${p.name}: "${msg}"`)}
         await dbApi.setVal('actions/'+who,null);
         await publish();
@@ -6284,7 +6385,7 @@ async function sendAction(type,extra={}){
 function resetMatchState(g){
   playedCutinEventIds.clear();
   cutinQueue.length=0;
-  g.round=0;g.betRound=1;g.phase='bet';g.pot=0;g.carryPot=0;g.nareugiQueue=[];
+  g.round=0;g.betRound=1;g.phase='bet';g.pot=0;g.carryPot=0;g.restartStack=0;g.nareugiQueue=[];
   g.tourneyMode=!!window.__rpgTourneyActive;g.elimSeq=0;g.lastResult=null;g.prevResult=null;
   g.restartTriggerUid=null;
   g.restartOccurred=false;g.restartInfo=null;g.rejoinChoices={};g.specialEffect=null;g.specialEffects=[];
@@ -6471,10 +6572,10 @@ function renderSingleCutin({type, badge, title, sub, quote, winnerName, winnerCa
   else if (type === 'allin') { sfx.allin(); triggerHaptic([60,30,60]); triggerFlash(false); spawnParticles(['🔥','💥','⚡'], 14); }
 
   card.className = 'cutin-card' + (type ? (' ' + type + '-cut') : '');
-  if ($('cutinBadge')) $('cutinBadge').textContent = badge || 'CUT-IN';
-  if ($('cutinTitle')) $('cutinTitle').textContent = title || '';
-  if ($('cutinSub')) $('cutinSub').textContent = sub || '';
-  if ($('cutinQuote')) $('cutinQuote').textContent = quote || '';
+  if ($('cutinBadge')) $('cutinBadge').textContent = cleanHandText(badge || 'CUT-IN');
+  if ($('cutinTitle')) $('cutinTitle').textContent = cleanHandText(title || '');
+  if ($('cutinSub')) $('cutinSub').textContent = cleanHandText(sub || '');
+  if ($('cutinQuote')) $('cutinQuote').textContent = cleanHandText(quote || '');
   const hasVs = !!(winnerCards && winnerCards.length);
   const vsEl = $('cutinVs');
   if (vsEl) {
@@ -6929,7 +7030,9 @@ function updateLiveDialogue(g){
   }
 
 
-const TURN_TIME_LIMIT_MS=10000;
+/* 내 차례 제한시간: 패 조합 선택 20초, 배팅 15초 (기존 각 10초에서 여유 있게) */
+const TURN_TIME_LIMIT_MS={choose:20000,bet:15000};
+let turnLimitMs=TURN_TIME_LIMIT_MS.bet;
 let turnDeadlineTs=0;
 let turnTimerSig='';
 let lastTickSec=-1;
@@ -6938,41 +7041,18 @@ let speedTimerInterval=null;
 
 
 function pickBestChooseOption(p, g){
+  /* 패 선택 시간 초과 시 자동 선택: 가진 패 중 가장 높은 족보 조합을 낸다.
+     다시하기·나르기는 족보가 아니라 판을 뒤집는 특수 선택이라 자동으로는
+     고르지 않고(직접 눌러야 발동), 땡잡이는 잡을 광땡·땡이 이미 열려 있을
+     때만 최고 패로 친다(못 잡으면 0끗이라 최고 패가 아님). */
   const opts=optionsFor(p);
   if(!opts||!opts.length)return null;
   const opened=(g?.players||[]).filter(x=>x.opened&&x.score&&!x.folded);
-  const maxOpenedScore=opened.length?Math.max(...opened.map(x=>x.score.score)):0;
-  const hasJangddaeng=opened.some(x=>x.score?.key==='jangddaeng');
-
-  // 1) 초광땡(600) 또는 장땡(400)이 있으면 정면 승부 우선
-  const chogwangOpt=opts.find(x=>x.key==='chogwang');
-  if(chogwangOpt)return chogwangOpt;
-  const jangddaengOpt=opts.find(x=>x.key==='jangddaeng');
-  if(jangddaengOpt)return jangddaengOpt;
-
-  // 2) 나르기(8광+검2)와 일반 패가 같이 나올 때
-  const nareugiOpt=opts.find(x=>x.key==='nareugi');
-  const nonSpecialBest=[...opts]
-    .filter(x=>x.key!=='nareugi'&&x.key!=='restart')
-    .sort((a,b)=>b.score-a.score||b.product-a.product)[0]||null;
-  const restartOpt=opts.find(x=>x.key==='restart')||null;
-
-  if(nareugiOpt){
-    // 상대가 광땡/장땡/고땡으로 압박 중이거나 판돈이 크고 내 일반 패가 약하면 나르기 우선
-    const needRecovery=maxOpenedScore>=310||((g?.pot||0)>=40000&&(!nonSpecialBest||nonSpecialBest.score<200));
-    if(needRecovery)return nareugiOpt;
-    if(nonSpecialBest&&nonSpecialBest.score>=200)return nonSpecialBest;
-  }
-
-  // 3) 다시하기(4+9, 4+6 다시하기)가 같이 나올 때
-  if(restartOpt&&!hasJangddaeng){
-    const ten46Opt=opts.find(x=>x.key==='ten46');
-    if(opened.length>0&&maxOpenedScore<=10&&ten46Opt)return ten46Opt;
-    const isWeakHand=!nonSpecialBest||nonSpecialBest.score<7||maxOpenedScore>nonSpecialBest.score;
-    if(isWeakHand)return restartOpt;
-  }
-
-  return nonSpecialBest||opts.sort((a,b)=>b.score-a.score||b.product-a.product)[0];
+  const catchable=opened.some(x=>['ddaeng','gwangddaeng'].includes(x.score?.key));
+  const candidates=opts.filter(x=>
+    x.key!=='restart'&&x.key!=='nareugi'&&(x.key!=='ttangjabi'||catchable));
+  const pool=candidates.length?candidates:opts;
+  return [...pool].sort((a,b)=>b.score-a.score||b.product-a.product)[0]||null;
 }
 
 function syncTurnCountdown(g, myTurn){
@@ -6995,18 +7075,20 @@ function syncTurnCountdown(g, myTurn){
   const sig=`${g.round}-${g.phase}-${g.betRound}-${g.turn}`;
   if(sig!==turnTimerSig){
     turnTimerSig=sig;
-    turnDeadlineTs=Date.now()+TURN_TIME_LIMIT_MS;
+    turnLimitMs=TURN_TIME_LIMIT_MS[g.phase]||TURN_TIME_LIMIT_MS.bet;
+    turnDeadlineTs=Date.now()+turnLimitMs;
     lastTickSec=-1;
     autoFoldFiredSig='';
   }
 
   box.classList.remove('hidden');
-  if(lblEl)lblEl.textContent=g.phase==='choose'?'⏱ 패 선택 제한시간 (초과 시 자동 다이)':'⏱ 배팅 제한시간 (초과 시 자동 다이)';
+  /* 패 선택 초과는 다이가 아니라 최고 패 자동 선택, 배팅 초과만 자동 다이 */
+  if(lblEl)lblEl.textContent=g.phase==='choose'?'⏱ 패 선택 제한시간 (초과 시 최고 패 자동 선택)':'⏱ 배팅 제한시간 (초과 시 자동 다이)';
 
   const updateTick=()=>{
     if(!turnDeadlineTs)return;
     const remMs=Math.max(0,turnDeadlineTs-Date.now());
-    const pct=Math.max(0,Math.min(100,(remMs/TURN_TIME_LIMIT_MS)*100));
+    const pct=Math.max(0,Math.min(100,(remMs/turnLimitMs)*100));
     const secCeil=Math.ceil(remMs/1000);
     secEl.textContent=`${(remMs/1000).toFixed(1)}s`;
     bar.style.width=`${pct}%`;
@@ -7115,7 +7197,7 @@ function evaluateComboAgainstOpponents(myOpt, oppHands, g){
   const alive=contestants.filter(c=>c.opt&&c.opt.key!=='nareugi');
   if(alive.length<=1)return 'win';
 
-  const hasJang=alive.some(c=>c.opt.key==='jangddaeng');
+  const hasJang=alive.some(c=>c.opt.key==='jangddaeng'||c.opt.key==='chogwang');
   const restarts=hasJang?[]:alive.filter(c=>c.opt.key==='restart');
   if(restarts.length){
     return myOpt.key==='restart'?'restart':'restart_other';
@@ -7124,8 +7206,9 @@ function evaluateComboAgainstOpponents(myOpt, oppHands, g){
   const scored=alive.map(c=>({
     isMe:c.isMe,
     key:c.opt.key,
-    name:c.opt.name,
-    score:c.opt.score,
+    /* 장땡·초광땡 앞 다시하기는 무효(0점) — resolve와 동일하게 처리 */
+    name:(hasJang&&c.opt.key==='restart')?'다시하기 무효(0끗)':c.opt.name,
+    score:(hasJang&&c.opt.key==='restart')?0:c.opt.score,
     product:c.opt.product||(c.opt.pair?c.opt.pair.reduce((a,x)=>a*x.n,1):1),
     openOrder:c.openOrder
   }));
@@ -7367,8 +7450,8 @@ function renderHandResult(g){
   if(!show||cutinBusy){overlay.classList.add('hidden');overlay.setAttribute('aria-hidden','true');return;}
   if(overlay.dataset.resultKey!==key){
     overlay.dataset.resultKey=key;
-    $('v111ResultTitle').textContent=`🏆 ${r.winnerName} 승리`;
-    $('v111ResultScore').textContent=r.winnerScore||'승리';
+    $('v111ResultTitle').textContent=cleanHandText(`🏆 ${r.winnerName} 승리`);
+    $('v111ResultScore').textContent=cleanHandText(r.winnerScore||'승리');
     $('v111ResultPot').textContent=`기본 판돈 ${fmt(r.potAwarded)}냥`;
     $('v111ResultRows').innerHTML=(r.players||[]).map(p=>{
       const won=p.uid===r.winnerUid;const cards=p.cards?.length?`<div class="v111-result-cards">${pairCardsHtml(p.cards,p.pair)}</div>`:'<div class="v111-result-sub">패 비공개 · 다이</div>';
@@ -7432,6 +7515,22 @@ function renderGame(){
       pileEl.innerHTML=buildCenterChipPileHtml(potVal);
     }
     if($('centerTableSub'))$('centerTableSub').textContent=`콜 ${fmt(g.currentBet)} · ${g.mode}장 테이블`;
+    /* 다시하기 중첩: 2중첩부터 중첩 횟수와 쌓인 판돈을 크게 표시.
+       쌓인 판돈은 이월분(carryPot) 또는 진행 중 전체 판돈(pot)이며 최종 승자가 전부 가져간다. */
+    const stackBanner=$('restartStackBanner');
+    if(stackBanner){
+      const stack=g.restartStack||0;
+      const stackedPot=(g.phase==='done'&&g.restartOccurred)?(g.carryPot||0):potVal;
+      if(stack>=2){
+        stackBanner.textContent=`♻️ 다시하기 ${stack}중첩 · 쌓인 판돈 ${fmt(stackedPot)}냥`;
+        stackBanner.classList.remove('hidden');
+      }else if(stack===1&&(g.restartOccurred||(g.carryPot||0)>0||g.phase==='bet'||g.phase==='choose'||g.phase==='show')){
+        stackBanner.textContent=`♻️ 다시하기 이월 판돈 ${fmt(stackedPot)}냥`;
+        stackBanner.classList.remove('hidden');
+      }else{
+        stackBanner.classList.add('hidden');
+      }
+    }
     if(hub){
       hub.classList.remove('tier-2','tier-3','tier-4');
       let tierNum=1;
@@ -7680,7 +7779,7 @@ function renderGame(){
       }
     }else if(g.phase==='done'||g.phase==='gameover'){
       const mePub=g.players.find(p=>p.uid===uid);
-      if($('myBestHint'))$('myBestHint').textContent=mePub?.score?.name?`족보: ${mePub.score.name}`:'판 종료';
+      if($('myBestHint'))$('myBestHint').textContent=mePub?.score?.name?cleanHandText(`족보: ${mePub.score.name}`):'판 종료';
     }else{
       if($('myBestHint'))$('myBestHint').textContent='오픈 대기 중';
     }
@@ -7753,27 +7852,27 @@ function renderGame(){
       if(se.type==='chogwang'){
         if($('bonusBannerTitle'))$('bonusBannerTitle').textContent=`🔥✨ 초광땡(1·3·8광) 작렬!!`;
         if($('bonusBannerSub'))$('bonusBannerSub').textContent=`${se.winnerName} · 전 플레이어 각 ${fmt(se.bonusPerHead)}냥 징수`;
-        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=se.quote||'';
+        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=cleanHandText(se.quote||'');
       }else if(se.type==='jangddaeng'){
         if($('bonusBannerTitle'))$('bonusBannerTitle').textContent=`👑✨ 장땡(10+10) 달성!!`;
         if($('bonusBannerSub'))$('bonusBannerSub').textContent=`${se.winnerName} · 전 플레이어 각 ${fmt(se.bonusPerHead)}냥 징수`;
-        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=se.quote||'';
+        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=cleanHandText(se.quote||'');
       }else if(se.type==='nareugi'){
         if($('bonusBannerTitle'))$('bonusBannerTitle').textContent=`🦅⚡ 나르기(8광+검2) 발동!!`;
         if($('bonusBannerSub'))$('bonusBannerSub').textContent=`${se.winnerName} · 투입금 ${fmt(se.refundAmount||0)}냥 회수`;
-        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=se.quote||'';
+        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=cleanHandText(se.quote||'');
       }else if(se.type==='gwangddaeng'){
-        if($('bonusBannerTitle'))$('bonusBannerTitle').textContent=`🌟✨ ${se.label} 보너스 작렬!!`;
+        if($('bonusBannerTitle'))$('bonusBannerTitle').textContent=cleanHandText(`🌟✨ ${se.label} 보너스 작렬!!`);
         if($('bonusBannerSub'))$('bonusBannerSub').textContent=`${se.winnerName} · 전 플레이어 각 ${fmt(se.bonusPerHead||5000)}냥 징수`;
-        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=se.quote||'';
+        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=cleanHandText(se.quote||'');
       }else if(se.type==='ddaeng'){
-        if($('bonusBannerTitle'))$('bonusBannerTitle').textContent=`🔥💰 ${se.label} 압승 보너스!!`;
+        if($('bonusBannerTitle'))$('bonusBannerTitle').textContent=cleanHandText(`🔥💰 ${se.label} 압승 보너스!!`);
         if($('bonusBannerSub'))$('bonusBannerSub').textContent=`${se.winnerName} · 전 플레이어 각 ${fmt(se.bonusPerHead||2000)}냥 징수`;
-        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=se.quote||'';
+        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=cleanHandText(se.quote||'');
       }else if(se.type==='ttangjabi'){
         if($('bonusBannerTitle'))$('bonusBannerTitle').textContent=`🎯⚡ 땡잡이(3광+검7) 발동!!`;
         if($('bonusBannerSub'))$('bonusBannerSub').textContent=`${se.winnerName} · (${(se.targets||[]).join(', ')}) 포획!`;
-        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=se.quote||'';
+        if($('bonusBannerQuote'))$('bonusBannerQuote').textContent=cleanHandText(se.quote||'');
       }
     }
   
@@ -7830,7 +7929,7 @@ function renderGame(){
         const wrBadge=optWr?(o.key==='nareugi'?` · 회수 ${optWr.escapePct}%`:o.key==='restart'?` · 이월 ${optWr.restartPct}%`:` · 승률 ${optWr.winPct}%`):'';
         const thisSig=`${o.key}|${o.pair.map(c=>c.id).sort().join(',')}`;
         const starHtml=(recSig&&thisSig===recSig)?`<span class="rec-star-badge">★추천</span>`:'';
-        b.innerHTML=`<div><b>${o.name}</b>${starHtml}<span style="color:#fde047;font-size:11px">${wrBadge}</span></div><div style="font-size:11px;color:#d6e5da">[${cardLabel}]</div>`;
+        b.innerHTML=`<div><b>${safe(o.name)}</b>${starHtml}<span style="color:#fde047;font-size:11px">${wrBadge}</span></div><div style="font-size:11px;color:#d6e5da">[${cardLabel}]</div>`;
         b.onclick=()=>sendAction('choose',{key:o.key,ids:o.pair.map(c=>c.id).sort().join(',')});
         $('choices').appendChild(b);
       });
@@ -7865,14 +7964,14 @@ let sendFeedbackTimer=null;
 function showSendFeedback(label){
   const tag=$('sendFeedbackTag');
   if(!tag)return;
-  tag.textContent=label||'✓ 전송됨';
+  tag.textContent=cleanHandText(label||'✓ 전송됨');
   tag.classList.remove('hidden');
   if(sendFeedbackTimer)clearTimeout(sendFeedbackTimer);
   sendFeedbackTimer=setTimeout(()=>tag.classList.add('hidden'),1600);
 }
 
 async function dispatchChatMessage(text){
-  const clean=String(text||'').trim().slice(0,50);
+  const clean=cleanHandText(String(text||'').trim().slice(0,50));
   if(!clean)return;
   sfx.chipLight();
   if(sfx.chatPop)sfx.chatPop();
@@ -7965,7 +8064,7 @@ $('start').onclick=async()=>{
     human.push({uid:'AI'+(++k),name:a[0],avatar:a[1],isAI:true,chips:(typeof window.__rpgAiChips==='number'?window.__rpgAiChips:START_CHIPS),loanAmount:0,stake:0,bankrupt:false,winStreak:0,maxStreak:0,bonusEarned:0,personality:a[2],lines:a[3],cards:[]});
   }
   if(window.__rpgOnGameStart)window.__rpgOnGameStart();
-  hostState={mode:+$('mode').value,round:0,betRound:1,phase:'bet',pot:0,currentBet:1000,turn:0,dealer:0,players:human,log:[],carryPot:0,nareugiQueue:[],restartOccurred:false,restartInfo:null,restartTriggerUid:null,rejoinChoices:{},winnerUid:null,reactions:{},chatLine:null,speechLine:null,tourneyMode:!!window.__rpgTourneyActive,elimSeq:0,lastResult:null,prevResult:null,specialEffect:null,specialEffects:[]};
+  hostState={mode:+$('mode').value,round:0,betRound:1,phase:'bet',pot:0,currentBet:1000,turn:0,dealer:0,players:human,log:[],carryPot:0,restartStack:0,nareugiQueue:[],restartOccurred:false,restartInfo:null,restartTriggerUid:null,rejoinChoices:{},winnerUid:null,reactions:{},chatLine:null,speechLine:null,tourneyMode:!!window.__rpgTourneyActive,elimSeq:0,lastResult:null,prevResult:null,specialEffect:null,specialEffects:[]};
   startHand(hostState);
   await dbApi.updateRoot({status:'playing',settings:{mode:hostState.mode,seats}});
   await publish();
@@ -8076,11 +8175,13 @@ renderAvatarPickers();
       <div><b>땡</b><span>9땡부터 1땡까지</span></div>
       <div><b>끗</b><span>두 장 합 끝자리 · 9끗부터 망통(0)까지</span></div>
     </div>
+    <p>위에 없는 조합은 따로 이름을 붙이지 않고 모두 끗(또는 망통)으로만 표시합니다.</p>
     <h3>특수패</h3>
     <ul>
-      <li><b>나르기</b> 8광+검2 — 판돈을 챙기고 빠지며 재경기가 열립니다.</li>
-      <li><b>땡잡이</b> 3광+검7 — 상대의 광땡·땡을 포획합니다. 잡을 패가 없으면 0끗입니다.</li>
-      <li><b>다시하기</b> 4+9 — 판을 무효로 하고 다시 칩니다. 4+6은 10끗과 다시하기 중 선택합니다.</li>
+      <li><b>나르기</b> 8광+검2 — 내 투입금을 회수하고 판에서 빠집니다. 남은 사람들은 그대로 승부하고, 다시하기 재경기가 열리면 재참여 여부를 선택합니다.</li>
+      <li><b>땡잡이</b> 3광+검7 — 상대의 광땡·땡을 포획합니다(장땡은 못 잡습니다). 잡을 패가 없으면 0끗입니다.</li>
+      <li><b>다시하기</b> 4+9 — 판돈을 이월하고 다시 칩니다. 4+6은 10끗과 다시하기 중 선택합니다. 단, 장땡·초광땡이 있으면 다시하기는 무효입니다.</li>
+      <li><b>동점</b> 같은 끗이면 두 장을 곱한 값이 큰 쪽이 이기고, 그래도 같으면 나중에 패를 공개한 쪽이 이깁니다.</li>
     </ul>
     <h3>베팅</h3>
     <ul>
@@ -8309,6 +8410,14 @@ renderAvatarPickers();
   </div>
 </div>
 
+<div id="rpgHeroModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rpgHeroTitle">
+  <div class="loan-modal-card" style="max-width:480px">
+    <div class="loan-modal-title" id="rpgHeroTitle">👑 대표 캐릭터 성장</div>
+    <div id="rpgHeroBody"></div>
+    <button type="button" id="rpgHeroClose" style="width:100%;margin-top:14px">닫기</button>
+  </div>
+</div>
+
 <div id="rpgQuestModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rpgQuestTitle">
   <div class="loan-modal-card">
     <div class="loan-modal-title" id="rpgQuestTitle">🏆 일일 퀘스트</div>
@@ -8423,7 +8532,7 @@ renderAvatarPickers();
   ];
   /* 대회는 판수 제한 없이 최후의 1인(우승자)이 나올 때까지 진행한다 */
 
-  function defaults(){return {wallet:100000,level:1,exp:0,hands:0,wins:0,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{frame:'none',badge:'none',effect:'none'},zoneId:'alley',daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]}};}
+  function defaults(){return {wallet:100000,level:1,exp:0,hands:0,wins:0,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{frame:'none',badge:'none',effect:'none'},zoneId:'alley',daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},heroId:'',heroes:{}};}
   function mergeSave(d){
     var base=defaults();
     if(d&&typeof d==='object'){for(var k in base){ if(d[k]!==undefined)base[k]=d[k]; }}
@@ -8442,6 +8551,21 @@ renderAvatarPickers();
     base.wallet=Math.max(0,Math.floor(Number(base.wallet)||0));
     base.level=Math.max(1,Math.floor(Number(base.level)||1));
     base.exp=Math.max(0,Math.floor(Number(base.exp)||0));
+    /* 대표 캐릭터/아바타 수집: 기존 계정은 heroId가 비어 있어 로비에서 한 번 고른다.
+       자본금·레벨·칭호 등 기존 필드는 위에서 그대로 이전된다. */
+    if(typeof base.heroId!=='string')base.heroId='';
+    if(!base.heroes||typeof base.heroes!=='object')base.heroes={};
+    Object.keys(base.heroes).forEach(function(id){
+      var h=base.heroes[id];
+      if(!h||typeof h!=='object'){delete base.heroes[id]; return;}
+      h.level=Math.min(30,Math.max(1,Math.floor(Number(h.level)||1)));
+      h.exp=Math.max(0,Math.floor(Number(h.exp)||0));
+      h.grade=Math.min(5,Math.max(0,Math.floor(Number(h.grade)||0)));
+      h.skill=Math.min(5,Math.max(1,Math.floor(Number(h.skill)||1)));
+      h.enhance=Math.min(5,Math.max(0,Math.floor(Number(h.enhance)||0)));
+      h.unlocked=!!h.unlocked;
+    });
+    if(base.heroId&&base.heroes[base.heroId])base.heroes[base.heroId].unlocked=true;
     return base;
   }
   function load(){
@@ -8648,7 +8772,7 @@ renderAvatarPickers();
   }
   function toast(msg){
     var el=$('rpgToast'); if(!el)return;
-    el.textContent=msg; el.classList.add('show');
+    el.textContent=window.cleanHandText?window.cleanHandText(msg):msg; el.classList.add('show');
     if(toastTimer)clearTimeout(toastTimer);
     toastTimer=setTimeout(function(){el.classList.remove('show');},3600);
   }
@@ -8670,6 +8794,11 @@ renderAvatarPickers();
   }
   function gainExp(amount,opts){
     opts=opts||{};
+    /* 대표 캐릭터 통찰 + 아바타 수집 보너스 (경험치만 증가, 승패 확률 무관) */
+    var expBonusPct=collectionBonusPct();
+    if(mainHeroId()==='third_eye')expBonusPct+=heroAbilityPct('third_eye');
+    if(expBonusPct>0)amount=Math.round(amount*(1+expBonusPct/100));
+    var heroUps=gainHeroExp(Math.ceil(amount*0.6));
     var beforeCos=unlockedCosNames();
     S.exp+=amount;
     var ups=[];
@@ -8682,15 +8811,236 @@ renderAvatarPickers();
     var freshTitles=checkTitles(true);
     var newCos=unlockedCosNames().filter(function(n){return beforeCos.indexOf(n)<0;});
     save(); render();
-    if(!opts.silent&&(ups.length||freshTitles.length||newCos.length)){
+    if(!opts.silent&&(ups.length||freshTitles.length||newCos.length||heroUps)){
       var parts=[];
       if(ups.length){var last=ups[ups.length-1]; parts.push('🎉 레벨 업! Lv.'+last.level+' · 보너스 '+fmt(last.bonus)+'냥');}
+      if(heroUps&&mainHero())parts.push('👑 대표 캐릭터 「'+heroName(mainHeroId())+'」 Lv.'+mainHero().level+' 달성!');
       if(newCos.length)parts.push('✨ 아바타 꾸미기 해금: '+newCos.join(', '));
       if(freshTitles.length)parts.push('🎖 새 칭호: '+freshTitles.map(function(t){return t.name;}).join(', '));
       toast(parts.join(' · '));
     }
-    return {ups:ups,freshTitles:freshTitles,newCos:newCos};
+    return {ups:ups,freshTitles:freshTitles,newCos:newCos,expGain:amount,heroUps:heroUps};
   }
+
+  /* ---------- 대표 캐릭터 육성 + 아바타 수집 ---------- */
+  var HERO_ORDER=['sp_hunter','rejoin_zombie','third_eye','allin_berserker','vip_goni','vip_madam'];
+  /* 해금은 확률 뽑기가 아니라 업적 달성으로 확정 해금한다.
+     강화·승급·스킬도 자본금을 모으면 100% 성공한다 (실패·하락·파괴 없음).
+     능력 보너스는 경험치·출석 보상·구제금만 — 카드·족보·승률에는 영향이 없다. */
+  var HEROES={
+    sp_hunter:{skill:'특수패 포상',desc:'특수패로 이기면 경험치 추가',unlockCond:'첫 승리 달성',unlockTest:function(){return (S.wins||0)>=1;}},
+    rejoin_zombie:{skill:'불굴의 구제',desc:'구제금 추가 지급',unlockCond:'누적 출석 3회 달성',unlockTest:function(){return S.attend.total>=3;}},
+    third_eye:{skill:'통찰',desc:'경험치 획득 증가',unlockCond:'10승 달성',unlockTest:function(){return S.wins>=10;}},
+    allin_berserker:{skill:'광전사의 열기',desc:'승리·연승 경험치 추가',unlockCond:'올인 3회 달성',unlockTest:function(){return (S.allinCount||0)>=3;}},
+    vip_goni:{skill:'출석의 미소',desc:'출석 보상 증가',unlockCond:'연속 출석 5일 달성',unlockTest:function(){return (S.attendBest||0)>=5||S.attend.streak>=5;}},
+    vip_madam:{skill:'VIP 응원',desc:'대회 경험치 추가',unlockCond:'대회 우승 1회 달성',unlockTest:function(){return S.tourneyWins>=1;}}
+  };
+  var HERO_GRADE_COST=[50000,120000,250000,500000,1000000];
+  var HERO_SKILL_COST=[30000,70000,150000,300000];
+  var HERO_ENHANCE_COST=[20000,40000,80000,150000,300000];
+  function heroState(id){
+    if(!S.heroes[id])S.heroes[id]={level:1,exp:0,grade:0,skill:1,enhance:0,unlocked:false};
+    return S.heroes[id];
+  }
+  function mainHeroId(){return (S.heroId&&HEROES[S.heroId])?S.heroId:'';}
+  function mainHero(){var id=mainHeroId(); return id?heroState(id):null;}
+  function heroExpNeed(level){return 40+level*20;}
+  function heroStars(grade){var s=''; for(var i=0;i<5;i++)s+=(i<grade?'★':'☆'); return s;}
+  function collectionBonusPct(){
+    /* 수집·강화한 아바타가 대표 캐릭터에게 주는 보너스 (상한 15%) */
+    if(typeof HERO_ORDER==='undefined'||!S.heroes)return 0;
+    var unlocked=0,enhance=0;
+    HERO_ORDER.forEach(function(id){
+      var h=S.heroes[id];
+      if(h&&h.unlocked){unlocked+=1; enhance+=h.enhance||0;}
+    });
+    return Math.min(15,unlocked*1+enhance*0.5);
+  }
+  function heroAbilityPct(id){
+    var h=S.heroes[id]; if(!h)return 0;
+    var base=0;
+    if(id==='sp_hunter')base=20+h.skill*10+h.grade*5;
+    else if(id==='rejoin_zombie')base=Math.min(80,20+h.skill*10+h.grade*5);
+    else if(id==='third_eye')base=5+h.skill*3+h.grade*2;
+    else if(id==='allin_berserker')base=10+h.skill*5+h.grade*3;
+    else if(id==='vip_goni')base=10+h.skill*5+h.grade*3;
+    else if(id==='vip_madam')base=20+h.skill*10+h.grade*5;
+    return base;
+  }
+  function heroReward(baseAmount){
+    /* 대표 능력 + 수집 보너스를 합친 추가 보상액 */
+    var pct=collectionBonusPct();
+    return Math.floor(baseAmount*(1+pct/100));
+  }
+  function gainHeroExp(amount){
+    var h=mainHero(); if(!h||amount<=0)return 0;
+    var ups=0;
+    h.exp+=amount;
+    while(h.level<30&&h.exp>=heroExpNeed(h.level)){
+      h.exp-=heroExpNeed(h.level); h.level+=1; ups+=1;
+    }
+    if(h.level>=30)h.exp=Math.min(h.exp,heroExpNeed(30));
+    return ups;
+  }
+  function heroName(id){
+    try{if(typeof AVATARS!=='undefined'&&AVATARS[id])return AVATARS[id].name;}catch(_){}
+    return id;
+  }
+  function setMainHero(id){
+    if(!HEROES[id])return false;
+    var h=heroState(id); h.unlocked=true;
+    S.heroId=id;
+    try{selectedAvatarId=id;}catch(_){}
+    var lobbyAv=$('lobbyAvatarInitial'); if(lobbyAv)lobbyAv.dataset.av='';
+    try{if(typeof renderAvatarPickers!=='undefined')renderAvatarPickers();}catch(_){}
+    save(); render();
+    return true;
+  }
+  function renderHeroPanel(){
+    var id=mainHeroId(), h=id?heroState(id):null;
+    var btn=$('heroAvatarBtn'), slot=$('heroAvatarSlot'), badge=$('heroLvBadge');
+    var nameEl=$('heroNameLine'), starsEl=$('heroStars'), abilityEl=$('heroAbilityLine');
+    var growBtn=$('heroGrowBtn');
+    if(btn)btn.className='hero-avatar-btn grade-'+(h?h.grade:0);
+    if(slot){
+      var avId=id||currentAvatarId();
+      if(slot.dataset.av!==avId){
+        slot.dataset.av=avId;
+        try{slot.innerHTML=(typeof avatarHtml!=='undefined')?avatarHtml(avId):'';}catch(_){slot.innerHTML='';}
+      }
+    }
+    if(badge)badge.textContent=h?('Lv.'+h.level):'선택';
+    if(nameEl)nameEl.textContent=h?(heroName(id)+' · 대표'):'대표 캐릭터를 골라주세요';
+    if(starsEl)starsEl.textContent=h?heroStars(h.grade):'';
+    if(abilityEl){
+      abilityEl.textContent=h
+        ? (HEROES[id].skill+' Lv.'+h.skill+' · '+HEROES[id].desc+' +'+heroAbilityPct(id)+'% · 수집 보너스 +'+collectionBonusPct()+'%')
+        : '처음엔 1명만 사용하고, 나머지는 해금·수집해 보너스를 받습니다';
+    }
+    if(growBtn)growBtn.textContent=h?'성장':'선택하기';
+    var fill=$('rpgExpFill'), text=$('rpgExpText');
+    if(h){
+      if(fill)fill.style.width=Math.min(100,Math.round(h.exp/heroExpNeed(h.level)*100))+'%';
+      if(text)text.textContent='캐릭터 경험치 '+h.exp+' / '+heroExpNeed(h.level)+' · 계정 Lv.'+S.level+' ('+S.exp+'/'+expNeed(S.level)+')';
+    }else{
+      if(fill)fill.style.width=Math.min(100,Math.round(S.exp/expNeed(S.level)*100))+'%';
+      if(text)text.textContent='경험치 '+S.exp+' / '+expNeed(S.level)+' · 최고 자본금 '+fmt(S.bestWallet)+'냥';
+    }
+  }
+  function heroCardHtml(id){
+    var def=HEROES[id], h=S.heroes[id], main=mainHeroId()===id;
+    var unlocked=!!(h&&h.unlocked), picking=!mainHeroId();
+    var img='';
+    try{img=(typeof avatarHtml!=='undefined')?avatarHtml(id):'';}catch(_){}
+    var tag=main?'<span class="hero-tag">👑 대표</span>':(unlocked?'<span class="hero-tag">수집 완료</span>':'<span class="hero-tag">🔒 잠김</span>');
+    var info=unlocked
+      ? ('Lv.'+h.level+' '+heroStars(h.grade)+'<br>스킬 Lv.'+h.skill+' · 강화 +'+h.enhance+'<br>'+def.skill+' +'+heroAbilityPct(id)+'%')
+      : (def.skill+'<br>'+def.desc+'<br>해금 조건: '+def.unlockCond);
+    var btn='';
+    if(picking){
+      btn='<button type="button" data-hero-pick="'+id+'">대표로 선택</button>';
+    }else if(main){
+      btn='<button type="button" disabled>대표 캐릭터</button>';
+    }else if(unlocked){
+      var enhCost=h.enhance>=5?null:HERO_ENHANCE_COST[h.enhance];
+      btn='<button type="button" data-hero-switch="'+id+'">대표로 교체</button>'
+        +'<button type="button" data-hero-enhance="'+id+'" '+(enhCost===null||S.wallet<enhCost?'disabled':'')+'>'
+        +(enhCost===null?'강화 완료 +5':'강화 +'+(h.enhance+1)+' · '+fmt(enhCost)+'냥')+'</button>';
+    }else{
+      var canUnlock=def.unlockTest();
+      btn='<button type="button" data-hero-unlock="'+id+'" '+(canUnlock?'':'disabled')+'>'
+        +(canUnlock?'업적 달성 · 해금하기':('🔒 '+def.unlockCond))+'</button>';
+    }
+    return '<div class="hero-card'+(main?' main':'')+(unlocked||picking?'':' locked')+'">'+img
+      +'<b>'+heroName(id)+'</b>'+tag+'<small>'+info+'</small>'+btn+'</div>';
+  }
+  function renderHero(){
+    var body=$('rpgHeroBody'); if(!body)return;
+    var id=mainHeroId(), h=id?heroState(id):null;
+    var title=$('rpgHeroTitle'), closeBtn=$('rpgHeroClose');
+    if(title)title.textContent=h?'👑 대표 캐릭터 성장':'👑 대표 캐릭터 선택';
+    if(closeBtn)closeBtn.style.display=h?'':'none';
+    var head='';
+    if(h){
+      var img='';
+      try{img=(typeof avatarHtml!=='undefined')?avatarHtml(id):'';}catch(_){}
+      var gradeCost=h.grade>=5?null:HERO_GRADE_COST[h.grade];
+      var gradeNeedLv=h.grade*5+5;
+      var skillCost=h.skill>=5?null:HERO_SKILL_COST[h.skill-1];
+      var skillNeedLv=h.skill*3;
+      head='<div class="hero-modal-head">'
+        +'<span class="hero-avatar-btn grade-'+h.grade+'">'+img+'<span class="hero-lv-badge">Lv.'+h.level+'</span></span>'
+        +'<span><b>'+heroName(id)+' '+heroStars(h.grade)+'</b>'
+        +'<p>'+HEROES[id].skill+' Lv.'+h.skill+' · '+HEROES[id].desc+' <b>+'+heroAbilityPct(id)+'%</b><br>'
+        +'수집 보너스 +'+collectionBonusPct()+'% (해금·강화한 아바타가 대표를 돕습니다)<br>'
+        +'내 자본금 '+fmt(S.wallet)+'냥</p>'
+        +'<div class="hero-exp-track"><div class="hero-exp-fill" style="width:'+Math.min(100,Math.round(h.exp/heroExpNeed(h.level)*100))+'%"></div></div>'
+        +'<p>캐릭터 경험치 '+h.exp+' / '+heroExpNeed(h.level)+' (승리·대회·출석으로 획득)</p></span></div>'
+        +'<div class="hero-action-row">'
+        +'<button type="button" data-hero-grade="1" '+((gradeCost===null||h.level<gradeNeedLv||S.wallet<gradeCost)?'disabled':'')+'>등급 승급 ★'+(h.grade+1)
+        +'<small>'+(gradeCost===null?'최고 등급 ★5':(h.level<gradeNeedLv?('캐릭터 Lv.'+gradeNeedLv+' 필요'):fmt(gradeCost)+'냥'))+'</small></button>'
+        +'<button type="button" data-hero-skill="1" '+((skillCost===null||h.level<skillNeedLv||S.wallet<skillCost)?'disabled':'')+'>스킬 강화 Lv.'+(h.skill+1)
+        +'<small>'+(skillCost===null?'스킬 최고 Lv.5':(h.level<skillNeedLv?('캐릭터 Lv.'+skillNeedLv+' 필요'):fmt(skillCost)+'냥'))+'</small></button>'
+        +'</div>';
+    }else{
+      head='<div class="loan-modal-desc">함께 키울 <b>대표 캐릭터 1명</b>을 골라주세요. 대표 캐릭터는 레벨·등급·스킬로 성장하고, 나머지 아바타는 승리·대회·출석·업적 달성으로 확정 해금해 수집·강화하면 대표에게 경험치·출석·구제금 보너스를 줍니다. 강화는 모아 둔 자본금으로 100% 성공합니다.<br>기존 자본금·레벨·칭호는 그대로 유지됩니다.</div>';
+    }
+    body.innerHTML=head
+      +'<div class="collect-sec">아바타 수집 '+HERO_ORDER.filter(function(x){return S.heroes[x]&&S.heroes[x].unlocked;}).length+'/'+HERO_ORDER.length
+      +' · 모두 내 계정 소속 · 수집 보너스 +'+collectionBonusPct()+'%</div>'
+      +'<div class="hero-grid">'+HERO_ORDER.map(heroCardHtml).join('')+'</div>';
+  }
+  function openHero(){renderHero(); var m=$('rpgHeroModal'); if(m)m.classList.remove('hidden');}
+  function closeHero(){var m=$('rpgHeroModal'); if(m)m.classList.add('hidden');}
+  var heroBodyEl=$('rpgHeroBody');
+  if(heroBodyEl)heroBodyEl.addEventListener('click',function(e){
+    var t=e.target; if(!t.closest)return;
+    var pick=t.closest('[data-hero-pick]'), sw=t.closest('[data-hero-switch]'),
+        unlock=t.closest('[data-hero-unlock]'), enh=t.closest('[data-hero-enhance]'),
+        grade=t.closest('[data-hero-grade]'), skill=t.closest('[data-hero-skill]');
+    if(pick){
+      var pid=pick.getAttribute('data-hero-pick');
+      if(setMainHero(pid)){renderHero(); toast('👑 대표 캐릭터로 「'+heroName(pid)+'」를 선택했습니다. 승리·대회·출석으로 키워 보세요!');}
+    }else if(sw){
+      var sid=sw.getAttribute('data-hero-switch');
+      if(setMainHero(sid)){renderHero(); toast('👑 대표 캐릭터를 「'+heroName(sid)+'」로 교체했습니다.');}
+    }else if(unlock){
+      var uid2=unlock.getAttribute('data-hero-unlock'), def=HEROES[uid2];
+      if(!def.unlockTest()){toast('해금 조건을 달성하면 확정 해금됩니다: '+def.unlockCond); return;}
+      heroState(uid2).unlocked=true;
+      save(); renderHero(); render();
+      toast('🎴 업적 달성으로 아바타 「'+heroName(uid2)+'」 해금·수집 완료! 수집 보너스 +'+collectionBonusPct()+'%');
+    }else if(enh){
+      var eid=enh.getAttribute('data-hero-enhance'), eh=heroState(eid);
+      if(eh.enhance>=5)return;
+      var cost=HERO_ENHANCE_COST[eh.enhance];
+      if(S.wallet<cost){toast('자본금이 부족합니다. 강화 비용 '+fmt(cost)+'냥'); return;}
+      S.wallet-=cost; eh.enhance+=1;
+      save(); renderHero(); render();
+      toast('✨ 「'+heroName(eid)+'」 강화 +'+eh.enhance+' 완료! 수집 보너스 +'+collectionBonusPct()+'%');
+    }else if(grade){
+      var gh=mainHero(); if(!gh||gh.grade>=5)return;
+      var gcost=HERO_GRADE_COST[gh.grade];
+      if(gh.level<gh.grade*5+5){toast('캐릭터 Lv.'+(gh.grade*5+5)+'부터 승급할 수 있습니다.'); return;}
+      if(S.wallet<gcost){toast('자본금이 부족합니다. 승급 비용 '+fmt(gcost)+'냥'); return;}
+      S.wallet-=gcost; gh.grade+=1;
+      save(); renderHero(); render();
+      toast('⭐ 「'+heroName(mainHeroId())+'」 등급 승급! '+heroStars(gh.grade)+' 능력이 강해졌습니다.');
+    }else if(skill){
+      var sh=mainHero(); if(!sh||sh.skill>=5)return;
+      var scost=HERO_SKILL_COST[sh.skill-1];
+      if(sh.level<sh.skill*3){toast('캐릭터 Lv.'+(sh.skill*3)+'부터 스킬을 강화할 수 있습니다.'); return;}
+      if(S.wallet<scost){toast('자본금이 부족합니다. 스킬 강화 비용 '+fmt(scost)+'냥'); return;}
+      S.wallet-=scost; sh.skill+=1;
+      save(); renderHero(); render();
+      toast('🔥 「'+heroName(mainHeroId())+'」 스킬 Lv.'+sh.skill+' 강화! '+HEROES[mainHeroId()].desc+' +'+heroAbilityPct(mainHeroId())+'%');
+    }
+  });
+  var heroGrowEl=$('heroGrowBtn'); if(heroGrowEl)heroGrowEl.addEventListener('click',openHero);
+  var heroAvatarEl=$('heroAvatarBtn'); if(heroAvatarEl)heroAvatarEl.addEventListener('click',openHero);
+  var heroCloseEl=$('rpgHeroClose'); if(heroCloseEl)heroCloseEl.addEventListener('click',closeHero);
+  var heroModalEl=$('rpgHeroModal');
+  if(heroModalEl)heroModalEl.addEventListener('click',function(e){if(e.target===heroModalEl&&mainHeroId())closeHero();});
 
   /* ---------- 날짜 / 출석 ---------- */
   function dateStr(d){
@@ -8734,11 +9084,14 @@ renderAvatarPickers();
     S.attend.lastDate=todayStr(); S.attend.streak=st.nextStreak; S.attend.total+=1;
     if(S.attend.streak>(S.attendBest||0))S.attendBest=S.attend.streak;
     save();
-    addMoney(st.reward);
+    var attendBonusPct=collectionBonusPct()+(mainHeroId()==='vip_goni'?heroAbilityPct('vip_goni'):0);
+    var attendReward=Math.floor(st.reward*(1+attendBonusPct/100)/100)*100;
+    addMoney(attendReward);
     addFame(5,null);
     gainExp(20);
     renderAttendance(); render();
-    toast('📅 출석 '+st.nextStreak+'일차 보상 '+fmt(st.reward)+'냥을 받았습니다. 자본금 '+fmt(S.wallet)+'냥');
+    toast('📅 출석 '+st.nextStreak+'일차 보상 '+fmt(attendReward)+'냥을 받았습니다.'
+      +(attendBonusPct>0?' (대표·수집 보너스 +'+attendBonusPct+'%)':'')+' 자본금 '+fmt(S.wallet)+'냥');
   }
 
   /* ---------- 대회 ---------- */
@@ -8831,7 +9184,7 @@ renderAvatarPickers();
     if(prize>0){
       sessionBonus+=prize; syncWalletFromGame(); save();
       addFame(rank===1?80:40,null);
-      gainExp(100);
+      gainExp(mainHeroId()==='vip_madam'?Math.round(100*(1+heroAbilityPct('vip_madam')/100)):100);
       toast(rank===1
         ? '🏆👑 '+name+' 우승! 최후의 1인으로 '+handsPlayed+'판 만에 우승 상금 '+fmt(prize)+'냥을 받았습니다. 자본금 '+fmt(S.wallet)+'냥'
         : '🏆 '+name+' 탈락 · 최종 '+rank+'위 확정! 상금 '+fmt(prize)+'냥을 자본금에 더했습니다. 자본금 '+fmt(S.wallet)+'냥');
@@ -8916,7 +9269,7 @@ renderAvatarPickers();
           /* 좋은 패 / 높은 패와 붙은 승부일수록 경험치 보너스 */
           var myScore=(me.score&&typeof me.score.score==='number')?me.score.score:0;
           var myKey=me.score?me.score.key:'';
-          var myHandName=me.score?me.score.name:'';
+          var myHandName=me.score?(window.cleanHandText?window.cleanHandText(me.score.name):me.score.name):'';
           var oppBest=0;
           (g.players||[]).forEach(function(p){
             if(p.uid!==me.uid&&!p.folded&&p.score&&typeof p.score.score==='number'&&p.score.score>oppBest)oppBest=p.score.score;
@@ -9030,10 +9383,20 @@ renderAvatarPickers();
             var bossExp=resolveBossHand(g,me,won,questMsgs);
             if(bossExp)expGain+=bossExp;
           }
+          /* 대표 캐릭터 능력: 경험치만 추가 (승패 확률·판돈에는 영향 없음) */
+          if(won&&mainHeroId()==='sp_hunter'&&['chogwang','jangddaeng','gwangddaeng','ttangjabi','nareugi','ddaeng'].indexOf(myKey)>=0){
+            var spBonus=Math.ceil(expGain*heroAbilityPct('sp_hunter')/100);
+            expGain+=spBonus; reasons.push('대표 특수패 포상 +'+spBonus);
+          }
+          if(won&&mainHeroId()==='allin_berserker'){
+            var alBonus=Math.ceil(expGain*heroAbilityPct('allin_berserker')/100)+Math.max(0,(S.streakCur-1))*3;
+            expGain+=alBonus; reasons.push('대표 광전사의 열기 +'+alBonus);
+          }
           expGain=Math.round(expGain*currentZone().mult);
           save();
           var res=gainExp(expGain,{silent:true});
-          var parts=['✨ 경험치 +'+expGain+(reasons.length?' ('+reasons.join(' · ')+')':'')];
+          var parts=['✨ 경험치 +'+(res.expGain||expGain)+(reasons.length?' ('+reasons.join(' · ')+')':'')];
+          if(res.heroUps&&mainHero())parts.push('👑 대표 캐릭터 Lv.'+mainHero().level+' 달성!');
           if(res.ups.length)parts.push('🎉 Lv.'+res.ups[res.ups.length-1].level+' 레벨 업!');
           if(res.newCos.length)parts.push('아바타 꾸미기 해금: '+res.newCos.join(', '));
           if(res.freshTitles.length)parts.push('🎖 새 칭호: '+res.freshTitles.map(function(t){return t.name;}).join(', '));
@@ -9044,9 +9407,14 @@ renderAvatarPickers();
       maybeClaimTourneyPrize(g,me);
       checkTitles(false);
     }
-    /* 로비에 처음 들어왔고 오늘 출석 전이면 출석 창 열기 */
+    /* 기존 계정: 대표 캐릭터가 없으면 로비에서 한 번 고르게 한다 (자본금·레벨·칭호 유지) */
     var lobby=$('lobby');
-    if(lobby&&!lobby.classList.contains('hidden')&&!attendAutoShown&&!attendState().claimedToday){
+    if(lobby&&!lobby.classList.contains('hidden')&&currentId&&!mainHeroId()&&!poll._heroPromptShown){
+      poll._heroPromptShown=true;
+      setTimeout(openHero,450);
+    }
+    /* 로비에 처음 들어왔고 오늘 출석 전이면 출석 창 열기 (대표 선택 후) */
+    if(lobby&&!lobby.classList.contains('hidden')&&mainHeroId()&&!attendAutoShown&&!attendState().claimedToday){
       attendAutoShown=true;
       setTimeout(openAttendance,450);
     }
@@ -9108,8 +9476,12 @@ renderAvatarPickers();
     var today=todayStr();
     if(S.rescue.date!==today){S.rescue.date=today; S.rescue.count=0;}
     S.rescue.count+=1; S.rescue.lastAt=Date.now(); S.brokeOnce=true;
-    save(); addMoney(RESCUE_AMOUNT); renderRescue();
-    toast('🆘 구제금 '+fmt(RESCUE_AMOUNT)+'냥을 받았습니다. 자본금 '+fmt(S.wallet)+'냥 (오늘 '+(RESCUE_DAILY_MAX-S.rescue.count)+'번 남음)');
+    var rescueBonusPct=collectionBonusPct()+(mainHeroId()==='rejoin_zombie'?heroAbilityPct('rejoin_zombie'):0);
+    var rescueAmount=Math.floor(RESCUE_AMOUNT*(1+rescueBonusPct/100)/100)*100;
+    save(); addMoney(rescueAmount); renderRescue();
+    toast('🆘 구제금 '+fmt(rescueAmount)+'냥을 받았습니다.'
+      +(rescueBonusPct>0?' (대표·수집 보너스 +'+rescueBonusPct+'%)':'')
+      +' 자본금 '+fmt(S.wallet)+'냥 (오늘 '+(RESCUE_DAILY_MAX-S.rescue.count)+'번 남음)');
   }
   function claimLobbyLoan(){
     if(S.wallet>=BROKE_LIMIT){toast('대출은 자본금이 2,000냥 미만일 때 받을 수 있어요.'); return;}
@@ -9177,6 +9549,7 @@ renderAvatarPickers();
     }
     applyZoneTheme();
     renderRescue();
+    renderHeroPanel();
     decorateAvatars();
     updateAccountUI();
   }
@@ -9204,8 +9577,10 @@ renderAvatarPickers();
     try{
       if(typeof HUMAN_AVATAR_LIST!=='undefined'&&typeof AVATARS!=='undefined'){
         avatarGrid='<div class="collect-grid">'+HUMAN_AVATAR_LIST.map(function(id){
-          return '<button type="button" class="collect-item'+(id===avId?' equipped':'')+'" data-avatar-id="'+id+'">'
-            +avatarHtml(id)+AVATARS[id].name+'<small>'+(id===avId?'사용 중':'눌러서 변경')+'</small></button>';
+          var unlocked=!!(S.heroes[id]&&S.heroes[id].unlocked);
+          var sub=id===mainHeroId()?'👑 대표 캐릭터':(unlocked?'눌러서 대표로 교체':'🔒 '+HEROES[id].unlockCond);
+          return '<button type="button" class="collect-item'+(id===mainHeroId()?' equipped':'')+(unlocked?'':' locked')+'" data-avatar-id="'+id+'" '+(unlocked?'':'disabled')+'>'
+            +avatarHtml(id)+AVATARS[id].name+'<small>'+sub+'</small></button>';
         }).join('')+'</div>';
       }
     }catch(_){}
@@ -9218,7 +9593,7 @@ renderAvatarPickers();
     body.innerHTML=
       '<div class="collect-preview"><span class="cp-avatar">'+preview+'</span><span><b>'+avName+'</b>'
       +'<p>🎖 '+equippedTitleName()+' · Lv.'+S.level+'<br>경험치 '+S.exp+' / '+expNeed(S.level)+' · 칭호 '+S.titlesOwned.length+'/'+TITLES.length+' 수집</p></span></div>'
-      +'<div class="collect-sec">아바타 선택</div>'+avatarGrid
+      +'<div class="collect-sec">대표 캐릭터 · 아바타 수집 (업적 달성으로 확정 해금)</div>'+avatarGrid
       +'<div class="collect-sec">등급 테두리 · 배경 장식 (레벨 해금)</div>'+cosGridHtml('frame')
       +'<div class="collect-sec">뱃지 (레벨 해금)</div>'+cosGridHtml('badge')
       +'<div class="collect-sec">오로라 효과 (레벨 해금)</div>'+cosGridHtml('effect')
@@ -9241,9 +9616,11 @@ renderAvatarPickers();
       S.equippedTitle=titleBtn.getAttribute('data-title-id'); save(); renderCollect(); render();
       toast('🎖 대표 칭호를 「'+equippedTitleName()+'」로 장착했습니다.');
     }else if(avBtn){
-      try{selectedAvatarId=avBtn.getAttribute('data-avatar-id');}catch(_){}
-      var lobbyAv=$('lobbyAvatarInitial'); if(lobbyAv)lobbyAv.dataset.av='';
-      try{if(typeof renderAvatarPickers!=='undefined')renderAvatarPickers();}catch(_){}
+      var avId2=avBtn.getAttribute('data-avatar-id');
+      if(S.heroes[avId2]&&S.heroes[avId2].unlocked){
+        setMainHero(avId2);
+        toast('👑 대표 캐릭터를 「'+heroName(avId2)+'」로 교체했습니다.');
+      }
       renderCollect(); render();
     }
   });
@@ -9418,10 +9795,10 @@ renderAvatarPickers();
     '다이':{skill:'압박 잽',dmg:6,glyph:'圧',color:'#fca5a5',motion:'punch',fx:'slash'}
   };
   var BOSS_SKILL_ORDER=['망통','1끗','2끗','3끗','4끗','5끗','6끗','7끗','8끗','9끗','10끗','1땡','2땡','3땡','4땡','5땡','6땡','7땡','8땡','9땡','13광땡','18광땡','38광땡','장땡','초광땡','땡잡이','나르기','다시하기','다이'];
-  function escHtml(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function escHtml(t){var s=String(t==null?'':t);if(window.cleanHandText)s=window.cleanHandText(s);return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function bossSkillFor(scoreObj){
     if(!scoreObj)return {hand:'다이',def:BOSS_SKILLS['다이']};
-    var key=scoreObj.key||'', name=scoreObj.name||'';
+    var key=scoreObj.key||'', name=window.cleanHandText?window.cleanHandText(scoreObj.name||''):(scoreObj.name||'');
     if(key==='chogwang')return {hand:'초광땡',def:BOSS_SKILLS['초광땡']};
     if(key==='jangddaeng')return {hand:'장땡',def:BOSS_SKILLS['장땡']};
     if(key==='gwangddaeng'){var h=name.indexOf('38')===0?'38광땡':(name.indexOf('18')===0?'18광땡':'13광땡');return {hand:h,def:BOSS_SKILLS[h]};}
@@ -9771,8 +10148,21 @@ renderAvatarPickers();
           return '<div class="dex-item'+(owned?'':' locked')+'">'+(item.icon?item.icon+' ':'')+item.name+'<small>'+(owned?'보유 중':(item.need==='tourney'?'대회 우승 필요':'Lv.'+item.level+' 해금'))+'</small></div>';
         }).join('')+'</div>';
     });
-    body.innerHTML=
-      '<div class="collect-sec">🃏 족보 도감 '+handOwned+'/'+DEX_HANDS.length+'</div><div class="dex-grid">'
+    var heroOwned=HERO_ORDER.filter(function(id){return S.heroes[id]&&S.heroes[id].unlocked;}).length;
+    var heroDexHtml='<div class="collect-sec">👑 아바타 수집 '+heroOwned+'/'+HERO_ORDER.length
+      +' · 수집 보너스 +'+collectionBonusPct()+'% (경험치·출석·구제금)</div><div class="hero-grid">'
+      +HERO_ORDER.map(function(id){
+        var h=S.heroes[id], unlocked=!!(h&&h.unlocked), img='';
+        try{img=(typeof avatarHtml!=='undefined')?avatarHtml(id):'';}catch(_){}
+        return '<div class="hero-card'+(id===mainHeroId()?' main':'')+(unlocked?'':' locked')+'">'+img
+          +'<b>'+heroName(id)+'</b>'
+          +'<span class="hero-tag">'+(id===mainHeroId()?'👑 대표':(unlocked?'수집 완료':'🔒 잠김'))+'</span>'
+          +'<small>'+(unlocked
+            ? ('Lv.'+h.level+' '+heroStars(h.grade)+'<br>스킬 Lv.'+h.skill+' · 강화 +'+h.enhance)
+            : ('해금 조건: '+HEROES[id].unlockCond))+'</small></div>';
+      }).join('')+'</div>';
+    body.innerHTML=heroDexHtml
+      +'<div class="collect-sec">🃏 족보 도감 '+handOwned+'/'+DEX_HANDS.length+'</div><div class="dex-grid">'
       +DEX_HANDS.map(function(h){
         var c=S.dex.hands[h]||0;
         return '<div class="dex-item'+(c?'':' locked')+(h.indexOf('광땡')>=0?' gwang':'')+'">'+h+'<small>'+(c?c+'회 만듦':'아직 없음')+'</small></div>';
@@ -9823,6 +10213,25 @@ renderAvatarPickers();
   wireModal('rpgZoneBtn','rpgZoneModal','rpgZoneClose',renderZones);
 
   /* ---------- 계정 등록·로그인 ---------- */
+  /* 한 기기·한 브라우저에서 만들 수 있는 계정 아이디는 최대 3개.
+     이미 3개를 넘게 만든 기존 계정은 그대로 쓸 수 있고, 3개 미만이 될 때까지 새 가입만 막는다. */
+  var MAX_ACCOUNTS_PER_DEVICE=3;
+  function accountCount(){return Object.keys(accounts).length;}
+  function accountLimitReached(){return accountCount()>=MAX_ACCOUNTS_PER_DEVICE;}
+  function accountLimitMessage(){
+    return '아이디 '+accountCount()+'/'+MAX_ACCOUNTS_PER_DEVICE+' · 더 만들 수 없습니다. 기기당 아이디 3개까지만 만들 수 있어요. 기존 아이디로 로그인하거나, 사용하지 않는 아이디를 삭제한 뒤 가입하세요.';
+  }
+  function updateAccountLimitNotice(){
+    var el=$('accountLimitNotice');
+    if(!el)return;
+    if(accountLimitReached()){
+      el.textContent='아이디 '+accountCount()+'/'+MAX_ACCOUNTS_PER_DEVICE+' · 더 만들 수 없습니다';
+      el.classList.add('full');
+    }else{
+      el.textContent='아이디 '+accountCount()+'/'+MAX_ACCOUNTS_PER_DEVICE+' · 기기당 아이디 3개까지 만들 수 있습니다.';
+      el.classList.remove('full');
+    }
+  }
   var lastAccountUiState='__init__';
   function accountStatus(msg,isError){
     var el=$('accountStatus');
@@ -9832,11 +10241,18 @@ renderAvatarPickers();
     var line=$('accountIdLine');
     if(line){
       if(currentId&&accounts[currentId]){
-        line.innerHTML='🔐 아이디 <b>'+currentId+'</b> · 닉네임 <b>'+(accounts[currentId].nick||currentId)+'</b>';
+        line.innerHTML='🔐 계정 아이디 <b>'+currentId+'</b> · 계정 닉네임 <b>'+(accounts[currentId].nick||currentId)+'</b>';
       }else{
         line.textContent='로그인된 계정이 없습니다.';
       }
     }
+    /* 아바타 선택은 회원가입 때 대표 캐릭터를 고를 때만 보인다.
+       로그인 후에는 대표 캐릭터·수집 아바타를 로비 성장 창에서 같은 계정으로 관리한다. */
+    var pickerLabel=$('avatarPickerLabel'), picker=$('avatarPickerLogin');
+    var loggedIn=!!(currentId&&accounts[currentId]);
+    if(pickerLabel)pickerLabel.classList.toggle('hidden',loggedIn);
+    if(picker)picker.classList.toggle('hidden',loggedIn);
+    updateAccountLimitNotice();
     var state=currentId||'';
     if(state===lastAccountUiState)return;
     lastAccountUiState=state;
@@ -9857,7 +10273,8 @@ renderAvatarPickers();
       if(nickInput)nickInput.readOnly=false;
       if(regBtn)regBtn.disabled=false;
       if(loginBtn2)loginBtn2.disabled=false;
-      accountStatus('로그인하면 게임에 입장할 수 있습니다.');
+      if(accountLimitReached())accountStatus(accountLimitMessage(),true);
+      else accountStatus('로그인하면 게임에 입장할 수 있습니다.');
     }
   }
   function randomSalt(){
@@ -9891,9 +10308,11 @@ renderAvatarPickers();
     sessionActive=false; sessionBonus=0; tourney=null; boss=null; window.__rpgForceAiName=null; attendAutoShown=false;
     window.__rpgBossFight=false; window.__rpgBossFightOver=false;
     try{
-      if(accounts[id].avatar)selectedAvatarId=accounts[id].avatar;
+      if(S.heroId&&HEROES[S.heroId])selectedAvatarId=S.heroId;
+      else if(accounts[id].avatar)selectedAvatarId=accounts[id].avatar;
       if(typeof renderAvatarPickers!=='undefined')renderAvatarPickers();
     }catch(_){}
+    poll._heroPromptShown=false;
     var lobbyAv=$('lobbyAvatarInitial'); if(lobbyAv)lobbyAv.dataset.av='';
     checkTitles(true);
     save(); render();
@@ -9908,22 +10327,32 @@ renderAvatarPickers();
     if(!/^[A-Za-z0-9_]{4,16}$/.test(v.id)){accountStatus('아이디는 영문·숫자·_ 4~16자로 입력하세요.',true); return;}
     if(v.pw.length<6){accountStatus('비밀번호는 6자 이상으로 입력하세요.',true); return;}
     if(accounts[v.id]){accountStatus('이미 등록된 아이디입니다. 비밀번호로 로그인하세요.',true); return;}
+    if(accountLimitReached()){updateAccountLimitNotice(); accountStatus(accountLimitMessage(),true); return;}
     var nickInput=$('nick');
     var nick=(nickInput&&nickInput.value.trim())||v.id;
     var isFirstAccount=Object.keys(accounts).length===0;
     var salt=randomSalt();
     hashPw(salt,v.pw).then(function(hash){
+      /* 해시를 만드는 사이 다른 가입이 먼저 끝났을 수 있으니 한 번 더 확인한다 */
+      if(accounts[v.id]){accountStatus('이미 등록된 아이디입니다. 비밀번호로 로그인하세요.',true); return;}
+      if(accountLimitReached()){updateAccountLimitNotice(); accountStatus(accountLimitMessage(),true); return;}
       accounts[v.id]={salt:salt,hash:hash,nick:nick,avatar:currentAvatarId(),createdAt:Date.now(),
         save:isFirstAccount?S:defaults()};
       saveAccounts();
       applyAccount(v.id);
-      toast('🔐 회원가입 완료! '+v.id+'님, 자본금·레벨·칭호가 이 계정에 저장됩니다.');
+      /* 가입 시 고른 캐릭터가 대표 캐릭터가 된다 (나머지는 잠긴 상태로 시작) */
+      if(!mainHeroId())setMainHero(currentAvatarId());
+      toast('🔐 회원가입 완료! '+v.id+'님, 대표 캐릭터 「'+heroName(mainHeroId())+'」와 함께 시작합니다.');
     });
   }
   function loginAccount(){
     var v=readAccountInputs();
     var acc=accounts[v.id];
-    if(!acc){accountStatus('등록되지 않은 아이디입니다. 먼저 회원가입하세요.',true); return;}
+    if(!acc){
+      if(accountLimitReached())accountStatus('등록되지 않은 아이디입니다. '+accountLimitMessage(),true);
+      else accountStatus('등록되지 않은 아이디입니다. 먼저 회원가입하세요.',true);
+      return;
+    }
     hashPw(acc.salt,v.pw).then(function(hash){
       if(hash!==acc.hash){accountStatus('비밀번호가 맞지 않습니다.',true); return;}
       applyAccount(v.id);
@@ -9998,7 +10427,9 @@ renderAvatarPickers();
         var lg=$('login'); if(lg)lg.classList.remove('hidden');
       }
       render();
-      accountStatus('아이디 '+id+'가 삭제되었습니다. 새 아이디로 회원가입할 수 있습니다.');
+      updateAccountLimitNotice();
+      if(accountLimitReached())accountStatus('아이디 '+id+'가 삭제되었습니다. '+accountLimitMessage(),true);
+      else accountStatus('아이디 '+id+'가 삭제되었습니다. 아이디 '+accountCount()+'/'+MAX_ACCOUNTS_PER_DEVICE+' · 새 아이디로 회원가입할 수 있습니다.');
       toast('🗑 아이디 '+id+' 삭제 완료 · 자본금·레벨·기록이 모두 지워졌습니다.');
     });
   }
