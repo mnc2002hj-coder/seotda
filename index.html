@@ -3289,6 +3289,7 @@ window.__startSeotdaFromTitle = function(){
       </div>
       <div class="lobby-currencies">
         <span class="currency-pill"><span class="coin-dot" aria-hidden="true">냥</span><small>자본금</small><b id="lobbyMoney">100,000냥</b></span>
+        <span class="currency-pill"><span class="coin-dot" aria-hidden="true">🏦</span><small>금고</small><b id="lobbyVault">0냥</b></span>
         <span class="currency-pill lv-pill"><small>Lv.</small><b id="rpgLevel">1</b></span>
       </div>
       <div id="connBadge" class="net-status online">온라인 대기 중</div>
@@ -3355,7 +3356,7 @@ window.__startSeotdaFromTitle = function(){
         <button type="button" class="menu-rank" id="rpgRankBtn"><span class="menu-ico" aria-hidden="true">👑</span>시즌 랭킹</button>
         <button type="button" class="menu-collect" id="rpgCollectBtn"><span class="menu-ico" aria-hidden="true">🎖</span>칭호</button>
       </div>
-      <button type="button" class="settings-open-btn" id="settingsOpenBtn">⚙ 환경설정</button>
+      <div style="display:flex;gap:6px"><button type="button" class="settings-open-btn" id="vaultOpenBtn" style="flex:1">🏦 금고 (넣기·빼기)</button><button type="button" class="settings-open-btn" id="settingsOpenBtn" style="flex:1">⚙ 환경설정</button></div>
       <div class="rpg-note">방에서 <b>이긴 채로 나오면 자본금을 그대로</b> 들고 나오고, 잃으면 줄어든 채로 남습니다.</div>
     </div>
     <div class="portal-room-actions">
@@ -3403,6 +3404,7 @@ window.__startSeotdaFromTitle = function(){
     </div>
     <button id="start" style="width:100%;margin-top:6px">방장: 게임 시작 (AI 빈자리 채움)</button>
     <button id="leave" style="width:100%;margin-top:6px">방 나가기</button>
+    <button type="button" id="roomVaultBtn" style="width:100%;margin-top:6px">🏦 금고 (넣기·빼기)</button>
     <div class="rule-box">
       <b>핵심 커스텀 룰 요약</b><br>
       · <b>덱(20장):</b> 빨간 광(1, 3, 8) 3장 + 검은 패 17장 (1~10 구성)<br>
@@ -3422,6 +3424,8 @@ window.__startSeotdaFromTitle = function(){
           <span class="hud-mode-pill" id="hudModeBadge">2장 섯다 · 1판</span><span class="hud-money-pill" id="hudMyMoney">보유 100,000냥</span><button type="button" class="hud-record-btn" id="toggleLogDrawer">📜 전판 기록</button>
         </div>
         <div class="my-wallet-bar" aria-label="내 남은 자본금"><span class="my-wallet-label">💰 내 남은 자본금</span><span class="my-wallet-value" id="myWalletBig">100,000냥</span><span class="my-wallet-sub" id="myWalletSub"></span></div>
+        <div class="my-wallet-bar" aria-label="금고 잔액" style="background:linear-gradient(90deg,rgba(12,40,60,.92),rgba(20,70,100,.88));border-color:rgba(125,211,252,.8)"><span class="my-wallet-label" style="color:#bae6fd">🏦 금고</span><span class="my-wallet-value" id="gameVaultAmt" style="font-size:17px;color:#e0f2fe">0냥</span><span class="my-wallet-sub">베팅에 쓰이지 않음 · 게임 중 입출금 불가</span></div>
+        <div style="display:flex;gap:6px;margin:6px 0 0"><button type="button" id="transferOpenBtn" style="flex:1">💸 친구에게 돈 보내기</button><button type="button" id="gameVaultBtn" style="flex:1">🏦 금고 보기</button></div>
         <div class="hud-turn-banner" id="status">게임 대기 중...</div>
         <div class="rpg-tourney-hud hidden" id="rpgTourneyHud"></div>
         <div class="boss-arena hidden" id="bossArena" aria-label="보스전 격투 아레나">
@@ -4293,6 +4297,297 @@ const localRooms={
 };
 
 let dbApi=null;
+/* ===== Firebase Realtime Database 규칙 (콘솔 적용용 원본) =====
+   적용 순서: 1) 이 코드를 먼저 배포한다(구 규칙에서도 동작).
+   2) Firebase 콘솔 > Realtime Database > 규칙에 아래 JSON 전체를 붙여넣고 게시한다.
+   3) Authentication 승인 도메인에 mnc2002hj-coder.github.io를 추가한다.
+   규칙 요지: roomIndex 공개 메타데이터만 로그인 사용자가 읽고, rooms 본체는
+   방장·멤버만, private(개인 패)는 본인만, actions 쓰기는 멤버 본인/방장만,
+   공개 방은 스스로 멤버가 되고 비공개 방은 방장 승인으로만 멤버가 추가되며,
+   hostUid는 방 생성 시 본인으로 강제되고 교체는 현재 방장이 멤버에게만 가능하다.
+   비밀번호 검증값은 서버에 저장하지 않고 방장 기기 localStorage에만 둔다. */
+const FIREBASE_RTDB_RULES_JSON = `{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "roomIndex": {
+      ".read": "auth != null",
+      "$code": {
+        ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || (!newData.exists() && (data.child('hostUid').val() === auth.uid || (data.child('status').val() === 'waiting' && data.child('updatedAt').isNumber() && data.child('updatedAt').val() < now - 1800000) || (data.child('updatedAt').isNumber() && data.child('updatedAt').val() < now - 7200000))))",
+        "hostUid": {
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid && newData.isString()",
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "status": {
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          ".validate": "newData.isString() && (newData.val() === 'waiting' || newData.val() === 'playing' || newData.val() === 'done' || newData.val() === 'gameover' || newData.val() === 'closed')"
+        },
+        "isPrivate": {
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          ".validate": "newData.isBoolean()"
+        },
+        "joinNonce": {
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "settings": {
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          "mode": {
+            ".validate": "newData.isNumber()"
+          },
+          "seats": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "pot": {
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          ".validate": "newData.isNumber()"
+        },
+        "round": {
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          ".validate": "newData.isNumber()"
+        },
+        "createdAt": {
+          ".write": false,
+          ".validate": "newData.isNumber()"
+        },
+        "updatedAt": {
+          ".write": "auth != null && (data.parent().child('hostUid').val() === auth.uid || newData.parent().child('players').child(auth.uid).exists())",
+          ".validate": "newData.isNumber() && newData.val() <= now + 300000"
+        },
+        "players": {
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          "$uid": {
+            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || ($uid === auth.uid && (data.exists() || data.parent().parent().child('isPrivate').val() === false)))",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            },
+            "online": {
+              ".validate": "newData.isBoolean()"
+            },
+            "avatarImg": {
+              ".validate": "newData.isString() && newData.val().length <= 70000"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid && newData.child('players').child(auth.uid).exists() && newData.child('status').val() === 'waiting') || (!newData.exists() && data.exists() && (data.child('hostUid').val() === auth.uid || (data.child('players').child(auth.uid).exists() && data.child('updatedAt').isNumber() && data.child('updatedAt').val() < now - 600000))))",
+        "hostUid": {
+          ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid && newData.isString() && data.parent().child('players').child(newData.val()).exists() && data.parent().child('players').child(newData.val()).child('leftIntentionally').val() !== true",
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "status": {
+          ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          ".validate": "newData.isString() && (newData.val() === 'waiting' || newData.val() === 'playing' || newData.val() === 'done' || newData.val() === 'gameover' || newData.val() === 'closed')"
+        },
+        "settings": {
+          ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          "mode": {
+            ".validate": "newData.isNumber()"
+          },
+          "seats": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "isPrivate": {
+          ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+          ".write": false,
+          ".validate": "newData.isBoolean()"
+        },
+        "joinNonce": {
+          ".read": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          ".write": false,
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "createdAt": {
+          ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+          ".write": false,
+          ".validate": "newData.isNumber()"
+        },
+        "updatedAt": {
+          ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+          ".write": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+          ".validate": "newData.isNumber() && newData.val() <= now + 300000"
+        },
+        "players": {
+          ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+          "$uid": {
+            ".read": "auth != null && ($uid === auth.uid || (data.parent().parent().child('hostUid').val() === auth.uid || (data.parent().parent().child('players').child(auth.uid).exists() && data.parent().parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true)))",
+            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || ($uid === auth.uid && newData.exists() && ((data.exists() && data.child('leftIntentionally').val() !== true) || data.parent().parent().child('isPrivate').val() === false)))",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            },
+            "avatar": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "avatarImg": {
+              ".validate": "newData.isString() && newData.val().length <= 70000"
+            },
+            "joinedAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "online": {
+              ".validate": "newData.isBoolean()"
+            },
+            "disconnected": {
+              ".validate": "newData.isBoolean()"
+            },
+            "leftIntentionally": {
+              ".validate": "newData.isBoolean()"
+            },
+            "pendingJoin": {
+              ".validate": "newData.isBoolean()"
+            },
+            "rejoinedFresh": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "game": {
+          ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid"
+        },
+        "private": {
+          "$uid": {
+            ".read": "auth != null && $uid === auth.uid && ((data.parent().parent().child('hostUid').val() === auth.uid || (data.parent().parent().child('players').child(auth.uid).exists() && data.parent().parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true)))",
+            ".write": "auth != null && data.parent().parent().child('hostUid').val() === auth.uid",
+            "cards": {
+              ".validate": true
+            },
+            "chosen": {
+              ".validate": true
+            },
+            "updatedAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "actions": {
+          ".read": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          "$uid": {
+            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || ($uid === auth.uid && data.parent().parent().child('players').child(auth.uid).exists() && data.parent().parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+            ".validate": "newData.hasChild('type') && newData.child('type').isString() && newData.child('type').val().length <= 32",
+            "type": {
+              ".validate": "newData.isString() && newData.val().length <= 32"
+            },
+            "nonce": {
+              ".validate": "newData.isString() && newData.val().length <= 64"
+            },
+            "choice": {
+              ".validate": "newData.isString() && newData.val().length <= 16"
+            },
+            "key": {
+              ".validate": "newData.isString() && newData.val().length <= 32"
+            },
+            "ids": {
+              ".validate": "newData.isString() && newData.val().length <= 64"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length <= 200"
+            },
+            "emoji": {
+              ".validate": "newData.isString() && newData.val().length <= 16"
+            },
+            "mode": {
+              ".validate": "newData.isNumber()"
+            },
+            "units": {
+              ".validate": "newData.isNumber()"
+            },
+            "auto": {
+              ".validate": "newData.isBoolean()"
+            },
+            "timeout": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$other": {
+              ".validate": false
+            },
+            "to": {
+              ".validate": "newData.isString() && newData.val().length <= 128"
+            },
+            "amount": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "joinRequests": {
+          ".read": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && ($uid === auth.uid || data.parent().parent().child('hostUid').val() === auth.uid)",
+            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || $uid === auth.uid)",
+            ".validate": "newData.hasChild('status')",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            },
+            "avatarImg": {
+              ".validate": "newData.isString() && newData.val().length <= 70000"
+            },
+            "proof": {
+              ".validate": "newData.isString() && newData.val().length <= 128"
+            },
+            "status": {
+              ".validate": "newData.isString() && (newData.val() === 'pending' || newData.val() === 'rejected')"
+            },
+            "ts": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "migration": {
+          ".read": "auth != null && (data.child('forUid').val() === auth.uid || data.parent().child('hostUid').val() === auth.uid)",
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          ".validate": "newData.hasChild('forUid')",
+          "forUid": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "verifier": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "ts": {
+            ".validate": "newData.isNumber()"
+          },
+          "state": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}`;
 async function initBackend(mode='online_only'){
   if(mode==='local'){
     offlineMode=true;
@@ -4319,11 +4614,32 @@ async function initBackend(mode='online_only'){
       getVal:async(p)=>{const s=await dbGet(dbRef(db,'rooms/'+room+'/'+p));return s.exists()?s.val():null},
       setVal:async(p,v)=>{await dbSet(dbRef(db,'rooms/'+room+'/'+p),v)},
       updateRoot:async(v)=>{await dbUpdate(dbRef(db,'rooms/'+room),v)},
-      checkRoomHost:async(c)=>{const s=await dbGet(dbRef(db,'rooms/'+c+'/hostUid'));return s.exists()?s.val():null},
+      checkRoomHost:async(c)=>{
+        /* 방 존재/방장 확인은 공개 메타데이터(roomIndex)로만 한다.
+           rooms 본체는 방장·멤버만 읽을 수 있어 비멤버 조회에 쓰지 않는다. */
+        try{const s=await dbGet(dbRef(db,'roomIndex/'+c+'/hostUid'));if(s.exists())return s.val();}catch(_){}
+        /* 구버전 방(roomIndex 없음) 호환용. 규칙 강화 후에는 권한 오류로 null이 된다. */
+        try{const s=await dbGet(dbRef(db,'rooms/'+c+'/hostUid'));return s.exists()?s.val():null;}catch(_){return null;}
+      },
       createRoomDoc:async(c,doc)=>{await dbSet(dbRef(db,'rooms/'+c),doc)},
       getRoomInfo:async(c)=>{
-        const [st,ps,priv,hu,jn]=await Promise.all([dbGet(dbRef(db,'rooms/'+c+'/status')),dbGet(dbRef(db,'rooms/'+c+'/players')),dbGet(dbRef(db,'rooms/'+c+'/isPrivate')),dbGet(dbRef(db,'rooms/'+c+'/hostUid')),dbGet(dbRef(db,'rooms/'+c+'/joinNonce'))]);
-        return {status:st.exists()?st.val():null,players:ps.exists()?ps.val():{},isPrivate:priv.exists()?!!priv.val():false,hostUid:hu.exists()?hu.val():null,joinNonce:jn.exists()?jn.val():null};
+        /* 입장 전 정보는 공개 메타데이터(roomIndex: 방 번호·인원·상태·비공개 여부·joinNonce)만 읽는다.
+           비밀번호 검증값과 개인 패(private)는 여기에 없다. 내 멤버 항목만 본인 경로로 따로 확인한다. */
+        let idx=null;
+        try{const s=await dbGet(dbRef(db,'roomIndex/'+c));if(s.exists())idx=s.val();}catch(_){}
+        let myEntry=null;
+        try{const s=await dbGet(dbRef(db,'rooms/'+c+'/players/'+uid));if(s.exists())myEntry=s.val();}catch(_){}
+        if(idx){
+          return {status:idx.status||null,players:idx.players||{},isPrivate:!!idx.isPrivate,hostUid:idx.hostUid||null,joinNonce:idx.joinNonce||null,settings:idx.settings||null,myEntry:myEntry};
+        }
+        /* 구버전 방(roomIndex 없음) 호환: 규칙 강화 전에는 읽히고, 강화 후에는 권한 오류로 빈 정보가 된다 */
+        try{
+          const [st,ps,priv,hu,jn]=await Promise.all([dbGet(dbRef(db,'rooms/'+c+'/status')),dbGet(dbRef(db,'rooms/'+c+'/players')),dbGet(dbRef(db,'rooms/'+c+'/isPrivate')),dbGet(dbRef(db,'rooms/'+c+'/hostUid')),dbGet(dbRef(db,'rooms/'+c+'/joinNonce'))]);
+          const players=ps.exists()?ps.val():{};
+          return {status:st.exists()?st.val():null,players:players,isPrivate:priv.exists()?!!priv.val():false,hostUid:hu.exists()?hu.val():null,joinNonce:jn.exists()?jn.val():null,settings:null,myEntry:myEntry||players[uid]||null};
+        }catch(_){
+          return {status:null,players:{},isPrivate:false,hostUid:null,joinNonce:null,settings:null,myEntry:myEntry};
+        }
       },
       deleteRoomDoc:async(c)=>{await dbSet(dbRef(db,'rooms/'+c),null)},
       setJoinRequest:async(c,obj)=>{await dbSet(dbRef(db,'rooms/'+c+'/joinRequests/'+uid),obj)},
@@ -4334,7 +4650,7 @@ async function initBackend(mode='online_only'){
           await dbOnDisconnect(dbRef(db,'roomIndex/'+c+'/players/'+uid)).cancel();
         }catch(_){}
       },
-      listenPath:(p,cb)=>dbOnValue(dbRef(db,'rooms/'+room+'/'+p),s=>cb(s.val())),
+      listenPath:(p,cb)=>dbOnValue(dbRef(db,'rooms/'+room+'/'+p),s=>cb(s.val()),()=>{/* 권한 없는 경로(예: 비방장의 joinRequests)는 조용히 무시 */}),
       setRoomIndex:async(c,meta)=>{await dbSet(dbRef(db,'roomIndex/'+c),meta)},
       updateRoomIndex:async(c,patch)=>{await dbUpdate(dbRef(db,'roomIndex/'+c),patch)},
       removeRoomIndex:async(c)=>{await dbSet(dbRef(db,'roomIndex/'+c),null)},
@@ -4424,6 +4740,13 @@ function setupLocalDb(){
     },
     updateRoot:async(v)=>{
       const r=localRooms.getRoom(room)||{};
+      for(const [k,val] of Object.entries(v||{})){
+        if(k.includes('/')){
+          const parts=k.split('/');let node=r;
+          for(let i=0;i<parts.length-1;i++){node[parts[i]]=node[parts[i]]||{};node=node[parts[i]];}
+          if(val===null)delete node[parts[parts.length-1]];else node[parts[parts.length-1]]=val;
+        }
+      }
       if(v.status!==undefined)r.status=v.status;
       if(v.settings!==undefined)r.settings=v.settings;
       if(v.players!==undefined){r.players=r.players||{};for(const [k,val] of Object.entries(v.players)){r.players[k]=(val&&typeof val==='object')?{...(r.players[k]||{}),...val}:val;}}
@@ -4491,7 +4814,7 @@ function setupLocalDb(){
       }
       return out;
     },
-    getRoomInfo:async(c)=>{const r=localRooms.getRoom(c);return r?{status:r.status,players:r.players||{},isPrivate:!!r.isPrivate,hostUid:r.hostUid||null,joinNonce:r.joinNonce||null}:{status:null,players:{},isPrivate:false,hostUid:null}},
+    getRoomInfo:async(c)=>{const r=localRooms.getRoom(c);return r?{status:r.status,players:r.players||{},isPrivate:!!r.isPrivate,hostUid:r.hostUid||null,joinNonce:r.joinNonce||null,settings:r.settings||null,myEntry:(r.players&&r.players[uid])||null}:{status:null,players:{},isPrivate:false,hostUid:null,joinNonce:null,settings:null,myEntry:null}},
     listenPath:(p,cb)=>{
       let active=true;
       const emit=async()=>{if(!active||!room)return;cb(await dbApi.getVal(p))};
@@ -4837,6 +5160,23 @@ function cleanupStaleRoomIndexes(rawList){
     }
   });
 }
+/* 비밀번호 검증값은 PBKDF2(210,000회)로 만든다. 입장 증명(proof)이 유출돼도
+   짧은 비밀번호를 오프라인으로 대입하는 비용이 크게 올라간다.
+   검증값 자체는 서버에 올리지 않고 방장 기기에만 저장한다. */
+async function deriveRoomVerifier(code,pw){
+  const raw='seotda-room:'+code+':'+String(pw||'');
+  try{
+    const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(raw),'PBKDF2',false,['deriveBits']);
+    const bits=await crypto.subtle.deriveBits(
+      {name:'PBKDF2',salt:new TextEncoder().encode('seotda-room-salt:'+code),iterations:210000,hash:'SHA-256'},
+      key,256);
+    return 'v2:'+Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }catch(_){
+    let h=raw;
+    for(let i=0;i<50000;i++)h=await hashRoomPassword(code,h);
+    return 'v2:'+h;
+  }
+}
 async function hashRoomPassword(code,pw){
   const raw='seotda-room:'+code+':'+String(pw||'');
   try{
@@ -5005,9 +5345,18 @@ async function enterRoom(c){
   const h=await dbApi.checkRoomHost(c);
   if(!h)throw Error('방이 없습니다.');
   isHost=h===uid;
-  try{const info=await dbApi.getRoomInfo(c);roomIsPrivate=!!info.isPrivate;window.__roomIsPrivate=roomIsPrivate;}catch(_){roomIsPrivate=false;window.__roomIsPrivate=false;}
+  let roomInfo=null;
+  try{roomInfo=await dbApi.getRoomInfo(c);roomIsPrivate=!!roomInfo.isPrivate;window.__roomIsPrivate=roomIsPrivate;}catch(_){roomIsPrivate=false;window.__roomIsPrivate=false;}
   saveRejoinSession();
+  transferSessionTotalClient=0; lastTransferAtClient=0;
   if(dbApi.registerDisconnect)dbApi.registerDisconnect(c);
+  if(isHost&&roomInfo&&roomInfo.isPrivate&&!roomInfo.joinNonce){
+    /* 구버전 비공개 방 이전: 공개 인덱스에 joinNonce가 없으면 방장이 한 번 채워 넣는다 */
+    try{
+      const jn=await dbApi.getVal('joinNonce');
+      if(jn)await syncRoomIndex(c,{joinNonce:jn});
+    }catch(_){}
+  }
   if(isHost&&!hostState){
     try{
       const snap=JSON.parse(localStorage.getItem(HOST_SNAPSHOT_KEY)||'null');
@@ -5045,9 +5394,9 @@ async function joinRoomByCode(targetCode,passwordAttempt){
     return;
   }
   try{
-    const info=await dbApi.getRoomInfo(c);
+    let info=await dbApi.getRoomInfo(c);
     if(!info.status||info.status==='closed')throw Error('참가할 수 없는 방입니다.');
-    const alreadyMember=!!(info.players&&info.players[uid]&&!info.players[uid].leftIntentionally);
+    const alreadyMember=!!(info.myEntry&&!info.myEntry.leftIntentionally);
     if(info.isPrivate&&!alreadyMember&&info.hostUid!==uid){
       if(!passwordAttempt){
         pendingJoinCode=c;
@@ -5058,7 +5407,7 @@ async function joinRoomByCode(targetCode,passwordAttempt){
       }
       /* 비밀번호 해시는 입장 희망자에게 내려보내지 않는다.
          증명(proof)만 보내고 방장 클라이언트가 대조해 승인한다. */
-      const verifier=await hashRoomPassword(c,passwordAttempt);
+      const verifier=await deriveRoomVerifier(c,passwordAttempt);
       const proof=await hashRoomPassword(c,verifier+':'+(info.joinNonce||'')+':'+uid);
       const curNick0=($('nick')?.value.trim())||nick||'플레이어';
       await dbApi.setJoinRequest(c,{name:curNick0,avatarImg:customAvatarImg||null,proof:proof,status:'pending',ts:Date.now()});
@@ -5067,7 +5416,7 @@ async function joinRoomByCode(targetCode,passwordAttempt){
       for(let i=0;i<24;i++){
         await new Promise(r=>setTimeout(r,750));
         const info2=await dbApi.getRoomInfo(c);
-        if(info2.players&&info2.players[uid]){approved=true;break;}
+        if(info2.myEntry&&!info2.myEntry.leftIntentionally){approved=true;info=info2;break;}
         const req=await dbApi.getJoinRequest(c);
         if(req&&req.status==='rejected'){rejected=true;break;}
       }
@@ -5091,16 +5440,22 @@ async function joinRoomByCode(targetCode,passwordAttempt){
     clearDupNameWarning();
     nick=curNick;
     const ps=info.players||{};
+    const myEntry=info.myEntry||null;
     const onlineHumans=Object.entries(ps).filter(([k,v])=>k!==uid&&v&&v.online!==false);
-    if(!ps[uid]&&onlineHumans.length>=5)throw Error('방이 가득 찼습니다.');
+    if(!myEntry&&onlineHumans.length>=5)throw Error('방이 가득 찼습니다.');
     room=c;
-    const wasOfflineOrNew=!ps[uid]||ps[uid].online===false;
+    const wasOfflineOrNew=!myEntry||myEntry.online===false;
     /* 끊김 재접속(의도적 퇴장이 아님)은 같은 자리 복귀 — 칩·판돈을 초기화하지 않는다 */
-    const isReconnect=!!(ps[uid]&&!ps[uid].leftIntentionally&&(ps[uid].disconnected||ps[uid].online===false));
+    const isReconnect=!!(myEntry&&!myEntry.leftIntentionally&&(myEntry.disconnected||myEntry.online===false));
     const isMidGameJoin=(info.status==='playing'||info.status==='done'||info.status==='gameover')&&wasOfflineOrNew&&!isReconnect;
-    await dbApi.updateRoot({players:{...ps,[uid]:{name:nick,avatar:BASIC_AVATAR_ID,avatarImg:customAvatarImg||null,joinedAt:ps[uid]?.joinedAt||Date.now(),online:true,disconnected:false,leftIntentionally:false,pendingJoin:isMidGameJoin,rejoinedFresh:wasOfflineOrNew&&!isReconnect}}});
+    /* 내 멤버 항목만 쓴다. 전체 players를 덮어쓰면 규칙 강화 후 권한 오류가 나고
+       다른 사람 항목까지 바꿀 수 있게 되므로 금지한다. 공개 방은 스스로 멤버가 되고,
+       비공개 방은 방장 승인이 만든 항목이 있어야 이 쓰기가 허용된다.
+       방장 승인이 남긴 pendingJoin/rejoinedFresh 표시는 유지한다. */
+    await dbApi.setVal('players/'+uid,{name:nick,avatar:BASIC_AVATAR_ID,avatarImg:customAvatarImg||null,joinedAt:myEntry?.joinedAt||Date.now(),online:true,disconnected:false,leftIntentionally:false,pendingJoin:isMidGameJoin||!!myEntry?.pendingJoin,rejoinedFresh:(wasOfflineOrNew&&!isReconnect)||!!myEntry?.rejoinedFresh});
+    try{await dbApi.setVal('updatedAt',Date.now());}catch(_){}
     await syncRoomIndex(c,{['players/'+uid]:{name:nick,avatarImg:null,online:true}});
-    if((info.status==='playing'||info.status==='done')&&ps[uid]){
+    if((info.status==='playing'||info.status==='done')&&myEntry){
       if(isReconnect&&window.__rpgOnReconnect)window.__rpgOnReconnect();
       else if(window.__rpgOnGameStart)window.__rpgOnGameStart();
     }
@@ -5131,22 +5486,31 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3,opts={}){
   }
   const password=String(opts.password||'').trim();
   try{
-    let c='';
-    for(let i=0;i<12;i++){
-      const test=code6();
-      if(!(await dbApi.checkRoomHost(test))){c=test;break}
-    }
-    if(!c)throw Error('방 번호 생성 실패');
     const isPrivate=!!password;
-    const passwordHash=isPrivate?await hashRoomPassword(c,password):null;
-    await dbApi.createRoomDoc(c,{
-      hostUid:uid,status:'waiting',createdAt:Date.now(),updatedAt:Date.now(),
-      isPrivate:isPrivate,joinNonce:isPrivate?Math.random().toString(36).slice(2,12):null,
-      settings:{mode:modeVal,seats:seatsVal},
-      players:{[uid]:{name:nick,avatar:BASIC_AVATAR_ID,avatarImg:customAvatarImg||null,joinedAt:Date.now(),online:true}}
-    });
+    let c='',passwordHash=null,joinNonce=null,created=false,lastErr=null;
+    for(let i=0;i<12&&!created;i++){
+      const test=code6();
+      if(await dbApi.checkRoomHost(test))continue;
+      c=test;
+      joinNonce=isPrivate?Math.random().toString(36).slice(2,12):null;
+      passwordHash=isPrivate?await deriveRoomVerifier(c,password):null;
+      try{
+        /* hostUid가 본인인 방만 만들 수 있게 규칙에서 강제한다.
+           인덱스 없이 남은 옛 방과 번호가 겹치면 생성이 거부되므로 다른 번호로 재시도한다. */
+        await dbApi.createRoomDoc(c,{
+          hostUid:uid,status:'waiting',createdAt:Date.now(),updatedAt:Date.now(),
+          isPrivate:isPrivate,joinNonce:joinNonce,
+          settings:{mode:modeVal,seats:seatsVal},
+          players:{[uid]:{name:nick,avatar:BASIC_AVATAR_ID,avatarImg:customAvatarImg||null,joinedAt:Date.now(),online:true}}
+        });
+        created=true;
+      }catch(e){lastErr=e;c='';}
+    }
+    if(!created)throw lastErr||Error('방 번호 생성 실패');
     if(isPrivate){try{localStorage.setItem('seotda_room_pw_'+c,passwordHash);}catch(_){}}
-    await publishRoomIndex(c,{status:'waiting',hostUid:uid,isPrivate:isPrivate,settings:{mode:modeVal,seats:seatsVal},players:{[uid]:{name:nick,avatarImg:null,online:true}},pot:0,round:0,createdAt:Date.now()});
+    /* joinNonce는 비밀번호가 아니라 입장 증명 계산용 공개 값이라 공개 인덱스에 둔다.
+       비밀번호 검증값(passwordHash)은 서버에 올리지 않고 방장 기기에만 둔다. */
+    await publishRoomIndex(c,{status:'waiting',hostUid:uid,isPrivate:isPrivate,joinNonce:joinNonce,settings:{mode:modeVal,seats:seatsVal},players:{[uid]:{name:nick,avatarImg:null,online:true}},pot:0,round:0,createdAt:Date.now()});
     if($('mode'))$('mode').value=String(modeVal);
     if($('seats'))$('seats').value=String(seatsVal);
     await enterRoom(c);
@@ -5443,6 +5807,40 @@ $('friendCodeInput').onkeydown=async(e)=>{
 /* 대기실·비공개 방 모달은 메인 스크립트 뒤에 있어 이벤트 위임으로 연결한다 */
 document.addEventListener('click',async(e)=>{
   const id=e.target?.id;
+  const tTo=e.target?.dataset?.transferTo, tAmt=e.target?.dataset?.transferAmt, vAmt=e.target?.dataset?.vaultAmt;
+  if(tTo){
+    transferTargetUid=tTo;
+    document.querySelectorAll('[data-transfer-to]').forEach(b=>{b.style.outline=b.dataset.transferTo===tTo?'3px solid #fbbf24':'';});
+    if($('transferError'))$('transferError').textContent='';
+    return;
+  }
+  if(tAmt){if($('transferAmount'))$('transferAmount').value=tAmt;return;}
+  if(vAmt){if($('vaultAmount'))$('vaultAmount').value=vAmt;return;}
+  if(id==='transferOpenBtn'){openTransferModal();return;}
+  if(id==='transferCloseBtn'){$('transferModal')?.classList.add('hidden');return;}
+  if(id==='transferSendBtn'){
+    const v=transferValidateClient();
+    if(v.err){if($('transferError'))$('transferError').textContent=v.err;return;}
+    if($('transferError'))$('transferError').textContent='';
+    if($('transferConfirmText'))$('transferConfirmText').textContent=v.to.name+' 님에게 '+fmt(v.amount)+'냥을 보낼까요? 내 자본금 '+fmt(v.me.chips)+'냥 → '+fmt(v.me.chips-v.amount)+'냥';
+    $('transferConfirmBox')?.classList.remove('hidden');
+    return;
+  }
+  if(id==='transferConfirmNo'){$('transferConfirmBox')?.classList.add('hidden');return;}
+  if(id==='transferConfirmYes'){await doTransfer();return;}
+  if(id==='vaultOpenBtn'||id==='roomVaultBtn'||id==='gameVaultBtn'){openVaultModal();return;}
+  if(id==='vaultCloseBtn'){$('vaultModal')?.classList.add('hidden');return;}
+  if(id==='vaultDepositBtn'||id==='vaultWithdrawBtn'){
+    const amount=Math.floor(Number($('vaultAmount')?.value)||0);
+    const res=window.__vaultMove?window.__vaultMove(id==='vaultDepositBtn'?'deposit':'withdraw',amount):{ok:false,msg:'금고를 사용할 수 없습니다.'};
+    if(!res.ok){if($('vaultError'))$('vaultError').textContent=res.msg;}
+    else{
+      if($('vaultAmount'))$('vaultAmount').value='';
+      refreshVaultModal();
+      if(window.__rpgToast)window.__rpgToast(res.msg);
+    }
+    return;
+  }
   if(id==='toggleMyRoomsOnlyBtn'){sfx.chipLight();window.__toggleMyRoomsOnly();}
   else if(id==='refreshRoomsBtn'){sfx.chipLight();renderActiveRoomsBoard();}
   else if(id==='createRoomCancel'){$('createRoomModal')?.classList.add('hidden');pendingCreatePreset=null;}
@@ -5492,7 +5890,8 @@ function listenRoom(){
     isHost=data.hostUid===uid;
     if(data.hostUid&&data.status&&data.players){
       const sig=data.status+'|'+data.hostUid+'|'+Object.entries(data.players).map(([k,v])=>k+':'+(v.online!==false?1:0)+':'+(v.name||'')).join(',');
-      if(sig!==lastIndexSig){
+      if(isHost&&sig!==lastIndexSig){
+        /* 공개 인덱스 전체 동기화는 방장만 한다(규칙에서도 방장만 허용) */
         lastIndexSig=sig;
         syncRoomIndex(room,{status:data.status,hostUid:data.hostUid,players:publicPlayersMap(data.players)});
       }
@@ -5533,17 +5932,26 @@ function listenRoom(){
       let verifier=null;
       try{verifier=localStorage.getItem('seotda_room_pw_'+room);}catch(_){}
       if(!verifier)return;
+      if(!String(verifier).startsWith('v2:')){
+        /* 구버전 검증값 방은 새 증명 방식과 맞지 않아 입장 승인이 안 된다. 방을 새로 만들어야 한다. */
+        if(window.__rpgToast&&!window.__legacyRoomPwWarned){window.__legacyRoomPwWarned=true;window.__rpgToast('⚠️ 구버전 비공개 방입니다. 비밀번호 입장이 안 되니 방을 새로 만들어 주세요.');}
+        return;
+      }
       const nonce=await dbApi.getVal('joinNonce').catch(()=>null);
       for(const [reqUid,req] of Object.entries(reqs)){
         if(!req||req.status!=='pending')continue;
         const expectedProof=await hashRoomPassword(room,verifier+':'+(nonce||'')+':'+reqUid);
-        if(req.proof===expectedProof){
-          const ps=await dbApi.getVal('players')||{};
+        window.__joinFailCounts=window.__joinFailCounts||{};
+        const failKey=room+':'+reqUid;
+        if(req.proof===expectedProof&&(window.__joinFailCounts[failKey]||0)<10){
+          /* 비공개 방 멤버 추가는 비밀번호 증명을 확인한 방장만 할 수 있다(규칙에서도 강제) */
           const mid=(data.status==='playing'||data.status==='done');
-          ps[reqUid]={name:req.name||'플레이어',avatar:BASIC_AVATAR_ID,avatarImg:validAvatarImg(req.avatarImg)?req.avatarImg:null,joinedAt:Date.now(),online:true,disconnected:false,leftIntentionally:false,pendingJoin:mid,rejoinedFresh:true};
-          await dbApi.updateRoot({players:ps,updatedAt:Date.now()});
+          await dbApi.setVal('players/'+reqUid,{name:req.name||'플레이어',avatar:BASIC_AVATAR_ID,avatarImg:validAvatarImg(req.avatarImg)?req.avatarImg:null,joinedAt:Date.now(),online:true,disconnected:false,leftIntentionally:false,pendingJoin:mid,rejoinedFresh:true});
+          await syncRoomIndex(room,{['players/'+reqUid]:{name:req.name||'플레이어',avatarImg:null,online:true}});
           await dbApi.setVal('joinRequests/'+reqUid,null);
         }else{
+          /* 비밀번호 무차별 대입 방지: 같은 사람의 실패가 쌓이면 이 방장 세션에서는 더 승인하지 않는다 */
+          window.__joinFailCounts[failKey]=(window.__joinFailCounts[failKey]||0)+1;
           await dbApi.setVal('joinRequests/'+reqUid,{status:'rejected',ts:Date.now()});
         }
       }
@@ -6858,6 +7266,12 @@ function listenActions(){
         await dbApi.setVal('actions/'+who,null);
         await publish();
         continue;
+      }else if(a.type==='transfer'){
+        const res=applyTransfer(g,who,String(a.to||''),a.amount,a.nonce);
+        if(!res.ok)addLog(g,'⚠️ '+p.name+' 님 돈 보내기 실패: '+res.msg);
+        await dbApi.setVal('actions/'+who,null);
+        await publish();
+        continue;
       }else if(a.type==='loan'){
         const curLoan=p.loanAmount||0;
         if(g.tourneyMode){
@@ -6931,6 +7345,107 @@ function listenActions(){
   });
 }
 
+/* ===== 친구에게 돈 보내기 =====
+   상대 자본금을 직접 조작하지 않는다. 보내는 사람은 actions에 요청만 남기고,
+   방장이 잔액·한도·쿨다운을 검증해 한 번만 차감/증가시킨 뒤 publish한다.
+   nonce를 hostState에 기록해 방장 승계 후에도 같은 요청이 두 번 처리되지 않게 한다. */
+const TRANSFER_MIN=1000,TRANSFER_MAX_ONCE=50000,TRANSFER_SESSION_MAX=200000,TRANSFER_COOLDOWN_MS=60000;
+function applyTransfer(g,fromUid,toUid,amount,nonce){
+  amount=Math.floor(Number(amount)||0);
+  const from=g.players.find(p=>p.uid===fromUid), to=g.players.find(p=>p.uid===toUid);
+  if(!from||from.isAI)return {ok:false,msg:'보내는 사람을 찾을 수 없습니다.'};
+  if(!to||to.isAI)return {ok:false,msg:'AI에게는 보낼 수 없습니다. 같은 방 실제 플레이어에게만 보낼 수 있습니다.'};
+  if(fromUid===toUid)return {ok:false,msg:'자기 자신에게는 보낼 수 없습니다.'};
+  if(amount<TRANSFER_MIN)return {ok:false,msg:'최소 '+fmt(TRANSFER_MIN)+'냥부터 보낼 수 있습니다.'};
+  if(amount>TRANSFER_MAX_ONCE)return {ok:false,msg:'한 번에 최대 '+fmt(TRANSFER_MAX_ONCE)+'냥까지 보낼 수 있습니다.'};
+  if(from.chips<amount)return {ok:false,msg:'자본금이 부족합니다. 현재 '+fmt(from.chips)+'냥'};
+  g.transferLog=g.transferLog||{}; g.transferNonces=g.transferNonces||[];
+  if(nonce&&g.transferNonces.includes(nonce))return {ok:false,msg:'이미 처리된 요청입니다.'};
+  const log=g.transferLog[fromUid]||{lastAt:0,total:0};
+  const now=Date.now();
+  if(now-log.lastAt<TRANSFER_COOLDOWN_MS)return {ok:false,msg:'돈 보내기는 60초에 한 번만 할 수 있습니다. '+Math.ceil((TRANSFER_COOLDOWN_MS-(now-log.lastAt))/1000)+'초 후 다시 시도해 주세요.'};
+  if(log.total+amount>TRANSFER_SESSION_MAX)return {ok:false,msg:'이번 경기 누적 한도 '+fmt(TRANSFER_SESSION_MAX)+'냥을 넘습니다. 지금까지 '+fmt(log.total)+'냥 보냈습니다.'};
+  from.chips-=amount; to.chips+=amount;
+  if(to.chips>0){to.bankrupt=false;to.canReenterWithLoan=false;}
+  log.lastAt=now; log.total+=amount; g.transferLog[fromUid]=log;
+  if(nonce){g.transferNonces.push(nonce); if(g.transferNonces.length>50)g.transferNonces=g.transferNonces.slice(-50);}
+  addLog(g,'💸 '+from.name+' 님이 '+to.name+' 님에게 '+fmt(amount)+'냥을 보냈습니다.');
+  return {ok:true,msg:to.name+' 님에게 '+fmt(amount)+'냥을 보냈습니다.'};
+}
+let transferTargetUid='',transferPending=false,lastTransferAtClient=0,transferSessionTotalClient=0;
+function currentGamePlayers(){
+  const g=(isHost&&hostState)?hostState:publicGame;
+  return (g&&Array.isArray(g.players))?g.players:[];
+}
+function openTransferModal(){
+  const m=$('transferModal'); if(!m)return;
+  transferTargetUid='';
+  const players=currentGamePlayers();
+  const me=players.find(p=>p.uid===uid);
+  const targets=players.filter(p=>!p.isAI&&p.uid!==uid);
+  if($('transferMyChips'))$('transferMyChips').textContent=me?('내 자본금 '+fmt(me.chips)+'냥 · 이번 경기 보낸 금액 '+fmt(transferSessionTotalClient)+'냥 / '+fmt(TRANSFER_SESSION_MAX)+'냥'):'게임이 시작된 뒤에 보낼 수 있습니다.';
+  const box=$('transferTargets');
+  if(box){
+    box.innerHTML=targets.length?targets.map(p=>'<button type="button" data-transfer-to="'+safe(p.uid)+'" style="flex:1;min-width:100px">'+safe(p.name)+' 님<br><small>'+fmt(p.chips)+'냥</small></button>').join('')
+      :'<div class="muted">같은 방에 실제 플레이어가 없습니다. 친구가 들어온 뒤 게임 중에 보낼 수 있습니다.</div>';
+  }
+  if($('transferAmount'))$('transferAmount').value='';
+  if($('transferError'))$('transferError').textContent='';
+  if($('transferConfirmBox'))$('transferConfirmBox').classList.add('hidden');
+  m.classList.remove('hidden');
+}
+function transferValidateClient(){
+  const players=currentGamePlayers();
+  const me=players.find(p=>p.uid===uid);
+  const to=players.find(p=>p.uid===transferTargetUid);
+  const amount=Math.floor(Number($('transferAmount')?.value)||0);
+  if(!me)return {err:'게임이 시작된 뒤에 보낼 수 있습니다.'};
+  if(!to||to.isAI)return {err:'받을 친구를 먼저 선택해 주세요. AI에게는 보낼 수 없습니다.'};
+  if(amount<TRANSFER_MIN)return {err:'최소 '+fmt(TRANSFER_MIN)+'냥부터 보낼 수 있습니다.'};
+  if(amount>TRANSFER_MAX_ONCE)return {err:'한 번에 최대 '+fmt(TRANSFER_MAX_ONCE)+'냥까지 보낼 수 있습니다.'};
+  if(me.chips<amount)return {err:'자본금이 부족합니다. 현재 '+fmt(me.chips)+'냥'};
+  const wait=TRANSFER_COOLDOWN_MS-(Date.now()-lastTransferAtClient);
+  if(wait>0)return {err:'돈 보내기는 60초에 한 번만 할 수 있습니다. '+Math.ceil(wait/1000)+'초 후 다시 시도해 주세요.'};
+  if(transferSessionTotalClient+amount>TRANSFER_SESSION_MAX)return {err:'이번 경기 누적 한도 '+fmt(TRANSFER_SESSION_MAX)+'냥을 넘습니다.'};
+  return {me:me,to:to,amount:amount};
+}
+async function doTransfer(){
+  if(transferPending)return;
+  const v=transferValidateClient();
+  if(v.err){if($('transferError'))$('transferError').textContent=v.err;return;}
+  transferPending=true;
+  try{
+    if(isHost&&hostState){
+      const res=applyTransfer(hostState,uid,transferTargetUid,v.amount,'host-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+      if(!res.ok){if($('transferError'))$('transferError').textContent=res.msg;return;}
+      await publish();
+      lastTransferAtClient=Date.now(); transferSessionTotalClient+=v.amount;
+      if(window.__rpgToast)window.__rpgToast('💸 '+res.msg);
+    }else{
+      await sendAction('transfer',{to:transferTargetUid,amount:v.amount});
+      lastTransferAtClient=Date.now(); transferSessionTotalClient+=v.amount;
+      if(window.__rpgToast)window.__rpgToast('💸 '+v.to.name+' 님에게 '+fmt(v.amount)+'냥 보내기 요청을 보냈습니다. 방장 확인 후 반영됩니다.');
+    }
+    $('transferModal')?.classList.add('hidden');
+  }catch(e){
+    if($('transferError'))$('transferError').textContent='돈 보내기 오류: '+(e.code||e.message);
+  }finally{transferPending=false;}
+}
+function refreshVaultModal(){
+  const st=window.__vaultState?window.__vaultState():{wallet:0,vault:0,sessionActive:false};
+  if($('vaultWalletAmt'))$('vaultWalletAmt').textContent=fmt(st.wallet)+'냥';
+  if($('vaultAmt'))$('vaultAmt').textContent=fmt(st.vault)+'냥';
+  const dis=!!st.sessionActive;
+  if($('vaultDepositBtn'))$('vaultDepositBtn').disabled=dis;
+  if($('vaultWithdrawBtn'))$('vaultWithdrawBtn').disabled=dis;
+  if($('vaultError'))$('vaultError').textContent=dis?'게임 중에는 금고 입출금을 할 수 없습니다. 로비나 대기실에서 이용해 주세요.':'';
+}
+function openVaultModal(){
+  const m=$('vaultModal'); if(!m)return;
+  if($('vaultAmount'))$('vaultAmount').value='';
+  refreshVaultModal();
+  m.classList.remove('hidden');
+}
 async function sendAction(type,extra={}){
   if(!room||!uid)return;
   if(['check','ping','call','raise','half','allin','fold'].includes(type))recordPlayerStyle('bet',type);
@@ -6943,6 +7458,7 @@ function resetMatchState(g){
   cutinQueue.length=0;
   g.round=0;g.betRound=1;g.phase='bet';g.pot=0;g.carryPot=0;g.restartStack=0;g.nareugiQueue=[];
   g.tourneyMode=!!window.__rpgTourneyActive;g.elimSeq=0;g.lastResult=null;g.prevResult=null;
+  g.transferLog={}; g.transferNonces=[];
   g.restartTriggerUid=null;
   g.restartOccurred=false;g.restartInfo=null;g.rejoinChoices={};g.specialEffect=null;g.specialEffects=[];
   g.winnerUid=null;g.currentBet=1000;g.turn=0;g.dealer=0;
@@ -8705,7 +9221,7 @@ async function performLeaveRoom(){
     try{if(dbApi.cancelDisconnect)await dbApi.cancelDisconnect(leavingRoom);}catch(_){}
     try{
       const ps=await dbApi.getVal('players')||{};
-      if(ps[uid]){ps[uid].online=false;ps[uid].leftIntentionally=true;ps[uid].disconnected=false;ps[uid].pendingJoin=false;}
+      const myLeftEntry=ps[uid]?{...ps[uid],online:false,leftIntentionally:true,disconnected:false,pendingJoin:false}:null;
       /* 실제 플레이어가 1명이라도 남아 있으면 방 유지 (재접속 대기 중 포함), AI만 남으면 삭제 */
       const remainingReal=Object.entries(ps).filter(([k,v])=>k!==uid&&v&&!v.leftIntentionally&&(v.online!==false||v.disconnected));
       if(remainingReal.length===0){
@@ -8715,11 +9231,17 @@ async function performLeaveRoom(){
         let pwVerifier=null;
         try{pwVerifier=localStorage.getItem('seotda_room_pw_'+leavingRoom);}catch(_){}
         const migration={forUid:nextHost,state:leavingState||null,verifier:pwVerifier||null,ts:Date.now()};
-        await dbApi.updateRoot({hostUid:nextHost,players:ps,migration:migration,updatedAt:Date.now()});
-        await syncRoomIndex(leavingRoom,{hostUid:nextHost,players:publicPlayersMap(ps)});
+        /* 전체 players를 덮지 않고 내 항목·방장 교체·승계 정보만 쓴다.
+           hostUid 교체는 현재 방장이 멤버에게 넘기는 경우만 규칙에서 허용한다. */
+        const patch={hostUid:nextHost,migration:migration,updatedAt:Date.now()};
+        if(myLeftEntry)patch['players/'+uid]=myLeftEntry;
+        await dbApi.updateRoot(patch);
+        await syncRoomIndex(leavingRoom,{hostUid:nextHost,['players/'+uid]:{name:nick||'플레이어',avatarImg:null,online:false}});
       }else{
-        await dbApi.updateRoot({players:ps,updatedAt:Date.now()});
-        await syncRoomIndex(leavingRoom,{players:publicPlayersMap(ps)});
+        const patch={updatedAt:Date.now()};
+        if(myLeftEntry)patch['players/'+uid]=myLeftEntry;
+        await dbApi.updateRoot(patch);
+        await syncRoomIndex(leavingRoom,{['players/'+uid]:{name:nick||'플레이어',avatarImg:null,online:false}});
       }
     }catch(_){}
   }
@@ -8750,7 +9272,8 @@ window.addEventListener('beforeunload',(e)=>{
 window.addEventListener('pagehide',()=>{
   if(!room||!uid||!dbApi)return;
   try{
-    dbApi.updateRoot({players:{[uid]:{name:nick||'플레이어',avatar:BASIC_AVATAR_ID,avatarImg:customAvatarImg||null,online:false,disconnected:true,leftIntentionally:false}},updatedAt:Date.now()});
+    /* 내 항목의 접속 상태만 바꾼다(전체 players를 덮으면 다른 멤버가 지워진다) */
+    dbApi.updateRoot({['players/'+uid+'/online']:false,['players/'+uid+'/disconnected']:true,updatedAt:Date.now()});
   }catch(_){}
 });
 $('toRoom').onclick=()=>show('room');
@@ -8789,6 +9312,54 @@ renderAvatarPickers();
       <button type="button" id="joinPasswordCancel" style="flex:1">취소</button>
       <button type="button" id="joinPasswordConfirm" style="flex:1">입장하기</button>
     </div>
+  </div>
+</div>
+<div id="transferModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transferTitle">
+  <div class="loan-modal-card" style="max-width:400px">
+    <div class="loan-modal-title" id="transferTitle">💸 친구에게 돈 보내기</div>
+    <div class="loan-modal-desc">같은 방에 있는 실제 플레이어에게만 보낼 수 있습니다. AI·자기 자신에게는 보낼 수 없습니다.<br>제한: 최소 1,000냥 · 한 번에 최대 50,000냥 · 60초에 한 번 · 이번 경기 누적 최대 200,000냥</div>
+    <div id="transferMyChips" class="muted" style="margin-top:8px;font-weight:900"></div>
+    <div id="transferTargets" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+    <input id="transferAmount" type="number" inputmode="numeric" min="1000" max="50000" step="1000" placeholder="보낼 금액 (냥)" aria-label="보낼 금액" style="width:100%;margin-top:10px;padding:11px;border-radius:10px">
+    <div style="display:flex;gap:6px;margin-top:6px">
+      <button type="button" data-transfer-amt="10000" style="flex:1">1만냥</button>
+      <button type="button" data-transfer-amt="30000" style="flex:1">3만냥</button>
+      <button type="button" data-transfer-amt="50000" style="flex:1">5만냥</button>
+    </div>
+    <div class="account-status error" id="transferError"></div>
+    <div id="transferConfirmBox" class="hidden" style="margin-top:10px;padding:10px;border-radius:10px;background:rgba(251,191,36,.15)">
+      <div id="transferConfirmText" style="font-weight:900"></div>
+      <div style="display:flex;gap:7px;margin-top:8px">
+        <button type="button" id="transferConfirmNo" style="flex:1">취소</button>
+        <button type="button" id="transferConfirmYes" style="flex:1">확인하고 보내기</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:7px;margin-top:12px">
+      <button type="button" id="transferCloseBtn" style="flex:1">닫기</button>
+      <button type="button" id="transferSendBtn" style="flex:1">보내기</button>
+    </div>
+  </div>
+</div>
+<div id="vaultModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="vaultTitle">
+  <div class="loan-modal-card" style="max-width:400px">
+    <div class="loan-modal-title" id="vaultTitle">🏦 금고</div>
+    <div class="loan-modal-desc">자본금 일부를 따로 보관하는 금고입니다. 이자는 없고, 금고 돈은 판돈·베팅에 쓰이지 않습니다. 계정에 저장되어 다음 로그인에도 유지됩니다.<br>게임이 진행 중일 때는 입출금할 수 없고, 로비·대기실에서만 넣고 뺄 수 있습니다.</div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <div style="flex:1;text-align:center;padding:10px;border-radius:10px;background:rgba(251,191,36,.15)"><div class="muted" style="font-size:11px">자본금</div><b id="vaultWalletAmt">0냥</b></div>
+      <div style="flex:1;text-align:center;padding:10px;border-radius:10px;background:rgba(125,211,252,.15)"><div class="muted" style="font-size:11px">금고</div><b id="vaultAmt">0냥</b></div>
+    </div>
+    <input id="vaultAmount" type="number" inputmode="numeric" min="1" step="1000" placeholder="금액 (냥)" aria-label="금고 금액" style="width:100%;margin-top:10px;padding:11px;border-radius:10px">
+    <div style="display:flex;gap:6px;margin-top:6px">
+      <button type="button" data-vault-amt="10000" style="flex:1">1만냥</button>
+      <button type="button" data-vault-amt="50000" style="flex:1">5만냥</button>
+      <button type="button" data-vault-amt="100000" style="flex:1">10만냥</button>
+    </div>
+    <div class="account-status error" id="vaultError"></div>
+    <div style="display:flex;gap:7px;margin-top:12px">
+      <button type="button" id="vaultWithdrawBtn" style="flex:1">금고에서 빼기</button>
+      <button type="button" id="vaultDepositBtn" style="flex:1">금고에 넣기</button>
+    </div>
+    <button type="button" id="vaultCloseBtn" style="width:100%;margin-top:7px">닫기</button>
   </div>
 </div>
 <div id="rulesModal" class="rules-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
@@ -9199,7 +9770,7 @@ renderAvatarPickers();
   ];
   /* 대회는 판수 제한 없이 최후의 1인(우승자)이 나올 때까지 진행한다 */
 
-  function defaults(){return {wallet:100000,level:1,exp:0,hands:0,wins:0,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{frame:'none',badge:'none',effect:'none'},zoneId:'alley',daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[]};}
+  function defaults(){return {wallet:100000,vault:0,level:1,exp:0,hands:0,wins:0,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{frame:'none',badge:'none',effect:'none'},zoneId:'alley',daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[]};}
   function mergeSave(d){
     var base=defaults();
     if(d&&typeof d==='object'){for(var k in base){ if(d[k]!==undefined)base[k]=d[k]; }}
@@ -9216,6 +9787,7 @@ renderAvatarPickers();
     if(!base.season||typeof base.season!=='object')base.season=defaults().season;
     if(!Array.isArray(base.season.claimed))base.season.claimed=[];
     base.wallet=Math.max(0,Math.floor(Number(base.wallet)||0));
+    base.vault=Math.max(0,Math.floor(Number(base.vault)||0));
     base.level=Math.max(1,Math.floor(Number(base.level)||1));
     base.exp=Math.max(0,Math.floor(Number(base.exp)||0));
     /* 기본 아바타 1개만 사용한다. 옛 육성·수집 데이터는 불러오지 않는다.
@@ -9263,6 +9835,25 @@ renderAvatarPickers();
   }
 
   var sessionActive=false, sessionBonus=0, tourney=null, boss=null, lastHandSig='', attendAutoShown=false, toastTimer=null;
+
+  /* 금고: 이자 없는 보관용. 계정 저장(S.vault)에 남아 다음 로그인에도 유지된다.
+     게임 세션 중에는 자본금이 칩과 동기화되므로 입출금을 막아 중복·소실을 방지한다. */
+  window.__vaultState=function(){return {wallet:S.wallet,vault:S.vault||0,sessionActive:sessionActive};};
+  window.__vaultMove=function(dir,amount){
+    amount=Math.floor(Number(amount)||0);
+    if(sessionActive)return {ok:false,msg:'게임 중에는 금고 입출금을 할 수 없습니다. 로비나 대기실에서 이용해 주세요.'};
+    if(amount<=0)return {ok:false,msg:'금액을 입력해 주세요.'};
+    if(dir==='deposit'){
+      if(amount>S.wallet)return {ok:false,msg:'자본금이 부족합니다. 현재 자본금 '+fmt(S.wallet)+'냥'};
+      S.wallet-=amount; S.vault=(S.vault||0)+amount;
+    }else if(dir==='withdraw'){
+      if(amount>(S.vault||0))return {ok:false,msg:'금고 잔액이 부족합니다. 현재 금고 '+fmt(S.vault||0)+'냥'};
+      S.vault-=amount; S.wallet+=amount;
+      if(S.wallet>S.bestWallet)S.bestWallet=S.wallet;
+    }else return {ok:false,msg:'알 수 없는 요청입니다.'};
+    save(); render();
+    return {ok:true,wallet:S.wallet,vault:S.vault,msg:(dir==='deposit'?'🏦 금고에 '+fmt(amount)+'냥을 넣었습니다.':'🏦 금고에서 '+fmt(amount)+'냥을 뺐습니다.')+' 자본금 '+fmt(S.wallet)+'냥 · 금고 '+fmt(S.vault)+'냥'};
+  };
 
   function titleFor(level){
     if(level>=15)return '요괴왕';
@@ -9882,6 +10473,8 @@ renderAvatarPickers();
     if(el=$('rpgTitle'))el.textContent='🎖 '+equippedTitleName();
     if(el=$('rpgWallet'))el.textContent=fmt(S.wallet)+'냥';
     if(el=$('lobbyMoney'))el.textContent=fmt(S.wallet)+'냥';
+    if(el=$('lobbyVault'))el.textContent=fmt(S.vault||0)+'냥';
+    if(el=$('gameVaultAmt'))el.textContent=fmt(S.vault||0)+'냥';
     if(el=$('lobbyGrade'))el.textContent=window.__rpgTitle;
     if(el=$('rpgExpFill'))el.style.width=Math.min(100,Math.round(S.exp/expNeed(S.level)*100))+'%';
     if(el=$('rpgExpText'))el.textContent='경험치 '+S.exp+' / '+expNeed(S.level)+' · 최고 자본금 '+fmt(S.bestWallet)+'냥';
@@ -10893,13 +11486,8 @@ renderAvatarPickers();
   function syncAvatarToRoom(){
     try{
       if(typeof room!=='undefined'&&room&&typeof uid!=='undefined'&&uid&&typeof dbApi!=='undefined'&&dbApi&&dbApi.getVal){
-        dbApi.getVal('players').then(function(ps){
-          if(ps&&ps[uid]){
-            ps[uid].avatar='sp_hunter';
-            ps[uid].avatarImg=window.__customAvatarImg||null;
-            if(window.__syncMyAvatarToIndex)window.__syncMyAvatarToIndex(window.__customAvatarImg||null);
-            return dbApi.updateRoot({players:ps});
-          }
+        dbApi.setVal('players/'+uid+'/avatarImg',window.__customAvatarImg||null).then(function(){
+          if(window.__syncMyAvatarToIndex)window.__syncMyAvatarToIndex(window.__customAvatarImg||null);
         }).catch(function(){});
       }
     }catch(_){}
