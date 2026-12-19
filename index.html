@@ -3445,6 +3445,99 @@ body.colorblind .hwatu .num,body.colorblind .peek-num{font-weight:1000;text-shad
   .cutin-title{font-size:24px}
 }
 </style>
+<style id="modal-x-bank-v30">
+/* V30: 모든 창 우상단 고정 ✕ · 요괴 은행(은행/금고/전당포 탭) */
+.loan-modal-card,.leave-modal-card,.rules-sheet,.v111-result-panel{position:relative}
+.modal-x{
+  position:sticky;top:6px;z-index:60;
+  display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;min-height:44px;min-width:44px;
+  margin:0 0 -44px auto;padding:0;
+  border-radius:50%;font-size:19px;font-weight:900;line-height:1;
+  background:rgba(20,12,6,.92)!important;color:#ffe9a9!important;
+  border:1.5px solid rgba(242,207,118,.85)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.65)!important;cursor:pointer;
+}
+.modal-x:active{transform:scale(.94)}
+.loan-modal-card>.loan-modal-title,.leave-modal-card>.leave-modal-title{
+  padding-left:52px;padding-right:52px;min-height:44px;
+  display:flex;align-items:center;justify-content:center;
+}
+.rules-sheet>h2{padding-right:52px;min-height:44px;display:flex;align-items:center}
+.v111-result-panel .v111-result-winner{padding-left:52px;padding-right:52px}
+#noticeModal .loan-modal-card>img{margin-top:2px}
+.modal-bottom-close{display:none!important}
+.record-head button{width:44px;height:44px;min-height:44px;font-size:17px}
+#rpgQuestClose{display:none!important}
+
+/* 로비 은행 입구 */
+.bank-enter-btn{
+  display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 0;
+  padding:10px 12px;text-align:left;border-radius:16px;cursor:pointer;
+  background:linear-gradient(160deg,rgba(46,16,80,.97),rgba(20,8,38,.98))!important;
+  border:2px solid #a78bfa!important;color:#f5f0ff!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.5)!important;
+}
+.bank-enter-btn img{width:64px;height:64px;flex:0 0 auto;object-fit:cover;object-position:left center;border-radius:13px;border:1.5px solid rgba(196,181,253,.8)}
+.bank-enter-main{flex:1;min-width:0}
+.bank-enter-main b{display:block;font-size:17px;color:#ede9fe}
+.bank-enter-main small{display:block;font-size:11.5px;font-weight:700;color:#ddd6fe;line-height:1.45;margin-top:2px}
+.bank-enter-main .bank-enter-sum{color:#fde68a;font-weight:900}
+.bank-enter-go{flex:0 0 auto;font-size:13px;font-weight:1000;color:#2a1700;background:linear-gradient(180deg,#ffd95e,#f5a623);border-radius:999px;padding:8px 12px}
+@media(max-width:420px){.bank-enter-btn img{width:52px;height:52px}.bank-enter-main b{font-size:15.5px}.bank-enter-go{padding:7px 9px;font-size:12px}}
+
+/* 은행 창 탭 */
+#vaultModal .loan-modal-card.bank-modal-card{max-width:560px!important;width:min(96vw,560px)}
+.bank-modal-head{text-align:center;padding:0 52px}
+.bank-modal-head b{font-size:20px;color:#ede9fe}
+.bank-modal-head small{display:block;font-size:11.5px;font-weight:700;color:#c4b5fd;margin-top:2px;line-height:1.45}
+.bank-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 10px;position:sticky;top:54px;z-index:55;padding:6px 0;background:linear-gradient(180deg,rgba(10,22,16,.98),rgba(10,22,16,.94));border-radius:14px}
+.bank-tabs button{
+  min-height:48px;border-radius:12px;font-size:15px;font-weight:1000;padding:6px 2px;
+  background:rgba(255,255,255,.07)!important;color:#ddd6fe!important;
+  border:1.5px solid rgba(167,139,250,.55)!important;box-shadow:none!important;
+}
+.bank-tabs button small{display:block;font-size:10px;font-weight:800;opacity:.85;margin-top:1px}
+.bank-tabs button.sel{background:linear-gradient(180deg,#a78bfa,#7c3aed)!important;color:#fff!important;border-color:#ddd6fe!important}
+.bank-pane{min-width:0}
+.bank-pane .bank-panel{margin:0}
+.bank-pane .bank-banner img{height:168px}
+@media(max-width:420px){.bank-pane .bank-banner img{height:148px}}
+.bank-enter-btn.pawn-alert{border-color:#f87171!important;box-shadow:0 0 0 2px rgba(248,113,113,.45),0 8px 20px rgba(0,0,0,.5)!important}
+.pawn-head{position:relative;border-radius:16px;overflow:hidden;border:2px solid rgba(251,191,36,.7);background:linear-gradient(160deg,rgba(69,26,3,.95),rgba(40,16,4,.97))}
+.pawn-head img{width:100%;height:150px;object-fit:cover;object-position:left center;display:block}
+.pawn-head .bank-title{left:10px;top:10px;background:rgba(40,16,4,.78);border-color:rgba(251,191,36,.8)}
+.pawn-head .bank-title b{color:#ffe699}
+.pawn-head .bank-title small{color:#fde9c8}
+.pawn-bubble{position:absolute;right:10px;top:52px;max-width:52%;line-height:1.45;background:rgba(255,247,224,.97);color:#2a1700;border-radius:14px;padding:9px 11px;font-size:12.5px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.pawn-bubble::after{content:"";position:absolute;left:-7px;top:16px;border:7px solid transparent;border-right-color:rgba(255,247,224,.97);border-left:0}
+.pawn-bubble.angry{background:rgba(254,226,226,.97);color:#7f1d1d}
+.pawn-bubble.angry::after{border-right-color:rgba(254,226,226,.97)}
+.pawn-note{margin-top:10px;font-size:12px;line-height:1.6;color:#e9d5ff}
+.pawn-sec-title{margin:16px 0 7px;font-size:14px;font-weight:1000;color:#ffe699}
+.pawn-row{display:flex;align-items:center;gap:9px;padding:10px;margin:7px 0;border-radius:13px;background:rgba(255,255,255,.06);border:1.5px solid rgba(251,191,36,.4);text-align:left}
+.pawn-row.sel{border-color:#fbbf24;background:rgba(251,191,36,.14)}
+.pawn-row.urgent{border-color:#f87171;background:rgba(220,38,38,.16)}
+.pawn-row .t-info{flex:1;min-width:0}
+.pawn-row .t-info b{color:#fff7e0;font-size:14px}
+.pawn-row .t-info p{margin:3px 0 0;font-size:11.5px;line-height:1.55;color:#ddd6fe}
+.pawn-row button{flex:0 0 auto;min-height:46px;padding:7px 12px;border-radius:11px;font-size:13px}
+.pawn-kind{display:inline-block;padding:1px 8px;border-radius:999px;background:rgba(167,139,250,.3);border:1px solid rgba(196,181,253,.7);color:#ede9fe;font-size:10.5px;font-weight:900;margin-left:5px;vertical-align:2px}
+.pawn-due{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:1000;margin-left:5px;vertical-align:2px;background:rgba(74,222,128,.25);border:1px solid #4ade80;color:#bbf7d0}
+.pawn-due.soon{background:rgba(245,158,11,.3);border-color:#fbbf24;color:#fde68a}
+.pawn-due.today{background:rgba(220,38,38,.4);border-color:#f87171;color:#fecaca}
+.pawn-detail{margin-top:10px;padding:12px;border-radius:14px;background:rgba(251,191,36,.13);border:1.5px solid rgba(251,191,36,.75);font-size:13px;line-height:1.65;color:#fff7e0}
+.pawn-amount-row{display:flex;gap:6px;margin-top:9px}
+.pawn-amount-row input{flex:1;min-width:0;padding:11px;border-radius:10px}
+.pawn-shortcuts{display:flex;gap:6px;margin-top:6px}
+.pawn-shortcuts button{flex:1;min-height:42px}
+.pawn-actions{display:flex;gap:7px;margin-top:10px}
+.pawn-actions button{flex:1;min-height:52px;border-radius:12px;font-size:14.5px;font-weight:1000}
+#pawnHaggleBtn{background:linear-gradient(180deg,#fbbf24,#d97706)!important;color:#2a1700!important;border:2px solid #fde68a!important}
+#pawnConfirmBtn{background:linear-gradient(180deg,#a78bfa,#7c3aed)!important;color:#fff!important;border:2px solid #ddd6fe!important}
+.pawn-empty{padding:14px;border-radius:13px;border:1.5px dashed rgba(196,181,253,.55);text-align:center;font-size:12.5px;line-height:1.6;color:#ddd6fe}
+@media(max-width:420px){.pawn-head img{height:132px}.pawn-bubble{top:58px;font-size:12px;max-width:56%}}
+</style>
 </head>
 <body>
 
@@ -3656,10 +3749,15 @@ window.__startSeotdaFromTitle = function(){
         <button type="button" class="menu-rank" id="rpgRankBtn"><span class="menu-ico" aria-hidden="true">👑</span>시즌 랭킹</button>
         <button type="button" class="menu-collect" id="rpgCollectBtn"><span class="menu-ico" aria-hidden="true">🎖</span>칭호</button>
       </div>
-      <div style="display:flex;gap:6px"><button type="button" class="settings-open-btn" id="vaultOpenBtn" style="flex:1">🏦 금고 (넣기·빼기)</button><button type="button" class="settings-open-btn" id="settingsOpenBtn" style="flex:1">⚙ 환경설정</button></div>
+      <div style="display:flex;gap:6px"><button type="button" class="settings-open-btn" id="settingsOpenBtn" style="flex:1">⚙ 환경설정</button></div>
       <div class="rpg-note">방에서 <b>이긴 채로 나오면 자본금을 그대로</b> 들고 나오고, 잃으면 줄어든 채로 남습니다.</div>
     </div>
-    <div id="bankPanel" class="bank-panel" aria-label="요괴 은행">
+    <button type="button" id="bankEnterBtn" class="bank-enter-btn" aria-label="요괴 은행 들어가기 — 은행·금고·전당포 구경하기">
+      <img loading="lazy" decoding="async" src="assets/bank-yokai-friendly.webp" alt="">
+      <span class="bank-enter-main"><b>👹 요괴 은행 들어가기</b><small>은행 · 금고 · 전당포 — 빚이 없어도, 빌릴 생각이 없어도 그냥 들어가서 구경할 수 있어요</small><small class="bank-enter-sum" id="bankEnterSummary">내 빚 0냥 · 금고 0냥</small></span>
+      <span class="bank-enter-go">들어가기 ›</span>
+    </button>
+    <div id="bankPanel" class="bank-panel hidden" aria-label="요괴 은행">
       <div class="bank-banner" id="bankBanner">
         <img loading="lazy" decoding="async" id="bankYokaiImg" src="assets/bank-yokai-friendly.webp" alt="친절하게 웃는 고리대금 요괴">
         <div class="bank-title"><b>👹 요괴 은행</b><small>빌리기 · 갚기 · 내 빚 현황</small></div>
@@ -3756,7 +3854,7 @@ window.__startSeotdaFromTitle = function(){
     </div>
     <button id="start" style="width:100%;margin-top:6px">방장: 게임 시작 (AI 빈자리 채움)</button>
     <button id="leave" style="width:100%;margin-top:6px">방 나가기</button>
-    <button type="button" id="roomVaultBtn" style="width:100%;margin-top:6px">🏦 금고 (넣기·빼기)</button>
+    <button type="button" id="roomVaultBtn" style="width:100%;margin-top:6px">👹 요괴 은행 · 금고 (넣기·빼기)</button>
     <div class="rule-box">
       <b>핵심 커스텀 룰 요약</b><br>
       · <b>덱(20장):</b> 빨간 광(1, 3, 8) 3장 + 검은 패 17장 (1~10 구성)<br>
@@ -3777,7 +3875,7 @@ window.__startSeotdaFromTitle = function(){
         </div>
         <div class="my-wallet-bar" aria-label="내 남은 자본금"><span class="my-wallet-label">💰 내 남은 자본금</span><span class="my-wallet-value" id="myWalletBig">100,000냥</span><span class="my-wallet-sub" id="myWalletSub"></span></div>
         <div class="my-wallet-bar" aria-label="금고 잔액" style="background:linear-gradient(90deg,rgba(12,40,60,.92),rgba(20,70,100,.88));border-color:rgba(125,211,252,.8)"><span class="my-wallet-label" style="color:#bae6fd">🏦 금고</span><span class="my-wallet-value" id="gameVaultAmt" style="font-size:17px;color:#e0f2fe">0냥</span><span class="my-wallet-sub">베팅에 쓰이지 않음 · 게임 중 입출금 불가</span></div>
-        <div style="display:flex;gap:6px;margin:6px 0 0"><button type="button" id="transferOpenBtn" style="flex:1">💸 친구에게 돈 보내기</button><button type="button" id="gameVaultBtn" style="flex:1">🏦 금고 보기</button><button type="button" id="gameReportBtn" style="flex:.72">🚨 신고·차단</button></div>
+        <div style="display:flex;gap:6px;margin:6px 0 0"><button type="button" id="transferOpenBtn" style="flex:1">💸 친구에게 돈 보내기</button><button type="button" id="gameVaultBtn" style="flex:1">👹 은행 · 금고 보기</button><button type="button" id="gameReportBtn" style="flex:.72">🚨 신고·차단</button></div>
         <div class="hud-turn-banner" id="status">게임 대기 중...</div>
         <div class="spectator-banner hidden" id="spectatorBanner"><span>👀 관전 중 · 다른 사람 패는 보이지 않습니다</span><button type="button" id="spectatorExitBtn">관전 나가기</button></div>
         <div class="rpg-tourney-hud hidden" id="rpgTourneyHud"></div>
@@ -10918,7 +11016,7 @@ renderAvatarPickers();
     <div class="loan-modal-title" id="privacyTitle">🔒 개인정보 안내</div>
     <div class="privacy-sec"><h4>수집하는 항목</h4>
       <ul>
-        <li><b>이 기기에 저장:</b> 아이디, 닉네임, 비밀번호(해시로 변환해 저장), 아바타 사진, 자본금·레벨·칭호·전적 등 게임 기록, 금고·은행 빚 기록, 차단·신고 기록</li>
+        <li><b>이 기기에 저장:</b> 아이디, 닉네임, 비밀번호(해시로 변환해 저장), 아바타 사진, 자본금·레벨·칭호·전적 등 게임 기록, 금고·은행 빚·전당포 맡긴 물건 기록, 차단·신고 기록</li>
         <li><b>온라인 대전 시 서버(Firebase)로 전송:</b> 닉네임, 아바타 사진, 방 번호와 방 상태, 베팅·패 선택 등 게임 진행 정보, 익명 인증 식별자</li>
         <li><b>온라인 랭킹 공개:</b> 닉네임, 자본금, 승수, 레벨이 최근 상대 랭킹에 보입니다. 계정을 삭제하면 랭킹 기록도 함께 지워집니다.</li>
         <li>이름·전화번호·이메일 같은 실명 정보는 수집하지 않습니다. 신고할 때도 개인정보를 적지 마세요.</li>
@@ -11130,7 +11228,7 @@ renderAvatarPickers();
   ];
   /* 대회는 AI 8강 대진표: 8강·4강 3판 먼저 이기기, 결승 4판 먼저 이기기 */
 
-  function defaults(){return {wallet:100000,vault:0,level:1,exp:0,hands:0,wins:0,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false};}
+  function defaults(){return {wallet:100000,vault:0,level:1,exp:0,hands:0,wins:0,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false,pawnLoans:[],pawnSeized:{}};}
   function mergeSave(d){
     var base=defaults();
     if(d&&typeof d==='object'){for(var k in base){ if(d[k]!==undefined)base[k]=d[k]; }}
@@ -11212,6 +11310,17 @@ renderAvatarPickers();
     if(!Array.isArray(base.reports))base.reports=[];
     base.reports=base.reports.filter(function(x){return x&&x.uid;}).slice(-50);
     base.tutorialDone=!!base.tutorialDone;
+    /* 전당포: 옛 저장에는 없으므로 빈 목록으로 시작한다 */
+    if(!Array.isArray(base.pawnLoans))base.pawnLoans=[];
+    base.pawnLoans=base.pawnLoans.filter(function(x){
+      return x&&typeof x.key==='string'&&typeof x.kind==='string'&&typeof x.itemId==='string'
+        &&Math.floor(Number(x.principal)||0)>0&&typeof x.pawnDate==='string'&&typeof x.dueDate==='string';
+    }).slice(0,40).map(function(x){
+      return {id:String(x.id||x.key+'_'+x.pawnDate),key:x.key,kind:x.kind,itemId:x.itemId,
+        name:String(x.name||x.itemId),principal:Math.floor(Number(x.principal)||0),
+        appraisal:Math.max(0,Math.floor(Number(x.appraisal)||0)),pawnDate:x.pawnDate,dueDate:x.dueDate};
+    });
+    if(!base.pawnSeized||typeof base.pawnSeized!=='object'||Array.isArray(base.pawnSeized))base.pawnSeized={};
     if(!Array.isArray(base.recentOpponents))base.recentOpponents=[];
     base.recentOpponents=base.recentOpponents.filter(function(x){return x&&x.uid&&x.name;}).slice(0,12);
     return base;
@@ -13454,6 +13563,10 @@ renderAvatarPickers();
   ];
   function applyCosmetics(){
     if(!S.cosmetics)S.cosmetics={cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'};
+    /* 전당포에 맡긴 꾸미기는 장착할 수 없다(기본으로 자동 해제) */
+    (S.pawnLoans||[]).forEach(function(loan){
+      if(S.cosmetics[loan.kind]===loan.itemId)S.cosmetics[loan.kind]=(loan.kind==='table'?'emerald':'default');
+    });
     var ds=document.body.dataset;
     if(ds.cardBack!==S.cosmetics.cardBack)ds.cardBack=S.cosmetics.cardBack;
     if(ds.tableTheme!==S.cosmetics.table)ds.tableTheme=S.cosmetics.table;
@@ -13497,11 +13610,14 @@ renderAvatarPickers();
     var body=$('themeBody'); if(!body)return;
     function grid(items,kind){
       return '<div class="theme-grid">'+items.map(function(it){
-        var locked=it.lock&&!it.lock.test();
+        var key=kind+':'+it.id;
+        var pawned=(S.pawnLoans||[]).some(function(l){return l.key===key;});
+        var seized=!!(S.pawnSeized&&S.pawnSeized[key])&&(S.cosmeticOwned||[]).indexOf(key)<0;
+        var locked=pawned||seized||(it.lock&&!it.lock.test()&&(S.cosmeticOwned||[]).indexOf(key)<0);
         var sel=S.cosmetics[kind]===it.id;
         return '<button type="button" class="theme-item'+(kind==='table'?' table':'')+(sel?' sel':'')+(locked?' locked':'')+'" data-theme-kind="'+kind+'" data-theme-id="'+it.id+'" '+(locked?'disabled':'')+'>'
           +'<img loading="lazy" decoding="async" src="'+it.img+'" alt="'+escHtml(it.name)+'">'
-          +'<span>'+escHtml(it.name)+(sel?' ✓ 선택 중':'')+'<small>'+(locked?'🔒 '+it.lock.label:'사용 가능')+'</small></span></button>';
+          +'<span>'+escHtml(it.name)+(sel?' ✓ 선택 중':'')+'<small>'+(pawned?'🎎 전당포에 맡김 · 되찾으면 사용 가능':(seized?'🎎 압류됨 · 상점에서 다시 구매 가능':(locked?'🔒 '+it.lock.label:'사용 가능')))+'</small></span></button>';
       }).join('')+'</div>';
     }
     body.innerHTML='<h4 style="margin:6px 0 2px;color:#ffe9a9">카드 뒷면</h4>'+grid(CARD_BACKS,'cardBack')
@@ -13676,17 +13792,21 @@ renderAvatarPickers();
     'chipTrail:gold':700000,'chipTrail:moon':700000,'chipTrail:flame':1200000,
     'cardAnim:shine':500000,'cardAnim:pulse':500000};
   function shopCosmeticRow(kind,it,swatchHtml){
-    var owned=(S.cosmeticOwned||[]).indexOf(kind+':'+it.id)>=0;
-    var locked=it.lock&&!it.lock()&&!owned;
-    var price=it.price||SHOP_PRICES[kind+':'+it.id]||0;
+    var key=kind+':'+it.id;
+    var owned=(S.cosmeticOwned||[]).indexOf(key)>=0;
+    var pawned=(S.pawnLoans||[]).some(function(l){return l.key===key;});
+    var seized=!!(S.pawnSeized&&S.pawnSeized[key])&&!owned;
+    var locked=(seized||(it.lock&&!it.lock()))&&!owned;
+    var price=it.price||SHOP_PRICES[key]||0;
     var sel=S.cosmetics[kind]===it.id;
     var btn;
-    if(sel)btn='<button type="button" disabled>사용 중 ✓</button>';
-    else if(locked&&price)btn='<button type="button" data-shop-kind="'+kind+'" data-shop-id="'+it.id+'" data-shop-price="'+price+'">'+fmt(price)+'냥 구매</button>';
+    if(pawned)btn='<button type="button" disabled>🎎 전당포에 맡김</button>';
+    else if(sel)btn='<button type="button" disabled>사용 중 ✓</button>';
+    else if(locked&&price)btn='<button type="button" data-shop-kind="'+kind+'" data-shop-id="'+it.id+'" data-shop-price="'+price+'">'+fmt(price)+'냥 '+(seized?'다시 구매':'구매')+'</button>';
     else if(locked)btn='<button type="button" disabled>잠김</button>';
     else btn='<button type="button" data-shop-kind="'+kind+'" data-shop-id="'+it.id+'">사용하기</button>';
-    return '<div class="shop-item'+(locked?' locked':'')+'">'+(swatchHtml||'')
-      +'<div class="t-info"><b>'+escHtml(it.name)+'</b><p>'+escHtml(it.desc)+(owned?' · 구매 완료':(locked?(price?' · 조건 달성 시 무료 해금, 또는 자본금 구매':' · 🔒 아직 해금 전'):''))+'</p></div>'
+    return '<div class="shop-item'+(locked||pawned?' locked':'')+'">'+(swatchHtml||'')
+      +'<div class="t-info"><b>'+escHtml(it.name)+'</b><p>'+escHtml(it.desc)+(pawned?' · 전당포에 맡긴 동안 사용할 수 없습니다':(seized?' · 전당포에서 압류됐습니다. 상점에서 다시 사면 되찾을 수 있습니다':(owned?' · 구매 완료':(locked?(price?' · 조건 달성 시 무료 해금, 또는 자본금 구매':' · 🔒 아직 해금 전'):''))))+'</p></div>'
       +btn+'</div>';
   }
   function renderShop(){
@@ -13820,6 +13940,7 @@ renderAvatarPickers();
           S.wallet-=price;
           if(!Array.isArray(S.cosmeticOwned))S.cosmeticOwned=[];
           if(S.cosmeticOwned.indexOf(kind+':'+id)<0)S.cosmeticOwned.push(kind+':'+id);
+          if(S.pawnSeized)delete S.pawnSeized[kind+':'+id];
           S.cosmetics[kind]=id;
           save(); applyCosmetics(); renderShop(); render();
           toast('🪙 '+fmt(price)+'냥으로 구매해 적용했습니다. 승률에는 영향이 없습니다.');
@@ -13860,6 +13981,311 @@ renderAvatarPickers();
       var tm=$('themeModal'); if(tm)tm.classList.remove('hidden');
     });
   }
+
+  /* ---------- 전당포 (꾸미기 맡기고 빌리기 · 7일 · 흥정) ----------
+     맡길 수 있는 것: 보유한 꾸미기(구매했거나 조건 해금한 것, 기본 제외).
+     감정가는 구매가보다 낮게 시작하고 흥정으로 소폭만 오른다. 감정가의 60%까지
+     빌릴 수 있고, 이자는 일 1.5% 단리(맡긴 날 없음)·총 이자 상한 원금 30%.
+     7일 안에 원금+이자를 갚으면 반환, 만기를 넘기면 압류된다. 압류된 물건은
+     상점에서 다시 사서 되찾을 수 있다(영구 소실 없음). 승률 영향 없음. */
+  var PAWN_DAYS=7, PAWN_RATE=0.015, PAWN_INTEREST_CAP=0.30, PAWN_BORROW_PCT=0.60;
+  var PAWN_APPRAISAL_START=55, PAWN_APPRAISAL_MAX=75, PAWN_APPRAISAL_MIN=45;
+  function pawnCatalog(){
+    var list=[];
+    function add(kind,kindLabel,items){
+      items.forEach(function(it){
+        if(it.id==='default'||it.id==='emerald')return;
+        var key=kind+':'+it.id;
+        var price=it.price||SHOP_PRICES[key]||0;
+        if(key==='bankSkin:midnight')price=1500000;
+        if(!price)return;
+        list.push({key:key,kind:kind,itemId:it.id,name:it.name,kindLabel:kindLabel,price:price,
+          unlocked:it.lock?(typeof it.lock==='function'?it.lock:(it.lock.test||null)):null});
+      });
+    }
+    add('cardBack','카드 테마',CARD_BACKS);
+    add('table','테이블 테마',TABLE_THEMES);
+    add('frame','아바타 테두리',AVATAR_FRAMES.concat([{id:'rainbow',name:'무지개 테두리',lock:function(){return !!S.collectionCelebrated;}}]));
+    add('bankSkin','은행 스킨',BANK_SKINS);
+    add('victory','승리 연출',VICTORY_FX);
+    add('dealer','딜러 스킨',[
+      {id:'boss1',name:'겁쟁이 짝귀 딜러',lock:function(){return (S.bossCleared||[]).indexOf('jjak')>=0;}},
+      {id:'boss3',name:'계산 평경장 딜러',lock:function(){return (S.bossCleared||[]).indexOf('pyeong')>=0;}},
+      {id:'boss5',name:'패읽기 아귀 딜러',lock:function(){return (S.bossCleared||[]).length>=5;}}]);
+    add('nameplate','이름표',[
+      {id:'gold',name:'황금 이름표',lock:function(){return S.level>=3;}},
+      {id:'crimson',name:'홍염 이름표',lock:function(){return (S.bossCleared||[]).length>=2;}},
+      {id:'teal',name:'청록 이름표',lock:function(){return (S.season&&S.season.fame||0)>=100;}}]);
+    add('bubble','말풍선',[
+      {id:'gold',name:'황금 말풍선',lock:function(){return (S.tourneyFinals||0)>=1;}},
+      {id:'night',name:'자정 말풍선',lock:function(){return (S.season&&S.season.fame||0)>=300;}},
+      {id:'sakura',name:'벚꽃 말풍선',lock:function(){return !!S.collectionCelebrated;}}]);
+    add('roomDeco','방 꾸미기',[
+      {id:'lantern',name:'홍등 축제 방',lock:function(){return false;}},
+      {id:'moonlight',name:'달빛 정원 방',lock:function(){return false;}},
+      {id:'palace',name:'황금 요괴 궁전',lock:function(){return false;}}]);
+    add('chipTrail','칩 궤적',[
+      {id:'gold',name:'황금 궤적',lock:function(){return false;}},
+      {id:'moon',name:'달빛 궤적',lock:function(){return false;}},
+      {id:'flame',name:'불꽃 궤적',lock:function(){return S.level>=5;}}]);
+    add('cardAnim','카드 애니메이션',[
+      {id:'shine',name:'황금 빛결',lock:function(){return false;}},
+      {id:'pulse',name:'맥동 글로우',lock:function(){return (S.bossCleared||[]).length>=2;}}]);
+    return list;
+  }
+  function pawnIsOwned(item){
+    if((S.cosmeticOwned||[]).indexOf(item.key)>=0)return true;
+    if(S.pawnSeized&&S.pawnSeized[item.key])return false;
+    return !!(item.unlocked&&item.unlocked());
+  }
+  function pawnLoanOf(key){
+    return (S.pawnLoans||[]).filter(function(l){return l.key===key;})[0]||null;
+  }
+  function pawnDaysLeft(loan){
+    return PAWN_DAYS-Math.max(0,dayDiff(loan.pawnDate,todayStr()));
+  }
+  function pawnInterest(loan){
+    var days=Math.max(0,dayDiff(loan.pawnDate,todayStr()));
+    return Math.min(Math.floor(loan.principal*PAWN_INTEREST_CAP),
+      Math.floor(loan.principal*PAWN_RATE*days));
+  }
+  function pawnCheckExpiry(announce){
+    if(!Array.isArray(S.pawnLoans)||!S.pawnLoans.length)return [];
+    var seized=[];
+    S.pawnLoans=S.pawnLoans.filter(function(loan){
+      if(dayDiff(loan.pawnDate,todayStr())>PAWN_DAYS){seized.push(loan);return false;}
+      return true;
+    });
+    if(seized.length){
+      if(!S.pawnSeized||typeof S.pawnSeized!=='object')S.pawnSeized={};
+      seized.forEach(function(loan){
+        S.pawnSeized[loan.key]=todayStr();
+        S.cosmeticOwned=(S.cosmeticOwned||[]).filter(function(k){return k!==loan.key;});
+        if(S.cosmetics&&S.cosmetics[loan.kind]===loan.itemId)
+          S.cosmetics[loan.kind]=(loan.kind==='table'?'emerald':'default');
+      });
+      save(); applyCosmetics(); render();
+      if(announce!==false)toast('🎎 전당포 만기가 지나 '+seized.map(function(l){return '「'+l.name+'」';}).join(', ')
+        +'이(가) 압류됐습니다. 상점에서 다시 사면 되찾을 수 있어요.');
+    }
+    return seized;
+  }
+  window.__pawnCheckExpiry=pawnCheckExpiry;
+  window.__pawnAlertCount=function(){
+    pawnCheckExpiry(true);
+    return (S.pawnLoans||[]).filter(function(l){return pawnDaysLeft(l)<=2;}).length;
+  };
+  var pawnSel=null; /* {key,pct,tries,fails,ended,amount,bubble,angry} 흥정은 맡기기 전 1회 거래에만 */
+  function pawnAppraisal(item,pct){return Math.floor(item.price*pct/100/1000)*1000;}
+  function pawnMaxBorrow(item,pct){return Math.floor(pawnAppraisal(item,pct)*PAWN_BORROW_PCT/1000)*1000;}
+  function pawnSelect(item){
+    pawnSel={key:item.key,pct:PAWN_APPRAISAL_START,tries:0,fails:0,ended:false,angry:false,
+      amount:pawnMaxBorrow(item,PAWN_APPRAISAL_START),
+      bubble:'「'+item.name+'」이라… 상태는 봐줄 만하네. 감정가는 '+fmt(pawnAppraisal(item,PAWN_APPRAISAL_START))
+        +'냥. 그 60%인 '+fmt(pawnMaxBorrow(item,PAWN_APPRAISAL_START))+'냥까지 빌려줄게. 7일 안에 갚으면 돌려주고, 넘기면 내 거야.'};
+    renderPawn();
+  }
+  function pawnHaggle(item){
+    if(!pawnSel||pawnSel.key!==item.key||pawnSel.ended)return;
+    pawnSel.tries+=1;
+    var chance=[0.8,0.55,0.3,0.15][Math.min(3,pawnSel.tries-1)];
+    if(pawnSel.pct>=PAWN_APPRAISAL_MAX){
+      pawnSel.ended=true; pawnSel.angry=true;
+      pawnSel.bubble='더는 못 올려! 감정가 '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥이 마지막이야. 맡길 거면 지금 맡겨.';
+    }else if(Math.random()<chance){
+      pawnSel.pct=Math.min(PAWN_APPRAISAL_MAX,pawnSel.pct+5);
+      pawnSel.angry=false;
+      pawnSel.amount=Math.min(pawnMaxBorrow(item,pawnSel.pct),Math.max(pawnSel.amount,0))||pawnMaxBorrow(item,pawnSel.pct);
+      if(pawnSel.amount<=0)pawnSel.amount=pawnMaxBorrow(item,pawnSel.pct);
+      pawnSel.bubble=['흥, 입담은 좋네. 감정가 '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥으로 올려줄게. 더 조르면 기분 나빠질 거야.',
+        '알았어, 알았어. '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥. 이게 거의 한계야.',
+        '끈질기네… '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥까지는 봐줄게.'][Math.min(2,pawnSel.tries-1)];
+      if(pawnSel.tries>=4)pawnSel.ended=true;
+    }else{
+      pawnSel.fails+=1;
+      pawnSel.pct=Math.max(PAWN_APPRAISAL_MIN,pawnSel.pct-5);
+      pawnSel.angry=true;
+      pawnSel.amount=Math.min(pawnSel.amount,pawnMaxBorrow(item,pawnSel.pct));
+      if(pawnSel.fails>=2||pawnSel.tries>=4){
+        pawnSel.ended=true;
+        pawnSel.bubble='그만! 흥정은 끝이야. 감정가 '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥, 빌릴 수 있는 건 '
+          +fmt(pawnMaxBorrow(item,pawnSel.pct))+'냥까지. 맡기든 말든 알아서 해.';
+      }else{
+        pawnSel.bubble='어허, 욕심이 과하네. 기분이 상해서 감정가를 '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥으로 내렸어. 한 번만 더 봐줄게.';
+      }
+    }
+    renderPawn();
+  }
+  function pawnConfirm(item){
+    if(sessionActive){toast('게임 중에는 전당포에 맡길 수 없습니다. 로비에서 이용해 주세요.');return;}
+    if(!pawnSel||pawnSel.key!==item.key)return;
+    if(pawnLoanOf(item.key)||!pawnIsOwned(item)){toast('이미 맡겼거나 보유하지 않은 물건입니다.');renderPawn();return;}
+    var maxBorrow=pawnMaxBorrow(item,pawnSel.pct);
+    var amount=Math.floor(Number(pawnSel.amount)||0);
+    if(amount<1000||amount>maxBorrow){
+      toast('빌릴 금액은 1,000냥부터 감정가의 60%인 '+fmt(maxBorrow)+'냥까지입니다.');return;
+    }
+    var today=todayStr();
+    var wasEquipped=S.cosmetics&&S.cosmetics[item.kind]===item.itemId;
+    if(!Array.isArray(S.pawnLoans))S.pawnLoans=[];
+    S.pawnLoans.push({id:item.key+'_'+today+'_'+Date.now(),key:item.key,kind:item.kind,itemId:item.itemId,
+      name:item.name,principal:amount,appraisal:pawnAppraisal(item,pawnSel.pct),
+      pawnDate:today,dueDate:addDaysStr(today,PAWN_DAYS)});
+    S.cosmeticOwned=(S.cosmeticOwned||[]).filter(function(k){return k!==item.key;});
+    if(wasEquipped)S.cosmetics[item.kind]=(item.kind==='table'?'emerald':'default');
+    pawnSel=null;
+    save(); applyCosmetics();
+    addMoney(amount,{noAuto:true});
+    renderPawn();
+    toast('🎎 「'+item.name+'」을(를) 맡기고 '+fmt(amount)+'냥을 빌렸습니다. 만기 '+addDaysStr(today,PAWN_DAYS)
+      +'까지 원금+이자(일 1.5%, 상한 원금 30%)를 갚으면 돌려드립니다.'
+      +(wasEquipped?' 사용 중이던 꾸미기는 기본으로 해제됐습니다.':''));
+  }
+  function pawnRedeem(loan){
+    if(sessionActive){toast('게임 중에는 전당포에서 되찾을 수 없습니다. 로비에서 이용해 주세요.');return;}
+    pawnCheckExpiry(true);
+    loan=pawnLoanOf(loan.key);
+    if(!loan){renderPawn();return;}
+    var interest=pawnInterest(loan), total=loan.principal+interest;
+    if(S.wallet<total){
+      toast('되찾으려면 '+fmt(total)+'냥이 필요합니다. (원금 '+fmt(loan.principal)+'냥 + 이자 '+fmt(interest)
+        +'냥 · 보유 '+fmt(S.wallet)+'냥)');return;
+    }
+    S.pawnLoans=S.pawnLoans.filter(function(l){return l.id!==loan.id;});
+    if(!Array.isArray(S.cosmeticOwned))S.cosmeticOwned=[];
+    if(S.cosmeticOwned.indexOf(loan.key)<0)S.cosmeticOwned.push(loan.key);
+    if(S.pawnSeized)delete S.pawnSeized[loan.key];
+    save();
+    addMoney(-total);
+    renderPawn();
+    toast('🎎 '+fmt(total)+'냥(원금 '+fmt(loan.principal)+'냥 + 이자 '+fmt(interest)+'냥)을 갚고 「'
+      +loan.name+'」을(를) 되찾았습니다. 상점·꾸미기에서 다시 사용할 수 있어요.');
+  }
+  function renderPawn(){
+    var body=$('pawnPaneBody'); if(!body)return;
+    pawnCheckExpiry(true);
+    var catalog=pawnCatalog();
+    var byKey={}; catalog.forEach(function(it){byKey[it.key]=it;});
+    var loans=S.pawnLoans||[];
+    var pawnable=catalog.filter(function(it){return pawnIsOwned(it)&&!pawnLoanOf(it.key);});
+    var selItem=pawnSel?byKey[pawnSel.key]:null;
+    if(pawnSel&&(!selItem||pawnLoanOf(selItem.key)||!pawnIsOwned(selItem))){pawnSel=null;selItem=null;}
+    var bubble=selItem?pawnSel.bubble
+      :(loans.length?'맡긴 물건 '+loans.length+'개가 선반에 있어. 만기 전에 갚으면 그대로 돌려줄게. 늦으면 압류야.'
+        :'어서 와. 꾸미기를 맡기면 감정가의 60%까지 빌려줄게. 7일 안에 갚으면 돌려주고, 넘기면 내 거야. 구경만 해도 돼.');
+    var html='<div class="pawn-head"><img loading="lazy" decoding="async" src="assets/bank-yokai.webp" alt="전당포 주인 요괴">'
+      +'<div class="bank-title"><b>🎎 요괴 전당포</b><small>맡기기 · 흥정 · 되찾기</small></div>'
+      +'<div class="pawn-bubble'+(selItem&&pawnSel.angry?' angry':'')+'">'+escHtml(bubble)+'</div></div>'
+      +'<div class="pawn-note">보유한 꾸미기(카드·테이블 테마, 테두리, 시즌 한정 등)를 맡기면 <b>감정가의 60%까지</b> 빌릴 수 있습니다. '
+      +'감정가는 구매가보다 낮게 시작하고, <b>흥정하기</b>로 소폭 오를 수 있지만 너무 조르면 주인이 기분 나빠져 감정가가 내려갑니다. '
+      +'기간은 <b>7일</b>, 이자는 <b>일 1.5% 단리</b>(맡긴 날은 없음, 총 이자 상한 원금 30%)입니다. '
+      +'맡긴 동안 그 꾸미기는 사용할 수 없고, 만기를 넘기면 압류됩니다. 압류된 물건은 상점에서 다시 사서 되찾을 수 있습니다. 승률에는 영향이 없습니다.'
+      +(sessionActive?'<br><b>게임 중에는 맡기기·되찾기가 막혀 있고 구경만 가능합니다.</b>':'')+'</div>';
+    if(selItem){
+      var appraisal=pawnAppraisal(selItem,pawnSel.pct);
+      var maxBorrow=pawnMaxBorrow(selItem,pawnSel.pct);
+      html+='<div class="pawn-detail"><b>「'+escHtml(selItem.name)+'」</b><span class="pawn-kind">'+escHtml(selItem.kindLabel)+'</span><br>'
+        +'구매가 '+fmt(selItem.price)+'냥 · 감정가 <b>'+fmt(appraisal)+'냥</b> (구매가의 '+pawnSel.pct+'%) · 빌릴 수 있는 최대 <b>'+fmt(maxBorrow)+'냥</b> (감정가의 60%)<br>'
+        +'7일 뒤 만기 '+addDaysStr(todayStr(),PAWN_DAYS)+' · 그때 갚을 총액 약 '
+        +fmt((pawnSel.amount||maxBorrow)+Math.min(Math.floor((pawnSel.amount||maxBorrow)*PAWN_INTEREST_CAP),
+          Math.floor((pawnSel.amount||maxBorrow)*PAWN_RATE*PAWN_DAYS)))+'냥 (원금+이자)'
+        +'<div class="pawn-amount-row"><input id="pawnAmount" type="number" inputmode="numeric" min="1000" step="1000" value="'
+        +(pawnSel.amount||maxBorrow)+'" aria-label="전당포에서 빌릴 금액">'
+        +'<button type="button" id="pawnMaxBtn" style="flex:0 0 auto">최대로</button></div>'
+        +'<div class="pawn-shortcuts">'
+        +[25,50,75,100].map(function(p){
+            return '<button type="button" data-pawn-pct="'+p+'">'+(p===100?'전액':p+'%')+'</button>';
+          }).join('')
+        +'</div>'
+        +'<div class="pawn-actions">'
+        +'<button type="button" id="pawnHaggleBtn" '+(pawnSel.ended?'disabled':'')+'>'
+        +(pawnSel.ended?'흥정 종료':'🗣 흥정하기 ('+pawnSel.tries+'/4)')+'</button>'
+        +'<button type="button" id="pawnConfirmBtn" '+(sessionActive?'disabled':'')+'>맡기고 빌리기</button>'
+        +'</div>'
+        +'<button type="button" id="pawnCancelBtn" style="width:100%;margin-top:7px">감정 취소</button>'
+        +'</div>';
+    }
+    html+='<div class="pawn-sec-title">🎎 맡긴 물건 ('+loans.length+'개)</div>';
+    if(!loans.length){
+      html+='<div class="pawn-empty">아직 맡긴 물건이 없습니다. 아래에서 보유한 꾸미기를 골라 감정을 받아 보세요.</div>';
+    }else{
+      html+=loans.map(function(loan){
+        var left=pawnDaysLeft(loan);
+        var interest=pawnInterest(loan), total=loan.principal+interest;
+        var dueCls=left<=0?'today':(left<=2?'soon':'');
+        var dueText=left<=0?'⚠️ 오늘 만기':(left<=2?'⚠️ 만기 '+left+'일 남음':'만기 '+left+'일 남음');
+        var item=byKey[loan.key];
+        return '<div class="pawn-row'+(left<=2?' urgent':'')+'"><div class="t-info"><b>'+escHtml(loan.name)+'</b>'
+          +(item?'<span class="pawn-kind">'+escHtml(item.kindLabel)+'</span>':'')
+          +'<span class="pawn-due '+dueCls+'">'+dueText+'</span>'
+          +'<p>맡긴 날 '+loan.pawnDate+' · 만기일 '+loan.dueDate+'<br>'
+          +'빌린 돈 '+fmt(loan.principal)+'냥 · 붙은 이자 '+fmt(interest)+'냥 · 되찾을 총액 <b>'+fmt(total)+'냥</b>'
+          +(S.wallet<total?'<br>보유 자본금 '+fmt(S.wallet)+'냥이라 아직 되찾을 수 없습니다.':'')
+          +'</p></div>'
+          +'<button type="button" data-pawn-redeem="'+escHtml(loan.key)+'" '
+          +((sessionActive||S.wallet<total)?'disabled':'')+'>되찾기<br>'+fmt(total)+'냥</button></div>';
+      }).join('');
+    }
+    html+='<div class="pawn-sec-title">🧺 맡길 수 있는 내 꾸미기 ('+pawnable.length+'개)</div>';
+    if(!pawnable.length){
+      html+='<div class="pawn-empty">맡길 수 있는 꾸미기가 없습니다. 상점에서 꾸미기를 사거나 조건을 달성해 해금하면 여기에 나타납니다. 기본 꾸미기는 맡길 수 없습니다.</div>';
+    }else{
+      html+=pawnable.map(function(it){
+        var equipped=S.cosmetics&&S.cosmetics[it.kind]===it.itemId;
+        return '<div class="pawn-row'+(selItem&&selItem.key===it.key?' sel':'')+'"><div class="t-info"><b>'+escHtml(it.name)+'</b>'
+          +'<span class="pawn-kind">'+escHtml(it.kindLabel)+'</span>'
+          +'<p>구매가 '+fmt(it.price)+'냥 · 첫 감정가 '+fmt(pawnAppraisal(it,PAWN_APPRAISAL_START))
+          +'냥 · 최대 '+fmt(pawnMaxBorrow(it,PAWN_APPRAISAL_START))+'냥까지'
+          +(equipped?'<br>사용 중 · 맡기면 기본 꾸미기로 자동 해제됩니다.':'')
+          +'</p></div>'
+          +'<button type="button" data-pawn-select="'+escHtml(it.key)+'">감정받기</button></div>';
+      }).join('');
+    }
+    body.innerHTML=html;
+    body.querySelectorAll('[data-pawn-select]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var it=byKey[btn.getAttribute('data-pawn-select')];
+        if(it)pawnSelect(it);
+      });
+    });
+    body.querySelectorAll('[data-pawn-redeem]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var loan=pawnLoanOf(btn.getAttribute('data-pawn-redeem'));
+        if(loan)pawnRedeem(loan);
+      });
+    });
+    var amountInput=$('pawnAmount');
+    if(amountInput&&selItem){
+      amountInput.addEventListener('input',function(){
+        pawnSel.amount=Math.floor(Number(amountInput.value)||0);
+      });
+    }
+    var maxBtn=$('pawnMaxBtn');
+    if(maxBtn&&selItem)maxBtn.addEventListener('click',function(){
+      pawnSel.amount=pawnMaxBorrow(selItem,pawnSel.pct); renderPawn();
+    });
+    body.querySelectorAll('[data-pawn-pct]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        if(!selItem)return;
+        var p=Number(btn.getAttribute('data-pawn-pct'))||100;
+        pawnSel.amount=Math.max(1000,Math.floor(pawnMaxBorrow(selItem,pawnSel.pct)*p/100/1000)*1000);
+        renderPawn();
+      });
+    });
+    var haggleBtn=$('pawnHaggleBtn');
+    if(haggleBtn&&selItem)haggleBtn.addEventListener('click',function(){
+      if(amountInput)pawnSel.amount=Math.floor(Number(amountInput.value)||0);
+      pawnHaggle(selItem);
+    });
+    var confirmBtn=$('pawnConfirmBtn');
+    if(confirmBtn&&selItem)confirmBtn.addEventListener('click',function(){
+      if(amountInput)pawnSel.amount=Math.floor(Number(amountInput.value)||0);
+      pawnConfirm(selItem);
+    });
+    var cancelBtn=$('pawnCancelBtn');
+    if(cancelBtn)cancelBtn.addEventListener('click',function(){pawnSel=null;renderPawn();});
+  }
+  window.__renderPawn=renderPawn;
 
   /* ---------- 신고 · 차단 ---------- */
   var REPORT_REASONS=['욕설·혐오 표현','부적절한 닉네임·아바타','부정행위 의심','게임 방해','기타'];
@@ -14853,6 +15279,203 @@ refreshMood();
   var openBtn=$('settingsOpenBtn');
   if(openBtn)openBtn.addEventListener('click',refresh);
   refresh();
+})();
+</script>
+<script>
+/* V30: 모든 창 우상단 ✕ · 요괴 은행 창(은행/금고/전당포 탭) */
+(function(){
+  function $(id){return document.getElementById(id);}
+
+  /* ---------- 은행 창 구성: 기존 은행 패널·금고 내용을 탭 안으로 이동 ---------- */
+  var vaultModal=$('vaultModal');
+  var bankPanel=$('bankPanel');
+  var currentTab='bank';
+  var suppressVaultTab=false;
+  function setBankTab(tab){
+    currentTab=tab;
+    document.querySelectorAll('[data-bank-tab]').forEach(function(b){
+      var on=b.getAttribute('data-bank-tab')===tab;
+      b.classList.toggle('sel',on);
+      b.setAttribute('aria-selected',on?'true':'false');
+    });
+    ['bank','vault','pawn'].forEach(function(t){
+      var pane=$('bankPane-'+t);
+      if(pane)pane.classList.toggle('hidden',t!==tab);
+    });
+    if(tab==='pawn'&&window.__renderPawn)window.__renderPawn();
+    var card=vaultModal?vaultModal.querySelector('.loan-modal-card'):null;
+    if(card)card.scrollTop=0;
+  }
+  if(vaultModal&&bankPanel){
+    var card=vaultModal.querySelector('.loan-modal-card');
+    card.classList.add('bank-modal-card');
+    card.style.maxWidth='560px';
+    vaultModal.setAttribute('aria-label','요괴 은행');
+    /* 기존 금고 내용 전부 금고 탭으로 */
+    var vaultPane=document.createElement('div');
+    vaultPane.className='bank-pane hidden';
+    vaultPane.id='bankPane-vault';
+    while(card.firstChild)vaultPane.appendChild(card.firstChild);
+    /* 은행 탭: 로비에 펼쳐져 있던 은행 패널 이동 */
+    var bankPane=document.createElement('div');
+    bankPane.className='bank-pane';
+    bankPane.id='bankPane-bank';
+    bankPanel.classList.remove('hidden');
+    bankPane.appendChild(bankPanel);
+    /* 전당포 탭 */
+    var pawnPane=document.createElement('div');
+    pawnPane.className='bank-pane hidden';
+    pawnPane.id='bankPane-pawn';
+    pawnPane.innerHTML='<div id="pawnPaneBody"></div>';
+    /* 머리말 + 탭 */
+    var head=document.createElement('div');
+    head.innerHTML='<div class="bank-modal-head"><b>👹 요괴 은행</b>'
+      +'<small>은행 · 금고 · 전당포가 한곳에 있어요. 빚이 없어도, 빌릴 생각이 없어도 그냥 구경하다 가세요.</small></div>';
+    var tabs=document.createElement('div');
+    tabs.className='bank-tabs';
+    tabs.setAttribute('role','tablist');
+    tabs.setAttribute('aria-label','은행 메뉴');
+    tabs.innerHTML='<button type="button" role="tab" data-bank-tab="bank">👹 은행<small>빌리기 · 갚기</small></button>'
+      +'<button type="button" role="tab" data-bank-tab="vault">🏦 금고<small>넣기 · 빼기</small></button>'
+      +'<button type="button" role="tab" data-bank-tab="pawn">🎎 전당포<small>맡기고 빌리기</small></button>';
+    card.appendChild(head);
+    card.appendChild(tabs);
+    card.appendChild(bankPane);
+    card.appendChild(vaultPane);
+    card.appendChild(pawnPane);
+    tabs.querySelectorAll('[data-bank-tab]').forEach(function(b){
+      b.addEventListener('click',function(){setBankTab(b.getAttribute('data-bank-tab'));});
+    });
+    setBankTab('bank');
+  }
+  function openBank(tab){
+    setBankTab(tab||'bank');
+    /* 기존 금고 열기 경로(잔액 새로고침 포함)를 그대로 탄다 */
+    suppressVaultTab=true;
+    var proxy=$('roomVaultBtn')||$('gameVaultBtn');
+    if(proxy)proxy.click();
+    else if(vaultModal)vaultModal.classList.remove('hidden');
+    suppressVaultTab=false;
+    setBankTab(tab||'bank');
+  }
+  window.__openBankModal=openBank;
+  var enterBtn=$('bankEnterBtn');
+  if(enterBtn)enterBtn.addEventListener('click',function(){openBank('bank');});
+  /* 대기실·게임 중 금고 버튼은 은행 창의 금고 탭으로 */
+  document.addEventListener('click',function(e){
+    var id=e.target&&e.target.id;
+    if((id==='roomVaultBtn'||id==='gameVaultBtn')&&!suppressVaultTab)setBankTab('vault');
+  },true);
+  /* 구제금 안내로 은행을 열 때도 은행 탭으로 */
+  if(window.__rpgOpenRescue){
+    window.__rpgOpenRescue=function(){openBank('bank');};
+  }
+  /* 로비 입구 요약: 내 빚 · 금고 · 전당포 만기 경고 */
+  function refreshBankSummary(){
+    var sum=$('bankEnterSummary');
+    if(!sum)return;
+    var debt=($('bankTotal')||{}).textContent||'0냥';
+    var vault=($('lobbyVault')||{}).textContent||'0냥';
+    var alert=window.__pawnAlertCount?window.__pawnAlertCount():0;
+    sum.textContent='내 빚 '+debt+' · 금고 '+vault+(alert>0?' · ⚠️ 전당포 만기 임박 '+alert+'개':'');
+    if(enterBtn)enterBtn.classList.toggle('pawn-alert',alert>0);
+  }
+  setInterval(refreshBankSummary,900);
+  refreshBankSummary();
+
+  /* ---------- 모든 창 우상단 고정 ✕ ---------- */
+  /* 선택이 꼭 필요한 창: ✕ = 기본 선택/취소와 같은 동작 */
+  var CHOICE_X={
+    nextModePickModal:'btnNextPick2',
+    allinLoanConfirmModal:'btnAllinLoanSkip',
+    winRepayConfirmModal:'btnWinRepayKeep',
+    restartRejoinConfirmModal:'btnModalRejoinNo'
+  };
+  /* 구경/확인 창: ✕ = 기존 닫기·취소 버튼과 같은 동작, 하단 버튼은 숨김 */
+  var CLOSE_X={
+    leaveConfirmModal:'cancelLeaveBtn',
+    createRoomModal:'createRoomCancel',
+    joinPasswordModal:'joinPasswordCancel',
+    transferModal:'transferCloseBtn',
+    vaultModal:'vaultCloseBtn',
+    rulesModal:'rulesCloseBtn',
+    rpgAttendModal:'rpgAttendClose',
+    rpgTourneyModal:'rpgTourneyClose',
+    rpgBracketModal:'bracketCloseBtn',
+    friendModal:'friendCloseBtn',
+    achieveModal:'achieveCloseBtn',
+    noticeModal:'noticeModalCloseBtn',
+    seasonModal:'seasonCloseBtn',
+    shopModal:'shopCloseBtn',
+    themeModal:'themeCloseBtn',
+    tutorialModal:'tutCloseBtn',
+    privacyModal:'privacyCloseBtn',
+    reportBlockModal:'reportBlockCloseBtn',
+    blockedListModal:'blockedListCloseBtn',
+    rpgCollectModal:'rpgCollectClose',
+    rpgQuestModal:'rpgQuestClose',
+    rpgBossModal:'rpgBossClose',
+    rpgRankModal:'rpgRankClose',
+    settingsModal:'settingsCloseBtn',
+    accountIdChangeModal:'accountIdChangeCancel',
+    accountPwModal:'accountPwCancel',
+    accountDeleteModal:'accountDeleteCancel',
+    lobbyWaitingModal:'lobbyWaitingClose',
+    avatarChangeModal:'avatarChangeClose',
+    cutinPreviewModal:'cutinPreviewClose',
+    v111ResultOverlay:'v111ResultClose'
+  };
+  function hideBottomClose(btn){
+    if(!btn)return;
+    btn.classList.add('modal-bottom-close');
+    var parent=btn.parentElement;
+    if(parent&&parent.classList.contains('loan-modal-btns')){
+      var visible=Array.prototype.filter.call(parent.children,function(c){
+        return !c.classList.contains('modal-bottom-close')&&!c.classList.contains('hidden');
+      });
+      if(visible.length===1)parent.style.gridTemplateColumns='1fr';
+    }
+  }
+  Object.keys(CLOSE_X).forEach(function(modalId){hideBottomClose($(CLOSE_X[modalId]));});
+  var ALL_X={};
+  Object.keys(CHOICE_X).forEach(function(k){ALL_X[k]=CHOICE_X[k];});
+  Object.keys(CLOSE_X).forEach(function(k){ALL_X[k]=CLOSE_X[k];});
+  Object.keys(ALL_X).forEach(function(modalId){
+    var modal=$(modalId);
+    if(!modal)return;
+    var card=modal.querySelector('.loan-modal-card,.leave-modal-card,.rules-sheet,.v111-result-panel');
+    if(!card||card.querySelector('.modal-x'))return;
+    var x=document.createElement('button');
+    x.type='button';
+    x.className='modal-x';
+    x.textContent='✕';
+    x.setAttribute('aria-label','창 닫기');
+    x.addEventListener('click',function(){
+      var target=$(ALL_X[modalId]);
+      if(target)target.click();
+      if(!CHOICE_X[modalId]){
+        setTimeout(function(){
+          if(!modal.classList.contains('hidden')){
+            modal.classList.add('hidden');
+            if(modalId==='v111ResultOverlay')modal.setAttribute('aria-hidden','true');
+          }
+        },0);
+      }
+    });
+    card.insertBefore(x,card.firstChild);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var open=null;
+    Object.keys(ALL_X).forEach(function(modalId){
+      var modal=$(modalId);
+      if(modal&&!modal.classList.contains('hidden'))open=modal;
+    });
+    if(open){
+      var x=open.querySelector('.modal-x');
+      if(x)x.click();
+    }
+  });
 })();
 </script>
 </body>
