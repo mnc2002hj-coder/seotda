@@ -1289,8 +1289,6 @@ button{background:linear-gradient(180deg,#ffd95e,#f5a623 58%,#d97c06);border-col
 .portal-lobby-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .portal-kicker{font-size:10px;font-weight:1000;letter-spacing:2.5px;color:var(--portal-sky)}
 .portal-lobby-title{font-size:24px;color:#fff;letter-spacing:.3px}
-.portal-notice{display:flex;gap:8px;align-items:center;margin:12px 0 0;padding:9px 11px;border-radius:12px;background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.5);font-size:12px;font-weight:800;color:#fff3cf;min-height:38px}
-.portal-notice-label{flex:0 0 auto;padding:3px 8px;border-radius:999px;background:var(--portal-red);color:#fff;font-size:11px;font-weight:1000}
 .lobby-profile{gap:12px;padding:12px;border-radius:16px;background:linear-gradient(120deg,rgba(29,111,224,.34),rgba(255,201,60,.14));border:1.5px solid rgba(255,201,60,.6)}
 .portal-profile-left{display:flex;align-items:center;gap:10px;min-width:0}
 .portal-avatar-initial{width:46px;height:46px;flex:0 0 auto;display:grid;place-items:center;border-radius:14px;font-size:20px;font-weight:1000;color:#fff;background:linear-gradient(150deg,#38bdf8,#1d4ed8);border:2px solid #bfdbfe;box-shadow:0 4px 0 #173a6b}
@@ -1970,35 +1968,6 @@ body:has(#game:not(.hidden)) .audio-dock{top:auto;bottom:calc(296px + max(env(sa
 .rank-row .rank-main b{color:#fff8dd}
 .rank-row .rank-main p{margin:2px 0 0;font-size:11px;color:#bcd7c5}
 .rank-row .rank-fame{font-weight:1000;color:#ffe9a9;white-space:nowrap}
-.zone-strip{display:flex;align-items:center;gap:10px;margin-top:10px;padding:11px;border-radius:14px;border:1.5px solid rgba(255,255,255,.35);text-align:left}
-.zone-strip .zone-main{flex:1;min-width:0}
-.zone-strip .zone-main b{color:#fff;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
-.zone-strip .zone-main p{margin:3px 0 0;font-size:11.5px;color:#f3f4f6;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-.zone-strip button{flex:0 0 auto;min-height:46px;padding:8px 13px}
-.zone-alley-bg{background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 26px),repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 2px,transparent 2px 52px),linear-gradient(150deg,#4a3728,#241a12 70%)}
-.zone-underground-bg{background:radial-gradient(circle at 18% 20%,rgba(168,85,247,.55),transparent 45%),radial-gradient(circle at 85% 85%,rgba(34,197,94,.4),transparent 45%),linear-gradient(150deg,#2e1065,#0b0618 72%)}
-.zone-gold-bg{background:radial-gradient(circle at 50% 0%,rgba(255,240,179,.75),transparent 52%),linear-gradient(150deg,#92600f,#3a2403 72%)}
-.zone-noble-bg{background:radial-gradient(circle at 82% 12%,rgba(190,24,93,.45),transparent 46%),linear-gradient(150deg,#1e2a5a,#12081f 72%)}
-.zone-banquet-bg{background:radial-gradient(circle at 15% 85%,rgba(45,212,191,.5),transparent 46%),radial-gradient(circle at 88% 15%,rgba(244,63,94,.55),transparent 46%),linear-gradient(150deg,#5b1230,#160a24 72%)}
-.zone-legend-bg{background:radial-gradient(circle at 50% 105%,rgba(249,115,22,.85),transparent 55%),radial-gradient(circle at 50% 0%,rgba(250,204,21,.4),transparent 45%),linear-gradient(160deg,#450a0a,#050505 72%)}
-.zone-card{padding:13px;margin:8px 0;border-radius:15px;border:2px solid rgba(255,255,255,.3);text-align:left;color:#fff}
-.zone-card b{font-size:16px;text-shadow:0 2px 8px rgba(0,0,0,.85)}
-.zone-card p{margin:5px 0 0;font-size:12.5px;line-height:1.55;color:#f3f4f6;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-.zone-card button{width:100%;min-height:46px;margin-top:10px}
-.zone-card.locked{filter:grayscale(.75) brightness(.72)}
-.zone-card.current{border-color:var(--gold);box-shadow:0 0 18px rgba(242,207,118,.45)}
-body.zone-alley{background:radial-gradient(ellipse at 50% 8%,#3a2a1c 0%,#171009 62%,#0a0603 100%)}
-body.zone-underground{background:radial-gradient(ellipse at 50% 8%,#3b1470 0%,#120826 62%,#05030d 100%)}
-body.zone-gold{background:radial-gradient(ellipse at 50% 8%,#6b4a10 0%,#241703 62%,#0d0801 100%)}
-body.zone-noble{background:radial-gradient(ellipse at 50% 8%,#27336e 0%,#101331 62%,#060714 100%)}
-body.zone-banquet{background:radial-gradient(ellipse at 50% 8%,#6d173d 0%,#260a22 62%,#0d0410 100%)}
-body.zone-legend{background:radial-gradient(ellipse at 50% 8%,#5c0d0d 0%,#1c0505 62%,#050202 100%)}
-body.zone-alley .table-felt-bed{background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 24px),radial-gradient(ellipse at 50% 48%,#5c4630 0%,#3a2a1c 62%,#20150c 100%)}
-body.zone-underground .table-felt-bed{background:radial-gradient(ellipse at 50% 38%,rgba(168,85,247,.4),transparent 60%),radial-gradient(ellipse at 50% 48%,#3d1a78 0%,#25104d 62%,#120826 100%)}
-body.zone-gold .table-felt-bed{background:radial-gradient(ellipse at 50% 38%,rgba(255,240,179,.45),transparent 60%),radial-gradient(ellipse at 50% 48%,#a97a1c 0%,#6e4d0d 62%,#3a2804 100%)}
-body.zone-noble .table-felt-bed{background:radial-gradient(ellipse at 50% 38%,rgba(190,24,93,.32),transparent 60%),radial-gradient(ellipse at 50% 48%,#2c3a7d 0%,#1b2452 62%,#0d1230 100%)}
-body.zone-banquet .table-felt-bed{background:radial-gradient(ellipse at 22% 30%,rgba(45,212,191,.35),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(244,63,94,.35),transparent 55%),radial-gradient(ellipse at 50% 48%,#7d1f47 0%,#4d1230 62%,#260a1c 100%)}
-body.zone-legend .table-felt-bed{background:radial-gradient(ellipse at 50% 92%,rgba(249,115,22,.5),transparent 58%),radial-gradient(ellipse at 50% 48%,#6d1414 0%,#420b0b 62%,#1c0404 100%)}
 @media (prefers-reduced-motion: reduce){.rpg-exp-fill,.rpg-toast{transition:none}.cos-bg,.avatar-frame[class*="cos-effect-"]{animation:none!important}}
 </style>
 
@@ -2193,7 +2162,6 @@ header.app-top-header h1{background:linear-gradient(100deg,#c9962e,#fff0b3 45%,#
 .rpg-attend-btn{background:linear-gradient(160deg,#16a34a,#15803d 55%,#052e16)!important;color:#f0fdf4!important}
 .rpg-tourney-btn{background:linear-gradient(160deg,#f59e0b,#d97706 55%,#78350f)!important;color:#fffbeb!important}
 .rpg-collect-btn{background:linear-gradient(160deg,#334155,#1e293b 55%,#020617)!important;color:#ffe9a9!important}
-.zone-strip{box-shadow:0 16px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)!important;border-radius:16px!important}
 .portal-action-box{background:linear-gradient(160deg,rgba(17,34,52,.92),rgba(5,13,24,.95))!important;
   border:1px solid rgba(147,197,253,.35)!important;border-radius:16px!important;
   box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)!important}
@@ -2208,17 +2176,11 @@ input:focus,select:focus{border-color:#ffe9a9!important;box-shadow:inset 0 3px 1
 .portal-bottom-nav button{transition:transform .15s ease,filter .15s ease}
 .portal-bottom-nav button:active{transform:scale(.94)}
 
-/* 테이블: 에메랄드 펠트 아트 + 구역 틴트 + 스포트라이트 호흡 */
+/* 테이블: 에메랄드 펠트 아트 + 스포트라이트 호흡 */
 .table-felt-bed{background:
   radial-gradient(ellipse at 50% 38%,rgba(255,248,200,.16),transparent 58%),
   url(assets/felt-emerald.webp) center/cover no-repeat!important;
   box-shadow:inset 0 0 54px rgba(0,0,0,.72),inset 0 0 0 2px rgba(242,207,118,.28)!important}
-body.zone-alley .table-felt-bed{background:linear-gradient(rgba(92,70,48,.55),rgba(32,21,12,.55)),url(assets/felt-emerald.webp) center/cover no-repeat!important}
-body.zone-underground .table-felt-bed{background:linear-gradient(rgba(109,40,217,.42),rgba(18,8,38,.5)),url(assets/felt-emerald.webp) center/cover no-repeat!important}
-body.zone-gold .table-felt-bed{background:linear-gradient(rgba(217,164,32,.4),rgba(58,40,4,.42)),url(assets/felt-emerald.webp) center/cover no-repeat!important}
-body.zone-noble .table-felt-bed{background:linear-gradient(rgba(37,52,140,.48),rgba(13,18,48,.5)),url(assets/felt-emerald.webp) center/cover no-repeat!important}
-body.zone-banquet .table-felt-bed{background:linear-gradient(rgba(190,24,93,.4),rgba(38,10,28,.48)),url(assets/felt-emerald.webp) center/cover no-repeat!important}
-body.zone-legend .table-felt-bed{background:linear-gradient(rgba(185,28,28,.42),rgba(28,4,4,.52)),url(assets/felt-emerald.webp) center/cover no-repeat!important}
 .table-spotlight{animation:v22Spot 4.8s ease-in-out infinite}
 @keyframes v22Spot{0%,100%{opacity:.75}50%{opacity:1}}
 .table-gold-trim{background:linear-gradient(100deg,#6e4d0d,#f2cf76 30%,#fff8d6 50%,#f2cf76 70%,#6e4d0d)!important;
@@ -2353,7 +2315,7 @@ button:disabled{opacity:.38; filter:grayscale(.35)}
 }
 #portalQuickEnter::after,.portal-bottom-nav button.nav-main::after{display:none!important}
 .rpg-actions button,.rpg-menu-grid button,.rpg-collect-btn,.account-row button,
-.lobby-tools button,.zone-strip button,.quick-phrases button{
+.lobby-tools button,.quick-phrases button{
   background:var(--surface-2)!important; color:var(--ink)!important;
   border:1px solid var(--line)!important; box-shadow:none!important;
 }
@@ -2376,7 +2338,6 @@ button:disabled{opacity:.38; filter:grayscale(.35)}
 }
 .portal-bottom-nav button{min-height:44px;color:var(--ink-dim);font-size:10.5px;border-radius:9px}
 .portal-bottom-nav button .nav-icon{font-size:17px}
-.portal-notice-label{background:#5c4a26!important;color:#f3e6c4!important}
 .net-status.online{background:rgba(70,110,90,.25);color:#b9d8c4;border-color:rgba(140,190,160,.5)}
 
 /* ---------- 베팅 버튼: 기능별 muted 톤 ---------- */
@@ -2453,7 +2414,6 @@ body:has(#lobby:not(.hidden)) .wrap{
 #lobby .portal-lobby-head{align-items:center;flex-wrap:nowrap}
 #lobby .portal-lobby-title{font-size:19px}
 #lobby .net-status{margin:0;font-size:10.5px;padding:3px 9px}
-#lobby .portal-notice{margin:0;min-height:0;padding:5px 9px;font-size:11px;border-radius:9px;
   background:rgba(195,163,95,.1);border-color:rgba(195,163,95,.35);color:#e9dfc6}
 #lobby .lobby-profile{margin:0;padding:6px 10px;border-radius:12px;gap:8px}
 #lobby .portal-avatar-initial,#lobby .portal-avatar-initial .avatar-frame{width:40px;height:40px}
@@ -2470,10 +2430,6 @@ body:has(#lobby:not(.hidden)) .wrap{
 #lobby .rpg-sub{margin-top:3px;font-size:10.5px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
 #lobby .rpg-actions{gap:6px;margin:0}
 #lobby .rpg-actions button{min-height:36px;font-size:13.5px;border-radius:9px}
-#lobby .zone-strip{margin:0;padding:5px 9px;border-radius:10px;gap:8px}
-#lobby .zone-strip .zone-main b{font-size:13.5px}
-#lobby .zone-strip .zone-main p{display:none}
-#lobby .zone-strip button{min-height:32px;padding:5px 11px;font-size:12px}
 #lobby .rpg-collect-btn{min-height:34px;margin:0;font-size:13px;border-radius:9px}
 #lobby .rpg-menu-grid{grid-template-columns:repeat(4,1fr);gap:6px;margin:0}
 #lobby .rpg-menu-grid button{min-height:42px;font-size:11.5px;line-height:1.25;padding:4px 2px;border-radius:9px}
@@ -2568,13 +2524,11 @@ body:has(#game:not(.hidden)) .wrap{height:100dvh;padding:0}
 }
 /* 짧은 화면: 안내성 요소부터 접어 한 화면 유지 */
 @media (max-height:780px){
-  #lobby .portal-notice,#lobby .quick-title,#lobby .account-id-line{display:none}
   #lobby{gap:4px;padding:8px}
   #lobby .lobby-profile{padding:4px 9px}
   #lobby .portal-avatar-initial,#lobby .portal-avatar-initial .avatar-frame{width:34px;height:34px}
   #lobby .rpg-panel{gap:4px;padding:7px}
   #lobby .rpg-actions button{min-height:32px}
-  #lobby .zone-strip button{min-height:28px}
   #lobby .rpg-collect-btn{min-height:30px}
   #lobby .rpg-menu-grid button{min-height:36px}
   #lobby .account-row button{min-height:27px}
@@ -2619,7 +2573,6 @@ body:has(#game:not(.hidden)) .wrap{height:100dvh;padding:0}
 #lobby #portalQuickEnter{height:42px;min-height:42px}
 #lobby .portal-action-box button{height:36px;min-height:36px}
 #lobby .portal-action-box input{height:34px;min-height:34px}
-#lobby .zone-strip{padding-top:3px;padding-bottom:3px}
 #lobby .lobby-tools{display:none} /* 하단 메뉴의 족보와 중복 */
 #lobby .rpg-sub{font-size:10px}
 #lobby .rpg-sub span{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -2650,12 +2603,6 @@ header.app-top-header h1{color:var(--cream)}
 .currency-pill.lv-pill{padding-left:11px}
 .currency-pill.lv-pill b{color:var(--gold-2)}
 #lobby .net-status{flex:0 0 auto;background:rgba(0,0,0,.5)!important;color:#e5cfa8;border:1px solid rgba(232,196,118,.4)}
-#lobby .portal-notice{background:rgba(10,3,2,.55);border:1px solid rgba(232,196,118,.3);color:#ecd9b8}
-#lobby .portal-notice-label{background:var(--ember)!important;color:#fff6e6!important}
-.lobby-mode-row{display:flex;align-items:flex-end;gap:8px}
-#lobby .zone-strip{flex:1 1 auto;min-width:0;margin:0;padding:4px 6px 4px 11px;background:rgba(10,3,2,.62)!important;border:1px solid rgba(232,196,118,.45);border-radius:10px}
-#lobby .zone-strip .zone-main b{color:var(--gold-2);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-#lobby .zone-strip button{height:30px;min-height:30px;background:rgba(199,91,40,.25)!important;color:#f3d9a4!important;border:1px solid rgba(232,196,118,.6)!important;font-size:11.5px;border-radius:8px}
 #lobby .quick-grid.channel-grid{grid-template-columns:repeat(4,1fr);gap:7px;margin:0}
 #lobby .quick-card.channel-card{height:116px;min-height:116px;padding:9px 5px 10px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;
   background:linear-gradient(180deg,#5f2517,#38130b 70%,#2a0e07)!important;border:1px solid rgba(232,196,118,.55)!important;color:var(--cream)!important;box-shadow:inset 0 1px 0 rgba(255,230,180,.25),0 8px 18px rgba(0,0,0,.5)!important;transition:opacity .18s ease,filter .18s ease}
@@ -2770,9 +2717,6 @@ header.app-top-header h1{color:var(--cream)}
 
 <style id="simplify-v27">
 /* V27: 방 구분(2장/3장) 제거 · 전신/가로 모드 제거 · 출석/대회/보스전 큰 버튼 · 전판 기록 */
-#lobby .zone-strip .zone-main{flex:1 1 auto;min-width:0}
-#lobby .zone-strip .zone-main b{font-size:11px}
-#lobby .zone-strip button{flex:0 0 auto;padding:5px 10px}
 .hud-record-btn{margin-left:auto}
 
 /* 배팅: 콜 → 삥 → 따블 → 하프 → 올인 → 다이, 붉은 갈색·금색 계열 */
@@ -3479,6 +3423,28 @@ body.colorblind .hwatu .num,body.colorblind .peek-num{font-weight:1000;text-shad
   .victory-face,.victory-speech,.player.seat-card.streak-flame .avatar-frame{animation:none}
 }
 </style>
+<style id="cleanup-v27">
+/* 정리: 메뉴 칸 3개 · 환경설정 그룹 · 컷인 이미지+실제 패 */
+#lobby .rpg-menu-grid{grid-template-columns:repeat(3,1fr)!important;gap:7px}
+#lobby .rpg-menu-grid button{height:56px;min-height:56px;font-size:13px}
+#lobby .rpg-menu-grid .menu-ico{font-size:21px}
+.settings-group-title{margin:14px 2px 2px;font-size:13px;font-weight:1000;letter-spacing:.04em;color:#f2cf76;text-align:left}
+.settings-group-title:first-child{margin-top:2px}
+.cutin-art-box{margin-top:9px}
+.cutin-art-box:empty{display:none}
+.cutin-custom-art{width:100%;max-height:32dvh;object-fit:contain}
+.cutin-vs{margin-top:8px}
+.cutin-side-cards .hwatu{width:44px;height:64px}
+.cutin-side-cards .hwatu .num{font-size:20px}
+.cutin-vs.many .cutin-side-cards .hwatu{width:34px;height:50px}
+.cutin-vs.many .cutin-side-cards .hwatu .num{font-size:16px}
+@media(max-height:640px){
+  .cutin-custom-art{max-height:24dvh}
+  .cutin-side-cards .hwatu{width:38px;height:55px}
+  .cutin-vs.many .cutin-side-cards .hwatu{width:30px;height:44px}
+  .cutin-title{font-size:24px}
+}
+</style>
 </head>
 <body>
 
@@ -3583,8 +3549,8 @@ window.__startSeotdaFromTitle = function(){
     <div id="cutinTitle" class="cutin-title"></div>
     <div id="cutinSub" class="cutin-sub"></div>
     <div id="cutinQuote" class="cutin-quote"></div>
-    <div id="cutinVs" class="cutin-vs hidden"></div>
     <div id="cutinArtBox" class="cutin-art-box"></div>
+    <div id="cutinVs" class="cutin-vs hidden"></div>
     <div class="cutin-progress" aria-hidden="true"><i id="cutinProgressBar"></i></div>
     <div id="cutinMediaSlot" class="cutin-media-slot hidden">
       <video id="cutinVideo" autoplay muted playsinline></video>
@@ -3644,7 +3610,6 @@ window.__startSeotdaFromTitle = function(){
       </div>
       <div id="connBadge" class="net-status online">온라인 대기 중</div>
     </div>
-    <div class="portal-notice"><span class="portal-notice-label">공지</span><span id="portalNoticeText">광땡·장땡·초광땡이 뜨면 전원에게서 보너스를 징수합니다.</span></div>
     <div class="lobby-notice-bar" id="lobbyNoticeBar"><b>📢 공지·점검</b><span id="lobbyNoticeText" style="flex:1">시즌 이벤트와 새 꾸미기가 열렸습니다. 점검 안내는 여기에 표시됩니다.</span><button type="button" id="noticeOpenBtn">자세히</button><button type="button" id="noticeCloseBtn" aria-label="공지 닫기">✕</button></div>
     <div id="connBanner" class="online" role="status">🌐 온라인 연결 확인 중…</div>
     <div style="display:flex;gap:6px;align-items:stretch">
@@ -3661,12 +3626,6 @@ window.__startSeotdaFromTitle = function(){
         <button type="button" id="rejoinBtn" style="padding:6px 10px;font-size:12px;width:auto">↩ 복귀하기</button>
         <button type="button" id="rejoinDismissBtn" style="padding:6px 10px;font-size:12px;width:auto">무시</button>
       </span>
-    </div>
-    <div class="lobby-mode-row">
-      <div class="zone-strip zone-alley-bg" id="rpgZoneStrip">
-        <span class="zone-main"><b id="rpgZoneName">🏚 뒷골목 도박장</b><p id="rpgZoneDesc"></p></span>
-        <button type="button" id="rpgZoneBtn">구역</button>
-      </div>
     </div>
     <div class="quick-grid channel-grid">
       <button type="button" class="quick-card channel-card friend" id="lobbyFriendVs" aria-label="친구와 방 만들어 입장"><span class="ch-kind">친구</span><span class="ch-vs">VS</span><small>방 만들어 초대</small><span class="ch-enter">입장</span></button>
@@ -3694,7 +3653,6 @@ window.__startSeotdaFromTitle = function(){
       <div class="rpg-title-row" style="display:none"><b id="rpgTitle">풋내기 타짜</b><span class="rpg-wallet"><small>자본금</small><span id="rpgWallet">100,000냥</span></span></div>
       <div class="rpg-menu-grid">
         <button type="button" class="menu-quest" id="rpgQuestBtn"><span class="menu-ico" aria-hidden="true">🏆</span>퀘스트</button>
-        <button type="button" class="menu-dex" id="lobbyWaitingBtn2"><span class="menu-ico" aria-hidden="true">🚪</span>대기실</button>
         <button type="button" class="menu-rank" id="rpgRankBtn"><span class="menu-ico" aria-hidden="true">👑</span>시즌 랭킹</button>
         <button type="button" class="menu-collect" id="rpgCollectBtn"><span class="menu-ico" aria-hidden="true">🎖</span>칭호</button>
       </div>
@@ -4762,7 +4720,7 @@ let dbApi=null;
    공개 방은 스스로 멤버가 되고 비공개 방은 방장 승인으로만 멤버가 추가되며,
    hostUid는 방 생성 시 본인으로 강제되고 교체는 현재 방장이 멤버에게만 가능하다.
    비밀번호 검증값은 서버에 저장하지 않고 방장 기기 localStorage에만 둔다.
-   게임 안 환경설정 > Firebase 최종 규칙 JSON에서 이 원본을 그대로 복사할 수 있다. */
+   (개발 참고용 원본 — 게임 화면에는 노출하지 않는다.) */
 const FIREBASE_RTDB_RULES_JSON = `{
   "rules": {
     ".read": false,
@@ -8646,11 +8604,8 @@ function renderSingleCutin({type, badge, title, sub, quote, winnerName, winnerCa
       vsEl.innerHTML = '';
     }
   }
-  if ($('cutinArtBox') && hasVs) {
-    /* 실제 패가 주인공이라 장식 그림은 생략 */
-    $('cutinArtBox').innerHTML = '';
-    $('cutinArtBox').classList.remove('has-custom-img');
-  } else if ($('cutinArtBox')) {
+  if ($('cutinArtBox')) {
+    /* 실제 판에서도 컷인 이미지를 크게 보여주고, 실제 패는 그 아래에 작게 붙인다 */
     const customImgSrc = (typeof CUTIN_IMAGE_SOURCES !== 'undefined' && CUTIN_IMAGE_SOURCES[type]) ? CUTIN_IMAGE_SOURCES[type] : '';
     const fallbackSvg = CUTIN_ART_SVGS[type] || '';
     $('cutinArtBox').classList.toggle('has-custom-img', !!customImgSrc);
@@ -10728,19 +10683,6 @@ renderAvatarPickers();
   function $(id){return document.getElementById(id);}
   function fmt(n){return Number(n||0).toLocaleString('ko-KR');}
 
-  /* 공지 로테이션 */
-  var notices=[
-    '광땡·장땡·초광땡이 뜨면 전원에게서 보너스를 징수합니다.',
-    '땡잡이(3광+검7)는 상대의 광땡과 땡을 잡을 수 있습니다.',
-    '진행 중인 방에 도중참여하면 다음 판부터 합류합니다.',
-    '출석체크 · 대회 · 보스전은 로비에서 바로 입장할 수 있습니다.',
-    '방 번호를 복사해 친구에게 보내면 바로 같은 방에서 만날 수 있습니다.'
-  ];
-  var noticeIdx=0, noticeEl=$('portalNoticeText');
-  if(noticeEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    setInterval(function(){ noticeIdx=(noticeIdx+1)%notices.length; noticeEl.textContent=notices[noticeIdx]; },4200);
-  }
-
   /* 빠른입장 카드 선택 동기화 */
   var selectedMode='2', selectedSeats='3';
   function syncChannel(mode,seats){
@@ -11017,18 +10959,6 @@ renderAvatarPickers();
   </div>
 </div>
 
-<div id="firebaseRulesModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="firebaseRulesTitle">
-  <div class="loan-modal-card" style="max-width:560px">
-    <div class="loan-modal-title" id="firebaseRulesTitle">🛠 Firebase 최종 규칙 JSON</div>
-    <div class="loan-modal-desc">방·로비 목록·<b>시즌 랭킹(leaderboard)</b>·<b>신고(reports)</b>·<b>클라우드 저장(cloudSaves)</b> 규칙이 모두 들어 있는 최종본입니다. 클라우드 저장은 이 규칙을 게시한 뒤부터 서버에 저장되며, 게시 전에는 기기 저장이 그대로 유지됩니다. 아래 JSON 전체를 복사해 <b>Firebase 콘솔 → Realtime Database → 규칙</b>에 기존 내용을 지우고 붙여넣은 뒤 <b>게시</b>를 누르면 적용됩니다.</div>
-    <textarea id="firebaseRulesText" readonly aria-label="Firebase Realtime Database 최종 규칙 JSON" style="width:100%;height:44vh;margin-top:10px;padding:10px;border-radius:10px;border:1.5px solid #6d8978;background:#071b12;color:#e8f5e9;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.45;resize:vertical"></textarea>
-    <div class="loan-modal-btns" style="margin-top:10px">
-      <button type="button" id="firebaseRulesCopyBtn">📋 JSON 전체 복사</button>
-      <button type="button" id="firebaseRulesCloseBtn">닫기</button>
-    </div>
-  </div>
-</div>
-
 <div id="rpgCollectModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rpgCollectTitle">
   <div class="loan-modal-card" style="max-width:460px">
     <div class="loan-modal-title" id="rpgCollectTitle">🎖 칭호</div>
@@ -11064,40 +10994,27 @@ renderAvatarPickers();
   </div>
 </div>
 
-<div id="rpgZoneModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rpgZoneTitle">
-  <div class="loan-modal-card" style="max-width:480px">
-    <div class="loan-modal-title" id="rpgZoneTitle">🗺 게임 구역 선택</div>
-    <div class="loan-modal-desc">자본금이 입장 기준을 넘어야 들어갈 수 있습니다. 높은 구역일수록 상대 AI 자본이 크고 경험치·명성 배율이 오릅니다.</div>
-    <div id="rpgZoneBody"></div>
-    <button type="button" id="rpgZoneClose" style="width:100%;margin-top:12px">닫기</button>
-  </div>
-</div>
-
 <div id="settingsModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="loan-modal-card">
     <div class="loan-modal-title" id="settingsTitle">⚙ 환경설정</div>
     <div class="account-id-line" id="accountIdLine"></div>
     <div class="settings-list">
-      <button type="button" id="accountPwChangeBtn">🔑 비밀번호 변경<small>현재 비밀번호를 확인하고 새 비밀번호로 바꿉니다</small></button>
-      <button type="button" id="accountIdChangeBtn">🪪 아이디 변경<small>자본금·레벨·칭호·기록은 그대로 옮겨집니다</small></button>
-      <button type="button" id="settingsAvatarBtn">📷 아바타 사진 바꾸기<small>내 사진으로 바꾸거나 기본 아바타로 되돌립니다</small></button>
-      <button type="button" id="settingsCutinPreviewBtn">🎬 특수패 연출 미리보기<small>특수패 그림과 문구를 하나씩 재생해 봅니다</small></button>
-      <button type="button" id="settingsHapticBtn">📳 진동 켜짐<small>카드 열림·올인·승리 때 짧게 진동합니다. 눌러서 끄기</small></button>
+      <div class="settings-group-title">소리·연출</div>
       <button type="button" id="settingsSoundBtn">🔊 효과음 켜짐<small>칩·카드·승리 효과음을 켜고 끕니다</small></button>
       <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px">
         <span style="font-size:13px;font-weight:800;white-space:nowrap">🔉 효과음 음량</span>
         <input type="range" id="settingsVolumeRange" min="0" max="100" step="5" value="85" style="flex:1" aria-label="효과음 음량">
         <b id="settingsVolumeLabel" style="min-width:42px;text-align:right">85%</b>
       </div>
+      <button type="button" id="settingsHapticBtn">📳 진동 켜짐<small>카드 열림·올인·승리 때 짧게 진동합니다. 눌러서 끄기</small></button>
       <button type="button" id="settingsFxSpeedBtn">🎞 연출 속도 보통<small>칩 이동·딜링 연출 속도를 바꿉니다</small></button>
       <button type="button" id="settingsColorblindBtn">🎨 색약 모드 꺼짐<small>칩 금액 글자와 버튼 윤곽을 또렷하게 합니다</small></button>
-      <button type="button" id="settingsNoticeBtn">📢 공지·점검 안내<small>공지와 점검 일정을 확인합니다</small></button>
+      <div class="settings-group-title">계정</div>
+      <button type="button" id="accountPwChangeBtn">🔑 비밀번호 변경<small>현재 비밀번호를 확인하고 새 비밀번호로 바꿉니다</small></button>
+      <button type="button" id="accountIdChangeBtn">🪪 아이디 변경<small>자본금·레벨·칭호·기록은 그대로 옮겨집니다</small></button>
       <button type="button" id="settingsCloudBtn">☁️ 클라우드 저장<small>계정 기록을 서버에 저장해 기기 변경 시 복원합니다</small></button>
-      <button type="button" id="settingsThemeBtn">🎨 카드·테이블 꾸미기<small>카드 뒷면과 테이블 테마를 고릅니다 (승률 영향 없음)</small></button>
-      <button type="button" id="settingsTutorialBtn">🎓 튜토리얼<small>패 고르기·베팅 순서·특수패를 연습 판으로 익힙니다</small></button>
-      <button type="button" id="settingsPrivacyBtn">🔒 개인정보 안내<small>수집 항목·보관·삭제 방법을 확인합니다</small></button>
       <button type="button" id="settingsBlockedBtn">🚫 차단 목록<small>차단한 상대를 확인하고 해제할 수 있습니다</small></button>
-      <button type="button" id="settingsFirebaseRulesBtn">🛠 Firebase 최종 규칙 JSON<small>랭킹·신고 저장 규칙을 콘솔에 다시 게시할 때 복사합니다</small></button>
+      <button type="button" id="settingsPrivacyBtn">🔒 개인정보 안내<small>수집 항목·보관·삭제 방법을 확인합니다</small></button>
       <button type="button" id="accountLogoutBtn">로그아웃<small>기록은 계정에 저장되어 있습니다</small></button>
       <button type="button" class="account-delete-btn" id="accountDeleteBtn">🗑 아이디 삭제<small>자본금·레벨·칭호·기록이 모두 지워집니다</small></button>
     </div>
@@ -11213,7 +11130,7 @@ renderAvatarPickers();
   ];
   /* 대회는 AI 8강 대진표: 8강·4강 3판 먼저 이기기, 결승 4판 먼저 이기기 */
 
-  function defaults(){return {wallet:100000,vault:0,level:1,exp:0,hands:0,wins:0,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},zoneId:'alley',daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false};}
+  function defaults(){return {wallet:100000,vault:0,level:1,exp:0,hands:0,wins:0,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false};}
   function mergeSave(d){
     var base=defaults();
     if(d&&typeof d==='object'){for(var k in base){ if(d[k]!==undefined)base[k]=d[k]; }}
@@ -11567,7 +11484,7 @@ renderAvatarPickers();
   function aiChipsFor(){
     if(boss)return boss.aiChips;
     if(tourney)return tourney.aiChips;
-    return currentZone().aiChips;
+    return 100000;
   }
   function toast(msg){
     var el=$('rpgToast'); if(!el)return;
@@ -12178,7 +12095,6 @@ renderAvatarPickers();
             var bossExp=resolveBossHand(g,me,won,questMsgs);
             if(bossExp)expGain+=bossExp;
           }
-          expGain=Math.round(expGain*currentZone().mult);
           save();
           var res=gainExp(expGain,{silent:true});
           var parts=['✨ 경험치 +'+(res.expGain||expGain)+(reasons.length?' ('+reasons.join(' · ')+')':'')];
@@ -12507,15 +12423,6 @@ renderAvatarPickers();
         hud.classList.add('hidden');
       }
     }
-    var lobbyEl=$('lobby');
-    if(lobbyEl&&!lobbyEl.classList.contains('hidden')&&S.wallet<currentZone().min){
-      var down=highestAffordableZone();
-      if(down.id!==S.zoneId){
-        S.zoneId=down.id; save();
-        toast('자본금이 줄어 '+down.icon+' '+down.name+'으로 이동했습니다.');
-      }
-    }
-    applyZoneTheme();
     renderRescue();
     renderHeroPanel();
     decorateAvatars();
@@ -12556,55 +12463,6 @@ renderAvatarPickers();
       openAvatarChange();
     }
   });
-
-  /* ---------- 게임 구역 ---------- */
-  var ZONES=[
-    {id:'alley',icon:'🏚',name:'뒷골목 도박장',min:2000,aiChips:100000,mult:1,desc:'자본금 2,000냥부터 · AI 자본 10만냥 · 경험치·명성 ×1'},
-    {id:'underground',icon:'🦇',name:'지하 요괴 카지노',min:150000,aiChips:200000,mult:1.5,desc:'자본금 15만냥부터 · AI 자본 20만냥 · 경험치·명성 ×1.5'},
-    {id:'gold',icon:'👑',name:'황금 룸',min:400000,aiChips:500000,mult:2,desc:'자본금 40만냥부터 · AI 자본 50만냥 · 경험치·명성 ×2'},
-    {id:'noble',icon:'🎩',name:'귀족들의 비밀 도박장',min:1000000,aiChips:1000000,mult:3,desc:'자본금 100만냥부터 · AI 자본 100만냥 · 경험치·명성 ×3'},
-    {id:'banquet',icon:'🎉',name:'요괴들의 대연회장',min:3000000,aiChips:2500000,mult:4,desc:'자본금 300만냥부터 · AI 자본 250만냥 · 경험치·명성 ×4'},
-    {id:'legend',icon:'🔥',name:'최종 보스의 전설 카지노',min:10000000,aiChips:8000000,mult:6,desc:'자본금 1,000만냥부터 · AI 자본 800만냥 · 경험치·명성 ×6'}
-  ];
-  function currentZone(){
-    var z=ZONES[0];
-    ZONES.forEach(function(x){if(x.id===S.zoneId)z=x;});
-    return z;
-  }
-  function highestAffordableZone(){
-    var z=ZONES[0];
-    ZONES.forEach(function(x){if(S.wallet>=x.min)z=x;});
-    return z;
-  }
-  function applyZoneTheme(){
-    var z=currentZone();
-    ZONES.forEach(function(x){document.body.classList.toggle('zone-'+x.id,x.id===z.id);});
-    var strip=$('rpgZoneStrip');
-    if(strip)strip.className='zone-strip zone-'+z.id+'-bg';
-    var nameEl=$('rpgZoneName'); if(nameEl)nameEl.textContent=z.icon+' '+z.name;
-    var descEl=$('rpgZoneDesc');
-    if(descEl)descEl.textContent=z.desc+' · 내 자본금 '+fmt(S.wallet)+'냥';
-  }
-  function renderZones(){
-    var body=$('rpgZoneBody'); if(!body)return;
-    body.innerHTML=ZONES.map(function(z){
-      var unlocked=S.wallet>=z.min, current=S.zoneId===z.id;
-      return '<div class="zone-card zone-'+z.id+'-bg'+(unlocked?'':' locked')+(current?' current':'')+'"><b>'+z.icon+' '+z.name+'</b>'
-        +'<p>'+z.desc+'</p>'
-        +'<button type="button" data-zone-id="'+z.id+'" '+((unlocked&&!current)?'':'disabled')+'>'
-        +(current?'현재 구역':(unlocked?'이 구역으로 이동':'🔒 자본금 '+fmt(z.min)+'냥 필요'))+'</button></div>';
-    }).join('');
-    body.querySelectorAll('[data-zone-id]').forEach(function(b){
-      b.addEventListener('click',function(){
-        var id=b.getAttribute('data-zone-id'), z=null;
-        ZONES.forEach(function(x){if(x.id===id)z=x;});
-        if(!z||S.wallet<z.min)return;
-        S.zoneId=id; save(); renderZones(); render();
-        toast(z.icon+' '+z.name+'으로 이동했습니다. 상대 AI 자본 '+fmt(z.aiChips)+'냥 · 보상 ×'+z.mult);
-        var m=$('rpgZoneModal'); if(m)m.classList.add('hidden');
-      });
-    });
-  }
 
   /* ---------- 일일 도전 · 주간 임무 · 연승 ---------- */
   var NPC_NAMES=['아귀','짝귀','평경장','고니','곽철용','정마담'];
@@ -12673,7 +12531,7 @@ renderAvatarPickers();
   var SEASON_MILESTONES=[{fame:100,reward:30000},{fame:300,reward:80000},{fame:600,reward:150000},{fame:1000,reward:300000}];
   function addFame(amount,msgs){
     ensureSeason();
-    S.season.fame+=Math.round(amount*currentZone().mult);
+    S.season.fame+=Math.round(amount);
     SEASON_MILESTONES.forEach(function(m){
       if(S.season.fame>=m.fame&&S.season.claimed.indexOf(m.fame)<0){
         S.season.claimed.push(m.fame);
@@ -13171,7 +13029,6 @@ renderAvatarPickers();
     var leaveBtn=$('gameLeaveBtn'); if(leaveBtn)leaveBtn.click();
   });
   wireModal('rpgRankBtn','rpgRankModal','rpgRankClose',function(){renderRank();loadOnlineRank();});
-  wireModal('rpgZoneBtn','rpgZoneModal','rpgZoneClose',renderZones);
 
   /* ---------- 계정 등록·로그인 ---------- */
   /* 한 기기·한 브라우저에서 만들 수 있는 계정 아이디는 최대 3개.
@@ -13478,17 +13335,6 @@ renderAvatarPickers();
       accountStatus('먼저 아이디와 비밀번호로 로그인하거나 회원가입하세요.',true);
       toast('🔐 계정 로그인이 필요합니다. 처음이면 회원가입부터 해주세요.');
       var idInput=$('accountId'); if(idInput)idInput.focus();
-    }
-  },true);
-
-  /* 자본금이 모자라면 빠른입장 대신 출석 안내 */
-  document.addEventListener('click',function(e){
-    var t=e.target;
-    var quick=t&&t.closest?t.closest('[data-quick-mode],#portalQuickEnter'):null;
-    if(quick&&S.wallet<2000){
-      e.preventDefault(); e.stopPropagation();
-      toast('자본금이 부족합니다. 로비 요괴 은행에서 구제금이나 대출을 받아 다시 시작하세요.');
-      window.__rpgOpenRescue();
     }
   },true);
 
@@ -14150,7 +13996,7 @@ renderAvatarPickers();
   if(bracketCloseEl)bracketCloseEl.addEventListener('click',closeBracket);
   var bracketModalEl=$('rpgBracketModal');
   if(bracketModalEl)bracketModalEl.addEventListener('click',function(e){if(e.target===bracketModalEl)closeBracket();});
-  ['tutorialOpenBtn','settingsTutorialBtn'].forEach(function(id){
+  ['tutorialOpenBtn'].forEach(function(id){
     var el=$(id); if(el)el.addEventListener('click',function(){closeSettings();openTutorial();});
   });
   var tutNextEl=$('tutNextBtn');
@@ -14168,40 +14014,12 @@ renderAvatarPickers();
   if(blockedBtnEl)blockedBtnEl.addEventListener('click',function(){closeSettings();renderBlockedList();var m=$('blockedListModal');if(m)m.classList.remove('hidden');});
   var blockedCloseEl=$('blockedListCloseBtn');
   if(blockedCloseEl)blockedCloseEl.addEventListener('click',function(){var m=$('blockedListModal');if(m)m.classList.add('hidden');});
-  /* Firebase 최종 규칙 JSON: 코드 안 원본(FIREBASE_RTDB_RULES_JSON)을 그대로 보여주고 복사한다 */
-  var firebaseRulesBtnEl=$('settingsFirebaseRulesBtn');
-  if(firebaseRulesBtnEl)firebaseRulesBtnEl.addEventListener('click',function(){
-    closeSettings();
-    var ta=$('firebaseRulesText');
-    if(ta&&typeof FIREBASE_RTDB_RULES_JSON==='string')ta.value=FIREBASE_RTDB_RULES_JSON;
-    var m=$('firebaseRulesModal'); if(m)m.classList.remove('hidden');
-    if(ta)ta.scrollTop=0;
-  });
-  var firebaseRulesCloseEl=$('firebaseRulesCloseBtn');
-  if(firebaseRulesCloseEl)firebaseRulesCloseEl.addEventListener('click',function(){var m=$('firebaseRulesModal');if(m)m.classList.add('hidden');});
-  var firebaseRulesModalEl=$('firebaseRulesModal');
-  if(firebaseRulesModalEl)firebaseRulesModalEl.addEventListener('click',function(e){if(e.target===firebaseRulesModalEl)firebaseRulesModalEl.classList.add('hidden');});
-  var firebaseRulesCopyEl=$('firebaseRulesCopyBtn');
-  if(firebaseRulesCopyEl)firebaseRulesCopyEl.addEventListener('click',function(){
-    var ta=$('firebaseRulesText'); if(!ta||!ta.value)return;
-    var done=function(){toast('📋 Firebase 최종 규칙 JSON을 복사했습니다. 콘솔 규칙에 붙여넣고 게시하세요.');};
-    var fallback=function(){
-      ta.focus(); ta.select();
-      try{ if(document.execCommand('copy')){done();return;} }catch(_){}
-      toast('자동 복사가 막혔습니다. JSON을 길게 눌러 전체 선택 후 복사하세요.');
-    };
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(ta.value).then(done).catch(fallback);
-    }else{ fallback(); }
-  });
   var reportSubmitEl=$('reportSubmitBtn');
   if(reportSubmitEl)reportSubmitEl.addEventListener('click',submitReport);
   var blockSubmitEl=$('blockSubmitBtn');
   if(blockSubmitEl)blockSubmitEl.addEventListener('click',submitBlock);
   var reportCloseEl=$('reportBlockCloseBtn');
   if(reportCloseEl)reportCloseEl.addEventListener('click',closeReportBlock);
-  var themeBtnEl=$('settingsThemeBtn');
-  if(themeBtnEl)themeBtnEl.addEventListener('click',function(){closeSettings();renderThemes();var m=$('themeModal');if(m)m.classList.remove('hidden');});
   var themeCloseEl=$('themeCloseBtn');
   if(themeCloseEl)themeCloseEl.addEventListener('click',function(){var m=$('themeModal');if(m)m.classList.add('hidden');});
   applyCosmetics();
@@ -14219,7 +14037,7 @@ renderAvatarPickers();
 
   /* ---------- 로비 대기실 · 아바타 사진 · 특수패 미리보기 ---------- */
   function openLobbyWaiting(){ if(window.__openLobbyWaiting)window.__openLobbyWaiting(); }
-  ['lobbyWaitingBtn','lobbyWaitingBtn2'].forEach(function(id){
+  ['lobbyWaitingBtn'].forEach(function(id){
     var b=$(id); if(b)b.addEventListener('click',openLobbyWaiting);
   });
   var waitingClose=$('lobbyWaitingClose');
@@ -14297,7 +14115,7 @@ renderAvatarPickers();
     renderAvatarPreview();
     var m=$('avatarChangeModal'); if(m)m.classList.remove('hidden');
   }
-  ['basicAvatarBtn','avatarChangeBtn','settingsAvatarBtn'].forEach(function(id){
+  ['basicAvatarBtn','avatarChangeBtn'].forEach(function(id){
     var b=$(id); if(b)b.addEventListener('click',function(){
       var sm=$('settingsModal'); if(sm)sm.classList.add('hidden');
       openAvatarChange();
@@ -14444,7 +14262,7 @@ renderAvatarPickers();
     }
     var m=$('cutinPreviewModal'); if(m)m.classList.remove('hidden');
   }
-  ['cutinPreviewBtn','settingsCutinPreviewBtn'].forEach(function(id){
+  ['cutinPreviewBtn'].forEach(function(id){
     var b=$(id); if(b)b.addEventListener('click',function(){
       var sm=$('settingsModal'); if(sm)sm.classList.add('hidden');
       openCutinPreview();
@@ -14583,8 +14401,6 @@ var fx={
   menuDex:function(){NH({dur:.16,gain:.06,filterType:'bandpass',freq:1800,freqEnd:3400,q:1,attack:.03});P(880,.1,.07,.5);},
   menuRank:function(){BR(523.25,0,.5,.045);BR(659.25,.1,.5,.045);B(1318.5,.22,.045,1);},
   collect:function(){[1046.5,1318.5,1567.98].forEach(function(f,i){B(f,i*.07,.04,.9);});},
-  zone:function(idx){var base=[196,220,261.63,293.66,329.63,392][Math.max(0,Math.min(5,idx||0))];
-    B(base,0,.09,1.8);B(base*2,.06,.05,1.4);WH(0,0,.7,true);CHIP(4,.25,-.3,.3,.8);},
   equip:function(){P(1318.5,0,.07,.4,-.1);P(1760,.06,.06,.5,.12);NH({dur:.05,gain:.03,filterType:'bandpass',freq:5200,q:1.4});},
   copy:function(){T(1046.5,{dur:.09,gain:.05,reverb:.35});T(1567.98,{dur:.14,delay:.07,gain:.05,reverb:.4});},
   error:function(){T(185,{type:'square',dur:.16,gain:.035,lp:900});T(164.81,{type:'square',dur:.22,delay:.13,gain:.035,lp:800});},
@@ -14656,12 +14472,12 @@ try{
 /* ---------- 버튼별 개성 사운드 ---------- */
 var clickSounds={
   rpgAttendBtn:'attend',rpgTourneyBtn:'tourney',rpgQuestBtn:'menuQuest',rpgBossBtn:'menuBoss',
-  lobbyWaitingBtn:'menuDex',lobbyWaitingBtn2:'menuDex',cutinPreviewBtn:'menuDex',rpgRankBtn:'menuRank',rpgCollectBtn:'collect',
+  lobbyWaitingBtn:'menuDex',cutinPreviewBtn:'menuDex',rpgRankBtn:'menuRank',rpgCollectBtn:'collect',
   copyRoomCodeBtn:'copy',myFriendCodeBtn:'copy',
   create:'confirmSfx',join:'confirmSfx',loginBtn:'confirmSfx',accountLoginBtn:'confirmSfx',accountRegisterBtn:'fanfare',
   start:'shuffle',nextHand:'shuffle',quickStart2:'shuffle',quickStart3:'shuffle',restartMatch:'shuffle',
   gameLeaveBtn:'leave',leave:'leave',accountLogoutBtn:'leave',toRoom:'leave',
-  chatSendBtn:'phrase',portalQuickEnter:'confirmSfx',rpgZoneBtn:'menuDex'
+  chatSendBtn:'phrase',portalQuickEnter:'confirmSfx'
 };
 document.addEventListener('click',function(e){
   try{
@@ -14712,7 +14528,7 @@ try{
   },true);
 }catch(_){}
 
-/* ---------- 상태 변화 감지: 화면/모달/토스트/자금/레벨/구역/타이머 ---------- */
+/* ---------- 상태 변화 감지: 화면/모달/토스트/자금/레벨/타이머 ---------- */
 function observe(el,opts,cb){if(el&&window.MutationObserver)new MutationObserver(cb).observe(el,opts);}
 function parseNum(txt){var n=parseInt(String(txt||'').replace(/[^0-9-]/g,''),10);return isNaN(n)?null:n;}
 
@@ -14818,20 +14634,6 @@ if(levelEl){
       triggerHaptic([50,40,50,40,100]);
     }
     if(v!==null)lastLevel=v;
-  });
-}
-
-var zoneEl=$('rpgZoneName');
-if(zoneEl){
-  var zoneNames=['뒷골목','지하','황금','귀족','연회장','전설'],lastZone=zoneEl.textContent;
-  observe(zoneEl,{childList:true,characterData:true,subtree:true},function(){
-    var txt=zoneEl.textContent||'';
-    if(txt&&txt!==lastZone){
-      lastZone=txt;
-      var idx=0;
-      zoneNames.forEach(function(z,i){if(txt.indexOf(z)>=0)idx=i;});
-      fx.zone(idx);
-    }
   });
 }
 
@@ -14949,8 +14751,6 @@ refreshMood();
     toast(st.colorblind?'🎨 색약 모드를 껐습니다.':'🎨 색약 모드를 켰습니다. 칩 금액과 버튼 윤곽이 또렷해집니다.');
   });
   function openNotice(){var m=$('noticeModal'); if(m)m.classList.remove('hidden');}
-  var noticeBtn=$('settingsNoticeBtn');
-  if(noticeBtn)noticeBtn.addEventListener('click',openNotice);
   var noticeOpen=$('noticeOpenBtn');
   if(noticeOpen)noticeOpen.addEventListener('click',openNotice);
   var noticeClose=$('noticeCloseBtn');
