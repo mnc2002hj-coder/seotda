@@ -4481,7 +4481,8 @@ let dbApi=null;
    방장·멤버만, private(개인 패)는 본인만, actions 쓰기는 멤버 본인/방장만,
    공개 방은 스스로 멤버가 되고 비공개 방은 방장 승인으로만 멤버가 추가되며,
    hostUid는 방 생성 시 본인으로 강제되고 교체는 현재 방장이 멤버에게만 가능하다.
-   비밀번호 검증값은 서버에 저장하지 않고 방장 기기 localStorage에만 둔다. */
+   비밀번호 검증값은 서버에 저장하지 않고 방장 기기 localStorage에만 둔다.
+   게임 안 환경설정 > Firebase 최종 규칙 JSON에서 이 원본을 그대로 복사할 수 있다. */
 const FIREBASE_RTDB_RULES_JSON = `{
   "rules": {
     ".read": false,
@@ -10101,6 +10102,18 @@ renderAvatarPickers();
   </div>
 </div>
 
+<div id="firebaseRulesModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="firebaseRulesTitle">
+  <div class="loan-modal-card" style="max-width:560px">
+    <div class="loan-modal-title" id="firebaseRulesTitle">🛠 Firebase 최종 규칙 JSON</div>
+    <div class="loan-modal-desc">방·로비 목록·<b>시즌 랭킹(leaderboard)</b>·<b>신고(reports)</b> 저장 규칙이 모두 들어 있는 최종본입니다. 아래 JSON 전체를 복사해 <b>Firebase 콘솔 → Realtime Database → 규칙</b>에 기존 내용을 지우고 붙여넣은 뒤 <b>게시</b>를 누르면 적용됩니다.</div>
+    <textarea id="firebaseRulesText" readonly aria-label="Firebase Realtime Database 최종 규칙 JSON" style="width:100%;height:44vh;margin-top:10px;padding:10px;border-radius:10px;border:1.5px solid #6d8978;background:#071b12;color:#e8f5e9;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.45;resize:vertical"></textarea>
+    <div class="loan-modal-btns" style="margin-top:10px">
+      <button type="button" id="firebaseRulesCopyBtn">📋 JSON 전체 복사</button>
+      <button type="button" id="firebaseRulesCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div id="rpgCollectModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rpgCollectTitle">
   <div class="loan-modal-card" style="max-width:460px">
     <div class="loan-modal-title" id="rpgCollectTitle">🎖 칭호</div>
@@ -10158,6 +10171,7 @@ renderAvatarPickers();
       <button type="button" id="settingsTutorialBtn">🎓 튜토리얼<small>패 고르기·베팅 순서·특수패를 연습 판으로 익힙니다</small></button>
       <button type="button" id="settingsPrivacyBtn">🔒 개인정보 안내<small>수집 항목·보관·삭제 방법을 확인합니다</small></button>
       <button type="button" id="settingsBlockedBtn">🚫 차단 목록<small>차단한 상대를 확인하고 해제할 수 있습니다</small></button>
+      <button type="button" id="settingsFirebaseRulesBtn">🛠 Firebase 최종 규칙 JSON<small>랭킹·신고 저장 규칙을 콘솔에 다시 게시할 때 복사합니다</small></button>
       <button type="button" id="accountLogoutBtn">로그아웃<small>기록은 계정에 저장되어 있습니다</small></button>
       <button type="button" class="account-delete-btn" id="accountDeleteBtn">🗑 아이디 삭제<small>자본금·레벨·칭호·기록이 모두 지워집니다</small></button>
     </div>
@@ -12947,6 +12961,32 @@ renderAvatarPickers();
   if(blockedBtnEl)blockedBtnEl.addEventListener('click',function(){closeSettings();renderBlockedList();var m=$('blockedListModal');if(m)m.classList.remove('hidden');});
   var blockedCloseEl=$('blockedListCloseBtn');
   if(blockedCloseEl)blockedCloseEl.addEventListener('click',function(){var m=$('blockedListModal');if(m)m.classList.add('hidden');});
+  /* Firebase 최종 규칙 JSON: 코드 안 원본(FIREBASE_RTDB_RULES_JSON)을 그대로 보여주고 복사한다 */
+  var firebaseRulesBtnEl=$('settingsFirebaseRulesBtn');
+  if(firebaseRulesBtnEl)firebaseRulesBtnEl.addEventListener('click',function(){
+    closeSettings();
+    var ta=$('firebaseRulesText');
+    if(ta&&typeof FIREBASE_RTDB_RULES_JSON==='string')ta.value=FIREBASE_RTDB_RULES_JSON;
+    var m=$('firebaseRulesModal'); if(m)m.classList.remove('hidden');
+    if(ta)ta.scrollTop=0;
+  });
+  var firebaseRulesCloseEl=$('firebaseRulesCloseBtn');
+  if(firebaseRulesCloseEl)firebaseRulesCloseEl.addEventListener('click',function(){var m=$('firebaseRulesModal');if(m)m.classList.add('hidden');});
+  var firebaseRulesModalEl=$('firebaseRulesModal');
+  if(firebaseRulesModalEl)firebaseRulesModalEl.addEventListener('click',function(e){if(e.target===firebaseRulesModalEl)firebaseRulesModalEl.classList.add('hidden');});
+  var firebaseRulesCopyEl=$('firebaseRulesCopyBtn');
+  if(firebaseRulesCopyEl)firebaseRulesCopyEl.addEventListener('click',function(){
+    var ta=$('firebaseRulesText'); if(!ta||!ta.value)return;
+    var done=function(){toast('📋 Firebase 최종 규칙 JSON을 복사했습니다. 콘솔 규칙에 붙여넣고 게시하세요.');};
+    var fallback=function(){
+      ta.focus(); ta.select();
+      try{ if(document.execCommand('copy')){done();return;} }catch(_){}
+      toast('자동 복사가 막혔습니다. JSON을 길게 눌러 전체 선택 후 복사하세요.');
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done).catch(fallback);
+    }else{ fallback(); }
+  });
   var reportSubmitEl=$('reportSubmitBtn');
   if(reportSubmitEl)reportSubmitEl.addEventListener('click',submitReport);
   var blockSubmitEl=$('blockSubmitBtn');
