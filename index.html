@@ -2512,6 +2512,10 @@ body:has(#game:not(.hidden)) .wrap{height:100dvh;padding:0}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .boss-ko-bar{padding:0 9px 7px}
 .boss-ko-bar button{min-height:36px}
+@media (max-height:900px){
+  .boss-stage{min-height:62px;padding-top:2px}
+  .boss-fighter .avatar-frame{width:44px;height:44px;border-radius:13px}
+}
 
 /* 큰 화면에서는 조금 여유 있게 */
 @media (min-height:840px){
@@ -3543,7 +3547,9 @@ body.colorblind .hwatu .num,body.colorblind .peek-num{font-weight:1000;text-shad
 
 /* ---------- 바로 입장 오버레이 (방 만들기/대기실 숨김) ---------- */
 #specialEnterOverlay{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(ellipse at 50% 38%,rgba(88,28,135,.92),rgba(8,4,18,.97) 72%);color:#f5f0ff;text-align:center;padding:20px}
+  background:radial-gradient(ellipse at 50% 38%,#581c87,#080412 72%);color:#f5f0ff;text-align:center;padding:20px}
+/* 대회·보스전 입장 중에는 내부 대기실·방 번호·인원 선택이 비쳐 보이지 않게 가린다 */
+body.special-entering #room,body.special-entering #lobby{visibility:hidden!important}
 #specialEnterOverlay.hidden{display:none!important}
 .special-enter-box{max-width:340px}
 .special-enter-ico{font-size:52px;line-height:1;animation:specialEnterBob .8s ease-in-out infinite alternate}
@@ -3587,6 +3593,10 @@ body.colorblind .hwatu .num,body.colorblind .peek-num{font-weight:1000;text-shad
 .tourney-rank-row .tr-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tourney-rank-row .tr-chips{flex:0 0 auto;font-weight:1000;color:#ffe9a9}
 .tourney-out-list{font-size:12.5px;line-height:1.65;color:#ddd6fe}
+/* 현황이 길어도 관전·새 대회 버튼은 창 아래에 붙어 바로 보이게 */
+#rpgBracketModal .loan-modal-btns{position:sticky;bottom:-16px;z-index:5;margin:12px -16px -16px;grid-template-columns:1fr;
+  padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(180deg,rgba(7,13,10,.88),#070d0a);border-top:1px solid rgba(242,207,118,.4)}
 @media(max-width:420px){.tourney-status-sum b{font-size:13.5px}.tourney-tables{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- 금고 탭 꾸미기 ---------- */
@@ -4073,6 +4083,8 @@ body[data-card-back="moon"] .dealer-deck{background-image:url(assets/card-back-m
 
 /* 펠트를 아래로 내려 딜러가 테이블 뒤에 서는 구도 */
 .table-3d-surface{inset:56px 4.5% -9px}
+/* 판돈 숫자가 큰 딜러 초상에 가려지지 않게 좌석·판돈 레이어를 딜러 위로 */
+.table-seats-overlay{z-index:10}
 @media(min-width:700px){.table-3d-surface{inset:74px 12% -9px}}
 
 /* ---------- 딜러: 좌석 아바타보다 큰 아치형 초상 ---------- */
@@ -4271,7 +4283,7 @@ window.__startSeotdaFromTitle = function(){
 
 <div id="leaveConfirmModal" class="leave-modal-backdrop hidden" role="dialog" aria-modal="true">
   <div class="leave-modal-card">
-    <div class="leave-modal-title">🚪 방에서 나가시겠습니까?</div>
+    <div class="leave-modal-title" id="leaveModalTitle">🚪 방에서 나가시겠습니까?</div>
     <div id="leaveModalDesc" class="leave-modal-desc">현재 판은 자동 기권 처리되며 빈자리는 AI가 이어받습니다.</div>
     <div class="leave-modal-btns">
       <button type="button" id="cancelLeaveBtn">남아 있기</button>
@@ -13189,7 +13201,8 @@ renderAvatarPickers();
         :alive<=TOURNEY_PRIZE_RANKS?'상금권 안입니다. 지금 탈락해도 순위 상금을 받습니다.'
         :'상금권(20위)까지 '+(alive-TOURNEY_PRIZE_RANKS)+'명 더 떨어져야 합니다.')
       +' · 진행 '+(tourney.hands+1)+'판째 · 앤티는 4판마다 2배 (다음 상승까지 '+(4-(tourney.hands%4))+'판)'
-      +'<br>지금은 AI 타짜 99명과의 대회이며, 실제 플레이어 100명 온라인 대회는 아닙니다.</div>';
+      +'<br>지금은 AI 타짜 99명과의 대회이며, 실제 플레이어 100명 온라인 대회는 아닙니다.</div>'
+      +'<div class="tourney-sec-title">순위별 상금</div>'+prizeTableHtml(tourney.pool);
     /* 테이블별 현황 */
     var byTable={};
     aliveEntrants().forEach(function(e){
@@ -13227,7 +13240,6 @@ renderAvatarPickers();
         +tourney.recentOut.map(function(o){return o.rank+'위 '+escHtml(o.name);}).join(' · ')
         +'</div>';
     }
-    html+='<div class="tourney-sec-title">순위별 상금</div>'+prizeTableHtml(tourney.pool);
     return html;
   }
   function openTourneyStatus(){
@@ -13615,13 +13627,20 @@ renderAvatarPickers();
     /* 나가기 확인창에 자본금 안내 덧붙이기 */
     var leaveModal=$('leaveConfirmModal'), leaveDesc=$('leaveModalDesc');
     if(leaveModal&&leaveDesc&&!leaveModal.classList.contains('hidden')&&leaveDesc.textContent.indexOf('자본금')<0){
+      var leaveTitle=$('leaveModalTitle'), leaveConfirm=$('confirmLeaveBtn');
       if(tourney&&window.__rpgTourneyActive&&!tourney.claimed){
-        leaveDesc.textContent='🏆 대회 기권 확인 · 지금 나가면 기권 탈락으로 처리되고 상금을 받을 수 없습니다. 생존자 '
+        if(leaveTitle)leaveTitle.textContent='🏆 대회를 기권하시겠습니까?';
+        if(leaveConfirm)leaveConfirm.textContent='기권하기';
+        leaveDesc.textContent='지금 나가면 기권 탈락으로 처리되고 상금을 받을 수 없습니다. 생존자 '
           +tourneyAliveCount()+'명 중 현재 칩 순위 '+myChipRank()+'위입니다. 자본금 '+fmt(S.wallet)+'냥은 그대로입니다. 정말 기권하시겠습니까?';
       }else if(boss&&!boss.claimed){
-        leaveDesc.textContent='🥊 보스전 포기 확인 · 지금 나가면 패배로 처리되고 참가비는 돌아오지 않습니다. 자본금 '
+        if(leaveTitle)leaveTitle.textContent='🥊 보스전을 포기하시겠습니까?';
+        if(leaveConfirm)leaveConfirm.textContent='포기하기';
+        leaveDesc.textContent='지금 나가면 패배로 처리되고 참가비는 돌아오지 않습니다. 자본금 '
           +fmt(S.wallet)+'냥을 그대로 들고 나갑니다. 정말 포기하시겠습니까?';
       }else{
+        if(leaveTitle)leaveTitle.textContent='🚪 방에서 나가시겠습니까?';
+        if(leaveConfirm)leaveConfirm.textContent='방 나가기';
         leaveDesc.textContent+=' 지금 나가면 자본금 '+fmt(S.wallet)+'냥을 그대로 들고 나갑니다.';
       }
     }
@@ -14662,6 +14681,7 @@ renderAvatarPickers();
     /* 대회·보스전은 방 만들기 창과 대기실을 거치지 않고 바로 테이블로 입장한다.
        내부적으로는 방을 열지만, 비밀번호 창을 건너뛰고 입장 오버레이로 가린다. */
     var overlay=$('specialEnterOverlay');
+    document.body.classList.add('special-entering');
     if(overlay){
       if($('specialEnterIco'))$('specialEnterIco').textContent=opts.enterIco||'🃏';
       if($('specialEnterTitle'))$('specialEnterTitle').textContent=opts.enterLabel||'테이블로 입장 중…';
@@ -14678,6 +14698,7 @@ renderAvatarPickers();
       var gameEl=$('game');
       if(started&&gameEl&&!gameEl.classList.contains('hidden')){
         clearInterval(timer); specialEntering=false;
+        document.body.classList.remove('special-entering');
         if(overlay)overlay.classList.add('hidden');
         return;
       }
@@ -14689,6 +14710,7 @@ renderAvatarPickers();
         startBtn.click();
       }else if(tries>70){
         clearInterval(timer); specialEntering=false;
+        document.body.classList.remove('special-entering');
         if(overlay)overlay.classList.add('hidden');
         window.__rpgForceAiName=null;
         if(!started&&onFail)onFail();
@@ -17146,7 +17168,7 @@ refreshMood();
   };
   /* 구경/확인 창: ✕ = 기존 닫기·취소 버튼과 같은 동작, 하단 버튼은 숨김 */
   var CLOSE_X={
-    leaveConfirmModal:'cancelLeaveBtn',
+    /* 나가기·기권 확인은 취소(남아 있기)와 확인 버튼을 둘 다 보여준다 */
     createRoomModal:'createRoomCancel',
     joinPasswordModal:'joinPasswordCancel',
     transferModal:'transferCloseBtn',
