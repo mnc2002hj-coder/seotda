@@ -4066,6 +4066,119 @@ body[data-card-back="moon"] .dealer-deck{background-image:url(assets/card-back-m
   border:1.5px solid rgba(245,212,126,.7);box-shadow:0 14px 34px rgba(0,0,0,.6)}
 </style>
 
+
+<style id="dealer-yeop-pile-v33">
+/* V33: 딜러 크게(아치형 상반신) · 가운데 엽전 더미 · 색깔 끈/동그라미 제거
+   - 베팅액은 각 좌석 이름 아래 배지로, 행동 배지는 아바타 옆으로 */
+
+/* 펠트를 아래로 내려 딜러가 테이블 뒤에 서는 구도 */
+.table-3d-surface{inset:56px 4.5% -9px}
+@media(min-width:700px){.table-3d-surface{inset:74px 12% -9px}}
+
+/* ---------- 딜러: 좌석 아바타보다 큰 아치형 초상 ---------- */
+.dealer-wrap{top:0;width:84px;height:104px;z-index:9}
+.dealer-wrap::before{inset:-3px;border-radius:45px 45px 16px 16px;
+  background:linear-gradient(180deg,rgba(24,16,6,.88),rgba(5,12,10,.72));
+  border:1.5px solid rgba(242,207,118,.75)}
+.dealer-wrap .dealer-portrait{width:78px;height:98px;border-radius:41px 41px 13px 13px;
+  border:2px solid rgba(242,207,118,.9);object-position:center 10%}
+.dealer-deck{right:-10px;bottom:6px;width:20px;height:29px;border-radius:4px}
+.dealer-arm{right:-17px;bottom:22px;width:37px;height:12px}
+.dealer-fan{left:-10px;bottom:4px;width:26px;height:16px}
+.dealer-mood{right:-10px;top:4px;min-width:22px;height:22px;font-size:13px}
+/* 말풍선: 딜러 왼쪽 옆에, 얼굴·판돈·이름을 덮지 않게 */
+.dealer-bubble{left:auto;right:calc(100% + 7px);top:-24px;max-width:112px;
+  padding:5px 9px;border-radius:13px;font-size:11.5px;line-height:1.35;text-align:left;
+  transform:translateY(5px) scale(.94)}
+.dealer-bubble.show{transform:translateY(0) scale(1)}
+.dealer-bubble::after{left:auto;right:-7px;top:16px;bottom:auto;transform:none;
+  border:7px solid transparent;border-left-color:rgba(255,247,224,.97);
+  border-right:0;border-bottom-color:transparent}
+
+/* ---------- 판돈: 숫자 아래 엽전 더미 ---------- */
+.piggy-hub{top:60%}
+.piggy-amount{font-size:clamp(22px,6vw,27px);padding:5px 18px 6px}
+.center-chip-pile{margin-top:1px;padding:0;min-height:0}
+.yeop-mound{position:relative;display:block;margin:0 auto;
+  filter:drop-shadow(0 7px 8px rgba(0,0,0,.6))}
+.yeop-mound::after{content:"";position:absolute;left:6%;right:6%;bottom:-4px;height:12px;
+  border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);z-index:0}
+.mound-coin{position:absolute;border-radius:50%;border:1.5px solid #4a3208;
+  background:radial-gradient(circle at 34% 28%,#fff0bc,#e3ac45 42%,#a8742a 76%,#6e4a12);
+  box-shadow:inset 0 0 0 2px rgba(255,240,190,.45),inset 0 -3px 5px rgba(0,0,0,.38),0 2px 3px rgba(0,0,0,.55);
+  animation:moundDrop .3s cubic-bezier(.22,.9,.32,1) both}
+.mound-coin::before{content:"";position:absolute;left:50%;top:50%;width:34%;height:34%;
+  transform:translate(-50%,-50%);background:#241703;border:1.5px solid rgba(74,50,8,.95);
+  border-radius:1.5px;box-shadow:inset 0 1px 3px #000,0 0 0 1px rgba(255,233,169,.4)}
+.mound-coin::after{content:"";position:absolute;inset:3px;border-radius:50%;
+  border:1px solid rgba(255,240,190,.42);border-bottom-color:transparent;transform:rotate(-24deg)}
+@keyframes moundDrop{from{margin-top:-9px;opacity:0}to{margin-top:0;opacity:1}}
+
+/* 색깔 끈·동그라미 전부 제거 */
+.yeop-bundle::before,.yeop-bundle::after{display:none!important}
+
+/* ---------- 좌석: 칩 전부 읽히게, 베팅 배지는 이름 아래 ---------- */
+.player.seat-card,.player.seat-card.me{width:112px}
+.p-name{max-width:112px}
+.p-money{max-width:none;font-size:11px;overflow:visible;text-overflow:clip}
+.seat-bet-chips{position:relative!important;left:auto!important;right:auto!important;
+  top:auto!important;bottom:auto!important;transform:none!important;
+  display:inline-flex;align-items:center;gap:5px;margin:3px auto 0;min-height:0;
+  padding:2px 10px 2px 8px;font-size:11px;line-height:1.35}
+.seat-bet-label{display:inline;font-size:10px;font-weight:1000;color:#fde68a;margin:0}
+.seat-bet-chips .yeop-bundle{--yc:14px;padding:0}
+
+/* 행동/선/턴 배지: 아바타 얼굴을 덮지 않게 아바타 옆 세로로 */
+.player.seat-card .p-head>div:last-child{top:3px!important;max-width:none;
+  flex-direction:column!important;gap:3px}
+.player.seat-card[data-seat-pos="left-top"] .p-head>div:last-child,
+.player.seat-card[data-seat-pos="right-mid"] .p-head>div:last-child,
+.player.seat-card[data-seat-pos="right-bottom"] .p-head>div:last-child{
+  left:auto!important;right:calc(50% + 27px);transform:none;align-items:flex-end!important}
+.player.seat-card[data-seat-pos="right-top"] .p-head>div:last-child,
+.player.seat-card[data-seat-pos="left-mid"] .p-head>div:last-child,
+.player.seat-card[data-seat-pos="left-bottom"] .p-head>div:last-child,
+.player.seat-card[data-seat-pos="top-center"] .p-head>div:last-child,
+.player.seat-card.me .p-head>div:last-child{
+  left:calc(50% + 27px)!important;right:auto;transform:none;align-items:flex-start!important}
+
+/* 상대 말풍선: 아바타·이름·칩을 덮지 않게 카드 높이로 내림 */
+.player.seat-card[data-seat-pos="left-top"] .speech-bubble,
+.player.seat-card[data-seat-pos="right-top"] .speech-bubble,
+.player.seat-card[data-seat-pos="top-center"] .speech-bubble{
+  left:50%;right:auto;top:124px;transform:translateX(-50%);max-width:100px}
+.player.seat-card[data-seat-pos="left-mid"] .speech-bubble,
+.player.seat-card[data-seat-pos="left-bottom"] .speech-bubble{left:-6px;right:auto;top:124px}
+.player.seat-card[data-seat-pos="right-mid"] .speech-bubble,
+.player.seat-card[data-seat-pos="right-bottom"] .speech-bubble{right:-6px;left:auto;top:124px}
+.player.seat-card[data-seat-pos="left-top"] .speech-bubble::after,
+.player.seat-card[data-seat-pos="right-top"] .speech-bubble::after,
+.player.seat-card[data-seat-pos="top-center"] .speech-bubble::after{display:none}
+
+@media(max-width:380px){
+  .dealer-wrap{width:76px;height:94px}
+  .dealer-wrap .dealer-portrait{width:70px;height:88px}
+  .dealer-bubble{max-width:104px;font-size:11px}
+  .player.seat-card,.player.seat-card.me{width:104px}
+  .p-name{max-width:104px}
+  .table-3d-surface{inset:50px 4.5% -9px}
+}
+@media(min-width:700px){
+  .dealer-wrap{top:2px;width:104px;height:128px}
+  .dealer-wrap .dealer-portrait{width:98px;height:122px;border-radius:51px 51px 15px 15px}
+  .dealer-wrap::before{border-radius:55px 55px 18px 18px}
+  .dealer-bubble{max-width:150px;font-size:12.5px;padding:6px 12px;top:18px}
+  .dealer-deck{width:24px;height:35px}
+  .piggy-amount{font-size:29px}
+}
+@media(max-height:700px){
+  .dealer-wrap{width:74px;height:92px}
+  .dealer-wrap .dealer-portrait{width:68px;height:86px}
+  .dealer-bubble{max-width:104px;font-size:11px;top:-20px}
+  .table-3d-surface{inset:48px 4.5% -9px}
+}
+@media(prefers-reduced-motion:reduce){.mound-coin{animation:none}}
+</style>
 </head>
 <body>
 <div id="specialEnterOverlay" class="hidden" role="status" aria-live="polite">
@@ -7787,9 +7900,8 @@ function promotePendingMidGameJoins(g){
   }
 }
 
-/* 엽전꾸러미: 가운데 네모 구멍 뚫린 엽전을 쌓아 끈으로 묶은 모양.
-   끈 색으로 단위 구분(1천 회색·5천 빨강·1만 초록·5만 보라·10만 금색),
-   개수는 적게, 동전은 크게 보여준다. */
+/* 엽전: 가운데 네모 구멍 뚫린 동전을 겹쳐 쌓은 모양.
+   색깔 끈·점은 혼란스러워 쓰지 않고, 금액은 숫자로 보여준다. */
 function yeopBundleHtml(coins,cordCls){
   const n=Math.max(1,Math.min(4,coins||3));
   let h=`<span class="yeop-bundle ${cordCls||'cord-5k'}" aria-hidden="true">`;
@@ -7808,22 +7920,28 @@ function buildChipStackHtml(amount){
   return yeopBundleHtml(coins,yeopCordFor(v));
 }
 
-/* 테이블 가운데 엽전꾸러미 더미: 판돈이 커질수록 줄과 꾸러미 길이가 늘어난다.
-   판돈 숫자는 더미 위(z-index)에 크게 유지된다. */
+/* 테이블 가운데 엽전 더미: 네모 구멍 동전이 겹쳐 쌓인 무더기.
+   판돈이 커질수록 더미가 넓고 높아진다. 색깔 끈·점은 쓰지 않는다. */
 function buildCenterChipPileHtml(amount){
   const v=Math.max(0,Number(amount||0));
   if(v<=0)return '';
-  const rows=v>=120000?[[4,3,4],[3,4,3]]
-    :v>=60000?[[3,4,3],[4,3,4]]
-    :v>=30000?[[4,3],[3,4,3]]
-    :v>=10000?[[3,4,3]]
-    :[[3,4]];
-  const cords=['cord-5k','cord-10k','cord-50k','cord-100k'];
-  const tierShift=v>=100000?2:v>=50000?1:0;
-  return '<span class="yeop-pile" aria-hidden="true">'+rows.map((row,ri)=>
-    `<span class="yeop-row" style="animation-delay:${ri*55}ms">`+
-    row.map((coins,ci)=>yeopBundleHtml(coins,cords[(ri+ci+tierShift)%cords.length])).join('')+
-    '</span>').join('')+'</span>';
+  const tier=v>=120000?{w:152,h:56,n:19,c:30}
+    :v>=60000?{w:140,h:50,n:16,c:29}
+    :v>=30000?{w:126,h:44,n:13,c:28}
+    :v>=10000?{w:110,h:38,n:10,c:26}
+    :{w:92,h:32,n:7,c:24};
+  /* 아래 넓은 층부터 위로 쌓이는 동전 중심 좌표(%) */
+  const pts=[[50,74],[31,80],[69,80],[15,86],[85,86],[41,58],[59,58],[50,42],
+    [25,64],[75,64],[50,24],[34,40],[66,40],[7,92],[93,92],[43,84],[57,84],[19,50],[81,50]];
+  let h=`<span class="yeop-mound" style="width:${tier.w}px;height:${tier.h}px" aria-hidden="true">`;
+  for(let i=0;i<tier.n;i++){
+    const c=Math.round(tier.c*(0.88+((i*13)%5)*0.06));
+    const left=Math.max(0,Math.min(tier.w-c,Math.round(tier.w*pts[i][0]/100-c/2)));
+    const top=Math.round((tier.h-c)*pts[i][1]/100);
+    const rot=((i*29)%41)-20;
+    h+=`<span class="mound-coin" style="left:${left}px;top:${top}px;width:${c}px;height:${c}px;z-index:${i+1};transform:rotate(${rot}deg);animation-delay:${i*18}ms"></span>`;
+  }
+  return h+'</span>';
 }
 
 function getWealthClassAndBadge(p){
@@ -9488,7 +9606,7 @@ function dealerWrapEl(){return document.getElementById('dealerWrap');}
 function dealerHandPoint(){
   const w=dealerWrapEl(); if(!w)return null;
   const r=w.getBoundingClientRect(); if(!r.width)return null;
-  return {x:r.right-4,y:r.bottom-20};
+  return {x:r.right-2,y:r.bottom-16};
 }
 function dealerSetMood(cls,moodChar,ms){
   const w=dealerWrapEl(); if(!w)return;
@@ -10815,8 +10933,8 @@ function renderGame(){
             ${p.bankrupt?'<span class="badge out">파산</span>':''}
           </div>
         </div>
-        <div class="p-money">칩 <b>${fmt(p.chips)}</b> · 벳 <b>${fmt(p.bet)}</b> ${hasLoan?`· <span style="color:#c4b5fd">대출${fmt(p.loanAmount/10000)}만</span>`:''}</div>
-        ${Number(p.bet||0)>0?`<div class="seat-bet-chips" aria-label="베팅 칩 ${fmt(p.bet)}냥"><span class="seat-bet-label">BET</span>${buildChipStackHtml(p.bet)}<b>${fmt(p.bet)}</b></div>`:''}
+        <div class="p-money">칩 <b>${fmt(p.chips)}</b>${hasLoan?` · <span style="color:#c4b5fd">대출${fmt(p.loanAmount/10000)}만</span>`:''}</div>
+        ${Number(p.bet||0)>0?`<div class="seat-bet-chips" aria-label="베팅액 ${fmt(p.bet)}냥">${buildChipStackHtml(p.bet)}<span class="seat-bet-label">벳</span><b>${fmt(p.bet)}냥</b></div>`:''}
         ${me?'':'<div class="cards'+(shown?' opened-cards':'')+'">'+cardsHtml+'</div>'}
         <div class="p-rank${shown?' rank-opened':''}">${rankText}</div>
       </div>`;
@@ -10835,11 +10953,11 @@ function renderGame(){
     const opponentCount=opponentNodes.length;
     /* 딜러는 위쪽 가운데 고정. 위쪽 좌석은 딜러 좌우로 벌려 겹치지 않게 둔다. */
     const seatCoordsMap={
-      1:[{x:50,y:29}],
-      2:[{x:26,y:22},{x:74,y:22}],
-      3:[{x:26,y:20},{x:74,y:20},{x:85,y:54}],
-      4:[{x:26,y:20},{x:74,y:20},{x:15,y:56},{x:85,y:56}],
-      5:[{x:26,y:19},{x:74,y:19},{x:15,y:50},{x:85,y:50},{x:85,y:74}]
+      1:[{x:22,y:33}],
+      2:[{x:22,y:33},{x:78,y:33}],
+      3:[{x:22,y:33},{x:78,y:33},{x:85,y:68}],
+      4:[{x:22,y:33},{x:78,y:33},{x:15,y:68},{x:85,y:68}],
+      5:[{x:22,y:32},{x:78,y:32},{x:15,y:56},{x:85,y:56},{x:85,y:79}]
     };
     const coordsList=seatCoordsMap[Math.min(5,Math.max(1,opponentCount))]||seatCoordsMap[4];
     opponentNodes.forEach((node,index)=>{
@@ -15456,11 +15574,11 @@ renderAvatarPickers();
       +'<div class="t-info"><b>승리 엠블럼</b><p>광땡·장땡·초광땡 컷신과 결과 화면에 쓰입니다.</p></div></div>'
       +'<div class="shop-item"><img loading="lazy" decoding="async" class="shop-preview-img" src="assets/casino-hall-yokai.webp" alt="요괴 카지노 배경">'
       +'<div class="t-info"><b>요괴 카지노 배경</b><p>로비·테이블 배경과 시즌 테마에 쓰입니다.</p></div></div>'
-      +'<p style="font-size:12px;color:#bcd7c5;margin:10px 0 0">엽전꾸러미 끈 색으로 단위를 구분합니다</p>'
+      +'<p style="font-size:12px;color:#bcd7c5;margin:10px 0 0">엽전 더미가 클수록 금액이 큽니다 · 금액은 숫자로 표시됩니다</p>'
       +'<div class="chip-legend">'
-      +[['cord-1k','1천','회색 끈',3],['cord-5k','5천','빨간 끈',4],['cord-10k','1만','초록 끈',5],['cord-50k','5만','보라 끈',6],['cord-100k','10만','금색 끈',7]].map(function(c){
-          var coins=''; for(var i=0;i<c[3];i++)coins+='<span class="yeop-coin"></span>';
-          return '<figure><span class="yeop-bundle '+c[0]+'">'+coins+'</span><figcaption>'+c[1]+'냥 · '+c[2]+'</figcaption></figure>';
+      +[['cord-1k','1천',3],['cord-5k','5천',4],['cord-10k','1만',5],['cord-50k','5만',6],['cord-100k','10만',7]].map(function(c){
+          var coins=''; for(var i=0;i<c[2];i++)coins+='<span class="yeop-coin"></span>';
+          return '<figure><span class="yeop-bundle '+c[0]+'">'+coins+'</span><figcaption>'+c[1]+'냥'+'</figcaption></figure>';
         }).join('')
       +'</div></div>'
       +'<div class="shop-sec"><h4>🎨 꾸미기</h4>'
