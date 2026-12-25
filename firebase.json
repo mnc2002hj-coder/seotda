@@ -1,0 +1,1 @@
+{"database":{"rules":"database.rules.server.json"},"emulators":{"database":{"port":9000},"functions":{"port":5001},"ui":{"enabled":true}},"functions":[{"codebase":"default","ignore":["node_modules",".git","test"],"source":"functions"}]}
