@@ -1,9 +1,11 @@
 <!doctype html>
-<!-- GitHub 업로드 구조: 저장소 루트에 이 index.html과 assets/ 폴더(이미지 65개)를 함께 올린다. 모든 이미지는 assets/ 상대경로로 불러온다. -->
+<!-- GitHub 업로드 구조: 저장소 루트에 이 index.html과 assets/ 폴더(이미지 72개)를 함께 올린다. 모든 이미지는 assets/ 상대경로로 불러온다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<link rel="preload" as="image" href="assets/casino-hall-yokai.webp">
+<link rel="preload" as="image" href="assets/title-hanok-lantern.webp">
+<link rel="icon" type="image/webp" href="assets/app-icon-yokai.webp">
+<link rel="apple-touch-icon" href="assets/app-icon-1024.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07140f">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -843,7 +845,8 @@ header.app-top-header h1 {
 .loan-modal-meta { background: rgba(0,0,0,.42); border-radius: 10px; padding: 8px; font-size: 12px; color: #fff3bd; margin-bottom: 12px; text-align: center; }
 .loan-modal-btns, .leave-modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .v111-result-head { text-align: center; border-bottom: 1px solid rgba(238,202,117,.3); padding-bottom: 10px; margin-bottom: 10px; }
-.v111-result-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.v111-result-row { display: flex; justify-content: space-between; align-items: center; gap:10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.avatar-frame.v111-result-avatar{width:38px;height:38px;flex:0 0 auto}
 .v111-result-cards { display: flex; gap: 4px; margin-top: 4px; }
 .v111-result-delta { font-weight: 900; color: #86efac; text-align: right; }
 .v111-result-delta.loss { color: #fca5a5; }
@@ -3194,6 +3197,37 @@ body[data-table-theme="midnight"] .table-felt-bed{background:url(assets/felt-mid
 .shop-item button{flex:0 0 auto;min-height:44px;padding:7px 12px}
 .shop-item.locked{opacity:.62}
 .dex-progress{height:10px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin:6px 0 10px}
+/* 수집 창: 헤더·탭 고정, 목록만 창 안에서 스크롤 */
+#collectionModal .loan-modal-card{display:flex;flex-direction:column;max-height:92dvh;overflow:hidden;width:min(96vw,560px);max-width:560px}
+#collectionBody{display:flex;flex-direction:column;min-height:0;flex:1}
+.collection-summary{text-align:center;background:rgba(0,0,0,.32);border:1px solid rgba(242,207,118,.4);border-radius:14px;padding:7px 10px}
+.collection-pct{font-size:24px;font-weight:1000;color:#ffe9a9;line-height:1.1}
+.collection-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin:7px 0 5px}
+.collection-bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fde047);border-radius:99px}
+.collection-milestones{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.collection-milestones button{width:auto;min-height:34px;padding:4px 6px;font-size:10.5px;border-radius:999px;line-height:1.3}
+.collection-goals{margin-top:7px;text-align:left}
+.collection-goals h4{margin:0 0 5px;color:#ffe9a9;font-size:13px}
+.collection-goal{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:11.5px;margin-bottom:4px;color:#e8f2ea}
+.collection-goal b{color:#fde68a;white-space:nowrap}
+.collection-claimable{margin-top:9px;display:flex;flex-direction:column;gap:6px}
+.collection-claimable button{width:100%;min-height:44px;font-weight:1000}
+.collection-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px}
+.collection-tabs button{min-height:43px;padding:4px 3px;border-radius:11px;font-size:12.5px;font-weight:900;line-height:1.2}
+.collection-tabs button small{display:block;font-size:10.5px;font-weight:800;opacity:.9}
+.collection-tabs button .ct-bar{display:block;height:5px;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden;margin-top:4px}
+.collection-tabs button .ct-bar i{display:block;height:100%;background:#fde047}
+.collection-tabs button.sel{outline:2.5px solid #fde047;outline-offset:-2.5px}
+.collection-cat-rewards{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
+.collection-cat-rewards button{width:auto;min-height:36px;padding:4px 6px;font-size:10.5px;border-radius:999px;line-height:1.3}
+.collection-list{overflow-y:auto;flex:1;min-height:110px;margin-top:8px;padding-right:2px;-webkit-overflow-scrolling:touch}
+.collection-row{display:flex;gap:8px;align-items:center;padding:8px 9px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-bottom:5px;text-align:left}
+.collection-row.locked{opacity:.62}
+.collection-row .cr-main{flex:1;min-width:0}
+.collection-row b{font-size:13px;color:#fff8dd}
+.collection-row p{margin:2px 0 0;font-size:11.5px;line-height:1.45;color:#bcd7c5}
+.collection-row .cr-badge{flex:0 0 auto;font-size:11px;font-weight:1000;color:#86efac}
+.collection-row.locked .cr-badge{color:#fca5a5}
 .dex-progress i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fde047);border-radius:99px}
 .frame-swatch{width:46px;height:46px;border-radius:50%;flex:0 0 auto;background:radial-gradient(circle at 35% 30%,#fde68a,#92400e);border:4px solid #fff}
 .frame-swatch.bronze{border-color:#cd7f32}.frame-swatch.silver{border-color:#e5e7eb}.frame-swatch.gold{border-color:#facc15;box-shadow:0 0 12px rgba(250,204,21,.8)}
@@ -4191,6 +4225,131 @@ body[data-card-back="moon"] .dealer-deck{background-image:url(assets/card-back-m
 }
 @media(prefers-reduced-motion:reduce){.mound-coin{animation:none}}
 </style>
+<style id="first30-v34">
+/* V34 첫 30초: 바로 한 판 · 한눈 정보 · 명장면/초대 · 컷신 스킵
+   대회·시즌·보스전은 로비 뒤쪽으로, 잭팟 개인별·공정성 원칙은 그대로 */
+.first30-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin:8px 0 6px}
+.first30-hero button{min-height:70px;border-radius:16px;padding:10px 8px;line-height:1.15;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.first30-hero button b{font-size:20px;font-weight:1000;letter-spacing:.5px;white-space:nowrap}
+.first30-hero button small{font-size:11.5px;font-weight:800;opacity:.85;white-space:nowrap}
+#aiStartBtn{background:linear-gradient(180deg,#ffdf6b,#f5a623 55%,#e07b00);color:#2a1700;
+  border:2px solid #fff0b3;box-shadow:0 6px 0 #8a4d00,0 14px 28px rgba(0,0,0,.45)}
+#quickStartHeroBtn{background:linear-gradient(180deg,#2dd4bf,#0d9488 55%,#065f46);color:#ecfdf5;
+  border:2px solid #99f6e4;box-shadow:0 6px 0 #042f2e,0 14px 28px rgba(0,0,0,.45)}
+.first30-hero button:active{transform:translateY(3px)}
+.first30-hero button:disabled{opacity:.55}
+.more-heading{margin:14px 2px 6px;font-size:13px;font-weight:1000;color:#cbb091;letter-spacing:.5px}
+#lobby .feature-actions button{min-height:52px}
+#titleInviteHint,#loginInviteHint{margin:10px auto 0;padding:8px 14px;border-radius:999px;
+  background:rgba(6,40,30,.88);border:1.5px solid #2dd4bf;color:#ccfbf1;
+  font-size:13px;font-weight:900;text-align:center;max-width:92vw}
+#loginInviteHint{margin:0 0 8px;border-radius:12px}
+/* 게임 한눈 바: 판돈 · 내 패 · 잭팟 · 자본금 */
+.glance-bar{display:grid;grid-template-columns:1.15fr 1fr 1.15fr 1.15fr;gap:5px}
+.glance-cell{min-width:0;padding:4px 4px 5px;border-radius:10px;text-align:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(245,212,126,.35)}
+.glance-cell small{display:block;font-size:10px;font-weight:900;color:#cbb091;line-height:1.2;white-space:nowrap}
+.glance-cell b{display:block;font-size:15px;font-weight:1000;color:#fff7dc;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.4px}
+.glance-cell.glance-pot b{color:#ffe9a9;font-size:16.5px}
+.glance-cell.glance-hand b{color:#99f6e4}
+.glance-cell.glance-jackpot b{color:#fde68a}
+/* 한눈 바가 대신하므로 중복 자본금/금고 줄은 접는다(금고는 은행 버튼으로 확인) */
+.hud-top-bar .capital-wallet-bar,.hud-top-bar .vault-wallet-bar{display:none}
+#hudMyMoney,#gameJackpotAmt{display:none}
+.my-best{font-size:13.5px!important;font-weight:900}
+.my-best .my-hand-name{font-size:15px}
+/* 첫 판 안내: 한 판 안에서만, 닫기 가능, 게임 흐름을 막지 않음 */
+.first-hand-hint{position:relative;z-index:20;display:flex;gap:8px;align-items:flex-start;margin:8px 2px 0;padding:8px 10px;
+  border-radius:12px;background:rgba(6,40,30,.94);border:1.5px solid #2dd4bf;color:#ecfdf5;
+  font-size:12.5px;font-weight:800;line-height:1.5}
+.first-hand-hint .fh-lines{flex:1;min-width:0}
+.first-hand-hint .fh-lines span{display:block}
+.first-hand-hint button{flex:0 0 auto;min-width:44px;min-height:44px;padding:2px;border-radius:10px;font-size:16px}
+.mobile-game-shell.first-hint-on .my-hand-dock{margin-top:2px}
+.mobile-game-shell.first-hint-on .social-compact{display:none}
+/* 명장면 저장·공유 */
+.highlight-actions{margin-top:12px;padding:10px;border-radius:12px;
+  background:rgba(120,53,15,.35);border:1.5px solid rgba(245,212,126,.6);text-align:center}
+.highlight-actions .hl-label{font-size:13px;font-weight:1000;color:#ffe9a9;margin-bottom:8px}
+.highlight-actions .hl-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.highlight-actions button{min-height:52px;border-radius:11px;font-size:16px;font-weight:1000}
+.cutin-skip-hint{margin-top:8px;font-size:12px;font-weight:900;color:rgba(255,247,220,.85);
+  text-align:center;letter-spacing:1px}
+#cutinOverlay{cursor:pointer}
+#shareInviteBtn{white-space:nowrap}
+@media (max-width:430px){
+  .first30-hero button b{font-size:18px}
+  .glance-cell b{font-size:13.5px}
+  .glance-cell.glance-pot b{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.first30-hero button:active{transform:none}}
+/* V35 세부: 버튼 고정·크기, 내 차례, 상대 한 줄, 배경 눌림, 눌림 반응 */
+#enterGameStartBtn{min-height:76px!important;font-size:27px!important;font-weight:1000;width:min(92vw,430px)}
+.first30-hero button{min-height:74px}
+.first30-hero button b{font-size:21px}
+#loginBtn,#create,#join,#start,#leave,#accountRegisterBtn,#accountLoginBtn,
+#copyInviteBtn,#shareInviteBtn,#copyRoomCodeBtn{min-height:52px;font-size:16px;font-weight:1000}
+.actions-grid{grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:58px}
+.actions-grid button{height:58px;min-height:58px!important;font-size:16px!important;font-weight:1000;line-height:1.15}
+.actions-grid button .bet-sub{font-size:11.5px}
+.actions-grid button:disabled{opacity:.42}
+.choice-grid button,.choice-btn{min-height:52px;font-size:16px;font-weight:1000}
+.utility-bar{grid-template-columns:repeat(3,1fr)!important;grid-auto-flow:row!important}
+.utility-bar button{min-height:44px;font-size:16px;font-weight:900;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loan-modal-btns button,.v111-result-panel>div>button{min-height:52px;font-size:16px;font-weight:1000}
+.glance-cell b{font-size:16px}
+.glance-cell.glance-pot b{font-size:17px}
+button:active{transform:translateY(2px) scale(.985);filter:brightness(1.1)}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+/* 내 차례: 좌석·카드 테두리 + 시간 바 */
+.player.seat-card.me.turn .avatar-frame{outline:3px solid #f2cf76;outline-offset:2px;
+  box-shadow:0 0 0 3px rgba(242,207,118,.35),0 0 22px rgba(242,207,118,.65)}
+.my-hand-dock.my-turn-glow{box-shadow:0 0 0 2.5px rgba(242,207,118,.85),0 0 26px rgba(242,207,118,.4)!important;border-radius:16px}
+.my-hand-dock.my-turn-glow .my-cards-row .hwatu{box-shadow:0 0 0 3px rgba(242,207,118,.95),0 14px 26px rgba(0,0,0,.62)}
+.speed-timer-box{min-height:30px!important}
+.st-track{height:10px!important}
+.st-top{font-size:12px!important;font-weight:1000}
+.st-sec{font-size:13px!important;font-weight:1000}
+/* 상대 정보 한 줄: 이름(말줄임 가능)·자본금·베팅액(절대 안 잘림) */
+.player.seat-card,.player.seat-card.me{width:128px}
+.p-name-wrap{width:100%}
+.p-info-line{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:nowrap;
+  white-space:nowrap;width:max-content;max-width:176px;margin:3px 0 0 50%;transform:translateX(-50%);
+  padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.66);
+  border:1px solid rgba(245,212,126,.35);font-size:11px;line-height:1.35;position:relative;z-index:12}
+.p-info-line .p-name{flex:0 1 auto;min-width:24px;max-width:58px;overflow:hidden;text-overflow:ellipsis;
+  padding:0;background:none!important;font-size:11.5px}
+.p-money-inline{flex:0 0 auto;white-space:nowrap;color:#ffe9a9;font-weight:1000;font-variant-numeric:tabular-nums}
+.p-bet-inline{flex:0 0 auto;white-space:nowrap;color:#99f6e4;font-weight:1000;font-variant-numeric:tabular-nums}
+.p-loan-line{font-size:10px;color:#c4b5fd;font-weight:900;text-align:center;margin-top:2px;white-space:nowrap}
+.player.seat-card .title-chip{display:none}
+/* 판 중 배경 어둡게 눌러 카드·숫자 돋보이게 (한옥·등불 분위기 유지) */
+body:has(#game:not(.hidden)) .table-stage-wrap{box-shadow:inset 0 0 0 999px rgba(2,10,7,.42),inset 0 -60px 80px rgba(0,0,0,.55)}
+.glance-cell{min-height:48px}
+button.glance-cell{font:inherit;color:inherit;cursor:pointer;box-shadow:none}
+.glance-cell.glance-pot b{transition:transform .18s ease}
+.glance-cell.glance-pot.counting b{transform:scale(1.12)}
+/* V36 이미지: 앱 아이콘 · 한옥 등불 첫 화면 · 요괴 표정 3종 */
+#titleScreen{background-image:linear-gradient(180deg,rgba(3,10,8,.30) 0%,rgba(3,10,8,0) 34%,rgba(2,8,6,.18) 62%,rgba(1,5,4,.88) 100%),url("assets/title-hanok-lantern.webp")!important;
+  background-size:cover!important;background-position:center 14%!important}
+#titleScreen .portal-title-brand{background:linear-gradient(180deg,rgba(3,16,12,.78),rgba(2,10,8,.66))!important;
+  border:1.5px solid rgba(245,212,126,.65);box-shadow:0 18px 44px rgba(0,0,0,.65)}
+#titleScreen .v22-emblem{width:min(40vw,172px)!important;border-radius:24%!important;border:2px solid rgba(245,212,126,.8);
+  box-shadow:0 14px 34px rgba(0,0,0,.7)}
+.title-cta-wrap{width:min(92vw,430px)}
+#enterGameStartBtn{box-shadow:0 6px 0 #8a4d00,0 18px 40px rgba(0,0,0,.75),inset 0 2px rgba(255,255,255,.65)}
+.portal-logo-badge{background-image:url("assets/app-icon-yokai.webp")!important}
+.lobby-app-icon{flex:0 0 auto;width:36px;height:36px;border-radius:10px;object-fit:cover;
+  border:1.5px solid rgba(245,212,126,.75);box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.result-face-img{display:block;width:88px;height:88px;margin:0 auto 8px;border-radius:50%;
+  object-fit:cover;border:2.5px solid rgba(245,212,126,.85);box-shadow:0 10px 26px rgba(0,0,0,.6)}
+.cutin-face-img{display:block;width:96px;height:96px;margin:0 auto 6px;border-radius:50%;
+  object-fit:cover;border:2.5px solid rgba(245,212,126,.9);box-shadow:0 12px 30px rgba(0,0,0,.65)}
+
+
+</style>
 </head>
 <body>
 <div id="specialEnterOverlay" class="hidden" role="status" aria-live="polite">
@@ -4207,10 +4366,11 @@ body[data-card-back="moon"] .dealer-deck{background-image:url(assets/card-back-m
     <div class="portal-logo-badge" aria-hidden="true">♠</div>
     <p class="title-main-logo-text">요괴섯다</p>
     <div class="title-logo-subline">실시간 카드대전</div>
-    <div class="portal-title-chips"><span>AI 타짜 대전</span><span>친구 대전</span><span>대회 · 보스전</span></div>
+    <div class="portal-title-chips"><span>AI 타짜 대전</span><span>친구 대전</span><span>초대 링크 입장</span></div>
   </div>
   <div class="title-cta-wrap" style="margin-top:auto">
-    <button type="button" id="enterGameStartBtn" onclick="event.stopPropagation(); window.__startSeotdaFromTitle && window.__startSeotdaFromTitle()">게임 시작</button>
+    <div id="titleInviteHint" class="hidden" role="status"></div>
+    <button type="button" id="enterGameStartBtn" onclick="event.stopPropagation(); window.__startSeotdaFromTitle && window.__startSeotdaFromTitle()">▶ 바로 한 판</button>
   </div>
 </div>
 
@@ -4299,6 +4459,7 @@ window.__startSeotdaFromTitle = function(){
 <div id="cutinOverlay" class="cutin-overlay hidden" aria-hidden="true">
   <div class="cutin-rays" aria-hidden="true"></div>
   <div id="cutinCard" class="cutin-card">
+    <img id="cutinFaceImg" class="cutin-face-img hidden" src="assets/yokai-face-special.webp" alt="특수패 요괴 표정">
     <span id="cutinBadge" class="cutin-badge">SPECIAL CUT-IN</span>
     <div id="cutinTitle" class="cutin-title"></div>
     <div id="cutinSub" class="cutin-sub"></div>
@@ -4306,6 +4467,7 @@ window.__startSeotdaFromTitle = function(){
     <div id="cutinArtBox" class="cutin-art-box"></div>
     <div id="cutinVs" class="cutin-vs hidden"></div>
     <div class="cutin-progress" aria-hidden="true"><i id="cutinProgressBar"></i></div>
+    <div class="cutin-skip-hint">탭하면 건너뛰기</div>
     <div id="cutinMediaSlot" class="cutin-media-slot hidden">
       <video id="cutinVideo" autoplay muted playsinline></video>
     </div>
@@ -4321,6 +4483,7 @@ window.__startSeotdaFromTitle = function(){
   <!-- 로그인 / 아바타 선택 -->
   <section id="login" class="panel hidden">
     <div class="portal-login-hero"><div class="portal-logo-badge" aria-hidden="true">♠</div><div><b id="loginHeading">게임 입장</b><p>아이디와 비밀번호로 로그인하면 자본금·레벨·칭호가 계정에 저장됩니다.</p></div></div>
+    <div id="loginInviteHint" class="hidden" role="status"></div>
     <div class="account-box">
       <b>🔐 계정 로그인</b>
       <p>처음이면 아이디와 비밀번호를 등록하세요. 아이디·닉네임은 계정에 하나만 있으며, 기본 아바타 1개를 씁니다. 아바타는 로그인 후 로비에서 내 사진으로 바꿀 수 있습니다. 아이디·비밀번호는 로그인 후 로비 환경설정에서 비밀번호 확인 후 바꿀 수 있고, 닉네임은 바꿀 수 없습니다. 계정과 기록은 이 기기에 저장되며, <b>기기당 아이디 3개까지</b> 만들 수 있습니다.</p>
@@ -4364,8 +4527,12 @@ window.__startSeotdaFromTitle = function(){
       </div>
       <div id="connBadge" class="net-status online">온라인 대기 중</div>
     </div>
+    <div class="first30-hero" aria-label="바로 한 판 시작">
+      <button type="button" id="aiStartBtn"><b>▶ 바로 한 판</b><small>AI전 바로 시작 · AI 타짜와 3인</small></button>
+      <button type="button" id="quickStartHeroBtn"><b>⚡ 빠른 대전</b><small>빈 방에 바로 입장</small></button>
+    </div>
     <div class="lobby-notice-bar" id="lobbyNoticeBar"><b>📢 공지·점검</b><span id="lobbyNoticeText" style="flex:1">시즌 이벤트와 새 꾸미기가 열렸습니다. 점검 안내는 여기에 표시됩니다.</span><button type="button" id="noticeOpenBtn">자세히</button><button type="button" id="noticeCloseBtn" aria-label="공지 닫기">✕</button></div>
-    <div class="lobby-jackpot-bar" id="lobbyJackpotBar" title="모든 판 판돈의 1%가 쌓입니다. AI 방·대회에서 판돈 10,000냥 이상인 판을 초광땡으로 이기면 전액 지급됩니다. 친구 방은 적립만 됩니다."><b>🎰 누적 잭팟 <span id="lobbyJackpotAmt">100,000냥</span></b><span>초광땡으로 이기면 전액!</span></div>
+    <div class="lobby-jackpot-bar" id="lobbyJackpotBar" title="모든 판 판돈의 1%가 쌓입니다. AI 방·대회에서 판돈 10,000냥 이상인 판을 초광땡으로 이기면 전액 지급됩니다. 친구 방은 적립만 됩니다."><img class="lobby-app-icon" src="assets/app-icon-yokai.webp" alt="요괴섯다 대표 이미지" width="36" height="36"><b>🎰 누적 잭팟 <span id="lobbyJackpotAmt">100,000냥</span></b><span>초광땡으로 이기면 전액!</span></div>
     <div class="lobby-feature-row" aria-label="시즌 리그 · 전적 카드 · 행운 부적">
       <button type="button" id="leagueOpenBtn">🏆 시즌 리그<small id="leagueLobbySub">브론즈 등급 · 0점</small></button>
       <button type="button" id="shareCardOpenBtn">🎴 전적 카드<small>이미지 저장·공유</small></button>
@@ -4415,6 +4582,7 @@ window.__startSeotdaFromTitle = function(){
         <button type="button" class="menu-quest" id="rpgQuestBtn"><span class="menu-ico" aria-hidden="true">🏆</span>퀘스트</button>
         <button type="button" class="menu-rank" id="rpgRankBtn"><span class="menu-ico" aria-hidden="true">👑</span>시즌 랭킹</button>
         <button type="button" class="menu-collect" id="rpgCollectBtn"><span class="menu-ico" aria-hidden="true">🎖</span>칭호</button>
+        <button type="button" class="menu-dex" id="collectionOpenBtn"><span class="menu-ico" aria-hidden="true">📚</span>수집 창<small id="collectionLobbySub" style="display:block;font-size:10.5px;font-weight:800;opacity:.9">진행률 확인</small></button>
       </div>
       <div style="display:flex;gap:6px"><button type="button" class="settings-open-btn" id="settingsOpenBtn" style="flex:1">⚙ 환경설정</button></div>
       <div class="rpg-note">방에서 <b>이긴 채로 나오면 자본금을 그대로</b> 들고 나오고, 잃으면 줄어든 채로 남습니다.</div>
@@ -4491,7 +4659,7 @@ window.__startSeotdaFromTitle = function(){
 
   <!-- 대기실 -->
   <section id="room" class="panel hidden">
-    <div class="portal-wait-head"><b>게임 대기실</b><span style="display:flex;gap:5px"><button type="button" id="copyInviteBtn">🔗 초대 링크 복사</button><button type="button" id="copyRoomCodeBtn">방 번호 복사</button></span></div>
+    <div class="portal-wait-head"><b>게임 대기실</b><span style="display:flex;gap:5px"><button type="button" id="copyInviteBtn">🔗 초대 링크 복사</button><button type="button" id="shareInviteBtn">📤 공유</button><button type="button" id="copyRoomCodeBtn">방 번호 복사</button></span></div>
     <div class="code" id="roomCode"></div>
     <div id="returnToGameBanner" class="room-return-banner hidden">
       <span style="font-size:12px;font-weight:800;color:#fff4b8">🎮 진행 중인 게임방이 있습니다.</span>
@@ -4536,6 +4704,12 @@ window.__startSeotdaFromTitle = function(){
     <div class="mobile-game-shell" id="gameTable">
       <!-- ① 상단 정보 영역 -->
       <div class="hud-top-bar">
+        <div class="glance-bar" id="glanceBar" aria-label="판돈 · 내 패 · 잭팟 · 자본금">
+          <div class="glance-cell glance-pot"><small>💰 판돈</small><b id="glancePot">0냥</b></div>
+          <button type="button" class="glance-cell glance-hand" id="glanceHandBtn" aria-label="내 패 족보 보기"><small>🃏 내 패</small><b id="glanceHand">배분 대기</b></button>
+          <div class="glance-cell glance-jackpot"><small>🎰 잭팟</small><b id="glanceJackpot">100,000냥</b></div>
+          <div class="glance-cell glance-wallet"><small>자본금</small><b id="glanceWallet">100,000냥</b></div>
+        </div>
         <div class="hud-room-meta">
           <span class="hud-badge" id="hudRoomBadge">방 #000000 · 3인</span>
           <span class="hud-mode-pill" id="hudModeBadge">2장 섯다 · 1판</span><span class="hud-money-pill" id="hudMyMoney">보유 100,000냥</span><span class="hud-jackpot-pill" id="gameJackpotAmt" title="모든 판 판돈의 1%가 쌓입니다. AI 방·대회에서 판돈 10,000냥 이상인 판을 초광땡으로 이기면 전액 지급됩니다. 친구 방은 적립만 됩니다.">🎰 잭팟 100,000냥</span><button type="button" class="hud-record-btn" id="toggleLogDrawer">📜 전판 기록</button>
@@ -4606,12 +4780,20 @@ window.__startSeotdaFromTitle = function(){
       <div id="v111ResultOverlay" class="v111-result-overlay hidden" aria-hidden="true">
         <div class="v111-result-panel" role="dialog" aria-modal="true">
           <div class="v111-result-head">
+            <img id="resultFaceImg" class="result-face-img hidden" src="assets/yokai-face-win.webp" alt="요괴 표정">
             <div style="font-size:10px;letter-spacing:2px;color:#e7c66d">VIP TABLE · SHOWDOWN</div>
             <div id="v111ResultTitle" class="v111-result-winner">🏆 경기 결과</div>
             <div id="v111ResultScore" style="font-size:13px;font-weight:800"></div>
             <div id="v111ResultPot" style="font-size:13px;color:#ffe9a9;font-weight:900;margin-top:4px"></div>
           </div>
           <div id="v111ResultRows"></div>
+          <div id="highlightActions" class="highlight-actions hidden">
+            <div class="hl-label" id="highlightLabel">🎴 명장면! 이미지로 남겨 보세요</div>
+            <div class="hl-btns">
+              <button type="button" id="highlightSaveBtn">⬇ 이미지 저장</button>
+              <button type="button" id="highlightShareBtn">📤 공유하기</button>
+            </div>
+          </div>
           <div style="margin-top:12px"><button type="button" id="v111ResultClose" style="width:100%">확인</button></div>
         </div>
       </div>
@@ -4684,6 +4866,14 @@ window.__startSeotdaFromTitle = function(){
       </div>
 
       <div id="revealPanel" class="reveal-panel hidden" role="status" aria-label="공개된 패"></div>
+
+      <div id="firstHandHint" class="first-hand-hint hidden" role="status">
+        <div class="fh-lines">
+          <span>👇 <b>카드</b> 뒷면을 아래로 밀어 열어보세요. 3장이면 승부할 2장을 고릅니다.</span>
+          <span>💰 <b>베팅</b> 콜 받기 · 삥 기본 · 따블 크게 · 하프 판돈 절반 · 다이 접기</span>
+        </div>
+        <button type="button" id="firstHandHintClose" aria-label="첫 판 안내 닫기">✕</button>
+      </div>
 
       <!-- ④ 내 손패 영역 (하단 고정 독립 영역) -->
       <div id="myHandPanel" class="my-hand-dock">
@@ -4986,6 +5176,26 @@ function whoosh(delay,pan,vel,rising){
   noiseHit({dur:0.24,delay:delay||0,gain:0.09*(vel||1),filterType:'bandpass',
     freq:rising?500:2600,freqEnd:rising?2800:420,q:1.6,pan:pan||0,attack:0.05,reverb:0.3});
 }
+
+/* 컷신 스킵 시 이미 예약된 효과음까지 같이 끊는다(음량 설정은 그대로 복원) */
+let cutinMuteToken=0;
+function stopCutinSound(){
+  try{
+    if(!audioCtx||!masterBus)return;
+    const token=++cutinMuteToken;
+    const now=audioCtx.currentTime;
+    masterBus.gain.cancelScheduledValues(now);
+    masterBus.gain.setTargetAtTime(0.0001,now,0.015);
+    setTimeout(()=>{
+      if(token!==cutinMuteToken)return;
+      try{
+        masterBus.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterBus.gain.setTargetAtTime(masterVolume,audioCtx.currentTime,0.03);
+      }catch(_){}
+    },650);
+  }catch(_){}
+}
+window.__stopCutinSound=stopCutinSound;
 
 const sfx={
   /* 버튼: 부드러운 기계식 클릭 */
@@ -6595,7 +6805,7 @@ async function maybeShowRejoinBanner(){
   }catch(_){banner.classList.add('hidden');}
 }
 function inviteLinkText(){
-  let t=`요괴섯다 한 판 어때요? 아래 주소로 들어오면 방 번호가 자동으로 입력돼요.\n${PUBLIC_GAME_URL}?room=${room}\n방 번호: ${room}`;
+  let t=`요괴섯다 한 판 어때요? 아래 주소로 들어오면 로그인 후 바로 이 방으로 입장해요.\n${PUBLIC_GAME_URL}?room=${room}\n방 번호: ${room}`;
   if(roomIsPrivate)t+='\n🔒 비공개 방입니다. 비밀번호는 따로 알려드릴게요.';
   return t;
 }
@@ -6772,7 +6982,7 @@ async function joinRoomByCode(targetCode,passwordAttempt){
   }
   try{
     let info=await dbApi.getRoomInfo(c);
-    if(!info.status||info.status==='closed')throw Error('참가할 수 없는 방입니다.');
+    if(!info.status||info.status==='closed')throw Error('🚪 방이 종료됐거나 없는 방입니다. 초대 링크와 방 번호를 다시 확인해 주세요.');
     const alreadyMember=!!(info.myEntry&&!info.myEntry.leftIntentionally);
     if(!alreadyMember&&window.__isBlockedUid&&Object.entries(info.players||{}).some(([k,v])=>k!==uid&&v&&v.online!==false&&window.__isBlockedUid(k))){
       $('lobbyMsg').textContent='🚫 차단한 상대가 있는 방이라 입장할 수 없습니다. 환경설정 → 차단 목록에서 해제할 수 있습니다.';
@@ -6781,6 +6991,7 @@ async function joinRoomByCode(targetCode,passwordAttempt){
     }
     if(info.isPrivate&&!alreadyMember&&info.hostUid!==uid){
       if(!passwordAttempt){
+        $('lobbyMsg').textContent='🔒 비밀번호가 필요한 방입니다. 비밀번호를 입력해 주세요.';
         pendingJoinCode=c;
         const m=$('joinPasswordModal'); if(m)m.classList.remove('hidden');
         const err=$('joinPasswordError'); if(err)err.textContent='';
@@ -6824,7 +7035,7 @@ async function joinRoomByCode(targetCode,passwordAttempt){
     const ps=info.players||{};
     const myEntry=info.myEntry||null;
     const onlineHumans=Object.entries(ps).filter(([k,v])=>k!==uid&&v&&v.online!==false);
-    if(!myEntry&&onlineHumans.length>=5)throw Error('방이 가득 찼습니다.');
+    if(!myEntry&&onlineHumans.length>=5)throw Error('👥 방이 가득 찼습니다(만실). 자리가 나면 다시 시도해 주세요.');
     room=c;
     const wasOfflineOrNew=!myEntry||myEntry.online===false;
     /* 끊김 재접속(의도적 퇴장이 아님)은 같은 자리 복귀 — 칩·판돈을 초기화하지 않는다 */
@@ -6848,6 +7059,7 @@ async function joinRoomByCode(targetCode,passwordAttempt){
     await enterRoom(c);
   }catch(e){
     $('lobbyMsg').textContent='방 참가 오류: '+(e.code||e.message);
+    if(window.__rpgToast)window.__rpgToast(e.message||'방에 입장하지 못했습니다.');
   }
 }
 
@@ -9321,7 +9533,7 @@ function drainCutinQueue() {
             syncHumanWinnerNextModeModal(publicGame);
           }
         }
-      }, 220);
+      }, 90);
     }
     return;
   }
@@ -9334,9 +9546,9 @@ function drainCutinQueue() {
     if (nextPayload && typeof nextPayload.onPreviewDone === 'function') {
       try { nextPayload.onPreviewDone(); } catch (_) {}
     }
-    setTimeout(() => drainCutinQueue(), 140);
+    setTimeout(() => drainCutinQueue(), 70);
   };
-  setTimeout(advance, 6500);
+  setTimeout(advance, 2400);
   try {
     renderSingleCutin(nextPayload, advance);
   } catch (_) {
@@ -9395,6 +9607,8 @@ function renderSingleCutin({type, badge, title, sub, quote, winnerName, winnerCa
   else if (type === 'allin') { sfx.allin(); triggerHaptic([60,30,60]); triggerAllinFx(); spawnParticles(['🔥','💥','⚡'], 14); }
 
   card.className = 'cutin-card' + (type ? (' ' + type + '-cut') : '');
+  const faceImg = $('cutinFaceImg');
+  if (faceImg) faceImg.classList.toggle('hidden', !['chogwang','jangddaeng','gwangddaeng','ddaeng','ttangjabi','nareugi'].includes(type));
   if ($('cutinBadge')) $('cutinBadge').textContent = cleanHandText(badge || 'CUT-IN');
   if ($('cutinTitle')) $('cutinTitle').textContent = cleanHandText(title || '');
   if ($('cutinSub')) $('cutinSub').textContent = cleanHandText(sub || '');
@@ -9484,7 +9698,7 @@ function renderSingleCutin({type, badge, title, sub, quote, winnerName, winnerCa
   void ov.offsetWidth;
   ov.classList.add('active');
 
-  const displayMs = ({chogwang:3400, jangddaeng:3400, ttangjabi:3400, nareugi:3200, restart:3200, gwangddaeng:3100, ddaeng:2800, allin:2100})[type] || 2600;
+  const displayMs = ({chogwang:1300, jangddaeng:1300, ttangjabi:1300, nareugi:1200, restart:1200, gwangddaeng:1200, ddaeng:1100, allin:1000})[type] || 1100;
   const progressBar = $('cutinProgressBar');
   if (progressBar) {
     progressBar.style.animation = 'none';
@@ -9502,13 +9716,22 @@ function renderSingleCutin({type, badge, title, sub, quote, winnerName, winnerCa
     }, 780);
   }
   if (cutinHideTimer) clearTimeout(cutinHideTimer);
-  cutinHideTimer = setTimeout(() => {
-    cutinHideTimer = null;
+  let cutinDone = false;
+  const finishCutin = (skipped) => {
+    if (cutinDone) return;
+    cutinDone = true;
+    if (cutinHideTimer) { clearTimeout(cutinHideTimer); cutinHideTimer = null; }
+    if (skipped) {
+      stopCutinSound();
+      const v = $('cutinVideo'); if (v) v.pause();
+      if (navigator.vibrate) { try { navigator.vibrate(0); } catch (_) {} }
+    }
     ov.classList.remove('active');
-    setTimeout(() => {
-      if (onComplete) onComplete();
-    }, 180);
-  }, displayMs);
+    setTimeout(() => { if (onComplete) onComplete(); }, skipped ? 40 : 120);
+  };
+  window.__cutinSkip = () => finishCutin(true);
+  ov.onclick = () => finishCutin(true);
+  cutinHideTimer = setTimeout(() => finishCutin(false), displayMs);
 }
 
 let lastSeatChipSig='';
@@ -10692,7 +10915,9 @@ function renderHandResult(g){
       const won=p.uid===r.winnerUid;const cards=p.cards?.length?`<div class="v111-result-cards">${pairCardsHtml(p.cards,p.pair)}</div>`:'<div class="v111-result-sub">패 비공개 · 다이</div>';
       const delta=p.chipDelta||0;const deltaText=`${delta>0?'+':''}${fmt(delta)}냥`;
       const bonus=p.bonusThisHand?` · 보너스 ${fmt(p.bonusThisHand)}냥`:'';
-      return `<div class="v111-result-row"><div><div class="v111-result-name">${won?'👑 ':''}${safe(p.name)}${p.uid===uid?' (나)':''}</div><div class="v111-result-sub">${safe(p.score|| (p.folded?'다이':'미공개'))}${bonus}</div>${cards}</div><div class="v111-result-delta ${delta<0?'loss':''}">${deltaText}<div class="v111-result-sub">잔액 ${fmt(p.chips)}냥</div></div></div>`;
+      const gp=(g.players||[]).find(x=>x.uid===p.uid);
+      const av=gp?avatarHtml(gp.isAI?(gp.avatar||'ai_goni'):BASIC_AVATAR_ID,'v111-result-avatar',gp.avatarImg||''):'';
+      return `<div class="v111-result-row">${av}<div style="flex:1;min-width:0"><div class="v111-result-name">${won?'👑 ':''}${safe(p.name)}${p.uid===uid?' (나)':''}</div><div class="v111-result-sub">${safe(p.score|| (p.folded?'다이':'미공개'))}${bonus}</div>${cards}</div><div class="v111-result-delta ${delta<0?'loss':''}">${deltaText}<div class="v111-result-sub">잔액 ${fmt(p.chips)}냥</div></div></div>`;
     }).join('');
     overlay.classList.remove('hidden');overlay.setAttribute('aria-hidden','false');
   }
@@ -10933,8 +11158,7 @@ function renderGame(){
           <div class="p-profile">
             <span style="position:relative;display:inline-flex" ${me?'':`role="button" tabindex="0" aria-label="${safe(p.name)}에게 선물 던지기" title="눌러서 선물 던지기"`}>${avatarHtml(avId,avRing,p.avatarImg||'')}${wealth.badge?`<span class="av-wealth-tag">${wealth.badge}</span>`:''}</span>
             <div class="p-name-wrap">
-              <div class="p-name" title="${safe(p.name)}${showIdChat?' · '+safe(shortChatText):''}">${safe(p.name)} ${me?'(나)':''}${streakHtml} ${isSpectator?'<span class="spectator-pill">관전</span>':''} ${p.disconnected?'<span class="spectator-pill">⏳ 재접속 대기</span>':''}</div>
-              <div class="title-chip">${safe(titleLabel)}</div>
+              <div class="p-info-line" aria-label="${safe(p.name)} 자본금 ${fmt(p.chips)}냥${Number(p.bet||0)>0?' 베팅액 '+fmt(p.bet)+'냥':''}"><span class="p-name" title="${safe(p.name)}${showIdChat?' · '+safe(shortChatText):''}">${safe(p.name)}${me?' (나)':''}${streakHtml}</span><span class="p-money-inline">${fmt(p.chips)}냥</span>${Number(p.bet||0)>0?`<span class="p-bet-inline">벳 ${fmt(p.bet)}냥</span>`:''}${isSpectator?'<span class="spectator-pill">관전</span>':''}${p.disconnected?'<span class="spectator-pill">⏳ 재접속 대기</span>':''}</div>
             </div>
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
@@ -10945,8 +11169,7 @@ function renderGame(){
             ${p.bankrupt?'<span class="badge out">파산</span>':''}
           </div>
         </div>
-        <div class="p-money">칩 <b>${fmt(p.chips)}</b>${hasLoan?` · <span style="color:#c4b5fd">대출${fmt(p.loanAmount/10000)}만</span>`:''}</div>
-        ${Number(p.bet||0)>0?`<div class="seat-bet-chips" aria-label="베팅액 ${fmt(p.bet)}냥">${buildChipStackHtml(p.bet)}<span class="seat-bet-label">벳</span><b>${fmt(p.bet)}냥</b></div>`:''}
+        ${hasLoan?`<div class="p-loan-line">대출 ${fmt(p.loanAmount)}냥</div>`:''}
         ${me?'':'<div class="cards'+(shown?' opened-cards':'')+'">'+cardsHtml+'</div>'}
         <div class="p-rank${shown?' rank-opened':''}">${rankText}</div>
       </div>`;
@@ -10968,8 +11191,8 @@ function renderGame(){
       1:[{x:22,y:33}],
       2:[{x:22,y:33},{x:78,y:33}],
       3:[{x:22,y:33},{x:78,y:33},{x:85,y:68}],
-      4:[{x:22,y:33},{x:78,y:33},{x:15,y:68},{x:85,y:68}],
-      5:[{x:22,y:32},{x:78,y:32},{x:15,y:56},{x:85,y:56},{x:85,y:79}]
+      4:[{x:22,y:33},{x:78,y:33},{x:18,y:68},{x:82,y:68}],
+      5:[{x:22,y:32},{x:78,y:32},{x:18,y:56},{x:82,y:56},{x:82,y:79}]
     };
     const coordsList=seatCoordsMap[Math.min(5,Math.max(1,opponentCount))]||seatCoordsMap[4];
     opponentNodes.forEach((node,index)=>{
@@ -10983,7 +11206,7 @@ function renderGame(){
         :'top-center';
     });
     const myNode=orbitSeats.find(node=>node.classList.contains('me'));
-    if(myNode){myNode.style.left='17%';myNode.style.top='86%';myNode.dataset.seatPos='me';}
+    if(myNode){myNode.style.left='21%';myNode.style.top='86%';myNode.dataset.seatPos='me';}
     runConnectedShowdownReveal(g);
     triggerSeatChipFlightsFromLog(g);
   
@@ -11447,8 +11670,19 @@ async function performLeaveRoom(){
   show('lobby');renderActiveRoomsBoard();renderFriendsBoard();
 }
 window.__performLeaveRoom=performLeaveRoom;
+function isInActiveHand(){
+  const g=publicGame||hostState;
+  if(!g||g.tourneyMode||window.__rpgBossFight)return true;
+  if(!['bet','choose','show'].includes(g.phase)&&!g.restartOccurred)return false;
+  const me=(g.players||[]).find(pl=>pl.uid===uid);
+  if(!me)return false;
+  return !me.folded&&!me.spectatingCurrentHand&&!me.bankrupt;
+}
+window.__isInActiveHand=isInActiveHand;
 function openLeaveConfirmModal(fromGame=false){
   if(!room){performLeaveRoom();return;}
+  /* 다이했거나 판이 끝났으면 경고 없이 바로 나간다 */
+  if(fromGame&&!isInActiveHand()){performLeaveRoom();return;}
   if($('leaveModalDesc')){
     $('leaveModalDesc').textContent=fromGame
       ?'게임 진행 중에 나가시면 현재 판은 자동 기권 처리되고 빈자리는 AI가 채웁니다. 방장이 나가도 남은 플레이어의 판은 그대로 이어집니다. 정말 방에서 나가시겠습니까?'
@@ -11467,7 +11701,7 @@ if($('cancelLeaveBtn'))$('cancelLeaveBtn').onclick=()=>$('leaveConfirmModal')?.c
 if($('confirmLeaveBtn'))$('confirmLeaveBtn').onclick=()=>performLeaveRoom();
 
 window.addEventListener('beforeunload',(e)=>{
-  if(!room)return;
+  if(!room||!isInActiveHand())return;
   e.preventDefault();
   e.returnValue='';
 });
@@ -11901,6 +12135,14 @@ renderAvatarPickers();
   </div>
 </div>
 
+<div id="collectionModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="collectionTitle">
+  <div class="loan-modal-card">
+    <div class="loan-modal-title" id="collectionTitle">📚 수집 창</div>
+    <div id="collectionBody"></div>
+    <button type="button" id="collectionCloseBtn" style="width:100%;margin-top:10px">닫기</button>
+  </div>
+</div>
+
 <div id="noticeModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
   <div class="loan-modal-card" style="max-width:500px">
     <img loading="lazy" decoding="async" src="assets/season-banner.webp" alt="시즌 축제 배너" style="width:100%;border-radius:14px;margin-bottom:10px">
@@ -12219,7 +12461,7 @@ renderAvatarPickers();
   /* 대회는 100명 멀티테이블: 5명씩 20테이블, 파산 탈락, 파이널 테이블 5명.
      상금 풀 = 참가비 × 100명, 순위별 배분 합계 100%. */
 
-  function defaults(){return {wallet:100000,vault:0,jackpotPool:100000,jackpotPaidTotal:0,jackpotWins:0,level:1,exp:0,hands:0,wins:0,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false,pawnLoans:[],pawnSeized:{},seasonPendingReward:null,amuletsOwned:[],equippedAmulet:'',giftThrows:0};}
+  function defaults(){return {wallet:100000,vault:0,jackpotPool:100000,jackpotPaidTotal:0,jackpotWins:0,level:1,exp:0,hands:0,wins:0,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false,pawnLoans:[],pawnSeized:{},seasonPendingReward:null,amuletsOwned:[],equippedAmulet:'',giftThrows:0,collectionRewardsClaimed:[],seasonBestFame:0};}
   function mergeSave(d){
     var base=defaults();
     if(d&&typeof d==='object'){for(var k in base){ if(d[k]!==undefined)base[k]=d[k]; }}
@@ -12326,8 +12568,11 @@ renderAvatarPickers();
     base.amuletsOwned=base.amuletsOwned.filter(function(x){return ['exp','attend','season'].indexOf(x)>=0;});
     if(base.amuletsOwned.indexOf(base.equippedAmulet)<0)base.equippedAmulet='';
     base.giftThrows=Math.max(0,Math.floor(Number(base.giftThrows)||0));
+    if(!Array.isArray(base.collectionRewardsClaimed))base.collectionRewardsClaimed=[];
+    base.collectionRewardsClaimed=base.collectionRewardsClaimed.filter(function(x){return typeof x==='string';}).slice(0,40);
+    base.seasonBestFame=Math.max(0,Math.floor(Number(base.seasonBestFame)||0));
     if(!Array.isArray(base.recentOpponents))base.recentOpponents=[];
-    base.recentOpponents=base.recentOpponents.filter(function(x){return x&&x.uid&&x.name;}).slice(0,12);
+    base.recentOpponents=base.recentOpponents.filter(function(x){return x&&x.uid&&x.name;}).slice(0,12).map(function(x){return {uid:x.uid,name:String(x.name).slice(0,20),lastAt:Math.floor(Number(x.lastAt)||0)};});
     return base;
   }
   function load(){
@@ -12346,7 +12591,7 @@ renderAvatarPickers();
   var accounts=loadAccounts();
   var currentId=null;
   try{var sid=localStorage.getItem(SESSION_KEY); if(sid&&accounts[sid])currentId=sid;}catch(_){}
-  function saveAccounts(){try{localStorage.setItem(ACC_KEY,JSON.stringify(accounts));}catch(_){}}
+  function saveAccounts(){try{localStorage.setItem(ACC_KEY,JSON.stringify(accounts));return true;}catch(_){return false;}}
   var S=(currentId&&accounts[currentId])?mergeSave(accounts[currentId].save)
         :(Object.keys(accounts).length===0?load():defaults());
   if(window.__setCustomAvatarImg){
@@ -12416,17 +12661,21 @@ renderAvatarPickers();
         S.walletHistory.push({t:Date.now(),w:S.wallet});
         if(S.walletHistory.length>80)S.walletHistory=S.walletHistory.slice(-80);
       }
+      var wrote=false;
       if(currentId&&accounts[currentId]){
         S.avatarImg=window.__customAvatarImg||'';
         accounts[currentId].save=S;
         accounts[currentId].avatar='sp_hunter';
         accounts[currentId].avatarImg=S.avatarImg;
-        saveAccounts();
+        wrote=saveAccounts();
       }else if(Object.keys(accounts).length===0){
+        S.avatarImg=window.__customAvatarImg||'';
         localStorage.setItem(SAVE_KEY,JSON.stringify(S));
+        wrote=true;
       }
-      cloudPushSoon();
-    }catch(_){}
+      if(wrote)cloudPushSoon();
+      return wrote;
+    }catch(_){return false;}
   }
 
   var sessionActive=false, sessionBonus=0, tourney=null, boss=null, lastHandSig='', attendAutoShown=false, toastTimer=null;
@@ -12674,6 +12923,9 @@ renderAvatarPickers();
     toastTimer=setTimeout(function(){el.classList.remove('show');},3600);
   }
   window.__rpgToast=toast;
+  window.__getRpgS=function(){return S;};
+  window.__rpgSave=function(){return save();};
+  window.__rpgRender=function(){render();};
 
   function addMoney(amount,opts){
     amount=Math.floor(Number(amount)||0);
@@ -13935,6 +14187,10 @@ renderAvatarPickers();
       +(S.seasonPendingReward?' · 🎁 보상 대기':'');
     var amuletSub=$('amuletLobbySub');
     if(amuletSub)amuletSub.textContent=S.equippedAmulet?amuletDef(S.equippedAmulet).name+' 장착 중':'미장착';
+    try{
+      var colSub=$('collectionLobbySub');
+      if(colSub&&window.__collectionState&&Date.now()-(window.__colSubAt||0)>3000){window.__colSubAt=Date.now();var cs=window.__collectionState();colSub.textContent=cs.pct+'% · '+cs.owned+'/'+cs.total;}
+    }catch(_){}
   }
 
   /* 시즌 리그 */
@@ -14361,6 +14617,7 @@ renderAvatarPickers();
     var d=new Date();
     var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
     if(S.season.key!==key){
+      S.seasonBestFame=Math.max(S.seasonBestFame||0,Math.floor(S.season.fame||0));
       /* 지난 시즌 최종 점수는 꾸미기 보상 수령용으로 남겨 둔다 */
       if(S.season.key&&(S.season.fame||0)>0){
         S.seasonPendingReward={key:S.season.key,fame:Math.floor(S.season.fame)};
@@ -14382,6 +14639,7 @@ renderAvatarPickers();
     ensureSeason();
     var gained=Math.round(amount*(S.equippedAmulet==='season'?1.1:1));
     S.season.fame+=gained;
+    if(S.season.fame>(S.seasonBestFame||0))S.seasonBestFame=S.season.fame;
     SEASON_MILESTONES.forEach(function(m){
       if(S.season.fame>=m.fame&&S.season.claimed.indexOf(m.fame)<0){
         S.season.claimed.push(m.fame);
@@ -15759,6 +16017,310 @@ renderAvatarPickers();
     });
   }
 
+
+  /* ---------- 수집 창 (칭호·업적·꾸미기·부적·족보·카드·NPC·보스·시즌) ----------
+     기존 기록(전적·칭호·꾸미기 보유·보스 승리·도감·시즌 최고 점수)을 그대로 소급 반영한다.
+     보상은 냥·티켓·꾸미기·칭호뿐이며 카드 확률·승률에 영향이 없다. */
+  var collectionTab='titles';
+  function collectionSeasonBest(){
+    ensureSeason();
+    var best=Math.max(S.seasonBestFame||0,S.season.fame||0,
+      (S.seasonPendingReward&&S.seasonPendingReward.fame)||0,
+      (S.titlesOwned||[]).indexOf('fame1000')>=0?1000:0,
+      (S.titlesOwned||[]).indexOf('fame100')>=0?100:0);
+    if(best>(S.seasonBestFame||0)){S.seasonBestFame=best;save();}
+    return best;
+  }
+  function collectionCosmeticGroups(){
+    function fromList(kind,label,items,descFn,lockFn){
+      return {kind:kind,label:label,items:items.map(function(it){
+        return {id:it.id,name:it.name,desc:descFn(it),lock:lockFn(it)};
+      })};
+    }
+    return [
+      fromList('cardBack','카드 뒷면',CARD_BACKS,
+        function(it){return it.lock?it.lock.label+' 시 무료 해금':'처음부터 사용 가능';},
+        function(it){return it.lock?it.lock.test:null;}),
+      fromList('table','테이블 테마',TABLE_THEMES,
+        function(it){return it.lock?it.lock.label+' 시 무료 해금':'처음부터 사용 가능';},
+        function(it){return it.lock?it.lock.test:null;}),
+      fromList('frame','아바타 테두리',AVATAR_FRAMES.concat([
+        {id:'rainbow',name:'무지개 테두리',desc:'수집 전체 완성 시 확정 해금',lock:function(){return !!S.collectionCelebrated;}}]),
+        function(it){return it.desc;},function(it){return it.lock;}),
+      fromList('bankSkin','은행 스킨',BANK_SKINS,function(it){return it.desc;},function(it){return it.lock;}),
+      fromList('victory','승리 연출',VICTORY_FX,function(it){return it.desc;},function(it){return it.lock;}),
+      {kind:'dealer',label:'딜러 스킨',items:[
+        {id:'default',name:'기본 딜러 요괴',desc:'처음부터 사용 가능',lock:null},
+        {id:'boss1',name:'겁쟁이 짝귀 딜러',desc:'보스 1단계 격파 시 확정 해금',lock:function(){return (S.bossCleared||[]).indexOf('jjak')>=0;}},
+        {id:'boss3',name:'계산 평경장 딜러',desc:'보스 3단계 격파 시 확정 해금',lock:function(){return (S.bossCleared||[]).indexOf('pyeong')>=0;}},
+        {id:'boss5',name:'패읽기 아귀 딜러',desc:'최종 보스 격파 시 확정 해금',lock:function(){return (S.bossCleared||[]).length>=5;}}]},
+      {kind:'nameplate',label:'이름표',items:[
+        {id:'default',name:'기본 이름표',desc:'처음부터 사용 가능',lock:null},
+        {id:'gold',name:'황금 이름표',desc:'Lv.3 달성 시 확정 해금',lock:function(){return S.level>=3;}},
+        {id:'crimson',name:'홍염 이름표',desc:'보스 2단계 격파 시 확정 해금',lock:function(){return (S.bossCleared||[]).length>=2;}},
+        {id:'teal',name:'청록 이름표',desc:'시즌 명성 100 달성 시 확정 해금',lock:function(){return (S.season&&S.season.fame||0)>=100;}}]},
+      {kind:'bubble',label:'말풍선',items:[
+        {id:'default',name:'기본 말풍선',desc:'처음부터 사용 가능',lock:null},
+        {id:'gold',name:'황금 말풍선',desc:'대회 결승 진출 시 확정 해금',lock:function(){return (S.tourneyFinals||0)>=1;}},
+        {id:'night',name:'자정 말풍선',desc:'시즌 명성 300 달성 시 확정 해금',lock:function(){return (S.season&&S.season.fame||0)>=300;}},
+        {id:'sakura',name:'벚꽃 말풍선',desc:'수집 도감 완성 시 확정 해금',lock:function(){return !!S.collectionCelebrated;}}]},
+      {kind:'roomDeco',label:'방 꾸미기',items:[
+        {id:'default',name:'기본 방',desc:'처음부터 사용 가능',lock:null},
+        {id:'lantern',name:'홍등 축제 방',desc:'테이블 위에 붉은 등불이 걸립니다',lock:function(){return false;}},
+        {id:'moonlight',name:'달빛 정원 방',desc:'은은한 달빛 장식이 걸립니다',lock:function(){return false;}},
+        {id:'palace',name:'황금 요괴 궁전 (한정)',desc:'시즌 한정 최고급 방 꾸미기',lock:function(){return false;}}]},
+      {kind:'chipTrail',label:'칩 궤적',items:[
+        {id:'default',name:'기본 (궤적 없음)',desc:'처음부터 사용 가능',lock:null},
+        {id:'gold',name:'황금 궤적',desc:'베팅 칩이 황금빛 잔상을 남깁니다',lock:function(){return false;}},
+        {id:'moon',name:'달빛 궤적',desc:'베팅 칩이 푸른 달빛 잔상을 남깁니다',lock:function(){return false;}},
+        {id:'flame',name:'불꽃 궤적',desc:'Lv.5 달성 시 확정 해금',lock:function(){return S.level>=5;}}]},
+      {kind:'cardAnim',label:'카드 애니메이션',items:[
+        {id:'default',name:'기본 (애니메이션 없음)',desc:'처음부터 사용 가능',lock:null},
+        {id:'shine',name:'황금 빛결',desc:'카드 뒷면에 빛이 스쳐 지나갑니다',lock:function(){return false;}},
+        {id:'pulse',name:'맥동 글로우',desc:'보스 2단계 격파 시 확정 해금',lock:function(){return (S.bossCleared||[]).length>=2;}}]}
+    ];
+  }
+  function collectionCosmeticOwned(kind,id,lockFn){
+    if(id==='default'||id==='emerald')return true;
+    var key=kind+':'+id;
+    if((S.cosmeticOwned||[]).indexOf(key)>=0)return true;
+    if((S.pawnLoans||[]).some(function(l){return l.key===key;}))return true;
+    if(S.pawnSeized&&S.pawnSeized[key])return false;
+    return !!(lockFn&&lockFn());
+  }
+  var COLLECTION_ACHIEVEMENTS=[
+    {id:'first_win',name:'첫 승리',desc:'1승 달성',cur:function(){return S.wins||0;},target:1,reward:'10,000냥'},
+    {id:'win_50',name:'승부사',desc:'50승 달성',cur:function(){return S.wins||0;},target:50,reward:'50,000냥'},
+    {id:'win_200',name:'타짜의 길',desc:'200승 달성',cur:function(){return S.wins||0;},target:200,reward:'요괴불꽃 테두리'},
+    {id:'gwang_1',name:'광땡 사냥꾼',desc:'광땡으로 1승',cur:function(){return S.gwangWins||0;},target:1,reward:'30,000냥'},
+    {id:'gwang_5',name:'광의 지배자',desc:'광땡으로 5승',cur:function(){return S.gwangWins||0;},target:5,reward:'황금 도깨비 카드 테마'},
+    {id:'jang_3',name:'장땡 장인',desc:'장땡으로 3승',cur:function(){return S.jangWins||0;},target:3,reward:'80,000냥'},
+    {id:'streak_5',name:'5연승 질주',desc:'최고 5연승',cur:function(){return S.streakBest||0;},target:5,reward:'달빛 테두리'},
+    {id:'streak_10',name:'전설의 연승왕',desc:'최고 10연승',cur:function(){return S.streakBest||0;},target:10,reward:'시즌 한정 테두리'},
+    {id:'boss_all',name:'보스전 완전 정복',desc:'보스 5단계 모두 격파',cur:function(){return (S.bossCleared||[]).length;},target:5,reward:'황금방 테이블 테마'},
+    {id:'tourney_win',name:'대회 챔피언',desc:'대회 우승 1회',cur:function(){return S.tourneyWins||0;},target:1,reward:'구미호 카드 테마'},
+    {id:'rich_1m',name:'백만장자',desc:'최고 자본금 1,000,000냥',cur:function(){return S.bestWallet||0;},target:1000000,reward:'벚꽃 테두리'},
+    {id:'hands_500',name:'판의 달인',desc:'누적 500판',cur:function(){return S.hands||0;},target:500,reward:'100,000냥'}
+  ];
+  function collectionCategories(){
+    checkTitles(true);
+    var best=collectionSeasonBest();
+    var cats=[];
+    cats.push({id:'titles',label:'칭호',icon:'🎖',items:TITLES.map(function(t){
+      return {name:t.name,desc:t.cond+' 시 획득',owned:(S.titlesOwned||[]).indexOf(t.id)>=0||!!t.test()};
+    })});
+    cats.push({id:'achievements',label:'업적',icon:'🏅',items:COLLECTION_ACHIEVEMENTS.map(function(a){
+      var cur=a.cur(),done=cur>=a.target,claimed=(S.achievementsClaimed||[]).indexOf(a.id)>=0;
+      return {name:a.name,owned:done,
+        desc:a.desc+' · 보상 '+a.reward+' · '+fmt(Math.min(cur,a.target))+' / '+fmt(a.target)
+          +(done?(claimed?' · 보상 수령 완료':' · 업적 창에서 보상 수령 가능'):'')};
+    })});
+    var cosItems=[];
+    collectionCosmeticGroups().forEach(function(g){
+      g.items.forEach(function(it){
+        var key=g.kind+':'+it.id;
+        var price=SHOP_PRICES[key]||(key==='bankSkin:midnight'?1500000:0);
+        var pawned=(S.pawnLoans||[]).some(function(l){return l.key===key;});
+        cosItems.push({name:it.name,owned:collectionCosmeticOwned(g.kind,it.id,it.lock),
+          desc:g.label+' · '+it.desc
+            +(pawned?' · 🎎 전당포에 맡긴 상태':(price?' · 상점에서 '+fmt(price)+'냥으로 구매 가능':''))});
+      });
+    });
+    cats.push({id:'cosmetics',label:'꾸미기',icon:'🎨',items:cosItems});
+    cats.push({id:'amulets',label:'부적',icon:'🧿',items:amuletList().map(function(a){
+      return {name:a.name,owned:(S.amuletsOwned||[]).indexOf(a.id)>=0,
+        desc:a.desc+' · 행운 부적 창에서 '+fmt(a.price)+'냥으로 구매'
+          +(S.equippedAmulet===a.id?' · 장착 중':'')};
+    })});
+    cats.push({id:'hands',label:'족보',icon:'🃏',items:DEX_HANDS.map(function(name){
+      var n=(S.dex.hands&&S.dex.hands[name])||0;
+      return {name:name,owned:n>0,
+        desc:'요괴섯다 커스텀 룰 족보 · 판에서 이 패를 만들면 기록됩니다'+(n?' · '+fmt(n)+'회 기록':'')};
+    })});
+    var cardItems=[];
+    for(var cn=1;cn<=10;cn++){
+      [['a',([1,3,8].indexOf(cn)>=0?'광':'열')],['b','피']].forEach(function(pair){
+        var cid=cn+pair[0],cnt=(S.dex.cards&&S.dex.cards[cid])||0;
+        cardItems.push({name:cn+pair[1],owned:cnt>0,
+          desc:'판에서 이 카드를 받으면 기록됩니다'+(cnt?' · '+fmt(cnt)+'회 기록':'')});
+      });
+    }
+    cats.push({id:'cards',label:'카드',icon:'🎴',items:cardItems});
+    cats.push({id:'npc',label:'NPC',icon:'👹',items:NPC_NAMES.map(function(name){
+      var rec=(S.dex.npc&&S.dex.npc[name])||null;
+      return {name:name,owned:!!(rec&&rec.meet>0),
+        desc:rec&&rec.meet>0?('만남 '+fmt(rec.meet)+'판 · 내가 이긴 판 '+fmt(rec.win||0)+' · 상대가 이긴 판 '+fmt(rec.lose||0))
+          :'AI 대전·대회·보스전에서 만나면 기록됩니다'};
+    })});
+    cats.push({id:'boss',label:'보스',icon:'👺',items:BOSSES.map(function(b){
+      return {name:b.stage+'단계 '+b.name,owned:(S.bossCleared||[]).indexOf(b.id)>=0,
+        desc:b.title+' · 보스전에서 격파하면 기록되고 칭호 「'+b.rewardTitle+'」을 받습니다'};
+    })});
+    var seasonItems=leagueTiers().map(function(t){
+      return {name:t.name+' 등급',owned:best>=t.min,
+        desc:'시즌 점수 '+fmt(t.min)+'점 달성 · 내 최고 기록 '+fmt(best)+'점'};
+    }).concat(SEASON_MILESTONES.map(function(m){
+      return {name:'시즌 점수 '+fmt(m.fame)+' 보상',owned:best>=m.fame,
+        desc:'시즌 점수 '+fmt(m.fame)+'점 달성 시 '+fmt(m.reward)+'냥 자동 지급 · 내 최고 기록 '+fmt(best)+'점'};
+    }));
+    cats.push({id:'season',label:'시즌',icon:'🏆',items:seasonItems});
+    cats.forEach(function(c){
+      c.total=c.items.length;
+      c.owned=c.items.filter(function(x){return x.owned;}).length;
+    });
+    return cats;
+  }
+  var COLLECTION_CAT_REWARDS={
+    titles:{50:{money:50000},100:{ticket:1}},
+    achievements:{50:{money:30000},100:{money:100000}},
+    cosmetics:{50:{money:50000},100:{nick:1}},
+    amulets:{50:{money:30000},100:{money:80000}},
+    hands:{50:{money:30000},100:{ticket:1}},
+    cards:{50:{money:30000},100:{money:100000}},
+    npc:{50:{money:20000},100:{money:50000}},
+    boss:{50:{money:50000},100:{cosmeticKey:'bubble:sakura',cosmeticName:'벚꽃 말풍선'}},
+    season:{50:{money:30000},100:{money:100000}}
+  };
+  var COLLECTION_ALL_REWARDS={
+    25:{money:50000},50:{ticket:1},75:{money:100000,nick:1},
+    100:{money:300000,cosmeticKey:'frame:rainbow',cosmeticName:'무지개 테두리',collector:true}
+  };
+  function collectionRewardLabel(r){
+    var parts=[];
+    if(r.money)parts.push(fmt(r.money)+'냥');
+    if(r.ticket)parts.push('대회 참가 티켓 '+r.ticket+'장');
+    if(r.nick)parts.push('닉네임 변경권 '+r.nick+'장');
+    if(r.cosmeticName)parts.push(r.cosmeticName);
+    if(r.collector)parts.push('칭호 「수집왕」');
+    return parts.join(' + ');
+  }
+  function collectionRewardDefs(cats){
+    var total=cats.reduce(function(a,c){return a+c.total;},0);
+    var owned=cats.reduce(function(a,c){return a+c.owned;},0);
+    var defs=[];
+    cats.forEach(function(c){
+      [50,100].forEach(function(pct){
+        defs.push({id:'cat:'+c.id+':'+pct,label:c.label+' '+pct+'%',catId:c.id,pct:pct,
+          need:Math.ceil(c.total*pct/100),owned:c.owned,total:c.total,
+          reward:COLLECTION_CAT_REWARDS[c.id][pct]});
+      });
+    });
+    [25,50,75,100].forEach(function(pct){
+      defs.push({id:'all:'+pct,label:'전체 수집 '+pct+'%',catId:'',pct:pct,
+        need:Math.ceil(total*pct/100),owned:owned,total:total,reward:COLLECTION_ALL_REWARDS[pct]});
+    });
+    defs.forEach(function(d){
+      d.claimed=(S.collectionRewardsClaimed||[]).indexOf(d.id)>=0;
+      d.ready=!d.claimed&&d.owned>=d.need;
+      d.remaining=Math.max(0,d.need-d.owned);
+    });
+    return {defs:defs,owned:owned,total:total};
+  }
+  function collectionState(){
+    var cats=collectionCategories();
+    var r=collectionRewardDefs(cats);
+    return {cats:cats,defs:r.defs,owned:r.owned,total:r.total,
+      pct:r.total?Math.floor(r.owned/r.total*100):0,
+      claimable:r.defs.filter(function(d){return d.ready;})};
+  }
+  window.__collectionState=function(){
+    var st=collectionState();
+    return {owned:st.owned,total:st.total,pct:st.pct,
+      cats:st.cats.map(function(c){return {id:c.id,label:c.label,owned:c.owned,total:c.total};}),
+      claimable:st.claimable.map(function(d){return d.id;})};
+  };
+  function claimCollectionReward(id){
+    var st=collectionState();
+    var def=null;
+    st.defs.forEach(function(d){if(d.id===id)def=d;});
+    if(!def||def.claimed||!def.ready)return false;
+    if(!Array.isArray(S.collectionRewardsClaimed))S.collectionRewardsClaimed=[];
+    S.collectionRewardsClaimed.push(def.id);
+    var r=def.reward,notes=[];
+    if(r.money){S.wallet+=r.money;if(S.wallet>S.bestWallet)S.bestWallet=S.wallet;notes.push(fmt(r.money)+'냥');}
+    if(r.ticket){S.tourneyTickets=(S.tourneyTickets||0)+r.ticket;notes.push('대회 참가 티켓 '+r.ticket+'장');}
+    if(r.nick){S.nicknameTickets=(S.nicknameTickets||0)+r.nick;notes.push('닉네임 변경권 '+r.nick+'장');}
+    if(r.cosmeticKey){
+      if(!Array.isArray(S.cosmeticOwned))S.cosmeticOwned=[];
+      if(S.cosmeticOwned.indexOf(r.cosmeticKey)>=0){S.wallet+=30000;notes.push(r.cosmeticName+' 보유 중이라 대신 30,000냥');}
+      else{S.cosmeticOwned.push(r.cosmeticKey);notes.push(r.cosmeticName);}
+    }
+    if(r.collector){S.collectionCelebrated=true;checkTitles(true);notes.push('칭호 「수집왕」');}
+    save(); applyCosmetics(); renderCollection(); render();
+    toast('📚 수집 보상 수령! '+def.label+' · '+notes.join(' + '));
+    return true;
+  }
+  window.__collectionClaim=claimCollectionReward;
+  function renderCollection(){
+    var body=$('collectionBody'); if(!body)return;
+    var st=collectionState();
+    var cat=null;
+    st.cats.forEach(function(c){if(c.id===collectionTab)cat=c;});
+    if(!cat){cat=st.cats[0];collectionTab=cat.id;}
+    var nextGoals=st.defs.filter(function(d){return !d.claimed&&!d.ready;})
+      .sort(function(a,b){return a.remaining-b.remaining||a.pct-b.pct;}).slice(0,3);
+    var allDefs=st.defs.filter(function(d){return !d.catId;});
+    var catDefs=st.defs.filter(function(d){return d.catId===cat.id;});
+    function rewardBtn(d){
+      return '<button type="button" data-collection-claim="'+d.id+'" '+(d.ready?'':'disabled')+'>'
+        +(d.claimed?'✅ ':'')+escHtml(d.label)+' · '+escHtml(collectionRewardLabel(d.reward))
+        +(d.claimed?' 수령 완료':(d.ready?' 받기':' · '+d.remaining+'개 남음'))+'</button>';
+    }
+    body.innerHTML=
+      '<div class="collection-summary">'
+      +'<div class="collection-pct">'+st.pct+'%</div>'
+      +'<div style="font-size:13px;font-weight:900">보유 '+fmt(st.owned)+' / 전체 '+fmt(st.total)+' · 남은 '+fmt(st.total-st.owned)+'개</div>'
+      +'<div class="collection-bar"><i style="width:'+st.pct+'%"></i></div>'
+      +'<div style="font-size:11.5px;color:#bcd7c5">기존 기록이 그대로 반영됩니다. 보상은 냥·티켓·꾸미기·칭호뿐, 승률 영향 없음.</div>'
+      +'<div class="collection-milestones">'+allDefs.map(rewardBtn).join('')+'</div>'
+      +'</div>'
+      +(st.claimable.length
+        ?'<div class="collection-claimable">'+st.claimable.map(function(d){
+            return '<button type="button" data-collection-claim="'+d.id+'">🎁 '+escHtml(d.label)+' 보상 받기 · '+escHtml(collectionRewardLabel(d.reward))+'</button>';
+          }).join('')+'</div>':'')
+      +'<div class="collection-goals"><h4>🎯 다음 보상 목표</h4>'
+      +(nextGoals.length?nextGoals.map(function(d){
+          return '<div class="collection-goal"><span>'+escHtml(d.label)+' ('+fmt(d.owned)+' / '+fmt(d.need)+')</span><b>'+d.remaining+'개 남음 · '+escHtml(collectionRewardLabel(d.reward))+'</b></div>';
+        }).join(''):'<div class="collection-goal"><span>모든 수집 보상을 달성했습니다 🎉</span><b>완성</b></div>')
+      +'</div>'
+      +'<div class="collection-tabs" role="tablist" aria-label="수집 분류">'
+      +st.cats.map(function(c){
+          var pct=c.total?Math.floor(c.owned/c.total*100):0;
+          return '<button type="button" role="tab" aria-selected="'+(c.id===collectionTab)+'" class="'+(c.id===collectionTab?'sel':'')+'" data-collection-tab="'+c.id+'">'
+            +c.icon+' '+c.label+'<small>'+c.owned+' / '+c.total+' · '+pct+'%</small>'
+            +'<span class="ct-bar"><i style="width:'+pct+'%"></i></span></button>';
+        }).join('')
+      +'</div>'
+      +'<div class="collection-cat-rewards">'+catDefs.map(rewardBtn).join('')+'</div>'
+      +'<div class="collection-list">'
+      +cat.items.map(function(it){
+          return '<div class="collection-row'+(it.owned?'':' locked')+'"><span aria-hidden="true">'+(it.owned?'✅':'🔒')+'</span>'
+            +'<div class="cr-main"><b>'+escHtml(it.name)+'</b><p>'+escHtml(it.desc)+'</p></div>'
+            +'<span class="cr-badge">'+(it.owned?'획득':'미보유')+'</span></div>';
+        }).join('')
+      +'</div>';
+    body.querySelectorAll('[data-collection-tab]').forEach(function(btn){
+      btn.addEventListener('click',function(){collectionTab=btn.getAttribute('data-collection-tab');renderCollection();});
+    });
+    body.querySelectorAll('[data-collection-claim]').forEach(function(btn){
+      btn.addEventListener('click',function(){claimCollectionReward(btn.getAttribute('data-collection-claim'));});
+    });
+    var sub=$('collectionLobbySub');
+    if(sub)sub.textContent=st.pct+'% · '+st.owned+'/'+st.total;
+  }
+  function openCollection(){renderCollection();var m=$('collectionModal');if(m)m.classList.remove('hidden');}
+  var collectionOpenBtn=$('collectionOpenBtn');
+  if(collectionOpenBtn)collectionOpenBtn.addEventListener('click',openCollection);
+  var collectionCloseBtn=$('collectionCloseBtn');
+  if(collectionCloseBtn)collectionCloseBtn.addEventListener('click',function(){
+    var m=$('collectionModal');if(m)m.classList.add('hidden');
+  });
+  var collectionModalEl=$('collectionModal');
+  if(collectionModalEl)collectionModalEl.addEventListener('click',function(e){
+    if(e.target===collectionModalEl)collectionModalEl.classList.add('hidden');
+  });
+  window.__openCollection=openCollection;
+
   /* ---------- 전당포 (꾸미기 맡기고 빌리기 · 7일 · 흥정) ----------
      맡길 수 있는 것: 보유한 꾸미기(구매했거나 조건 해금한 것, 기본 제외).
      감정가는 구매가보다 낮게 시작하고 흥정으로 소폭만 오른다. 감정가의 60%까지
@@ -16254,7 +16816,7 @@ renderAvatarPickers();
     list.forEach(function(o){
       if(!o||!o.uid)return;
       var idx=S.recentOpponents.findIndex(function(x){return x.uid===o.uid;});
-      var entry={uid:o.uid,name:String(o.name||'플레이어').slice(0,20),avatarImg:(window.__validAvatarImg&&window.__validAvatarImg(o.avatarImg))?o.avatarImg:'',lastAt:Date.now()};
+      var entry={uid:o.uid,name:String(o.name||'플레이어').slice(0,20),lastAt:Date.now()};
       if(idx>=0)S.recentOpponents.splice(idx,1);
       S.recentOpponents.unshift(entry);
       changed=true;
@@ -16288,7 +16850,7 @@ renderAvatarPickers();
     });
   };
 
-  var AVATAR_MAX_FILE_BYTES=10*1024*1024;
+  var AVATAR_MAX_FILE_BYTES=20*1024*1024;
   var cropState={img:null,baseScale:1,zoom:1,offX:0,offY:0,drag:null};
   function avatarStatus(msg,isError){
     var el=$('avatarFileStatus');
@@ -16347,7 +16909,7 @@ renderAvatarPickers();
       avatarFile.value=''; return;
     }
     if(file.size>AVATAR_MAX_FILE_BYTES){
-      avatarStatus('파일이 너무 큽니다 ('+Math.round(file.size/1024/1024*10)/10+'MB). 10MB 이하 사진으로 골라 주세요.',true);
+      avatarStatus('파일이 너무 큽니다 ('+Math.round(file.size/1024/1024*10)/10+'MB). 20MB 이하 사진으로 골라 주세요.',true);
       avatarFile.value=''; return;
     }
     var url=URL.createObjectURL(file);
@@ -16410,7 +16972,7 @@ renderAvatarPickers();
     var scale=cropState.baseScale*cropState.zoom;
     var sx=-cropState.offX/scale, sy=-cropState.offY/scale, sSize=size/scale;
     var dataUrl='';
-    var sizes=[192,160,128,96], qualities=[0.82,0.72,0.6];
+    var sizes=[192,160,128,96,80], qualities=[0.82,0.72,0.6,0.5];
     outer:
     for(var si=0;si<sizes.length;si++){
       var canvas=document.createElement('canvas');
@@ -16420,25 +16982,40 @@ renderAvatarPickers();
       ctx.drawImage(cropState.img,sx,sy,sSize,sSize,0,0,sizes[si],sizes[si]);
       for(var qi=0;qi<qualities.length;qi++){
         dataUrl=canvas.toDataURL('image/jpeg',qualities[qi]);
-        if(dataUrl.length<=60000)break outer;
+        if(dataUrl.length<=42000)break outer;
       }
     }
-    if(!dataUrl||dataUrl.length>60000||!(window.__validAvatarImg&&window.__validAvatarImg(dataUrl))){
+    if(!dataUrl||dataUrl.length>42000||!(window.__validAvatarImg&&window.__validAvatarImg(dataUrl))){
       avatarStatus('사진을 충분히 줄이지 못했습니다. 더 단순하거나 작은 사진으로 골라 주세요.',true);
       return;
     }
+    var prevAvatar=window.__customAvatarImg||'';
     if(window.__setCustomAvatarImg)window.__setCustomAvatarImg(dataUrl);
-    save(); render(); renderAvatarPreview(); syncAvatarToRoom();
+    if(save()===false){
+      if(window.__setCustomAvatarImg)window.__setCustomAvatarImg(prevAvatar);
+      save(); render(); renderAvatarPreview();
+      avatarStatus('사진을 저장하지 못했습니다. 기기 저장 공간이 부족하거나 로그인 상태가 아닙니다. 공간을 비운 뒤 다시 시도해 주세요. (이전 아바타는 그대로입니다)',true);
+      toast('⚠️ 아바타 사진 저장에 실패했습니다.');
+      return;
+    }
+    render(); renderAvatarPreview(); syncAvatarToRoom();
     avatarStatus('✅ 아바타 사진을 바꿨습니다. 계정에 저장돼 다음 로그인에도 유지됩니다.');
     toast('📷 아바타 사진을 바꿨습니다.');
   });
   var avatarReset=$('avatarResetBtn');
   if(avatarReset)avatarReset.addEventListener('click',function(){
+    var prevAvatar=window.__customAvatarImg||'';
     if(window.__setCustomAvatarImg)window.__setCustomAvatarImg('');
     cropState.img=null;
     var area=$('avatarCropArea'); if(area)area.classList.add('hidden');
     var apply=$('avatarApplyBtn'); if(apply)apply.disabled=true;
-    save(); render(); renderAvatarPreview(); syncAvatarToRoom();
+    if(save()===false){
+      if(window.__setCustomAvatarImg)window.__setCustomAvatarImg(prevAvatar);
+      save(); render(); renderAvatarPreview();
+      avatarStatus('기본 아바타로 되돌린 내용을 저장하지 못했습니다. 기기 저장 공간과 로그인 상태를 확인해 주세요. (이전 아바타는 그대로입니다)',true);
+      return;
+    }
+    render(); renderAvatarPreview(); syncAvatarToRoom();
     avatarStatus('기본 아바타로 되돌렸습니다.');
     toast('기본 아바타로 되돌렸습니다.');
   });
@@ -16485,6 +17062,7 @@ renderAvatarPickers();
 'use strict';
 function $(id){return document.getElementById(id);}
 function has(fn){return typeof window[fn]==='function';}
+function visible(el){return !!el&&!el.classList.contains('hidden');}
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- 타이틀 엠블럼 ---------- */
@@ -16492,7 +17070,7 @@ try{
   var brand=document.querySelector('#titleScreen .portal-title-brand');
   if(brand&&!brand.querySelector('.v22-emblem')){
     var img=document.createElement('img');
-    img.className='v22-emblem';img.src='assets/emblem-dokkaebi.webp';img.alt='';
+    img.className='v22-emblem';img.src='assets/app-icon-yokai.webp';img.alt='요괴섯다 대표 이미지';
     brand.insertBefore(img,brand.firstChild);
   }
 }catch(_){}
@@ -16906,6 +17484,12 @@ refreshMood();
 /* V29: 환경설정 진동 켜기/끄기 */
 (function(){
   function $(id){return document.getElementById(id);}
+  function fmt(n){return Math.floor(Number(n)||0).toLocaleString('ko-KR');}
+  function toast(m){if(window.__rpgToast)window.__rpgToast(m);}
+  function save(){if(window.__rpgSave)window.__rpgSave();}
+  function render(){if(window.__rpgRender)window.__rpgRender();}
+  var S=new Proxy({},{get:function(_,k){var s=window.__getRpgS?window.__getRpgS():{};return s[k];},
+    set:function(_,k,v){var s=window.__getRpgS?window.__getRpgS():{};s[k]=v;return true;}});
   function refreshSettingsButtons(){
     var st=window.__getUiSettings?window.__getUiSettings():{sound:true,fxSpeed:1,colorblind:false};
     var sb=$('settingsSoundBtn');
@@ -17179,6 +17763,7 @@ refreshMood();
     rpgBracketModal:'bracketCloseBtn',
     friendModal:'friendCloseBtn',
     achieveModal:'achieveCloseBtn',
+    collectionModal:'collectionCloseBtn',
     noticeModal:'noticeModalCloseBtn',
     seasonModal:'seasonCloseBtn',
     shopModal:'shopCloseBtn',
@@ -17251,6 +17836,355 @@ refreshMood();
       if(x)x.click();
     }
   });
+})();
+</script>
+
+<script>
+/* V34 첫 30초: 바로 한 판 · 한눈 정보 · 명장면/초대 · 첫 판 안내
+   온라인 로직·정산 구조는 건드리지 않고 기존 버튼/함수만 재사용한다. */
+(function(){
+  function $(id){return document.getElementById(id);}
+  function visible(el){return !!el&&!el.classList.contains('hidden');}
+  function fmtN(n){return Number(n||0).toLocaleString('ko-KR');}
+  function shortMoney(text){
+    var n=Number(String(text||'').replace(/[^0-9]/g,'')||0);
+    if(n>=1000000){var m=n/10000;return (Math.round(m*10)/10).toLocaleString('ko-KR')+'만냥';}
+    return fmtN(n)+'냥';
+  }
+
+  /* ---------- 1. 바로 한 판: 로비 최상단 큰 버튼 ---------- */
+  var heroBusy=false;
+  function heroLock(btn){
+    if(heroBusy)return true;
+    heroBusy=true;
+    if(btn)btn.disabled=true;
+    setTimeout(function(){heroBusy=false;if(btn)btn.disabled=false;},4000);
+    return false;
+  }
+  var aiBtn=$('aiStartBtn');
+  if(aiBtn)aiBtn.addEventListener('click',function(){
+    if(heroLock(aiBtn))return;
+    var card=document.querySelector('[data-quick-mode="2"][data-quick-seats="3"]');
+    if(card)card.click(); /* 기존 빠른시작: 방 생성 후 자동 게임 시작 */
+  });
+  var quickHero=$('quickStartHeroBtn');
+  if(quickHero)quickHero.addEventListener('click',function(){
+    if(heroLock(quickHero))return;
+    var btn=$('quickMatchBtn');
+    if(btn)btn.click();
+    /* 내가 만든 새 방이면 대기실 없이 바로 판 시작(빈자리는 AI) */
+    var tries=0;
+    var timer=setInterval(function(){
+      tries++;
+      var roomEl=$('room'),startBtn=$('start'),gameEl=$('game');
+      if(visible(gameEl)){clearInterval(timer);return;}
+      if(visible(roomEl)&&startBtn&&!startBtn.disabled&&typeof isHost!=='undefined'&&isHost){
+        clearInterval(timer);startBtn.click();return;
+      }
+      if(tries>40)clearInterval(timer);
+    },300);
+  });
+
+  /* 대회·시즌·보스전·출석 진입은 로비 뒤쪽으로(삭제 아님) */
+  (function moveBack(){
+    var lobby=$('lobby'),tools=lobby?lobby.querySelector('.lobby-tools'):null;
+    if(!lobby||!tools)return;
+    var head=document.createElement('div');
+    head.className='more-heading';
+    head.textContent='🏆 대회 · 시즌 리그 · 보스전 · 출석';
+    lobby.insertBefore(head,tools);
+    var feat=lobby.querySelector('.feature-actions');
+    var row=lobby.querySelector('.lobby-feature-row');
+    if(feat)lobby.insertBefore(feat,tools);
+    if(row)lobby.insertBefore(row,tools);
+  })();
+
+  /* 출석 창 자동 팝업 금지: 버튼을 눌렀을 때만 연다(튜토리얼도 선택으로만) */
+  var attendAllowedUntil=0;
+  document.addEventListener('click',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('#rpgAttendBtn'))attendAllowedUntil=Date.now()+2500;
+  },true);
+  var attendModal=$('rpgAttendModal');
+  if(attendModal&&window.MutationObserver){
+    new MutationObserver(function(){
+      if(!attendModal.classList.contains('hidden')&&Date.now()>attendAllowedUntil){
+        attendModal.classList.add('hidden');
+      }
+    }).observe(attendModal,{attributes:true,attributeFilter:['class']});
+  }
+
+  /* ---------- 3. 초대 링크: 열면 로그인 후 바로 방 입장 + 한 번 탭 공유 ---------- */
+  var inviteRoom='';
+  try{
+    var rq=(new URLSearchParams(location.search).get('room')||'').trim();
+    if(/^\d{6}$/.test(rq))inviteRoom=rq;
+  }catch(_){}
+  if(inviteRoom){
+    var th=$('titleInviteHint'),lh=$('loginInviteHint');
+    if(th){th.textContent='🔗 초대받은 방 #'+inviteRoom+' · 로그인하면 바로 입장합니다';th.classList.remove('hidden');}
+    if(lh){lh.textContent='🔗 초대받은 방 #'+inviteRoom+' · 로그인하면 바로 그 방으로 입장합니다';lh.classList.remove('hidden');}
+  }
+  var inviteAttempted=false;
+  setInterval(function(){
+    if(!inviteRoom)return;
+    if(visible($('login'))){inviteAttempted=false;return;}
+    if(inviteAttempted||!visible($('lobby')))return;
+    if(typeof room!=='undefined'&&room)return;
+    inviteAttempted=true;
+    if(typeof joinRoomByCode==='function')joinRoomByCode(inviteRoom);
+  },500);
+  var shareInviteBtn=$('shareInviteBtn');
+  if(shareInviteBtn)shareInviteBtn.addEventListener('click',async function(){
+    if(typeof room==='undefined'||!room||(typeof offlineMode!=='undefined'&&offlineMode)){
+      if(window.__rpgToast)window.__rpgToast('🏠 먼저 온라인 방을 만들면 초대 링크를 공유할 수 있습니다.');
+      return;
+    }
+    var url=(typeof PUBLIC_GAME_URL!=='undefined'?PUBLIC_GAME_URL:'')+'?room='+room;
+    var text=(typeof inviteLinkText==='function')?inviteLinkText():url;
+    if(navigator.share){
+      try{await navigator.share({title:'요괴섯다 초대',text:text,url:url});return;}catch(_){return;}
+    }
+    var ok=false;
+    if(typeof copyTextWithFallback==='function')ok=await copyTextWithFallback(text);
+    if(window.__rpgToast)window.__rpgToast(ok?'🔗 초대 링크가 복사됐습니다. 친구에게 붙여넣어 보내세요.':'복사에 실패했습니다. 방 번호 '+room+'을 직접 알려주세요.');
+  });
+
+  /* ---------- 2. 한눈 바 동기화 (기존 표시값을 읽기만 함) ---------- */
+  function syncGlance(){
+    if(!visible($('game')))return;
+    var pot=$('glancePot'),hand=$('glanceHand'),jack=$('glanceJackpot'),wal=$('glanceWallet');
+    var num=function(el){return Number(String((el||{}).textContent||'').replace(/[^0-9]/g,'')||0);};
+    if(window.__animateGlanceCount){
+      window.__animateGlanceCount(pot,'pot',num($('centerPotSpot')));
+      window.__animateGlanceCount(wal,'wallet',num($('myWalletBig')));
+    }else{
+      if(pot)pot.textContent=shortMoney(($('centerPotSpot')||{}).textContent);
+      if(wal)wal.textContent=shortMoney(($('myWalletBig')||{}).textContent);
+    }
+    if(jack)jack.textContent=shortMoney(($('gameJackpotAmt')||{}).textContent);
+    if(hand){
+      var hint=$('myBestHint');
+      var nameEl=hint?hint.querySelector('.my-hand-name'):null;
+      var txt=nameEl?nameEl.textContent.trim():((hint||{}).textContent||'').trim();
+      if(txt.indexOf('밀어')>=0)txt='카드 여는 중';
+      else if(txt.indexOf('배분')>=0)txt='배분 대기';
+      else if(txt.indexOf('베팅 진행')>=0)txt='베팅 중';
+      else if(txt.indexOf('오픈 대기')>=0)txt='오픈 대기';
+      else txt=txt.split('·')[0].replace(/^족보:\s*/,'').trim()||'—';
+      hand.textContent=txt;
+    }
+  }
+  setInterval(syncGlance,300);syncGlance();
+
+  /* ---------- 1. 첫 판 안에서만 짧은 안내 ---------- */
+  var hintEl=$('firstHandHint'),hintKey='',hintRoundKey='',hintShowing=false;
+  function hintStorageKey(){
+    var id=(($('accountId')||{}).value||'').trim()||(($('nick')||{}).value||'').trim()||'guest';
+    return 'seotda_first30_hint_v1:'+id;
+  }
+  function markHintSeen(){
+    try{localStorage.setItem(hintKey||hintStorageKey(),'1');}catch(_){}
+    hintShowing=false;
+    if(hintEl)hintEl.classList.add('hidden');
+    var shell=$('gameTable');if(shell)shell.classList.remove('first-hint-on');
+  }
+  var hintClose=$('firstHandHintClose');
+  if(hintClose)hintClose.addEventListener('click',markHintSeen);
+  setInterval(function(){
+    if(!hintEl)return;
+    var g=(typeof publicGame!=='undefined')?publicGame:null;
+    if(hintShowing){
+      var rk=(typeof room!=='undefined'?room:'')+'|'+(g?g.round:'');
+      if(!visible($('game'))||(g&&(g.phase==='done'||g.phase==='gameover'))||rk!==hintRoundKey)markHintSeen();
+      return;
+    }
+    if(!visible($('game'))||!g||!['bet','choose','show'].includes(g.phase))return;
+    hintKey=hintStorageKey();
+    var seen=false;
+    try{seen=localStorage.getItem(hintKey)==='1';}catch(_){}
+    if(seen)return;
+    var rec=(($('rpgRecord')||{}).textContent||'');
+    var m=rec.match(/^(\d+)판/);
+    if(m&&Number(m[1])>0){markHintSeen();return;} /* 이미 판을 해 본 계정 */
+    hintRoundKey=(typeof room!=='undefined'?room:'')+'|'+g.round;
+    hintShowing=true;
+    hintEl.classList.remove('hidden');
+    var shell2=$('gameTable');if(shell2)shell2.classList.add('first-hint-on');
+  },500);
+
+  /* ---------- 3. 명장면 이미지 저장·공유 (닉네임·패·판돈만) ---------- */
+  var HL_TYPES=['chogwang','ttangjabi','jangddaeng','gwangddaeng','nareugi','ddaeng'];
+  var currentHighlight=null,highlightKey='',highlightForced=false;
+  function setHighlight(data){
+    currentHighlight=data;
+    var box=$('highlightActions'),label=$('highlightLabel');
+    if(box)box.classList.toggle('hidden',!data);
+    if(label&&data)label.textContent='🎴 명장면 · '+data.label+'! 이미지로 남겨 보세요';
+  }
+  setInterval(function(){
+    if(highlightForced){
+      var ovF=$('v111ResultOverlay');
+      if(ovF&&ovF.classList.contains('hidden')){ovF.classList.remove('hidden');ovF.setAttribute('aria-hidden','false');}
+      return;
+    }
+    var g=(typeof publicGame!=='undefined')?publicGame:null;
+    var r=g&&g.lastResult;
+    if(!r||!['done','gameover'].includes(g.phase))return;
+    var effs=(Array.isArray(r.specialEffects)&&r.specialEffects.length)?r.specialEffects:(r.specialEffect?[r.specialEffect]:[]);
+    var eff=effs.find(function(e){return e&&HL_TYPES.includes(e.type);});
+    var face=$('resultFaceImg');
+    if(face){
+      face.src=eff?'assets/yokai-face-special.webp':(r.winnerUid===(typeof uid!=='undefined'?uid:'')?'assets/yokai-face-win.webp':'assets/yokai-face-lose.webp');
+      face.classList.remove('hidden');
+    }
+    var key=r.round+'|'+(eff?eff.type+'|'+(eff.winnerUid||''):'none');
+    if(key===highlightKey)return;
+    highlightKey=key;
+    if(!eff){setHighlight(null);return;}
+    setHighlight({
+      type:eff.type,
+      label:String(eff.label||r.winnerScore||'명장면'),
+      winnerName:String(eff.winnerName||r.winnerName||'플레이어'),
+      cards:Array.isArray(eff.winnerCards)?eff.winnerCards:[],
+      pot:Number(r.potAwarded||0),
+      score:String(r.winnerScore||'')
+    });
+  },600);
+  function drawHighlight(){
+    var d=currentHighlight;
+    if(!d)return null;
+    var canvas=document.createElement('canvas');
+    canvas.width=900;canvas.height=1200;
+    var ctx=canvas.getContext('2d');
+    var grad=ctx.createLinearGradient(0,0,900,1200);
+    grad.addColorStop(0,'#3a1503');grad.addColorStop(.5,'#123524');grad.addColorStop(1,'#07140f');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,900,1200);
+    ctx.strokeStyle='#f5d47e';ctx.lineWidth=10;ctx.strokeRect(28,28,844,1144);
+    ctx.strokeStyle='rgba(245,212,126,.45)';ctx.lineWidth=3;ctx.strokeRect(52,52,796,1096);
+    ctx.textAlign='center';
+    ctx.fillStyle='#f5d47e';ctx.font='900 52px sans-serif';
+    ctx.fillText('♠ 요괴섯다 명장면',450,140);
+    ctx.fillStyle='#cbb091';ctx.font='800 32px sans-serif';
+    ctx.fillText('요괴섯다 커스텀 룰',450,192);
+    ctx.fillStyle='#fff7dc';ctx.font='1000 92px sans-serif';
+    ctx.fillText(d.label,450,300);
+    ctx.fillStyle='#fde68a';ctx.font='900 58px sans-serif';
+    ctx.fillText(d.winnerName,450,400);
+    /* 패 카드 */
+    var cards=d.cards.slice(0,3);
+    var cw=190,ch=270,gap=36,total=cards.length*cw+(cards.length-1)*gap;
+    var x=450-total/2,y=470;
+    cards.forEach(function(c){
+      var gwang=c&&c.kind==='광';
+      ctx.fillStyle=gwang?'#fff1f2':'#fffdf7';
+      ctx.beginPath();ctx.roundRect(x,y,cw,ch,24);ctx.fill();
+      ctx.strokeStyle=gwang?'#dc2626':'#f5d47e';ctx.lineWidth=7;ctx.stroke();
+      ctx.fillStyle=gwang?'#b91c1c':'#1c1917';ctx.font='1000 120px sans-serif';
+      ctx.fillText(String(c&&c.n!=null?c.n:'?'),x+cw/2,y+165);
+      if(gwang){ctx.fillStyle='#dc2626';ctx.font='900 44px sans-serif';ctx.fillText('★광',x+cw/2,y+235);}
+      x+=cw+gap;
+    });
+    ctx.fillStyle='#ffe9a9';ctx.font='1000 64px sans-serif';
+    ctx.fillText('판돈 '+fmtN(d.pot)+'냥',450,880);
+    if(d.score&&d.score!==d.label){
+      ctx.fillStyle='#cbb091';ctx.font='800 40px sans-serif';
+      ctx.fillText(d.score,450,955);
+    }
+    ctx.fillStyle='#cbb091';ctx.font='700 30px sans-serif';
+    ctx.fillText(new Date().toLocaleDateString('ko-KR')+' · 요괴섯다에서 한판!',450,1100);
+    return canvas;
+  }
+  function downloadHighlight(){
+    var canvas=drawHighlight();
+    if(!canvas)return;
+    try{
+      var a=document.createElement('a');
+      a.href=canvas.toDataURL('image/png');
+      a.download='yokai-seotda-highlight.png';
+      document.body.appendChild(a);a.click();a.remove();
+      if(window.__rpgToast)window.__rpgToast('🎴 명장면 이미지를 다운로드했습니다.');
+    }catch(_){
+      if(window.__rpgToast)window.__rpgToast('이미지를 만들지 못했습니다. 다시 시도해 주세요.');
+    }
+  }
+  var hlSave=$('highlightSaveBtn'),hlShare=$('highlightShareBtn');
+  if(hlSave)hlSave.addEventListener('click',downloadHighlight);
+  if(hlShare)hlShare.addEventListener('click',function(){
+    var canvas=drawHighlight();
+    if(!canvas)return;
+    canvas.toBlob(function(blob){
+      if(!blob)return;
+      var file=null;
+      try{file=new File([blob],'yokai-seotda-highlight.png',{type:'image/png'});}catch(_){}
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+        navigator.share({files:[file],title:'요괴섯다 명장면',text:currentHighlight.label+'! 요괴섯다 명장면이에요.'}).catch(function(){});
+      }else{
+        downloadHighlight();
+        if(window.__rpgToast)window.__rpgToast('이 기기에서는 바로 공유가 안 돼 이미지로 다운로드했습니다.');
+      }
+    },'image/png');
+  });
+  /* 검증용 강제 상태: 실제 판정 없이 명장면 버튼·이미지만 확인 */
+  window.__forceHighlight=function(data){
+    highlightKey='forced';highlightForced=true;
+    setHighlight(data||{type:'chogwang',label:'초광땡(1·3·8광)',winnerName:'플레이어',
+      cards:[{n:3,kind:'광'},{n:8,kind:'광'}],pot:128000,score:'초광땡'});
+    var faceF=$('resultFaceImg');
+    if(faceF){faceF.src='assets/yokai-face-special.webp';faceF.classList.remove('hidden');}
+    var ov=$('v111ResultOverlay');
+    if(ov){ov.classList.remove('hidden');ov.setAttribute('aria-hidden','false');}
+    return currentHighlight;
+  };
+  var hlClose=$('v111ResultClose');
+  if(hlClose)hlClose.addEventListener('click',function(){highlightForced=false;});
+  window.__highlightState=function(){return currentHighlight;};
+
+  /* ---------- V35: 바로 한 판 자동 입장(로그인 유지 시) · 숫자 카운트 ---------- */
+  var titleBtn=$('enterGameStartBtn');
+  if(titleBtn)titleBtn.addEventListener('click',function(){
+    var sid=null;
+    try{sid=localStorage.getItem('yokai_seotda_session_v1');}catch(_){}
+    if(!sid)return;
+    setTimeout(function(){
+      var status=(($('accountStatus')||{}).textContent||'');
+      if(visible($('login'))&&status.indexOf('로그인 중')>=0){
+        var lb=$('loginBtn'); if(lb&&!lb.disabled)lb.click();
+      }
+    },700);
+  });
+  var glanceHandBtn=$('glanceHandBtn');
+  if(glanceHandBtn)glanceHandBtn.addEventListener('click',function(){
+    var r=document.querySelector('#game .js-rules-open')||document.querySelector('.js-rules-open');
+    if(r)r.click();
+  });
+  /* 판돈·자본금 숫자 카운트 애니메이션 (표시만, 판정·정산 무관) */
+  var countState={};
+  function animateCount(el,key,target){
+    if(!el)return;
+    var prev=countState[key];
+    countState[key]=target;
+    if(prev==null||prev===target||Math.abs(target-prev)<1000){el.textContent=shortMoney(target);return;}
+    var cell=el.closest('.glance-cell');
+    if(cell)cell.classList.add('counting');
+    var start=performance.now(),dur=450;
+    (function step(now){
+      var t=Math.min(1,(now-start)/dur);
+      var v=Math.round(prev+(target-prev)*(1-Math.pow(1-t,3)));
+      el.textContent=shortMoney(v);
+      if(t<1&&countState[key]===target)requestAnimationFrame(step);
+      else if(cell)cell.classList.remove('counting');
+    })(start);
+  }
+  window.__animateGlanceCount=animateCount;
+  /* 명장면 이미지 검증용 (방 코드·계정·링크 없음 확인) */
+  window.__highlightDataUrl=function(){
+    var c=drawHighlight();
+    return c?c.toDataURL('image/png'):'';
+  };
+  window.__first30State=function(){
+    return {inviteRoom:inviteRoom,inviteAttempted:inviteAttempted,
+      hintShowing:hintShowing,highlight:currentHighlight};
+  };
 })();
 </script>
 </body>
