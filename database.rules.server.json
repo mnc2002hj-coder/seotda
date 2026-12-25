@@ -136,14 +136,17 @@
     },
     "cloudSaves": {
       "$uid": {
-        ".read": "auth != null && $uid === auth.uid && (!data.exists() || data.child('ownerUid').val() === auth.uid)",
-        ".write": "auth != null && $uid === auth.uid && ((!newData.exists() && data.exists() && data.child('ownerUid').val() === auth.uid) || (newData.exists() && newData.child('ownerUid').val() === auth.uid && (!data.exists() || data.child('ownerUid').val() === auth.uid)))",
-        ".validate": "newData.hasChildren(['savedAt','data','ownerUid']) && newData.child('savedAt').isNumber() && newData.child('savedAt').val() <= now + 300000 && newData.child('data').isString() && newData.child('data').val().length <= 200000 && newData.child('ownerUid').isString() && newData.child('ownerUid').val() === auth.uid",
-        "accountId": {
-          ".validate": "newData.isString() && newData.val().length >= 4 && newData.val().length <= 16"
+        ".read": "auth != null && $uid === auth.uid",
+        ".write": "auth != null && $uid === auth.uid",
+        ".validate": "newData.hasChildren(['data','updatedAt']) && newData.child('data').isString() && newData.child('data').val().length <= 200000 && newData.child('updatedAt').isNumber() && newData.child('updatedAt').val() <= now + 300000",
+        "data": {
+          ".validate": "newData.isString() && newData.val().length <= 200000"
         },
-        "nick": {
-          ".validate": "newData.isString() && newData.val().length <= 40"
+        "version": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 99"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 300000"
         },
         "$other": {
           ".validate": false

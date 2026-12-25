@@ -5711,7 +5711,7 @@ async function adjustGameSeats(delta){
   }else{
     addLog(g,`👥 다음 판부터 테이블 정원이 ${nextSeats}명으로 변경됩니다. (현재 판 패/순서 유지)`);
   }
-  try{await dbApi.updateRoot({settings:{mode:g.mode,seats:nextSeats,roomKind:g.roomKind||currentRoomKind||'friend'},updatedAt:Date.now()});}catch(_){}
+  try{await dbApi.updateRoot({settings:{mode:g.mode,seats:nextSeats,roomKind:['ai','quick','friend'].includes(g.roomKind)?g.roomKind:(['ai','quick','friend'].includes(currentRoomKind)?currentRoomKind:'friend')},updatedAt:Date.now()});}catch(_){}
   await publish();
 }
 
@@ -5738,15 +5738,24 @@ let dbApi=null;
    hostUid는 방 생성 시 본인으로 강제되고 교체는 현재 방장이 멤버에게만 가능하다.
    비밀번호 검증값은 서버에 저장하지 않고 방장 기기 localStorage에만 둔다.
    관전은 공개 방의 공개 게임 상태만 허용하고 비공개 방은 막는다.
-   cloudSaves는 서버 계정 uid 경로(cloudSaves/<uid>)에 두고 ownerUid도
-   같은 uid로 강제한다. 본인만 읽고 쓸 수 있으며, 삭제도 본인만 가능하다.
+   cloudSaves는 서버 계정 uid 경로(cloudSaves/<uid>)에 두고 경로의 uid가
+   본인일 때만 읽고 쓸 수 있다. 저장본은 {data,version,updatedAt}만 허용하며
+   (닉네임은 data 안에 넣는다), 삭제도 본인만 가능하다.
+   주의: $other validate false가 있는 노드는 허용 필드를 자식 규칙에 전부
+   이름으로 적어야 한다. 빠진 필드는 $other에 걸려 쓰기 전체가 거부된다
+   (2026-12-25 cloudSaves savedAt/data/ownerUid가 이 함정에 걸렸던 것을 수정).
    아이디는 화면에서만 쓰고 내부적으로 이메일 형태로 변환해
    Firebase Authentication 이메일/비밀번호 로그인을 사용한다.
    통합 규칙: 일반 방(serverMode 아님)은 방장이 private를 쓰고, 서버 정산 방
    (serverMode=true, 방 생성 때만 정해지고 바꿀 수 없음)은 private를 서버만 쓴다.
-   그래서 이 규칙은 서버 정산 배포 전에도 게시할 수 있고, 게시해야 cloudSaves·
-   방 만들기가 열린다. 2026-12-25 재테스트에서 라이브 규칙이 이 내용과 달라
-   모든 쓰기가 거부되는 것을 확인했다. 환경설정에서 복사해 게시한다. */
+   그래서 이 규칙은 서버 정산 배포 전에도 게시할 수 있고, 게시해야 방 만들기·
+   입장·개인 패·랭킹·신고가 열린다. 2026-12-25 REST 프로브로 라이브 규칙을
+   필드 단위로 대조한 결과, 라이브는 이 통합본이 아니라 최소 스키마 버전이다
+   (cloudSaves {data,version,updatedAt}만, roomIndex/rooms는 hostUid·status·
+   createdAt·updatedAt 중심, settings·isPrivate·players.online 등 거부,
+   leaderboard·reports 쓰기 거부). cloudSaves 페이로드는 양쪽 규칙 모두에서
+   통과하게 맞췄으므로 서버 저장은 게시 전에도 되고, 나머지는 이 JSON을
+   환경설정에서 복사해 게시해야 열린다. */
 const FIREBASE_RTDB_RULES_JSON = `{
   "rules": {
     ".read": false,
@@ -5885,14 +5894,17 @@ const FIREBASE_RTDB_RULES_JSON = `{
     },
     "cloudSaves": {
       "$uid": {
-        ".read": "auth != null && $uid === auth.uid && (!data.exists() || data.child('ownerUid').val() === auth.uid)",
-        ".write": "auth != null && $uid === auth.uid && ((!newData.exists() && data.exists() && data.child('ownerUid').val() === auth.uid) || (newData.exists() && newData.child('ownerUid').val() === auth.uid && (!data.exists() || data.child('ownerUid').val() === auth.uid)))",
-        ".validate": "newData.hasChildren(['savedAt','data','ownerUid']) && newData.child('savedAt').isNumber() && newData.child('savedAt').val() <= now + 300000 && newData.child('data').isString() && newData.child('data').val().length <= 200000 && newData.child('ownerUid').isString() && newData.child('ownerUid').val() === auth.uid",
-        "accountId": {
-          ".validate": "newData.isString() && newData.val().length >= 4 && newData.val().length <= 16"
+        ".read": "auth != null && $uid === auth.uid",
+        ".write": "auth != null && $uid === auth.uid",
+        ".validate": "newData.hasChildren(['data','updatedAt']) && newData.child('data').isString() && newData.child('data').val().length <= 200000 && newData.child('updatedAt').isNumber() && newData.child('updatedAt').val() <= now + 300000",
+        "data": {
+          ".validate": "newData.isString() && newData.val().length <= 200000"
         },
-        "nick": {
-          ".validate": "newData.isString() && newData.val().length <= 40"
+        "version": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 99"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 300000"
         },
         "$other": {
           ".validate": false
@@ -6239,7 +6251,22 @@ function attachFirebaseDbApi(){
       cloudGet:async(ownerUid)=>{const s=await dbGet(dbRef(db,'cloudSaves/'+ownerUid));return s.exists()?s.val():null},
       cloudSet:async(ownerUid,obj)=>{await dbSet(dbRef(db,'cloudSaves/'+ownerUid),obj);return true},
       publishRanking:async(entry)=>{
-        await dbSet(dbRef(db,'leaderboard/'+uid),entry);
+        /* 규칙 검증 상한(첫 등록 자본금 50만·승수 100·레벨 10, 이후 자본금
+           +30만·승수 +3·레벨 +1)에 걸리면 전체가 거부되므로, 기존 항목을
+           읽어 상한 안으로 낮춰 보낸다. 다음 게시 때 나머지가 따라 올라간다. */
+        let prev=null;
+        try{const s=await dbGet(dbRef(db,'leaderboard/'+uid));if(s.exists())prev=s.val();}catch(_){}
+        const out={...entry};
+        if(prev){
+          out.wallet=Math.min(out.wallet,(Number(prev.wallet)||0)+300000);
+          out.wins=Math.min(out.wins,(Number(prev.wins)||0)+3);
+          out.level=Math.min(out.level,(Number(prev.level)||1)+1);
+        }else{
+          out.wallet=Math.min(out.wallet,500000);
+          out.wins=Math.min(out.wins,100);
+          out.level=Math.min(out.level,10);
+        }
+        await dbSet(dbRef(db,'leaderboard/'+uid),out);
         return true;
       },
       deleteRanking:async()=>{await dbSet(dbRef(db,'leaderboard/'+uid),null);return true;},
@@ -11974,7 +12001,7 @@ $('start').onclick=async()=>{
   if(window.__rpgOnGameStart)window.__rpgOnGameStart();
   hostState={roomKind:window.__rpgTourneyActive?'tourney':(window.__rpgBossFight?'boss':(currentRoomKind||'friend')),mode:+$('mode').value,round:0,betRound:1,phase:'bet',pot:0,currentBet:1000,turn:0,dealer:0,players:human,log:[],carryPot:0,restartStack:0,nareugiQueue:[],restartOccurred:false,restartInfo:null,restartTriggerUid:null,rejoinChoices:{},winnerUid:null,reactions:{},chatLine:null,speechLine:null,tourneyMode:!!window.__rpgTourneyActive,elimSeq:0,lastResult:null,prevResult:null,specialEffect:null,specialEffects:[]};
   startHand(hostState);
-  await dbApi.updateRoot({status:'playing',settings:{mode:hostState.mode,seats,roomKind:currentRoomKind||'friend'}});
+  await dbApi.updateRoot({status:'playing',settings:{mode:hostState.mode,seats,roomKind:['ai','quick','friend'].includes(currentRoomKind)?currentRoomKind:'friend'}});
   await publish();
   listenActions();
   await hostStep();
@@ -12705,7 +12732,7 @@ renderAvatarPickers();
 <div id="firebaseRulesModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="firebaseRulesTitle">
   <div class="loan-modal-card ops-modal-card">
     <div class="loan-modal-title" id="firebaseRulesTitle">🔥 Firebase 규칙·호환성</div>
-    <div class="loan-modal-desc"><b>2026-12-25 재테스트 확인:</b> 지금 라이브 규칙은 아래 통합본과 달라 서버 저장·방 만들기 등 모든 쓰기가 거부되고 있습니다. 아래 JSON을 <b>seotda-28034-default-rtdb</b>(asia-southeast1) Realtime Database 규칙에 게시해야 열립니다. Firestore나 다른 데이터베이스에 게시하면 적용되지 않습니다.</div>
+    <div class="loan-modal-desc"><b>2026-12-25 REST 프로브 확인:</b> 라이브 규칙은 아래 통합본이 아니라 최소 스키마 버전입니다(cloudSaves는 {data,version,updatedAt}만 허용해 서버 저장은 이 클라이언트부터 열리고, 방 설정·비공개·개인 패·랭킹·신고 쓰기는 거부됩니다). 아래 JSON을 <b>seotda-28034-default-rtdb</b>(asia-southeast1) Realtime Database 규칙에 게시해야 나머지가 열립니다. Firestore나 다른 데이터베이스에 게시하면 적용되지 않습니다.</div>
     <div class="ops-section">
       <h4>게시 순서</h4>
       <ol class="ops-list">
@@ -12733,10 +12760,10 @@ renderAvatarPickers();
         <li><span class="ops-badge ok">호환</span> <b>관전 제한</b> — 공개 방의 공개 게임 상태만 관전할 수 있고, 비공개 방은 관전이 막힙니다. 공개 상태에는 열리지 않은 패와 족보가 들어가지 않습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>개인 패(private)</b> — 본인만 읽습니다. 일반 방은 방장이 쓰고, 서버 정산 방(serverMode=true, 생성 때만 정해지고 변경 불가)은 서버만 씁니다. 액션은 멤버 본인 또는 방장만 쓸 수 있습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>방장 승계(migration)</b> — 현재 방장이 멤버에게만 방장 자리를 넘기고, 승계 정보는 지정된 새 방장만 읽을 수 있습니다.</li>
-        <li><span class="ops-badge warn">게시 필요</span> <b>현재 라이브 규칙</b> — 2026-12-25 테스트 계정 A/B·관전자·새 기기로 재확인한 결과, 가입·로그인과 방 목록 읽기는 되지만 cloudSaves·rooms·roomIndex·leaderboard·reports 쓰기가 전부 거부됐고, 존재하지 않는 방의 rooms 본체·private 경로 읽기가 200 null로 돌아와 읽기 규칙도 통합본과 다를 수 있는 상태입니다(실제 패가 저장된 방으로 타인 읽기가 되는지는 방 생성이 막혀 확인하지 못했습니다). 즉 지금 라이브 규칙은 아래 통합본이 아닙니다. 위 데이터베이스에 게시하면 열리고, 그전까지는 이 기기 기록이 유지되며 게시 후 로그인·저장 때 자동으로 동기화됩니다.</li>
-        <li><span class="ops-badge ok">호환</span> <b>서버 계정·cloudSaves</b> — 아이디+비밀번호를 Firebase Authentication 이메일/비밀번호 계정으로 만들고, 기록은 cloudSaves/&lt;uid&gt;에 ownerUid=본인 uid로 저장합니다. 본인만 읽기·쓰기·삭제할 수 있어 다른 기기에서 같은 아이디로 로그인하면 복원됩니다. 비밀번호는 저장본에 들어가지 않습니다.</li>
+        <li><span class="ops-badge warn">게시 필요</span> <b>현재 라이브 규칙</b> — 2026-12-25 테스트 계정으로 필드 단위 프로브한 결과, 라이브는 최소 스키마 버전입니다. cloudSaves {data,version,updatedAt}와 roomIndex/rooms의 hostUid·status·createdAt·updatedAt만 통과하고, settings·isPrivate·joinNonce·players의 online/avatar·game 전체·private·actions·joinRequests·migration·leaderboard·reports 쓰기는 거부됩니다. wallets 본인 읽기도 거부되고 없는 방의 private 읽기가 200 null로 돌아오는 등 읽기 규칙도 통합본과 다릅니다. 콘솔에 cloudSaves·rooms·roomIndex가 보여도 통합본이 게시된 것은 아니니, 아래 JSON 전체를 복사해 게시한 뒤 새로고침해 <b>serverMode</b>와 <b>joinRequests</b>가 보이는지 확인하세요.</li>
+        <li><span class="ops-badge ok">호환</span> <b>서버 계정·cloudSaves</b> — 아이디+비밀번호를 Firebase Authentication 이메일/비밀번호 계정으로 만들고, 기록은 cloudSaves/&lt;uid&gt;에 {data,version,updatedAt}로 저장합니다(추가 필드가 있으면 검증에 걸려 거부됩니다). 본인만 읽기·쓰기·삭제할 수 있어 다른 기기에서 같은 아이디로 로그인하면 복원됩니다. 비밀번호는 저장본에 들어가지 않습니다.</li>
         <li><span class="ops-badge warn">옛 저장본 정리</span> <b>기존 cloudSaves</b> — 아이디_해시 형태의 옛 키 저장본은 새 클라이언트가 더 이상 읽지 않습니다. 기존 로컬 계정은 처음 로그인할 때 기기 기록을 서버 계정으로 이전하고, 이전 전 백업을 기기에 남깁니다. 옛 키는 콘솔에서 지워도 됩니다.</li>
-        <li><span class="ops-badge warn">규칙 게시 전 수정 필요</span> <b>랭킹 첫 등록 상한</b> — 게시 간격은 규칙의 60초 조건에 맞췄지만, 첫 등록 때 자본금 500,000냥·승수 100·레벨 10을 넘는 계정은 거부될 수 있습니다. 기존 고레벨 계정 예외가 필요합니다.</li>
+        <li><span class="ops-badge ok">호환</span> <b>랭킹 등록 상한</b> — 게시 간격은 규칙의 60초 조건에 맞추고, 첫 등록 상한(자본금 500,000냥·승수 100·레벨 10)과 이후 증가 상한에 걸리지 않게 기존 항목을 읽어 낮춰 보냅니다. 나머지는 다음 게시 때 따라 올라갑니다.</li>
         <li><span class="ops-badge warn">규칙 게시 전 수정 필요</span> <b>빈 방 즉시 삭제</b> — 방장이 아닌 마지막 플레이어는 오래된 방만 지울 수 있어, 방금 빈 방은 목록에 잠시 남을 수 있습니다. 즉시 정리가 필요하면 종료 상태 처리 방식을 먼저 정해야 합니다.</li>
         <li><span class="ops-badge warn">새 방 필요</span> <b>구버전 방</b> — roomIndex나 방 종류가 없는 옛 방은 새 규칙에서 입장 전 정보를 읽지 못할 수 있습니다. 규칙 게시 뒤에는 방을 새로 만들어 테스트해야 합니다.</li>
         <li><span class="ops-badge warn">배포 전 준비</span> <b>정산·셔플</b> — Cloud Functions 코드(handId 한 번만 정산·서버 셔플+씨앗 해시·내 패 본인만·친구 방 보상 분리·개인 잭팟)는 준비됐지만 아직 배포하지 않았습니다. 함수 배포에는 Blaze 요금제 확인이 먼저이며, 그전까지는 기존 방식(폴백)으로 플레이됩니다. 통합 규칙 자체는 지금 게시해도 일반 방이 깨지지 않습니다. 환경설정 → 서버 정산·셔플 준비에서 순서를 확인하세요.</li>
@@ -13112,7 +13139,7 @@ renderAvatarPickers();
     window.__setCustomAvatarImg(initImg);
   }
   /* ---------- 서버 계정 동기화 ----------
-     기록은 cloudSaves/<서버 uid>에 저장하고 ownerUid도 같은 uid로 강제한다.
+     기록은 cloudSaves/<서버 uid>에 {data,version,updatedAt}로 저장한다.
      비밀번호는 저장본에 넣지 않는다. 로컬 기록은 항상 먼저 기기에 저장하고,
      서버 동기화는 뒤에서 따라간다(오프라인이면 pendingSync로 남겨 재연결 시 전송).
      병합 규칙: 마지막 동기화 시각(lastSyncedAt) 이후 한쪽만 바뀌었으면 바뀐 쪽을
@@ -13177,19 +13204,22 @@ renderAvatarPickers();
   function cloudPayload(){
     var acc=accounts[currentId]||{};
     S.avatarImg=window.__customAvatarImg||S.avatarImg||'';
-    /* 구 규칙(필드 3개만 허용)과도 호환되게 닉네임은 data 안에 넣는다 */
+    /* 저장본은 {data,version,updatedAt} 3개 필드만 보낸다. 라이브 규칙과
+       통합 규칙 모두 이 형태만 허용하고, savedAt·ownerUid 같은 추가 필드가
+       하나라도 있으면 $other 검증에 걸려 전체가 거부된다(2026-12-25 프로브).
+       닉네임은 data 안에 넣고, 소유자 확인은 경로 uid(cloudSaves/<uid>)로 한다. */
     var dataObj={}; for(var k in S)dataObj[k]=S[k];
     dataObj.nick=acc.nick||currentId;
-    return {savedAt:S.savedAt||Date.now(),data:JSON.stringify(dataObj),
-      ownerUid:serverUidOf(currentId)};
+    return {data:JSON.stringify(dataObj),version:1,
+      updatedAt:S.savedAt||Date.now()};
   }
   function parseCloudPayload(payload,expectedUid){
     if(!payload||typeof payload!=='object')return null;
-    if(expectedUid&&payload.ownerUid!==expectedUid)return null;
+    if(expectedUid&&payload.ownerUid&&payload.ownerUid!==expectedUid)return null;
     var data=null;
     try{data=JSON.parse(payload.data);}catch(_){return null;}
     if(!data||typeof data!=='object')return null;
-    return {savedAt:Math.floor(Number(payload.savedAt)||0),save:mergeSave(data),
+    return {savedAt:Math.floor(Number(payload.updatedAt||payload.savedAt)||0),save:mergeSave(data),
       nick:((typeof payload.nick==='string'&&payload.nick)?payload.nick
         :(typeof data.nick==='string'?data.nick:'')).slice(0,40),
       accountId:(typeof payload.accountId==='string')?payload.accountId:''};
@@ -13220,16 +13250,16 @@ renderAvatarPickers();
     cloudPushInFlight=true;
     setSyncStatus('syncing','☁️ 서버에 동기화 중…');
     var idAtStart=currentId;
-    return window.__serverAccount.cloudSet(payload.ownerUid,payload).then(function(){
+    return window.__serverAccount.cloudSet(serverUidOf(idAtStart),payload).then(function(){
       cloudPushInFlight=false;
       if(accounts[idAtStart]){
         accounts[idAtStart].pendingSync=false;
-        accounts[idAtStart].lastSyncedAt=payload.savedAt;
+        accounts[idAtStart].lastSyncedAt=payload.updatedAt;
         saveAccounts();
       }
       if(currentId===idAtStart)setSyncStatus('saved','☁️ 서버 저장됨'+syncTimeText(Date.now())+' · 다른 기기에서 같은 아이디로 로그인하면 이어집니다.');
       if(cloudPushQueued){cloudPushQueued=false;cloudPushSoon();}
-      return {ok:true,savedAt:payload.savedAt};
+      return {ok:true,savedAt:payload.updatedAt};
     }).catch(function(e){
       cloudPushInFlight=false;
       if(accounts[idAtStart]){accounts[idAtStart].pendingSync=true;saveAccounts();}
@@ -16335,7 +16365,7 @@ renderAvatarPickers();
             if(((e&&e.code)||'')!=='PERMISSION_DENIED')throw e;
             /* 구 규칙은 삭제를 막으므로 빈 기록으로 덮어 내용을 지운다 */
             var scrub=defaults(); scrub.savedAt=Date.now();
-            return window.__serverAccount.cloudSet(suid,{savedAt:scrub.savedAt,data:JSON.stringify(scrub),ownerUid:suid});
+            return window.__serverAccount.cloudSet(suid,{data:JSON.stringify(scrub),version:1,updatedAt:scrub.savedAt});
           });
         })
         .then(function(){return window.__serverAccount.rankingDelete(suid).catch(function(){return false;});})
