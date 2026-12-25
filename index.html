@@ -5749,17 +5749,24 @@ let dbApi=null;
    통합 규칙: 일반 방(serverMode 아님)은 방장이 private를 쓰고, 서버 정산 방
    (serverMode=true, 방 생성 때만 정해지고 바꿀 수 없음)은 private를 서버만 쓴다.
    그래서 이 규칙은 서버 정산 배포 전에도 게시할 수 있고, 게시해야 방 만들기·
-   입장·개인 패·랭킹·신고가 열린다. 2026-12-25 통합본을 게시했다는 안내 뒤
-   실제 Firebase·배포 주소로 다시 테스트했지만, 라이브 규칙은 여전히 이
-   통합본이 아니라 최소 스키마 버전이었다(cloudSaves는 updatedAt만 쓰고
-   data·version 거부, roomIndex는 hostUid·status·updatedAt만, rooms는
-   hostUid·status·createdAt·updatedAt만 허용하고 settings·isPrivate·
-   players·game·private·actions·joinRequests·migration 거부,
-   leaderboard 조회·등록과 reports·wallets 본인 읽기도 거부).
+   입장·개인 패·랭킹·신고가 열린다. 2026-12-25 실제 게임 페이로드(방 생성
+   rooms·roomIndex 전체 객체, cloudSaves {data,version,updatedAt},
+   leaderboard, reports, joinRequests, actions transfer 등)를 캡처해 테스트
+   계정으로 게임 데이터베이스에 직접 PUT하고 필드를 하나씩 제거·수정해
+   대조한 결과, 라이브 규칙은 여전히 이 통합본이 아니라 최소 스키마
+   버전이었다. 통과는 cloudSaves {updatedAt}만, rooms
+   {hostUid,status,createdAt,updatedAt,isPrivate}, roomIndex
+   {hostUid,status,updatedAt,isPrivate}뿐이고, 방장이 자기 방에
+   settings {mode:2,seats:3,roomKind:'friend'}만·settings/mode=2 하나만
+   써도 거부되며 joinNonce·players·game·private·actions·joinRequests·
+   migration·serverMode·pot, leaderboard 조회·등록, reports 접수,
+   wallets 본인 읽기도 모두 거부된다. 값 검증이 아니라 필드 자체가
+   라이브 규칙에 없는 것이므로 페이로드를 바꿔서는 열리지 않는다.
+   실제 페이로드 전 항목은 이 통합 규칙의 허용 필드·길이 조건과 대조해
+   맞는 것을 확인했고 내장 JSON과 database.rules.server.json도 동일하다.
    즉 게시는 게임이 보는 seotda-28034-default-rtdb(asia-southeast1)에
    적용되지 않은 상태다. 이 JSON 전체를 그 데이터베이스 규칙 탭에 게시해야
-   서버 저장·방 만들기·입장·개인 패·랭킹·신고가 열린다. 클라이언트
-   페이로드와 이 통합 규칙의 조합은 규칙 시뮬레이터로 전 항목 검증했다. */
+   서버 저장·방 만들기·입장·개인 패·랭킹·신고가 열린다. */
 const FIREBASE_RTDB_RULES_JSON = `{
   "rules": {
     ".read": false,
@@ -12769,7 +12776,7 @@ renderAvatarPickers();
 <div id="firebaseRulesModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="firebaseRulesTitle">
   <div class="loan-modal-card ops-modal-card">
     <div class="loan-modal-title" id="firebaseRulesTitle">🔥 Firebase 규칙·호환성</div>
-    <div class="loan-modal-desc"><b>2026-12-25 통합본 게시 후 재테스트 확인:</b> 라이브 규칙은 아직 아래 통합본이 아니라 최소 스키마 버전입니다. 서버 저장(data·version), 방 설정·비공개·개인 패·랭킹·신고 쓰기가 모두 거부되고 있어, 게시는 게임이 보는 <b>seotda-28034-default-rtdb</b>(asia-southeast1, 주소 끝이 asia-southeast1.firebasedatabase.app) Realtime Database에 적용되지 않은 상태입니다. 아래 JSON 전체를 그 데이터베이스 규칙 탭에 게시해야 열립니다. Firestore나 다른 데이터베이스에 게시하면 적용되지 않습니다.</div>
+    <div class="loan-modal-desc"><b>2026-12-25 실제 페이로드 캡처·필드 단위 재테스트 확인:</b> 게임이 실제로 보내는 객체(방 생성 rooms·roomIndex, cloudSaves {data,version,updatedAt}, leaderboard, reports, joinRequests, actions)를 테스트 계정으로 게임 데이터베이스에 직접 PUT하고 필드를 하나씩 빼며 대조한 결과, 라이브 규칙은 아직 아래 통합본이 아니라 최소 스키마 버전입니다. 방장이 자기 방에 settings {mode:2,seats:3,roomKind:'friend'}만, 심지어 settings/mode=2 하나만 써도 거부되고, cloudSaves는 updatedAt만 통과하고 data·version이 거부됩니다. 값 형식이 아니라 필드 자체가 라이브 규칙에 없는 것이므로 클라이언트 페이로드를 바꿔서는 열리지 않습니다. 게시는 게임이 보는 <b>seotda-28034-default-rtdb</b>(asia-southeast1, 주소 끝이 asia-southeast1.firebasedatabase.app) Realtime Database에 적용되지 않은 상태이니, 아래 JSON 전체를 그 데이터베이스 규칙 탭에 게시해야 합니다. Firestore나 다른 데이터베이스에 게시하면 적용되지 않습니다.</div>
     <div class="ops-section">
       <h4>게시 순서</h4>
       <ol class="ops-list">
@@ -12797,7 +12804,7 @@ renderAvatarPickers();
         <li><span class="ops-badge ok">호환</span> <b>관전 제한</b> — 공개 방의 공개 게임 상태만 관전할 수 있고, 비공개 방은 관전이 막힙니다. 공개 상태에는 열리지 않은 패와 족보가 들어가지 않습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>개인 패(private)</b> — 본인만 읽습니다. 일반 방은 방장이 쓰고, 서버 정산 방(serverMode=true, 생성 때만 정해지고 변경 불가)은 서버만 씁니다. 액션은 멤버 본인 또는 방장만 쓸 수 있습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>방장 승계(migration)</b> — 현재 방장이 멤버에게만 방장 자리를 넘기고, 승계 정보는 지정된 새 방장만 읽을 수 있습니다.</li>
-        <li><span class="ops-badge warn">게시 필요</span> <b>현재 라이브 규칙</b> — 2026-12-25 통합본을 게시했다는 안내 뒤 테스트 계정 3개로 전 항목을 다시 돌린 결과, 라이브는 여전히 최소 스키마 버전입니다. cloudSaves는 updatedAt만 쓰고 data·version은 거부되며, roomIndex는 hostUid·status·updatedAt만, rooms는 hostUid·status·createdAt·updatedAt만 통과합니다. settings·isPrivate·joinNonce·players·game·private·actions·joinRequests·migration 쓰기와 leaderboard 조회·등록, reports 접수, wallets 본인 읽기가 모두 거부됩니다. 클라이언트 페이로드와 아래 통합 규칙의 조합은 규칙 시뮬레이터 98개 항목을 전부 통과했으므로, 남은 일은 아래 JSON 전체를 게임 데이터베이스(seotda-28034-default-rtdb, asia-southeast1) 규칙 탭에 게시하는 것뿐입니다. 게시 후 새로고침해 <b>serverMode</b>와 <b>joinRequests</b>가 보이는지 확인하세요.</li>
+        <li><span class="ops-badge warn">게시 필요</span> <b>현재 라이브 규칙</b> — 2026-12-25 실제 게임 페이로드를 캡처해 테스트 계정으로 직접 PUT하고 필드를 하나씩 제거·수정해 대조한 결과, 라이브는 여전히 최소 스키마 버전입니다. 통과: cloudSaves {updatedAt}만, rooms {hostUid,status,createdAt,updatedAt,isPrivate}, roomIndex {hostUid,status,updatedAt,isPrivate}와 목록 읽기. 거부: cloudSaves data·version, rooms·roomIndex의 settings(방장이 자기 방에 mode=2 하나만 써도 거부)·joinNonce·players·game·private·actions·joinRequests·migration·serverMode·pot, leaderboard 조회·등록, reports 접수, wallets 본인 읽기. 즉 페이로드 값 검증 문제가 아니라 필드 자체가 라이브 규칙에 없습니다. 실제 페이로드 전 항목(방 생성·입장·비밀번호 증명 proof 64자·개인 패·돈 보내기 transfer·승계 migration·랭킹·신고)은 아래 통합 규칙의 허용 필드·길이 조건과 대조해 맞는 것을 확인했고, 내장 JSON과 database.rules.server.json 파일도 서로 동일합니다. 남은 일은 아래 JSON 전체를 게임 데이터베이스(seotda-28034-default-rtdb, asia-southeast1) 규칙 탭에 게시하는 것뿐입니다. 게시 후 새로고침해 <b>serverMode</b>와 <b>joinRequests</b>가 보이는지 확인하고, 서버 저장·방 생성·초대 입장·비밀번호·관전·재접속·승계·돈 보내기·랭킹·신고를 다시 테스트하세요.</li>
         <li><span class="ops-badge ok">호환</span> <b>서버 계정·cloudSaves</b> — 아이디+비밀번호를 Firebase Authentication 이메일/비밀번호 계정으로 만들고, 기록은 cloudSaves/&lt;uid&gt;에 {data,version,updatedAt}로 저장합니다(추가 필드가 있으면 검증에 걸려 거부됩니다). 본인만 읽기·쓰기·삭제할 수 있어 다른 기기에서 같은 아이디로 로그인하면 복원됩니다. 비밀번호는 저장본에 들어가지 않습니다.</li>
         <li><span class="ops-badge warn">옛 저장본 정리</span> <b>기존 cloudSaves</b> — 아이디_해시 형태의 옛 키 저장본은 새 클라이언트가 더 이상 읽지 않습니다. 기존 로컬 계정은 처음 로그인할 때 기기 기록을 서버 계정으로 이전하고, 이전 전 백업을 기기에 남깁니다. 옛 키는 콘솔에서 지워도 됩니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>랭킹 등록 상한</b> — 게시 간격은 규칙의 60초 조건에 맞추고, 첫 등록 상한(자본금 500,000냥·승수 100·레벨 10)과 이후 증가 상한에 걸리지 않게 기존 항목을 읽어 낮춰 보냅니다. 나머지는 다음 게시 때 따라 올라갑니다.</li>
@@ -18170,7 +18177,7 @@ try{
   var brand=document.querySelector('#titleScreen .portal-title-brand');
   if(brand&&!brand.querySelector('.v22-emblem')){
     var img=document.createElement('img');
-    img.className='v22-emblem';img.src='assets/app-icon-yokai.webp';img.alt='요괴섯다 대표 이미지';
+    img.className='v22-emblem';img.src='assets/title-emblem-yokai.webp';img.alt='요괴섯다 대표 이미지';
     brand.insertBefore(img,brand.firstChild);
   }
 }catch(_){}
