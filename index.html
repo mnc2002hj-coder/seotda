@@ -5742,7 +5742,11 @@ let dbApi=null;
    같은 uid로 강제한다. 본인만 읽고 쓸 수 있으며, 삭제도 본인만 가능하다.
    아이디는 화면에서만 쓰고 내부적으로 이메일 형태로 변환해
    Firebase Authentication 이메일/비밀번호 로그인을 사용한다.
-   이 텍스트는 아직 게시한 규칙이 아니다. 환경설정에서 복사해 검토한다. */
+   통합 규칙: 일반 방(serverMode 아님)은 방장이 private를 쓰고, 서버 정산 방
+   (serverMode=true, 방 생성 때만 정해지고 바꿀 수 없음)은 private를 서버만 쓴다.
+   그래서 이 규칙은 서버 정산 배포 전에도 게시할 수 있고, 게시해야 cloudSaves·
+   방 만들기가 열린다. 2026-12-25 재테스트에서 라이브 규칙이 이 내용과 달라
+   모든 쓰기가 거부되는 것을 확인했다. 환경설정에서 복사해 게시한다. */
 const FIREBASE_RTDB_RULES_JSON = `{
   "rules": {
     ".read": false,
@@ -5823,16 +5827,31 @@ const FIREBASE_RTDB_RULES_JSON = `{
     },
     "leaderboard": {
       ".read": "auth != null",
-      ".indexOn": ["wallet", "wins"],
+      ".indexOn": [
+        "wallet",
+        "wins"
+      ],
       "$uid": {
         ".write": "auth != null && $uid === auth.uid",
         ".validate": "newData.hasChildren(['name','wallet','wins','level','ts']) && (!data.exists() || newData.child('ts').val() >= data.child('ts').val() + 60000 || (newData.child('wallet').val() <= data.child('wallet').val() && newData.child('wins').val() <= data.child('wins').val() && newData.child('level').val() <= data.child('level').val()))",
-        "name": {".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"},
-        "wallet": {".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000 && (!data.exists() ? newData.val() <= 500000 : newData.val() <= data.val() + 300000)"},
-        "wins": {".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && (!data.exists() ? newData.val() <= 100 : newData.val() <= data.val() + 3)"},
-        "level": {".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 999 && (!data.exists() ? newData.val() <= 10 : newData.val() <= data.val() + 1)"},
-        "ts": {".validate": "newData.isNumber() && newData.val() <= now + 300000"},
-        "$other": {".validate": false}
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+        },
+        "wallet": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000 && (!data.exists() ? newData.val() <= 500000 : newData.val() <= data.val() + 300000)"
+        },
+        "wins": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && (!data.exists() ? newData.val() <= 100 : newData.val() <= data.val() + 3)"
+        },
+        "level": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 999 && (!data.exists() ? newData.val() <= 10 : newData.val() <= data.val() + 1)"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 300000"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     },
     "reports": {
@@ -5840,13 +5859,27 @@ const FIREBASE_RTDB_RULES_JSON = `{
         "$rid": {
           ".write": "auth != null && $uid === auth.uid && !data.exists()",
           ".validate": "newData.hasChildren(['targetUid','reason','ts'])",
-          "targetUid": {".validate": "newData.isString() && newData.val().length <= 128"},
-          "targetName": {".validate": "newData.isString() && newData.val().length <= 40"},
-          "reason": {".validate": "newData.isString() && newData.val().length <= 40"},
-          "detail": {".validate": "newData.isString() && newData.val().length <= 100"},
-          "roomCode": {".validate": "newData.isString() && newData.val().length <= 6"},
-          "ts": {".validate": "newData.isNumber() && newData.val() <= now + 300000"},
-          "$other": {".validate": false}
+          "targetUid": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "targetName": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "reason": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "detail": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "roomCode": {
+            ".validate": "newData.isString() && newData.val().length <= 6"
+          },
+          "ts": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 300000"
+          },
+          "$other": {
+            ".validate": false
+          }
         }
       }
     },
@@ -5855,9 +5888,15 @@ const FIREBASE_RTDB_RULES_JSON = `{
         ".read": "auth != null && $uid === auth.uid && (!data.exists() || data.child('ownerUid').val() === auth.uid)",
         ".write": "auth != null && $uid === auth.uid && ((!newData.exists() && data.exists() && data.child('ownerUid').val() === auth.uid) || (newData.exists() && newData.child('ownerUid').val() === auth.uid && (!data.exists() || data.child('ownerUid').val() === auth.uid)))",
         ".validate": "newData.hasChildren(['savedAt','data','ownerUid']) && newData.child('savedAt').isNumber() && newData.child('savedAt').val() <= now + 300000 && newData.child('data').isString() && newData.child('data').val().length <= 200000 && newData.child('ownerUid').isString() && newData.child('ownerUid').val() === auth.uid",
-        "accountId": {".validate": "newData.isString() && newData.val().length >= 4 && newData.val().length <= 16"},
-        "nick": {".validate": "newData.isString() && newData.val().length <= 40"},
-        "$other": {".validate": false}
+        "accountId": {
+          ".validate": "newData.isString() && newData.val().length >= 4 && newData.val().length <= 16"
+        },
+        "nick": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     },
     "rooms": {
@@ -5890,6 +5929,11 @@ const FIREBASE_RTDB_RULES_JSON = `{
           }
         },
         "isPrivate": {
+          ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+          ".write": false,
+          ".validate": "newData.isBoolean()"
+        },
+        "serverMode": {
           ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
           ".write": false,
           ".validate": "newData.isBoolean()"
@@ -5953,7 +5997,7 @@ const FIREBASE_RTDB_RULES_JSON = `{
         "private": {
           "$uid": {
             ".read": "auth != null && $uid === auth.uid && ((data.parent().parent().child('hostUid').val() === auth.uid || (data.parent().parent().child('players').child(auth.uid).exists() && data.parent().parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true)))",
-            ".write": "auth != null && data.parent().parent().child('hostUid').val() === auth.uid",
+            ".write": "auth != null && data.parent().parent().child('hostUid').val() === auth.uid && data.parent().parent().child('serverMode').val() !== true",
             "cards": {
               ".validate": true
             },
@@ -5965,6 +6009,9 @@ const FIREBASE_RTDB_RULES_JSON = `{
             },
             "$other": {
               ".validate": false
+            },
+            "handId": {
+              ".validate": "newData.isString() && newData.val().length <= 64"
             }
           }
         },
@@ -6070,6 +6117,40 @@ const FIREBASE_RTDB_RULES_JSON = `{
           ".validate": false
         }
       }
+    },
+    "serverHands": {
+      "$handId": {
+        ".read": "auth != null && data.child('participants').child(auth.uid).exists()",
+        ".write": false
+      }
+    },
+    "serverSecrets": {
+      ".read": false,
+      ".write": false
+    },
+    "roomServerState": {
+      ".read": false,
+      ".write": false
+    },
+    "wallets": {
+      "$uid": {
+        ".read": "auth != null && $uid === auth.uid",
+        ".write": false
+      }
+    },
+    "settlements": {
+      "$handId": {
+        ".read": "auth != null && data.child('participants').child(auth.uid).exists()",
+        ".write": false
+      }
+    },
+    "serverClaims": {
+      ".read": false,
+      ".write": false
+    },
+    "serverBetLocks": {
+      ".read": false,
+      ".write": false
     }
   }
 }`;
@@ -7417,6 +7498,7 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3,opts={}){
         await dbApi.createRoomDoc(c,{
           hostUid:uid,status:'waiting',createdAt:Date.now(),updatedAt:Date.now(),
           isPrivate:isPrivate,joinNonce:joinNonce,
+          serverMode:!!(window.__serverSettlement&&window.__serverSettlement.enabled()),
           settings:{mode:modeVal,seats:seatsVal,roomKind:roomKind},
           players:{[uid]:{name:nick,avatar:BASIC_AVATAR_ID,avatarImg:customAvatarImg||null,joinedAt:Date.now(),online:true}}
         });
@@ -8993,8 +9075,17 @@ async function publish(){
         if(p.uid===uid)myPrivate={cards:p.cards,chosen:p.chosen||null,updatedAt:Date.now()};
         continue;
       }
-      await dbApi.setVal('private/'+p.uid,{cards:p.cards,chosen:p.chosen||null,updatedAt:Date.now()});
       if(p.uid===uid)myPrivate={cards:p.cards,chosen:p.chosen||null,updatedAt:Date.now()};
+      try{
+        await dbApi.setVal('private/'+p.uid,{cards:p.cards,chosen:p.chosen||null,updatedAt:Date.now()});
+      }catch(e){
+        /* 규칙이 아직 통합본으로 게시되지 않았거나 서버 모드 방이면 개인 패 전달이 막힌다.
+           공개 상태·화면 진행은 멈추지 않게 하고 한 번만 안내한다. */
+        if(!window.__privateWriteWarned){
+          window.__privateWriteWarned=true;
+          if(window.__rpgToast)window.__rpgToast('⚠️ 개인 패 전달이 서버 규칙에 막혔습니다. Firebase 규칙(통합본) 게시가 필요합니다. 환경설정 → Firebase 규칙·호환성을 확인하세요.');
+        }
+      }
     }
   }
   publicGame=sanitizeGameText(publicView(g));
@@ -12614,12 +12705,12 @@ renderAvatarPickers();
 <div id="firebaseRulesModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="firebaseRulesTitle">
   <div class="loan-modal-card ops-modal-card">
     <div class="loan-modal-title" id="firebaseRulesTitle">🔥 Firebase 규칙·호환성</div>
-    <div class="loan-modal-desc"><b>아직 게시한 규칙이 아닙니다.</b> 아래는 콘솔에 붙여넣기 전에 검토·복사하는 준비본입니다. 게시했다고 가정하고 플레이하면 안 됩니다.</div>
+    <div class="loan-modal-desc"><b>2026-12-25 재테스트 확인:</b> 지금 라이브 규칙은 아래 통합본과 달라 서버 저장·방 만들기 등 모든 쓰기가 거부되고 있습니다. 아래 JSON을 <b>seotda-28034-default-rtdb</b>(asia-southeast1) Realtime Database 규칙에 게시해야 열립니다. Firestore나 다른 데이터베이스에 게시하면 적용되지 않습니다.</div>
     <div class="ops-section">
       <h4>게시 순서</h4>
       <ol class="ops-list">
         <li>이 클라이언트를 먼저 배포합니다. 새 방에는 방 종류(ai·quick·friend)가 함께 저장됩니다.</li>
-        <li>Firebase 콘솔 → Realtime Database → 데이터베이스 <b>seotda-28034-default-rtdb</b>(asia-southeast1) → 규칙 탭에 아래 JSON 전체를 붙여넣고 게시합니다. 다른 데이터베이스나 Firestore에 게시하면 게임에는 적용되지 않습니다.</li>
+        <li>Firebase 콘솔 → Realtime Database → 데이터베이스 선택에서 <b>seotda-28034-default-rtdb</b>(asia-southeast1)를 고른 뒤 규칙 탭에 아래 JSON 전체를 붙여넣고 게시합니다. 다른 데이터베이스나 Firestore에 게시하면 게임에는 적용되지 않습니다. 게시 후 규칙 탭을 새로고침해 <b>cloudSaves</b>와 <b>serverMode</b>가 보이는지 확인하세요.</li>
         <li>Firebase 콘솔 → Authentication → Sign-in method에서 <b>이메일/비밀번호</b>와 <b>익명</b> 로그인을 모두 켭니다. 이메일/비밀번호가 꺼져 있으면 서버 계정 가입·다른 기기 복원이 안 되고 이 기기 기록으로만 플레이됩니다.</li>
         <li>Authentication → Settings → 승인된 도메인에 게임 공개 도메인(mnc2002hj-coder.github.io)을 추가합니다.</li>
         <li>게시 직후 두 기기 체크리스트로 공개 방·비공개 방·관전·재접속·방장 승계를 확인합니다.</li>
@@ -12640,15 +12731,15 @@ renderAvatarPickers();
         <li><span class="ops-badge ok">호환</span> <b>roomIndex 공개 메타데이터</b> — 방 목록·입장 전 정보는 방 번호·인원·상태·비공개 여부·방 종류만 읽습니다. 비밀번호 검증값과 개인 패는 없습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>rooms 비공개 입장</b> — 공개 방은 스스로 멤버가 되고, 비공개 방은 비밀번호 증명을 확인한 방장이 멤버를 추가해야 입장할 수 있습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>관전 제한</b> — 공개 방의 공개 게임 상태만 관전할 수 있고, 비공개 방은 관전이 막힙니다. 공개 상태에는 열리지 않은 패와 족보가 들어가지 않습니다.</li>
-        <li><span class="ops-badge ok">호환</span> <b>개인 패(private)</b> — 본인만 읽고 방장만 씁니다. 액션은 멤버 본인 또는 방장만 쓸 수 있고, 스탬프 액션 필드도 규칙에 포함했습니다.</li>
+        <li><span class="ops-badge ok">호환</span> <b>개인 패(private)</b> — 본인만 읽습니다. 일반 방은 방장이 쓰고, 서버 정산 방(serverMode=true, 생성 때만 정해지고 변경 불가)은 서버만 씁니다. 액션은 멤버 본인 또는 방장만 쓸 수 있습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>방장 승계(migration)</b> — 현재 방장이 멤버에게만 방장 자리를 넘기고, 승계 정보는 지정된 새 방장만 읽을 수 있습니다.</li>
-        <li><span class="ops-badge warn">게시 필요</span> <b>현재 게시된 규칙</b> — 2026-12-25 실제 서버 확인 결과, 지금 규칙에서는 cloudSaves 읽기·쓰기뿐 아니라 방 만들기(rooms·roomIndex 쓰기)도 거부됩니다. 서버 계정 가입·로그인과 방 목록 읽기는 되지만 기록 동기화와 친구 방 생성이 막힙니다. 아래 규칙을 위 데이터베이스에 게시하면 열리고, 그전까지는 이 기기 기록이 유지되며 게시 후 로그인·저장 때 자동으로 동기화됩니다.</li>
+        <li><span class="ops-badge warn">게시 필요</span> <b>현재 라이브 규칙</b> — 2026-12-25 테스트 계정 A/B·관전자·새 기기로 재확인한 결과, 가입·로그인과 방 목록 읽기는 되지만 cloudSaves·rooms·roomIndex·leaderboard·reports 쓰기가 전부 거부됐고, 존재하지 않는 방의 rooms 본체·private 경로 읽기가 200 null로 돌아와 읽기 규칙도 통합본과 다를 수 있는 상태입니다(실제 패가 저장된 방으로 타인 읽기가 되는지는 방 생성이 막혀 확인하지 못했습니다). 즉 지금 라이브 규칙은 아래 통합본이 아닙니다. 위 데이터베이스에 게시하면 열리고, 그전까지는 이 기기 기록이 유지되며 게시 후 로그인·저장 때 자동으로 동기화됩니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>서버 계정·cloudSaves</b> — 아이디+비밀번호를 Firebase Authentication 이메일/비밀번호 계정으로 만들고, 기록은 cloudSaves/&lt;uid&gt;에 ownerUid=본인 uid로 저장합니다. 본인만 읽기·쓰기·삭제할 수 있어 다른 기기에서 같은 아이디로 로그인하면 복원됩니다. 비밀번호는 저장본에 들어가지 않습니다.</li>
         <li><span class="ops-badge warn">옛 저장본 정리</span> <b>기존 cloudSaves</b> — 아이디_해시 형태의 옛 키 저장본은 새 클라이언트가 더 이상 읽지 않습니다. 기존 로컬 계정은 처음 로그인할 때 기기 기록을 서버 계정으로 이전하고, 이전 전 백업을 기기에 남깁니다. 옛 키는 콘솔에서 지워도 됩니다.</li>
         <li><span class="ops-badge warn">규칙 게시 전 수정 필요</span> <b>랭킹 첫 등록 상한</b> — 게시 간격은 규칙의 60초 조건에 맞췄지만, 첫 등록 때 자본금 500,000냥·승수 100·레벨 10을 넘는 계정은 거부될 수 있습니다. 기존 고레벨 계정 예외가 필요합니다.</li>
         <li><span class="ops-badge warn">규칙 게시 전 수정 필요</span> <b>빈 방 즉시 삭제</b> — 방장이 아닌 마지막 플레이어는 오래된 방만 지울 수 있어, 방금 빈 방은 목록에 잠시 남을 수 있습니다. 즉시 정리가 필요하면 종료 상태 처리 방식을 먼저 정해야 합니다.</li>
         <li><span class="ops-badge warn">새 방 필요</span> <b>구버전 방</b> — roomIndex나 방 종류가 없는 옛 방은 새 규칙에서 입장 전 정보를 읽지 못할 수 있습니다. 규칙 게시 뒤에는 방을 새로 만들어 테스트해야 합니다.</li>
-        <li><span class="ops-badge warn">배포 전 준비</span> <b>정산·셔플</b> — Cloud Functions 코드(handId 한 번만 정산·서버 셔플+씨앗 해시·내 패 본인만·친구 방 보상 분리·개인 잭팟)는 준비됐지만 아직 배포하지 않았습니다. 배포에는 Blaze 요금제 확인이 먼저이며, 그전까지는 기존 방식(폴백)으로 플레이됩니다. 환경설정 → 서버 정산·셔플 준비에서 순서를 확인하세요.</li>
+        <li><span class="ops-badge warn">배포 전 준비</span> <b>정산·셔플</b> — Cloud Functions 코드(handId 한 번만 정산·서버 셔플+씨앗 해시·내 패 본인만·친구 방 보상 분리·개인 잭팟)는 준비됐지만 아직 배포하지 않았습니다. 함수 배포에는 Blaze 요금제 확인이 먼저이며, 그전까지는 기존 방식(폴백)으로 플레이됩니다. 통합 규칙 자체는 지금 게시해도 일반 방이 깨지지 않습니다. 환경설정 → 서버 정산·셔플 준비에서 순서를 확인하세요.</li>
       </ul>
     </div>
     <button type="button" id="firebaseRulesCloseBtn" style="width:100%;margin-top:10px">닫기</button>
@@ -19202,7 +19293,8 @@ refreshMood();
 /* V37: 서버 정산·셔플 클라이언트 연동 (배포 전 준비)
    - 기본 스위치 꺼짐: 기존 방식(방장 배분·로컬 정산) 그대로, 게임이 깨지지 않는다.
    - 배포 후 전환: SERVER_SETTLEMENT_DEFAULT를 true로 바꾸거나 테스트 기기에서
-     localStorage 'seotdaServerSettlement'='on'. 규칙 게시와 함께 전환해야 한다.
+     localStorage 'seotdaServerSettlement'='on'. 통합 규칙은 먼저 게시해 둬도 되고,
+     서버 모드 방(serverMode=true)에서만 private 쓰기가 서버 전용이 된다.
    - 실제 Cloud Functions 배포 전에는 Blaze 요금제 확인이 먼저다(환경설정 안내 참고). */
 (function(){
   var SERVER_SETTLEMENT_DEFAULT=false;
