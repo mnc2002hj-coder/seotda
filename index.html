@@ -7321,8 +7321,11 @@ async function joinRoomByCode(targetCode,passwordAttempt,opts={}){
     }
     await enterRoom(c,{intent:info.isPrivate?'friend':joinIntent});
   }catch(e){
-    $('lobbyMsg').textContent='방 참가 오류: '+(e.code||e.message);
-    if(window.__rpgToast)window.__rpgToast(e.message||'방에 입장하지 못했습니다.');
+    const denied=(e.code==='PERMISSION_DENIED')||/permission/i.test(String(e.message||''));
+    $('lobbyMsg').textContent=denied
+      ?'⚠️ 서버 규칙이 방 입장을 막았습니다. Firebase Realtime Database(seotda-28034-default-rtdb) 규칙 게시가 필요합니다. 환경설정 → Firebase 규칙·호환성에서 게시 순서를 확인하세요.'
+      :'방 참가 오류: '+(e.code||e.message);
+    if(window.__rpgToast)window.__rpgToast(denied?'⚠️ 서버 규칙이 방 입장을 막았습니다. 규칙 게시가 필요합니다.':(e.message||'방에 입장하지 못했습니다.'));
   }
 }
 
@@ -7430,7 +7433,11 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3,opts={}){
     await enterRoom(c,{kind:roomKind,intent:roomKind});
     if(isPrivate&&window.__rpgToast)window.__rpgToast('🔒 비공개 방을 만들었습니다. 비밀번호는 초대 링크에 들어가지 않으니 따로 알려주세요.');
   }catch(e){
-    $('lobbyMsg').textContent='방 생성 오류: '+(e.code||e.message);
+    const denied=(e.code==='PERMISSION_DENIED')||/permission/i.test(String(e.message||''));
+    $('lobbyMsg').textContent=denied
+      ?'⚠️ 서버 규칙이 방 만들기를 막았습니다. Firebase Realtime Database(seotda-28034-default-rtdb) 규칙 게시가 필요합니다. 환경설정 → Firebase 규칙·호환성에서 게시 순서를 확인하세요. 혼자 AI전은 로컬 모드로 할 수 있습니다.'
+      :'방 생성 오류: '+(e.code||e.message);
+    if(window.__rpgToast)window.__rpgToast(denied?'⚠️ 서버 규칙이 방 만들기를 막았습니다. 규칙 게시가 필요합니다.':'방을 만들지 못했습니다.');
   }
 }
 
@@ -12612,7 +12619,7 @@ renderAvatarPickers();
       <h4>게시 순서</h4>
       <ol class="ops-list">
         <li>이 클라이언트를 먼저 배포합니다. 새 방에는 방 종류(ai·quick·friend)가 함께 저장됩니다.</li>
-        <li>Firebase 콘솔 → Realtime Database → 규칙에 아래 JSON 전체를 붙여넣고 게시합니다.</li>
+        <li>Firebase 콘솔 → Realtime Database → 데이터베이스 <b>seotda-28034-default-rtdb</b>(asia-southeast1) → 규칙 탭에 아래 JSON 전체를 붙여넣고 게시합니다. 다른 데이터베이스나 Firestore에 게시하면 게임에는 적용되지 않습니다.</li>
         <li>Firebase 콘솔 → Authentication → Sign-in method에서 <b>이메일/비밀번호</b>와 <b>익명</b> 로그인을 모두 켭니다. 이메일/비밀번호가 꺼져 있으면 서버 계정 가입·다른 기기 복원이 안 되고 이 기기 기록으로만 플레이됩니다.</li>
         <li>Authentication → Settings → 승인된 도메인에 게임 공개 도메인(mnc2002hj-coder.github.io)을 추가합니다.</li>
         <li>게시 직후 두 기기 체크리스트로 공개 방·비공개 방·관전·재접속·방장 승계를 확인합니다.</li>
@@ -12635,7 +12642,7 @@ renderAvatarPickers();
         <li><span class="ops-badge ok">호환</span> <b>관전 제한</b> — 공개 방의 공개 게임 상태만 관전할 수 있고, 비공개 방은 관전이 막힙니다. 공개 상태에는 열리지 않은 패와 족보가 들어가지 않습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>개인 패(private)</b> — 본인만 읽고 방장만 씁니다. 액션은 멤버 본인 또는 방장만 쓸 수 있고, 스탬프 액션 필드도 규칙에 포함했습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>방장 승계(migration)</b> — 현재 방장이 멤버에게만 방장 자리를 넘기고, 승계 정보는 지정된 새 방장만 읽을 수 있습니다.</li>
-        <li><span class="ops-badge warn">게시 필요</span> <b>현재 게시된 규칙</b> — 지금 규칙에서는 cloudSaves 읽기·쓰기가 거부돼 서버 계정 가입·로그인은 되지만 기록 동기화는 막힙니다. 아래 규칙을 게시하면 열리고, 그전까지는 이 기기 기록이 유지되며 게시 후 로그인·저장 때 자동으로 동기화됩니다.</li>
+        <li><span class="ops-badge warn">게시 필요</span> <b>현재 게시된 규칙</b> — 2026-12-25 실제 서버 확인 결과, 지금 규칙에서는 cloudSaves 읽기·쓰기뿐 아니라 방 만들기(rooms·roomIndex 쓰기)도 거부됩니다. 서버 계정 가입·로그인과 방 목록 읽기는 되지만 기록 동기화와 친구 방 생성이 막힙니다. 아래 규칙을 위 데이터베이스에 게시하면 열리고, 그전까지는 이 기기 기록이 유지되며 게시 후 로그인·저장 때 자동으로 동기화됩니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>서버 계정·cloudSaves</b> — 아이디+비밀번호를 Firebase Authentication 이메일/비밀번호 계정으로 만들고, 기록은 cloudSaves/&lt;uid&gt;에 ownerUid=본인 uid로 저장합니다. 본인만 읽기·쓰기·삭제할 수 있어 다른 기기에서 같은 아이디로 로그인하면 복원됩니다. 비밀번호는 저장본에 들어가지 않습니다.</li>
         <li><span class="ops-badge warn">옛 저장본 정리</span> <b>기존 cloudSaves</b> — 아이디_해시 형태의 옛 키 저장본은 새 클라이언트가 더 이상 읽지 않습니다. 기존 로컬 계정은 처음 로그인할 때 기기 기록을 서버 계정으로 이전하고, 이전 전 백업을 기기에 남깁니다. 옛 키는 콘솔에서 지워도 됩니다.</li>
         <li><span class="ops-badge warn">규칙 게시 전 수정 필요</span> <b>랭킹 첫 등록 상한</b> — 게시 간격은 규칙의 60초 조건에 맞췄지만, 첫 등록 때 자본금 500,000냥·승수 100·레벨 10을 넘는 계정은 거부될 수 있습니다. 기존 고레벨 계정 예외가 필요합니다.</li>
