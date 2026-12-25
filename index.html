@@ -4376,7 +4376,7 @@ button.glance-cell{font:inherit;color:inherit;cursor:pointer;box-shadow:none}
 
 </style>
 <style id="bank-manager-npc-v37">
-/* 은행장 NPC: 이름표 · 말풍선 반응 · 수집 썸네일 (연출만, 승률·이자 조건 영향 없음) */
+/* 은행장 NPC: 이름표 · 말풍선 반응 · 수집 썸네일 · 신용등급 카드 (승률 영향 없음) */
 .banker-nameplate{position:absolute;left:12px;bottom:10px;z-index:4;display:flex;align-items:center;gap:8px;
   padding:6px 11px 6px 8px;border-radius:999px;line-height:1.15;color:#fff7dc;
   background:linear-gradient(180deg,rgba(42,18,74,.94),rgba(20,8,38,.94));
@@ -4406,6 +4406,43 @@ button.glance-cell{font:inherit;color:inherit;cursor:pointer;box-shadow:none}
   .collection-thumb{width:48px;height:48px}
 }
 @media(prefers-reduced-motion:reduce){.banker-bubble-pop{animation:none}}
+/* 신용등급 카드 · 전당포 주인 · 퀘스트 NPC */
+.credit-card{margin:10px 0 4px;padding:12px;border-radius:14px;text-align:left;
+  background:linear-gradient(160deg,rgba(42,18,74,.92),rgba(20,8,38,.95));
+  border:1.5px solid rgba(245,212,126,.75);color:#fff7dc}
+.credit-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.credit-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  font-size:15px;font-weight:1000;color:#2a1700;background:linear-gradient(180deg,#ffe9a9,#d99a2b);
+  border:1.5px solid #fff0bc;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.credit-badge.g0{background:linear-gradient(180deg,#fca5a5,#dc2626);color:#fff;border-color:#fecaca}
+.credit-badge.g1{background:linear-gradient(180deg,#fdba74,#ea580c);color:#fff;border-color:#fed7aa}
+.credit-badge.g2{background:linear-gradient(180deg,#e7e5e4,#a8a29e);color:#1c1917;border-color:#f5f5f4}
+.credit-badge.g3{background:linear-gradient(180deg,#a5f3fc,#0891b2);color:#fff;border-color:#cffafe}
+.credit-score{font-size:13px;font-weight:900;color:#e9d5ff}
+.credit-benefit{margin-left:auto;font-size:12px;font-weight:900;color:#ffe9a9;text-align:right;line-height:1.5}
+.credit-track{height:12px;border-radius:999px;background:rgba(0,0,0,.6);
+  border:1px solid rgba(245,212,126,.4);overflow:hidden;margin:10px 0 5px}
+.credit-track i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#d99a2b);border-radius:999px}
+.credit-next{font-size:12px;color:#ddd6fe;line-height:1.55}
+.credit-break{font-size:11.5px;color:#c4b5fd;line-height:1.6;margin-top:6px}
+.credit-guide-btn{width:100%;min-height:44px;margin-top:9px;border-radius:11px;font-size:13.5px;font-weight:1000}
+.credit-guide{margin-top:9px;padding:10px;border-radius:11px;background:rgba(0,0,0,.42);
+  font-size:12.5px;line-height:1.65;color:#ede9fe}
+.credit-guide b{color:#ffe9a9}
+.credit-guide table{width:100%;border-collapse:collapse;margin:7px 0;font-size:12px}
+.credit-guide td,.credit-guide th{padding:5px 6px;border-bottom:1px solid rgba(196,181,253,.25);text-align:left}
+.credit-guide tr.me td{background:rgba(245,212,126,.16);font-weight:1000;color:#ffe9a9}
+.quest-npc-enter-btn img{object-position:24% 18%}
+.quest-npc-head{position:relative;border-radius:16px;overflow:hidden;margin-bottom:12px;
+  border:2px solid rgba(45,212,191,.65);background:linear-gradient(160deg,rgba(4,47,46,.95),rgba(2,24,24,.97))}
+.quest-npc-head img{width:100%;height:170px;object-fit:cover;object-position:left 22%;display:block}
+.quest-npc-head .bank-title{left:auto;right:10px;top:10px;text-align:right;z-index:3}
+.quest-npc-bubble{position:absolute;right:10px;top:66px;max-width:54%;z-index:3;line-height:1.45;
+  background:rgba(240,253,250,.97);color:#042f2e;border-radius:14px;padding:9px 11px;
+  font-size:12.5px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.quest-npc-bubble::after{content:"";position:absolute;left:-7px;top:16px;border:7px solid transparent;
+  border-right-color:rgba(240,253,250,.97);border-left:0}
+@media(max-width:420px){.quest-npc-head img{height:150px}.quest-npc-bubble{max-width:56%}}
 </style>
 </head>
 <body>
@@ -4647,14 +4684,14 @@ window.__startSeotdaFromTitle = function(){
     </div>
     <button type="button" id="bankEnterBtn" class="bank-enter-btn" aria-label="은행장 요괴 은행 들어가기 — 은행·금고·전당포 구경하기">
       <img loading="lazy" decoding="async" src="assets/bank-manager-yokai.webp" alt="은행장 요괴 NPC">
-      <span class="bank-enter-main"><b>👹 은행장 · 요괴 은행 들어가기</b><small>은행장 NPC가 은행 · 금고 · 전당포를 안내해요 — 빚이 없어도 그냥 구경할 수 있어요</small><small class="bank-enter-sum" id="bankEnterSummary">내 빚 0냥 · 금고 0냥</small></span>
+      <span class="bank-enter-main"><b>👹 은행장 · 요괴 은행 들어가기</b><small>은행장 NPC가 신용등급·대출 한도를 맡고, 전당포는 감정사 옥련이 안내해요 — 빚이 없어도 그냥 구경할 수 있어요</small><small class="bank-enter-sum" id="bankEnterSummary">내 빚 0냥 · 금고 0냥</small></span>
       <span class="bank-enter-go">들어가기 ›</span>
     </button>
     <div id="bankPanel" class="bank-panel hidden" aria-label="요괴 은행">
       <div class="bank-banner" id="bankBanner">
         <img loading="lazy" decoding="async" id="bankYokaiImg" src="assets/bank-manager-yokai.webp" alt="양복과 안경을 쓴 은행장 요괴 NPC가 엽전 장부를 펼친 모습">
         <div class="bank-title"><b>👹 요괴 은행</b><small>빌리기 · 갚기 · 내 빚 현황</small></div>
-        <div class="banker-nameplate" aria-label="은행장 NPC"><span class="bn-seal" aria-hidden="true">냥</span><span><b>은행장</b><small>요괴 은행장 · 장부 담당</small></span></div>
+        <div class="banker-nameplate" aria-label="은행장 NPC"><span class="bn-seal" aria-hidden="true">냥</span><span><b>은행장</b><small>요괴 은행장 · 신용등급·대출 한도 담당</small></span></div>
         <div class="bank-bubble" id="bankBubble" aria-live="polite">어서 오십시오. 장부는 제가 맡고 있습니다. 빌리기와 갚기, 천천히 살펴보시죠.</div>
       </div>
       <div class="bank-body">
@@ -4663,6 +4700,18 @@ window.__startSeotdaFromTitle = function(){
           <div><small>붙은 이자</small><b id="bankInterest">0냥</b></div>
           <div><small>갚을 총액</small><b id="bankTotal">0냥</b></div>
           <div><small>연체까지</small><b id="bankOverdue">빚 없음</b></div>
+        </div>
+        <div class="credit-card" id="creditCard" aria-label="내 신용등급">
+          <div class="credit-top">
+            <span class="credit-badge g2" id="creditBadge">신용등급 보통</span>
+            <span class="credit-score" id="creditScore">58점</span>
+            <span class="credit-benefit" id="creditBenefit"></span>
+          </div>
+          <div class="credit-track" role="progressbar" aria-label="다음 신용등급까지 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="creditTrack"><i id="creditFill" style="width:0%"></i></div>
+          <div class="credit-next" id="creditNext"></div>
+          <div class="credit-break" id="creditBreak"></div>
+          <button type="button" class="credit-guide-btn" id="creditGuideBtn" aria-expanded="false">📖 신용등급 올리는 법 · 등급별 혜택 보기</button>
+          <div class="credit-guide hidden" id="creditGuide"></div>
         </div>
         <div class="bank-limit" id="bankLimitDesc"></div>
         <div class="bank-row-label">💸 빌리기</div>
@@ -4700,9 +4749,14 @@ window.__startSeotdaFromTitle = function(){
           <button type="button" id="rescueBtn">구제금 50,000냥 받기<small>하루 3번 · 갚지 않아도 됩니다</small></button>
           <div id="bankRescueInfo"></div>
         </div>
-        <div class="bank-note">이자: 하루 1% 단리 · 빌린 날은 이자 없음, 다음 날부터 부과 · 7일 초과 연체 시 하루 1.5% · 이자 총합은 원금의 50%까지만 붙습니다. 빚이 있어도 게임은 막히지 않고, 빚은 계정에 저장되어 다음 로그인에도 유지됩니다. 판 안 긴급 대출(칩)은 은행 빚과 별도입니다.</div>
+        <div class="bank-note">이자: 신용등급별 하루 0.6~1.0% 단리(기존 1%에서 등급별 할인) · 빌린 날은 이자 없음, 다음 날부터 부과 · 7일 초과 연체 시 등급과 상관없이 하루 1.5% · 이자 총합은 원금의 50%까지만 붙습니다. 등급이 떨어져 한도가 줄어도 이미 빌린 돈은 강제 상환되지 않습니다. 빚이 있어도 게임은 막히지 않고, 빚과 신용 기록은 계정에 저장되어 다음 로그인에도 유지됩니다. 판 안 긴급 대출(칩)은 은행 빚과 별도입니다.</div>
       </div>
     </div>
+    <button type="button" id="questNpcEnterBtn" class="bank-enter-btn quest-npc-enter-btn" aria-label="심부름꾼 바람이의 오늘의 퀘스트 보기">
+      <img loading="lazy" decoding="async" src="assets/quest-runner-yokai.webp" alt="저잣거리 심부름꾼 요괴 바람이 NPC">
+      <span class="bank-enter-main"><b>📜 심부름꾼 바람이 · 오늘의 퀘스트</b><small>매일 퀘스트 3개가 새로 와요 — 자정에 초기화되고, 보상은 냥·티켓·꾸미기예요</small><small class="bank-enter-sum" id="questNpcSummary">오늘 퀘스트 확인 중…</small></span>
+      <span class="bank-enter-go">보기 ›</span>
+    </button>
     <div class="friend-reward-notice" id="friendRewardNoticeLobby"><b>👥 친구 방은 랭킹·잭팟 지급 제외</b> · 초대·비밀번호·친구 대전에서는 시즌 점수·랭킹 승수·대회 티켓 등 경쟁 보상이 쌓이지 않습니다. AI전·빠른 대전·대회는 기존대로예요.</div>
     <div class="portal-room-actions">
       <div class="portal-action-box"><b>방 만들기</b><p>6자리 방 번호를 만들어 친구와 함께하세요. 빈자리는 AI 타짜가 채웁니다.</p><button id="create">새 방 만들기</button></div>
@@ -7952,6 +8006,7 @@ document.addEventListener('click',async(e)=>{
       if($('vaultHint'))$('vaultHint').textContent='';
       refreshVaultModal(false);
       if(window.__bankerSay)window.__bankerSay(id==='vaultDepositBtn'?'vaultDeposit':'vaultWithdraw',{amount:fmt(amount)},'vault');
+      if(id==='vaultDepositBtn'&&window.__questProgress)window.__questProgress('vault',1);
       if(window.__rpgToast)window.__rpgToast(res.msg);
     }
     return;
@@ -12700,7 +12755,7 @@ renderAvatarPickers();
     <div class="loan-modal-title" id="privacyTitle">🔒 개인정보 안내</div>
     <div class="privacy-sec"><h4>수집하는 항목</h4>
       <ul>
-        <li><b>이 기기에 저장:</b> 아이디, 닉네임, 비밀번호(해시로 변환해 저장), 아바타 사진, 자본금·레벨·칭호·전적 등 게임 기록, 금고·은행 빚·전당포 맡긴 물건 기록, 차단·신고 기록</li>
+        <li><b>이 기기에 저장:</b> 아이디, 닉네임, 비밀번호(해시로 변환해 저장), 아바타 사진, 자본금·레벨·칭호·전적 등 게임 기록, 금고·은행 빚·신용등급·전당포 맡긴 물건·일일 퀘스트 기록, 차단·신고 기록</li>
         <li><b>서버 계정·동기화(Firebase):</b> 아이디에서 내부적으로 변환한 로그인 식별자(실제 이메일이 아니며 메일을 보내지 않습니다), 계정 식별자(uid), 닉네임, 아바타 사진, 자본금·금고·레벨·전적·수집·꾸미기·개인 잭팟 등 게임 기록. 비밀번호는 Firebase Authentication이 처리하며 게임 기록이나 클라우드 저장본에 평문으로 넣지 않습니다.</li>
         <li><b>온라인 대전 시 서버(Firebase)로 전송:</b> 닉네임, 아바타 사진, 방 번호와 방 상태, 베팅·패 선택 등 게임 진행 정보, 계정 식별자</li>
         <li><b>온라인 랭킹 공개:</b> 닉네임, 자본금, 승수, 레벨이 최근 상대 랭킹에 보입니다. 계정을 삭제하면 랭킹 기록도 함께 지워집니다.</li>
@@ -13077,7 +13132,7 @@ renderAvatarPickers();
   /* 대회는 100명 멀티테이블: 5명씩 20테이블, 파산 탈락, 파이널 테이블 5명.
      상금 풀 = 참가비 × 100명, 순위별 배분 합계 100%. */
 
-  function defaults(){return {wallet:100000,vault:0,jackpotPool:100000,jackpotPaidTotal:0,jackpotWins:0,level:1,exp:0,hands:0,wins:0,friendHands:0,friendWins:0,rankWins:0,rankPublishHold:false,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false,pawnLoans:[],pawnSeized:{},seasonPendingReward:null,amuletsOwned:[],equippedAmulet:'',giftThrows:0,collectionRewardsClaimed:[],seasonBestFame:0};}
+  function defaults(){return {wallet:100000,vault:0,jackpotPool:100000,jackpotPaidTotal:0,jackpotWins:0,level:1,exp:0,hands:0,wins:0,friendHands:0,friendWins:0,rankWins:0,rankPublishHold:false,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false,pawnLoans:[],pawnSeized:{},seasonPendingReward:null,amuletsOwned:[],equippedAmulet:'',giftThrows:0,collectionRewardsClaimed:[],seasonBestFame:0,credit:null,questNpc:null};}
   function mergeSave(d){
     var base=defaults();
     if(d&&typeof d==='object'){for(var k in base){ if(d[k]!==undefined)base[k]=d[k]; }}
@@ -13091,7 +13146,8 @@ renderAvatarPickers();
       totalBorrowed:Math.max(0,Math.floor(Number(base.debtInfo.totalBorrowed)||0)),
       interestPaid:Math.max(0,Math.floor(Number(base.debtInfo.interestPaid)||0)),
       borrowedAt:(typeof base.debtInfo.borrowedAt==='string')?base.debtInfo.borrowedAt:'',
-      lastInterestDate:(typeof base.debtInfo.lastInterestDate==='string')?base.debtInfo.lastInterestDate:''
+      lastInterestDate:(typeof base.debtInfo.lastInterestDate==='string')?base.debtInfo.lastInterestDate:'',
+      overdueCounted:!!base.debtInfo.overdueCounted
     };
     if(base.debt>0&&base.debtInfo.principal===0&&base.debtInfo.interest===0){
       /* 옛 대출금: 원금으로 옮기고 오늘부터 이자 계산을 시작한다(빌린 날 이자 없음) */
@@ -13192,6 +13248,24 @@ renderAvatarPickers();
     if(!Array.isArray(base.collectionRewardsClaimed))base.collectionRewardsClaimed=[];
     base.collectionRewardsClaimed=base.collectionRewardsClaimed.filter(function(x){return typeof x==='string';}).slice(0,40);
     base.seasonBestFame=Math.max(0,Math.floor(Number(base.seasonBestFame)||0));
+    /* 신용등급 기록: 없으면 첫 은행 방문 때 기존 기록으로 소급 산정한다 */
+    if(base.credit&&typeof base.credit==='object'&&base.credit.seeded){
+      base.credit={seeded:true,
+        onTimePayoffs:Math.max(0,Math.floor(Number(base.credit.onTimePayoffs)||0)),
+        latePayoffs:Math.max(0,Math.floor(Number(base.credit.latePayoffs)||0)),
+        overdueCount:Math.max(0,Math.floor(Number(base.credit.overdueCount)||0)),
+        totalRepaid:Math.max(0,Math.floor(Number(base.credit.totalRepaid)||0)),
+        bestGrade:Math.min(4,Math.max(0,Math.floor(Number(base.credit.bestGrade)||0))),
+        lastGrade:Math.min(4,Math.max(0,Math.floor(Number(base.credit.lastGrade)||0)))};
+    }else base.credit=null;
+    /* 일일 퀘스트 NPC 기록 */
+    if(base.questNpc&&typeof base.questNpc==='object'){
+      base.questNpc={date:(typeof base.questNpc.date==='string')?base.questNpc.date:'',
+        ids:Array.isArray(base.questNpc.ids)?base.questNpc.ids.filter(function(x){return typeof x==='string';}).slice(0,3):[],
+        progress:(base.questNpc.progress&&typeof base.questNpc.progress==='object')?base.questNpc.progress:{},
+        claimed:Array.isArray(base.questNpc.claimed)?base.questNpc.claimed.filter(function(x){return typeof x==='string';}).slice(0,4):[],
+        doneTotal:Math.max(0,Math.floor(Number(base.questNpc.doneTotal)||0))};
+    }else base.questNpc=null;
     if(!Array.isArray(base.recentOpponents))base.recentOpponents=[];
     base.recentOpponents=base.recentOpponents.filter(function(x){return x&&x.uid&&x.name;}).slice(0,12).map(function(x){return {uid:x.uid,name:String(x.name).slice(0,20),lastAt:Math.floor(Number(x.lastAt)||0)};});
     return base;
@@ -13773,7 +13847,11 @@ renderAvatarPickers();
     {id:'nareugi3',name:'판돈 탈출의 신',cond:'나르기로 3회 챙기기',test:function(){return S.nareugiWins>=3;}},
     {id:'clash10',name:'명승부 장인',cond:'땡 이상 상대와 붙어 10승',test:function(){return S.clashWins>=10;}},
     {id:'bigpot5',name:'큰 판의 주인공',cond:'판돈 15만냥 이상 판에서 5승',test:function(){return (S.bigPotWins||0)>=5;}},
-    {id:'level20',name:'섯다의 신',cond:'레벨 20 달성',test:function(){return S.level>=20;}}
+    {id:'level20',name:'섯다의 신',cond:'레벨 20 달성',test:function(){return S.level>=20;}},
+    {id:'credit_good',name:'은행장의 단골',cond:'신용등급 우량 달성',test:function(){return !!(S.credit&&S.credit.bestGrade>=3);}},
+    {id:'credit_king',name:'요괴왕 신용',cond:'신용등급 요괴왕 신용 달성',test:function(){return !!(S.credit&&S.credit.bestGrade>=4);}},
+    {id:'credit_payoff3',name:'장부의 귀인',cond:'은행 빚 기한 내 완납 3회',test:function(){return !!(S.credit&&S.credit.onTimePayoffs>=3);}},
+    {id:'quest10',name:'저잣거리 단골',cond:'바람이 퀘스트 누적 10개 완료',test:function(){return !!(S.questNpc&&S.questNpc.doneTotal>=10);}}
   ];
   function equippedTitleName(){
     var t=null;
@@ -14615,6 +14693,10 @@ renderAvatarPickers();
           (g.players||[]).forEach(function(p){
             if(p.uid!==me.uid&&!p.folded&&p.score&&typeof p.score.score==='number'&&p.score.score>oppBest)oppBest=p.score.score;
           });
+          questProgress('hands',1);
+          if(won)questProgress('wins',1);
+          if(myScore>=200)questProgress('special',1);
+          if(friendHand)questProgress('friend',1);
           var expGain=me.folded?5:10, reasons=[];
           if(won){expGain+=20; reasons.push('승리');}
           var handBonus=0;
@@ -14832,7 +14914,123 @@ renderAvatarPickers();
     if(S.debt<=0||!d.borrowedAt)return 0;
     return Math.max(0,dayDiff(d.borrowedAt,todayStr()));
   }
-  function bankDailyRateForAge(ageDays){return ageDays>BANK_OVERDUE_DAYS?BANK_OVERDUE_RATE:BANK_RATE;}
+  /* ---------- 신용등급 (은행장 담당) ----------
+     5단계: 위험 → 주의 → 보통 → 우량 → 요괴왕 신용. 점수는 상환 이력·연체·
+     부채 비율·금고 잔액·전적으로 산정하고, 기존 계정은 첫 산정 때 보유 기록으로
+     소급한다. 혜택은 대출 한도 가산과 이율 할인뿐이며 카드 확률·승률에는
+     영향이 없다. 등급이 떨어져 한도가 줄어도 기존 대출은 강제 상환되지 않는다.
+     연체(7일 초과) 이율은 등급과 상관없이 기존 하루 1.5%를 유지한다. */
+  var CREDIT_GRADES=[
+    {name:'위험',min:0,limitBonus:-100000,rate:0.010,icon:'🔴'},
+    {name:'주의',min:40,limitBonus:0,rate:0.010,icon:'🟠'},
+    {name:'보통',min:55,limitBonus:100000,rate:0.009,icon:'⚪'},
+    {name:'우량',min:70,limitBonus:300000,rate:0.008,icon:'🔵'},
+    {name:'요괴왕 신용',min:85,limitBonus:500000,rate:0.006,icon:'👑'}
+  ];
+  function creditGradeOf(score){
+    var idx=0;
+    CREDIT_GRADES.forEach(function(g,i){if(score>=g.min)idx=i;});
+    return idx;
+  }
+  function creditScoreOf(st,ageDays){
+    var c=(st.credit&&st.credit.seeded)?st.credit:{onTimePayoffs:0,latePayoffs:0,overdueCount:0,totalRepaid:0};
+    var debt=Math.max(0,Math.floor(Number(st.debt)||0));
+    var wallet=Math.max(0,Math.floor(Number(st.wallet)||0));
+    var vault=Math.max(0,Math.floor(Number(st.vault)||0));
+    var parts=[{label:'기본',pts:50}];
+    var payoffPts=Math.min(24,(c.onTimePayoffs||0)*8)+Math.min(6,(c.latePayoffs||0)*2);
+    if(payoffPts)parts.push({label:'완납 이력',pts:payoffPts});
+    var repaidPts=c.totalRepaid>=1000000?10:(c.totalRepaid>=500000?6:(c.totalRepaid>=100000?3:0));
+    if(repaidPts)parts.push({label:'상환 총액',pts:repaidPts});
+    var overduePts=-Math.min(18,(c.overdueCount||0)*6);
+    if(debt>0&&ageDays>BANK_OVERDUE_DAYS)overduePts-=Math.min(30,15+(ageDays-BANK_OVERDUE_DAYS)*2);
+    if(overduePts)parts.push({label:'연체',pts:overduePts});
+    var seized=st.pawnSeized?Object.keys(st.pawnSeized).length:0;
+    if(seized)parts.push({label:'전당포 압류',pts:-Math.min(12,seized*4)});
+    var ratio=debt>0?debt/Math.max(1,wallet+vault+debt):0;
+    var ratioPts=debt<=0?8:(ratio<0.2?4:(ratio<0.5?0:(ratio<0.8?-8:-15)));
+    parts.push({label:debt<=0?'빚 없음':'부채 비율',pts:ratioPts});
+    var vaultPts=vault>=1000000?12:(vault>=500000?9:(vault>=200000?6:(vault>=50000?3:0)));
+    if(vaultPts)parts.push({label:'금고 잔액',pts:vaultPts});
+    var recordPts=(st.wins>=100?10:(st.wins>=50?6:(st.wins>=10?3:0)))
+      +Math.min(4,(st.tourneyWins||0)*2);
+    if(recordPts)parts.push({label:'전적',pts:recordPts});
+    var score=parts.reduce(function(a,x){return a+x.pts;},0);
+    score=Math.max(0,Math.min(100,score));
+    return {score:score,parts:parts,ratio:ratio};
+  }
+  function creditEnsure(){
+    if(S.credit&&S.credit.seeded)return S.credit;
+    /* 기존 계정 소급: 이자 납부 기록이 있고 빚이 없으면 과거 완납 1회로 인정하고,
+       현재 연체 중이면 연체 1회로 기록한다. 나머지는 현재 기록으로 산정한다. */
+    var d=debtInfo(), age=bankDebtAgeDays();
+    S.credit={seeded:true,
+      onTimePayoffs:(S.debt<=0&&d.interestPaid>0)?1:0,
+      latePayoffs:0,
+      overdueCount:(S.debt>0&&age>BANK_OVERDUE_DAYS)?1:0,
+      totalRepaid:d.interestPaid||0,bestGrade:0,lastGrade:0};
+    if(S.debt>0&&age>BANK_OVERDUE_DAYS)d.overdueCounted=true;
+    var idx=creditGradeOf(creditScoreOf(S,age).score);
+    S.credit.bestGrade=idx; S.credit.lastGrade=idx;
+    save();
+    return S.credit;
+  }
+  function creditState(){
+    creditEnsure();
+    var age=bankDebtAgeDays();
+    var sc=creditScoreOf(S,age);
+    var idx=creditGradeOf(sc.score);
+    return {score:sc.score,parts:sc.parts,ratio:sc.ratio,idx:idx,grade:CREDIT_GRADES[idx],
+      next:idx<4?CREDIT_GRADES[idx+1]:null,age:age};
+  }
+  function creditRate(){return creditState().grade.rate;}
+  function creditRateText(rate){return (Math.round(rate*10000)/100)+'%';}
+  var creditPendingSay=null;
+  function creditRefresh(){
+    var st=creditState(), c=S.credit, changed=false;
+    if(st.idx!==c.lastGrade){
+      var up=st.idx>c.lastGrade;
+      creditPendingSay={kind:up?'gradeUp':'gradeDown',
+        vars:{grade:st.grade.name,score:st.score,
+          limit:(st.grade.limitBonus>=0?'+':'')+fmt(st.grade.limitBonus),
+          rate:creditRateText(st.grade.rate)}};
+      c.lastGrade=st.idx; changed=true;
+      if(st.idx>c.bestGrade){
+        c.bestGrade=st.idx;
+        if(st.idx>=4){
+          if(!Array.isArray(S.cosmeticOwned))S.cosmeticOwned=[];
+          if(S.cosmeticOwned.indexOf('frame:gold')<0){
+            S.cosmeticOwned.push('frame:gold');
+            toast('👑 요괴왕 신용 달성! 꾸미기 「황금 테두리」가 열렸습니다.');
+          }
+        }
+        checkTitles(false);
+      }
+    }
+    if(changed)save();
+    return st;
+  }
+  function bankerSayCreditOr(kind,vars,tab){
+    if(creditPendingSay){
+      var p=creditPendingSay; creditPendingSay=null;
+      bankerSay(p.kind,p.vars,tab||'bank');
+    }else bankerSay(kind,vars,tab);
+  }
+  window.__creditState=function(){
+    var st=creditState();
+    return {score:st.score,grade:st.grade.name,idx:st.idx,
+      limitBonus:st.grade.limitBonus,rate:st.grade.rate,
+      next:st.next?{name:st.next.name,min:st.next.min}:null,
+      record:{onTimePayoffs:S.credit.onTimePayoffs,latePayoffs:S.credit.latePayoffs,
+        overdueCount:S.credit.overdueCount,totalRepaid:S.credit.totalRepaid,bestGrade:S.credit.bestGrade}};
+  };
+  window.__creditGradeText=function(){
+    var st=creditState();
+    return '신용 '+st.grade.name+' '+st.score+'점';
+  };
+  function bankDailyRateForAge(ageDays){
+    return ageDays>BANK_OVERDUE_DAYS?BANK_OVERDUE_RATE:creditRate();
+  }
   function accrueBankInterest(){
     var d=debtInfo();
     if(d.principal<=0){syncDebtTotal();return 0;}
@@ -14853,7 +15051,12 @@ renderAvatarPickers();
       d.interest+=todayInterest; added+=todayInterest;
     }
     d.lastInterestDate=today;
-    syncDebtTotal(); save();
+    syncDebtTotal();
+    if(bankDebtAgeDays()>BANK_OVERDUE_DAYS&&!d.overdueCounted){
+      d.overdueCounted=true;
+      creditEnsure(); S.credit.overdueCount+=1;
+    }
+    save();
     return added;
   }
   function bankLimit(){
@@ -14862,26 +15065,40 @@ renderAvatarPickers();
     var base=300000;
     var equityPart=Math.min(300000,Math.floor(Math.max(0,equity)/2/1000)*1000);
     var recordPart=Math.min(150000,(S.wins||0)*2000+(S.tourneyWins||0)*20000);
-    var limit=Math.min(1000000,base+equityPart+recordPart);
-    return {base:base,equity:equity,equityPart:equityPart,recordPart:recordPart,limit:limit,remaining:Math.max(0,limit-S.debt)};
+    var credit=creditState();
+    var limit=Math.max(150000,Math.min(1500000,
+      base+equityPart+recordPart+credit.grade.limitBonus));
+    return {base:base,equity:equity,equityPart:equityPart,recordPart:recordPart,
+      creditBonus:credit.grade.limitBonus,credit:credit,
+      limit:limit,remaining:Math.max(0,limit-S.debt)};
   }
   function repayDebtAlloc(amount){
     var d=debtInfo();
+    var ageBefore=bankDebtAgeDays(), hadDebt=(d.principal+d.interest)>0;
     amount=Math.max(0,Math.min(Math.floor(Number(amount)||0),d.principal+d.interest));
     var interestPart=Math.min(amount,d.interest);
     var principalPart=amount-interestPart;
     d.interest-=interestPart; d.interestPaid+=interestPart; d.principal-=principalPart;
+    var payoff=hadDebt&&amount>0&&(d.principal+d.interest)<=0;
     if(d.principal+d.interest<=0){
-      d.principal=0;d.interest=0;d.totalBorrowed=0;d.interestPaid=0;d.borrowedAt='';d.lastInterestDate='';
+      d.principal=0;d.interest=0;d.totalBorrowed=0;d.interestPaid=0;d.borrowedAt='';d.lastInterestDate='';d.overdueCounted=false;
     }
     syncDebtTotal();
-    return {amount:amount,interestPart:interestPart,principalPart:principalPart};
+    if(amount>0){
+      creditEnsure();
+      S.credit.totalRepaid+=amount;
+      if(payoff){
+        if(ageBefore>BANK_OVERDUE_DAYS)S.credit.latePayoffs+=1;
+        else S.credit.onTimePayoffs+=1;
+      }
+    }
+    return {amount:amount,interestPart:interestPart,principalPart:principalPart,payoff:payoff};
   }
   function bankMaxRepay(){return Math.min(S.debt,Math.max(0,S.wallet-BROKE_LIMIT));}
 
   /* ---------- 은행장 NPC ----------
-     요괴 은행의 안내자. 입장·대출·상환·연체·금고·전당포 행동에 말풍선으로만
-     반응한다. 카드 확률·승률·이자 조건에는 어떤 영향도 없다. */
+     요괴 은행의 안내자이자 신용등급·대출 한도 담당. 입장·대출·상환·연체·등급
+     변화에 말풍선으로 반응한다. 카드 확률·승률에는 어떤 영향도 없다. */
   var BANKER_NAME='은행장';
   var BANKER_LINES={
     enter:[
@@ -14889,7 +15106,7 @@ renderAvatarPickers();
       '오셨군요. 엽전 장부는 늘 열려 있습니다. 구경만 하셔도 좋습니다.',
       '은행장입니다. 급한 돈이든 맡길 돈이든, 순서대로 안내하겠습니다.'],
     bankGuide:[
-      '대출 한도와 갚을 총액은 장부에 그대로 적혀 있습니다. 이자는 하루 1%, 빌린 날은 붙지 않습니다.',
+      '대출 한도와 신용등급은 장부에 그대로 적혀 있습니다. 이율은 등급에 따라 하루 0.6~1.0%로 할인되고, 빌린 날은 붙지 않습니다.',
       '빌리실 때는 확인 창에서 내일 붙을 이자까지 먼저 보십시오. 숫자부터 보고 결정하시면 됩니다.',
       '갚으실 때는 이자 먼저, 그다음 원금입니다. 이긴 판돈 20% 자동 상환도 그대로입니다.'],
     vaultGuide:[
@@ -14901,11 +15118,11 @@ renderAvatarPickers();
       '감정가는 흥정으로 조금 오를 수 있지만, 너무 조르면 제가 기분이 상할지도 모릅니다.',
       '맡긴 물건은 만기 전에 원금과 이자를 갚으면 그대로 돌려드립니다.'],
     borrowConfirm:[
-      '{amount}냥, 장부에 적기 전에 조건을 한 번 더 보십시오. 내일부터 하루 1%씩 붙습니다.',
+      '{amount}냥, 장부에 적기 전에 조건을 한 번 더 보십시오. 내일부터 신용등급 이율이 붙습니다.',
       '확인 창 숫자가 마음에 드시면 진행하시죠. 7일을 넘기면 이율은 하루 1.5%가 됩니다.',
       '{amount}냥 대출입니다. 이자 총합은 원금의 50%를 넘지 않으니, 그 점은 안심하십시오.'],
     borrow:[
-      '{amount}냥, 내어 드렸습니다. 빚 총액은 {debt}냥. 이자는 내일부터 하루 1%씩 붙습니다.',
+      '{amount}냥, 내어 드렸습니다. 빚 총액은 {debt}냥. 이자는 내일부터 신용등급 이율로 붙습니다.',
       '장부에 적었습니다. {amount}냥 대출 완료. 이기시면 판돈 20%가 먼저 상환에 들어갑니다.',
       '잘 쓰십시오. 다만 갚을 날짜는 장부가 기억하고 있습니다.'],
     borrowCancel:[
@@ -14948,6 +15165,15 @@ renderAvatarPickers();
     rescue:[
       '구제금 {amount}냥입니다. 갚지 않으셔도 됩니다. 이번엔 장부에 빚으로 적지 않겠습니다.',
       '힘드실 때 쓰는 돈입니다. {amount}냥 받아 가십시오.'],
+    gradeUp:[
+      '신용등급이 {grade}(으)로 올랐습니다. 점수는 {score}점, 대출 한도 가산 {limit}냥에 이율은 하루 {rate}입니다. 장부가 손님을 믿기 시작했군요.',
+      '등급 상승입니다. {grade} {score}점. 한도와 이율 혜택은 신용 카드에 적어 두었습니다.'],
+    gradeDown:[
+      '신용등급이 {grade}(으)로 떨어졌습니다. {score}점이라 한도 가산이 {limit}냥으로 줄고 이율은 하루 {rate}입니다. 이미 빌린 돈은 그대로 두니, 상환부터 하시면 다시 오릅니다.',
+      '장부에 경고가 적혔습니다. {grade} {score}점. 연체와 부채 비율을 줄이면 등급은 회복됩니다.'],
+    creditGuide:[
+      '신용등급은 제가 장부로 매깁니다. 기한 내 완납과 금고 잔액, 전적이 올리고, 연체와 높은 부채 비율이 내립니다.',
+      '등급이 오르면 대출 한도가 늘고 이율이 내려갑니다. 카드 운과는 상관없으니, 돈 관리로만 겨루시면 됩니다.'],
     error:[
       '잠시만요. 장부 숫자가 맞지 않습니다. 안내 문구를 한 번 확인해 주십시오.',
       '그대로는 처리할 수 없습니다. 금액과 조건을 다시 살펴보시죠.',
@@ -14989,6 +15215,11 @@ renderAvatarPickers();
   function bankerSay(kind,vars,tab){
     vars=vars||{};
     tab=tab||vars.tab||'bank';
+    if(tab==='pawn'&&window.__pawnOwnerSay){
+      var pawnKind={pawnGuide:'guide',pawnConfirm:'confirm',pawnRedeem:'redeem',
+        pawnSeized:'seized',error:'error',enter:'enter'}[kind]||'enter';
+      return window.__pawnOwnerSay(pawnKind,vars);
+    }
     if((kind==='enter'||kind==='bankGuide')&&S.debt>0){
       var stage=bankStage();
       if(stage>=4)kind='overdue';
@@ -15033,9 +15264,60 @@ renderAvatarPickers();
     if(stage===4)return {text:'연체입니다. 이율은 하루 1.5%로 올랐고, 빚은 '+fmt(S.debt)+'냥입니다. 지금 정리하시죠.',overdue:true};
     if(stage===3)return {text:'연체까지 '+(BANK_OVERDUE_DAYS-age)+'일 남았습니다. 이율이 오르기 전에 정리하시면 좋겠습니다.',overdue:false};
     if(stage===2)return {text:'며칠 지났습니다. 이자가 쌓이고 있으니 빚 '+fmt(S.debt)+'냥, 슬슬 갚을 때입니다.',overdue:false};
-    if(stage===1)return {text:'대출 장부는 적어 두었습니다. 이자는 내일부터 하루 1%씩 붙고, 이기시면 판돈 20%가 먼저 상환됩니다.',overdue:false};
+    if(stage===1)return {text:'대출 장부는 적어 두었습니다. 이자는 내일부터 신용등급 이율 하루 '+creditRateText(creditRate())+'씩 붙고, 이기시면 판돈 20%가 먼저 상환됩니다.',overdue:false};
     if(broke)return {text:'자본금이 많이 줄었군요. 구제금을 먼저 받으시고, 모자라면 대출을 살펴보시죠.',overdue:false};
-    return {text:'어서 오십시오. 장부는 제가 맡고 있습니다. 빌리기와 갚기, 천천히 살펴보시죠.',overdue:false};
+    var cs=creditState();
+    return {text:'어서 오십시오. 신용등급은 '+cs.grade.name+' '+cs.score+'점, 대출 한도 가산 '
+      +(cs.grade.limitBonus>=0?'+':'')+fmt(cs.grade.limitBonus)+'냥에 이율은 하루 '
+      +creditRateText(cs.grade.rate)+'입니다. 빌리기와 갚기, 천천히 살펴보시죠.',overdue:false};
+  }
+  function renderCreditCard(credit){
+    credit=credit||creditState();
+    var badge=$('creditBadge'); if(!badge)return;
+    badge.className='credit-badge g'+credit.idx;
+    badge.textContent=credit.grade.icon+' 신용등급 '+credit.grade.name;
+    if($('creditScore'))$('creditScore').textContent=credit.score+'점';
+    if($('creditBenefit'))$('creditBenefit').innerHTML='대출 한도 '
+      +(credit.grade.limitBonus>=0?'+':'')+fmt(credit.grade.limitBonus)+'냥<br>이율 하루 '
+      +creditRateText(credit.grade.rate)+(credit.age>BANK_OVERDUE_DAYS?' · 연체 중 1.5%':'');
+    var pct,nextText;
+    if(credit.next){
+      var from=credit.grade.min, to=credit.next.min;
+      pct=Math.max(0,Math.min(100,Math.round((credit.score-from)/Math.max(1,to-from)*100)));
+      nextText='다음 등급 <b>'+credit.next.name+'</b>까지 <b>'+(to-credit.score)+'점</b> 남음'
+        +' (한도 '+(credit.next.limitBonus>=0?'+':'')+fmt(credit.next.limitBonus)
+        +'냥 · 이율 하루 '+creditRateText(credit.next.rate)+')';
+    }else{
+      pct=100;
+      nextText='최고 등급입니다. 한도와 이율 혜택을 모두 받고 있어요.';
+    }
+    if($('creditFill'))$('creditFill').style.width=pct+'%';
+    if($('creditTrack'))$('creditTrack').setAttribute('aria-valuenow',pct);
+    if($('creditNext'))$('creditNext').innerHTML=nextText;
+    if($('creditBreak'))$('creditBreak').textContent='점수 내역: '
+      +credit.parts.map(function(x){return x.label+' '+(x.pts>=0?'+':'')+x.pts;}).join(' · ')
+      +' · 완납 '+S.credit.onTimePayoffs+'회 · 연체 '+S.credit.overdueCount+'회';
+    var guide=$('creditGuide');
+    if(guide){
+      guide.innerHTML='<b>등급 올리는 법</b><br>'
+        +'· 빚을 <b>7일 안에 완납</b>하면 완납 이력이 쌓입니다 (1회 +8점, 최대 +24점)<br>'
+        +'· 상환 총액이 늘고, <b>금고 잔액</b>이 쌓이고, 승수·대회 우승 전적이 좋아지면 오릅니다<br>'
+        +'· 빚이 없거나 자본·금고 대비 빚 비율이 낮으면 가산점이 붙습니다<br>'
+        +'<b>등급 내리는 행동</b><br>'
+        +'· <b>7일 초과 연체</b>는 연체 기록과 함께 크게 깎이고, 연체 이율은 하루 1.5%가 됩니다<br>'
+        +'· 자본·금고보다 빚이 많아지면 부채 비율 점수가 깎입니다<br>'
+        +'· 전당포 물건이 압류되면 깎입니다<br>'
+        +'<table><tr><th>등급</th><th>점수</th><th>한도 가산</th><th>이율(하루)</th></tr>'
+        +CREDIT_GRADES.slice().reverse().map(function(g){
+            return '<tr'+(g.name===credit.grade.name?' class="me"':'')+'><td>'+g.icon+' '+g.name
+              +'</td><td>'+g.min+'점~</td><td>'+(g.limitBonus>=0?'+':'')+fmt(g.limitBonus)
+              +'냥</td><td>'+creditRateText(g.rate)+'</td></tr>';
+          }).join('')
+        +'</table>'
+        +'우량 등급부터 칭호가, 요괴왕 신용에서는 꾸미기 「황금 테두리」가 열립니다. '
+        +'등급이 떨어져 한도가 줄어도 이미 빌린 돈은 강제 상환되지 않습니다. '
+        +'신용등급은 한도·이율만 바꾸고 카드 확률·승률에는 영향이 없습니다.';
+    }
   }
   function renderBank(){
     var panel=$('bankPanel'); if(!panel)return;
@@ -15045,8 +15327,16 @@ renderAvatarPickers();
     if($('bankInterest'))$('bankInterest').textContent=fmt(d.interest)+'냥';
     if($('bankTotal'))$('bankTotal').textContent=fmt(S.debt)+'냥';
     if($('bankOverdue'))$('bankOverdue').textContent=S.debt<=0?'빚 없음':(age>BANK_OVERDUE_DAYS?('연체 '+(age-BANK_OVERDUE_DAYS)+'일째'):((BANK_OVERDUE_DAYS-age)+'일 남음'));
+    var credit=creditRefresh();
+    renderCreditCard(credit);
     var bubble=$('bankBubble'), bt=bankBubbleText();
     var bankerBankLine=bankerLineFor('bank');
+    var bankModal=$('vaultModal');
+    if(creditPendingSay&&bankModal&&!bankModal.classList.contains('hidden')){
+      var cp=creditPendingSay; creditPendingSay=null;
+      bankerSay(cp.kind,cp.vars,'bank');
+      bankerBankLine=bankerLineFor('bank');
+    }
     if(bubble){bubble.textContent=bankerBankLine||bt.text;
       bubble.classList.toggle('overdue',bankerBankLine?!!(bankerReaction&&bankerReaction.overdue):bt.overdue);}
     var stage=bankStage(), banner=$('bankBanner'), yokaiImg=$('bankYokaiImg');
@@ -15058,9 +15348,13 @@ renderAvatarPickers();
     }
     if($('bankLimitDesc')){
       $('bankLimitDesc').innerHTML='내 자본금 <b>'+fmt(S.wallet)+'냥</b> · 금고 <b>'+fmt(S.vault||0)+'냥</b><br>'
-        +'대출 한도 <b>'+fmt(lim.limit)+'냥</b> (기본 '+fmt(lim.base)+'냥 + 자본·금고 반영 '+fmt(lim.equityPart)+'냥 + 전적 반영 '+fmt(lim.recordPart)+'냥)'
+        +'대출 한도 <b>'+fmt(lim.limit)+'냥</b> (기본 '+fmt(lim.base)+'냥 + 자본·금고 반영 '+fmt(lim.equityPart)
+        +'냥 + 전적 반영 '+fmt(lim.recordPart)+'냥 + 신용등급 '+(lim.creditBonus>=0?'+':'')+fmt(lim.creditBonus)+'냥)'
         +' · 지금 빌릴 수 있는 금액 <b>'+fmt(lim.remaining)+'냥</b>'
-        +(S.debt>0?'<br>현재 이율 하루 '+(bankDailyRateForAge(age)*100)+'% · 내일 붙을 이자 약 '+fmt(Math.floor(d.principal*bankDailyRateForAge(age+1)))+'냥':'');
+        +(S.debt>lim.limit?'<br>현재 빚이 한도보다 많지만 강제 상환은 없습니다. 갚을수록 다시 빌릴 수 있어요.':'')
+        +(S.debt>0?'<br>현재 이율 하루 '+creditRateText(bankDailyRateForAge(age))
+          +(age>BANK_OVERDUE_DAYS?' (연체 이율)':' (신용등급 이율)')
+          +' · 내일 붙을 이자 약 '+fmt(Math.floor(d.principal*bankDailyRateForAge(age+1)))+'냥':'');
     }
     var rBtn=$('rescueBtn');
     if(rBtn){rBtn.disabled=!st.eligible||sessionActive;
@@ -15111,12 +15405,14 @@ renderAvatarPickers();
     var tomorrowInterest=Math.floor(newPrincipal*tomorrowRate);
     var capTotal=Math.floor((d.totalBorrowed+v.amount)*BANK_INTEREST_CAP_PCT);
     var capRoom=Math.max(0,capTotal-(d.interestPaid+d.interest));
-    var interest7=Math.min(capRoom,Math.floor(newPrincipal*BANK_RATE)*7);
+    var gradeRate=creditRate();
+    var interest7=Math.min(capRoom,Math.floor(newPrincipal*gradeRate)*7);
     bankPendingBorrow=v.amount;
     if($('bankBorrowHint'))$('bankBorrowHint').textContent='';
     if($('bankBorrowConfirmText')){
       $('bankBorrowConfirmText').innerHTML='👹 '+fmt(v.amount)+'냥을 빌릴까요?<br>'
-        +'이율 하루 1% 단리 (빌린 날은 이자 없음, 다음 날부터 · 7일 초과 연체 시 하루 1.5%)<br>'
+        +'이율 하루 '+creditRateText(gradeRate)+' 단리 (신용등급 '+creditState().grade.name
+        +' · 빌린 날은 이자 없음, 다음 날부터 · 7일 초과 연체 시 하루 1.5%)<br>'
         +'내일 붙을 이자 약 '+fmt(tomorrowInterest)+'냥 · 7일 뒤 갚을 총액 약 '+fmt(S.debt+v.amount+interest7)+'냥<br>'
         +'이자 총합 상한은 원금의 50% ('+fmt(capTotal)+'냥) · 이긴 판돈 20% 자동 상환 (이자 먼저)<br>'
         +'빌린 뒤 빚 총액 '+fmt(S.debt+v.amount)+'냥 · 자본금 '+fmt(S.wallet)+'냥 → '+fmt(S.wallet+v.amount)+'냥';
@@ -15128,13 +15424,15 @@ renderAvatarPickers();
     var v=bankBorrowValidate(bankPendingBorrow);
     if(v.err){if($('bankBorrowHint'))$('bankBorrowHint').textContent=v.err;bankerSay('error',{},'bank');return;}
     var d=debtInfo(), today=todayStr();
-    if(S.debt<=0||!d.borrowedAt){d.borrowedAt=today;d.lastInterestDate=today;}
+    if(S.debt<=0||!d.borrowedAt){d.borrowedAt=today;d.lastInterestDate=today;d.overdueCounted=false;}
     d.principal+=v.amount; d.totalBorrowed+=v.amount; S.brokeOnce=true;
     syncDebtTotal(); bankPendingBorrow=0;
     if($('bankBorrowConfirmBox'))$('bankBorrowConfirmBox').classList.add('hidden');
     if($('bankBorrowAmount'))$('bankBorrowAmount').value='';
-    save(); addMoney(v.amount,{noAuto:true}); renderBank(); bankerSay('borrow',{amount:fmt(v.amount),debt:fmt(S.debt)},'bank');
-    toast('👹 은행에서 '+fmt(v.amount)+'냥을 빌렸습니다. 빚 총액 '+fmt(S.debt)+'냥 · 이자는 내일부터 하루 1%씩 붙습니다.');
+    save(); addMoney(v.amount,{noAuto:true}); renderBank();
+    bankerSayCreditOr('borrow',{amount:fmt(v.amount),debt:fmt(S.debt)},'bank');
+    toast('👹 은행에서 '+fmt(v.amount)+'냥을 빌렸습니다. 빚 총액 '+fmt(S.debt)
+      +'냥 · 이자는 내일부터 신용등급 이율 하루 '+creditRateText(creditRate())+'씩 붙습니다.');
   }
   function setBankBorrowShortcut(kind){
     accrueBankInterest();
@@ -15182,7 +15480,9 @@ renderAvatarPickers();
     var alloc=repayDebtAlloc(amount);
     if($('bankRepayAmount'))$('bankRepayAmount').value='';
     if($('bankRepayHint'))$('bankRepayHint').textContent='';
-    save(); addMoney(-amount); renderBank(); bankerSay(S.debt>0?'repay':'repayDone',{amount:fmt(amount),debt:fmt(S.debt)},'bank');
+    save(); addMoney(-amount); renderBank();
+    bankerSayCreditOr(S.debt>0?'repay':'repayDone',{amount:fmt(amount),debt:fmt(S.debt)},'bank');
+    if(window.__questProgress)window.__questProgress('repay',1);
     toast(S.debt>0
       ?('🧾 '+fmt(amount)+'냥을 갚았습니다. (이자 '+fmt(alloc.interestPart)+'냥 · 원금 '+fmt(alloc.principalPart)+'냥 · 남은 빚 '+fmt(S.debt)+'냥)')
       :'🎉 은행 빚을 모두 갚았습니다! 자본금 '+fmt(S.wallet)+'냥');
@@ -15560,6 +15860,7 @@ renderAvatarPickers();
       }
     }
     renderRescue();
+    if(typeof updateQuestNpcLobby==='function')updateQuestNpcLobby();
     renderHeroPanel();
     decorateAvatars();
     updateAccountUI();
@@ -16055,7 +16356,7 @@ renderAvatarPickers();
         +'<button type="button" class="quest-go" data-quest-go="'+cat+'" '+(done?'disabled':'')+'>'+(done?'완료 ✓':goLabel)+'</button></div>';
     }
     var famePct=Math.max(0,Math.min(100,Math.round(S.season.fame/1000*100)));
-    body.innerHTML=dailyMissionsHtml()
+    body.innerHTML=questNpcHtml()+dailyMissionsHtml()
       +'<div class="quest-layout">'
       +'<div class="quest-rail" role="tablist" aria-label="퀘스트 분류">'
       +'<button type="button" class="active" data-quest-tab="all">전체<small>4종</small></button>'
@@ -16078,6 +16379,7 @@ renderAvatarPickers();
           return '<span class="'+(got?'got':'')+'">'+m.fame+' 명성<b>'+fmt(m.reward)+'냥'+(got?' ✓':'')+'</b></span>';
         }).join('')
       +'</div></div>';
+    wireQuestNpcButtons(body);
     wireMissionButtons(body);
     body.querySelectorAll('[data-quest-tab]').forEach(function(tab){
       tab.addEventListener('click',function(){
@@ -16191,6 +16493,11 @@ renderAvatarPickers();
     var m=$(modalId); if(m)m.addEventListener('click',function(e){if(e.target===m)m.classList.add('hidden');});
   }
   wireModal('rpgQuestBtn','rpgQuestModal','rpgQuestClose',renderQuests);
+  var questNpcEnterBtn=$('questNpcEnterBtn');
+  if(questNpcEnterBtn)questNpcEnterBtn.addEventListener('click',function(){
+    questNpcReaction='';
+    openModal('rpgQuestModal',renderQuests);
+  });
   wireModal('rpgBossBtn','rpgBossModal','rpgBossClose',renderBosses);
   var bossKoBtn=$('bossKoLeaveBtn');
   if(bossKoBtn)bossKoBtn.addEventListener('click',function(){
@@ -16740,6 +17047,14 @@ renderAvatarPickers();
   var attendBtn=$('rpgAttendBtn'); if(attendBtn)attendBtn.addEventListener('click',openAttendance);
   BANK_STAGE_IMGS.forEach(function(im){var pre=new Image();pre.src=im.src;});
   var rescueBtnEl=$('rescueBtn'); if(rescueBtnEl)rescueBtnEl.addEventListener('click',claimRescue);
+  var creditGuideBtnEl=$('creditGuideBtn');
+  if(creditGuideBtnEl)creditGuideBtnEl.addEventListener('click',function(){
+    var guide=$('creditGuide'); if(!guide)return;
+    var open=guide.classList.toggle('hidden')===false;
+    creditGuideBtnEl.setAttribute('aria-expanded',open?'true':'false');
+    creditGuideBtnEl.textContent=open?'📖 신용등급 안내 접기':'📖 신용등급 올리는 법 · 등급별 혜택 보기';
+    if(open)bankerSay('creditGuide',{},'bank');
+  });
   var bankBorrowBtnEl=$('bankBorrowBtn'); if(bankBorrowBtnEl)bankBorrowBtnEl.addEventListener('click',showBankBorrowConfirm);
   var bankBorrowYesEl=$('bankBorrowConfirmYes'); if(bankBorrowYesEl)bankBorrowYesEl.addEventListener('click',doBankBorrow);
   var bankBorrowNoEl=$('bankBorrowConfirmNo'); if(bankBorrowNoEl)bankBorrowNoEl.addEventListener('click',function(){bankPendingBorrow=0;var b=$('bankBorrowConfirmBox');if(b)b.classList.add('hidden');bankerSay('borrowCancel',{},'bank');});
@@ -16759,6 +17074,166 @@ renderAvatarPickers();
     var hint=$('bankRepayHint'); if(!hint)return;
     hint.textContent=amount>0?(amount>bankMaxRepay()?'지금 갚을 수 있는 최대 금액은 '+fmt(bankMaxRepay())+'냥입니다.':bankRepayPreview(amount)+'. [갚기]를 눌러 확정하세요.'):'';
   });
+
+  /* ---------- 일일 퀘스트 NPC 바람이 ----------
+     매일 자정에 초기화되는 퀘스트 3개를 날짜 시드로 골라 준다. 기존 일일 도전이
+     특수패 계열인 날에는 특수패 퀘스트를 빼서 중복을 피하고, 빚이 없을 때는
+     상환 퀘스트를 내지 않는다. 보상은 냥·대회 티켓·꾸미기뿐이며 승률 영향 없음. */
+  var QUEST_NPC_NAME='바람이';
+  var QUEST_NPC_POOL=[
+    {id:'q_hands5',type:'hands',name:'오늘 5판 하기',target:5,reward:15000,desc:'친구 대전·AI전·대회 모두 포함'},
+    {id:'q_wins3',type:'wins',name:'오늘 3승 하기',target:3,reward:25000,desc:'어떤 판이든 이기면 인정'},
+    {id:'q_special1',type:'special',name:'땡 이상 족보 1회 만들기',target:1,reward:30000,desc:'땡·광땡 등 높은 족보를 만들면 완료'},
+    {id:'q_friend2',type:'friend',name:'친구 대전 2판 하기',target:2,reward:20000,desc:'실제 플레이어와 붙은 판만 인정'},
+    {id:'q_bank1',type:'bank',name:'요괴 은행 방문하기',target:1,reward:10000,desc:'은행장에게 신용등급을 확인해 보세요'},
+    {id:'q_vault1',type:'vault',name:'금고에 돈 넣기',target:1,reward:15000,desc:'금액과 상관없이 1회 입금하면 완료'},
+    {id:'q_repay1',type:'repay',name:'은행 빚 갚기',target:1,reward:20000,desc:'금액과 상관없이 1회 상환하면 완료'},
+    {id:'q_pawn1',type:'pawn',name:'전당포 옥련 만나기',target:1,reward:10000,desc:'전당포 탭에서 감정 구경하기'}
+  ];
+  var QUEST_NPC_ALL_REWARD=30000;
+  function questNpcPick(dateString,opts){
+    opts=opts||{};
+    var seed=0;
+    for(var i=0;i<dateString.length;i++)seed=(seed*31+dateString.charCodeAt(i))>>>0;
+    function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+    var pool=QUEST_NPC_POOL.filter(function(q){
+      if(q.type==='repay'&&!opts.hasDebt)return false;
+      if(q.type==='special'&&opts.excludeSpecial)return false;
+      return true;
+    }).slice();
+    for(var j=pool.length-1;j>0;j--){
+      var k=Math.floor(rand()*(j+1)), tmp=pool[j]; pool[j]=pool[k]; pool[k]=tmp;
+    }
+    return pool.slice(0,3).map(function(q){return q.id;});
+  }
+  function questNpcDef(id){
+    var found=null;
+    QUEST_NPC_POOL.forEach(function(q){if(q.id===id)found=q;});
+    return found;
+  }
+  function ensureQuestNpc(){
+    if(typeof QUEST_NPC_POOL==='undefined')return S.questNpc||{date:'',ids:[],progress:{},claimed:[],doneTotal:0};
+    var today=todayStr();
+    if(!S.questNpc||S.questNpc.date!==today||!Array.isArray(S.questNpc.ids)||S.questNpc.ids.length!==3){
+      var dailyId='';
+      try{dailyId=ensureDaily().id;}catch(_){}
+      S.questNpc={date:today,
+        ids:questNpcPick(today,{hasDebt:S.debt>0,
+          excludeSpecial:['ddaeng','gwang','special'].indexOf(dailyId)>=0}),
+        progress:{},claimed:[],
+        doneTotal:(S.questNpc&&S.questNpc.doneTotal)||0};
+      save();
+    }
+    return S.questNpc;
+  }
+  var questNpcReaction='';
+  function questProgress(type,amount){
+    var qn=ensureQuestNpc(), changed=false;
+    qn.ids.forEach(function(id){
+      var def=questNpcDef(id);
+      if(!def||def.type!==type)return;
+      var before=qn.progress[id]||0;
+      if(before>=def.target)return;
+      qn.progress[id]=Math.min(def.target,before+(amount||1));
+      changed=true;
+      if(qn.progress[id]>=def.target&&qn.claimed.indexOf(id)<0){
+        toast('📜 바람이 퀘스트 완료! 「'+def.name+'」 보상 '+fmt(def.reward)+'냥을 퀘스트 창에서 받아 가세요.');
+      }
+    });
+    if(changed){save();updateQuestNpcLobby();}
+  }
+  window.__questProgress=questProgress;
+  function questNpcState(){
+    var qn=ensureQuestNpc();
+    var done=qn.ids.filter(function(id){
+      var def=questNpcDef(id);
+      return def&&(qn.progress[id]||0)>=def.target;
+    }).length;
+    var claimable=qn.ids.filter(function(id){
+      var def=questNpcDef(id);
+      return def&&(qn.progress[id]||0)>=def.target&&qn.claimed.indexOf(id)<0;
+    }).length;
+    var allReady=qn.ids.every(function(id){return qn.claimed.indexOf(id)>=0;})
+      &&qn.claimed.indexOf('all')<0;
+    return {qn:qn,done:done,claimable:claimable,allReady:allReady};
+  }
+  function updateQuestNpcLobby(){
+    var el=$('questNpcSummary'); if(!el||typeof QUEST_NPC_POOL==='undefined')return;
+    ensureNpcRecord(QUEST_NPC_NAME);
+    var st=questNpcState();
+    el.textContent='오늘 퀘스트 '+st.done+'/3 완료'
+      +(st.claimable>0?' · 🎁 보상 '+st.claimable+'개 받을 수 있어요'
+        :(st.allReady?' · 🎁 전부 완료 보상 대기 중'
+        :(st.done>=3?' · 오늘 보상 모두 수령 완료':' · 자정에 새 퀘스트가 와요')));
+  }
+  function questNpcHtml(){
+    ensureNpcRecord(QUEST_NPC_NAME);
+    var st=questNpcState(), qn=st.qn;
+    var bubble=questNpcReaction||(st.claimable>0
+      ?'끝낸 퀘스트가 있어! 보상부터 받아 가, 손님.'
+      :(st.done>=3?'오늘 심부름은 전부 끝났어. 내일 또 와줘!'
+      :'오늘의 심부름 3개를 가져왔어. 자정 전에 끝내면 보상이야!'));
+    var html='<div class="quest-npc-head">'
+      +'<img loading="lazy" decoding="async" src="assets/quest-runner-yokai.webp" alt="저잣거리에서 심부름 두루마리를 든 심부름꾼 요괴 바람이 NPC">'
+      +'<div class="bank-title"><b>📜 오늘의 퀘스트</b><small>자정 초기화 · 매일 3개</small></div>'
+      +'<div class="banker-nameplate" aria-label="일일 퀘스트 NPC"><span class="bn-seal" aria-hidden="true">바</span><span><b>바람이</b><small>저잣거리 심부름꾼 · 일일 퀘스트 담당</small></span></div>'
+      +'<div class="quest-npc-bubble" aria-live="polite">'+escHtml(bubble)+'</div></div>';
+    html+=qn.ids.map(function(id){
+      var def=questNpcDef(id); if(!def)return '';
+      var cur=Math.min(def.target,qn.progress[id]||0);
+      var done=cur>=def.target, claimed=qn.claimed.indexOf(id)>=0;
+      return '<div class="mission-row"><div class="t-info"><b>'+escHtml(def.name)+'</b>'
+        +'<p>'+escHtml(def.desc)+' · '+cur+' / '+def.target+' · 보상 '+fmt(def.reward)+'냥</p></div>'
+        +'<button type="button" data-quest-npc-claim="'+id+'" '+((!done||claimed)?'disabled':'')+'>'
+        +(claimed?'수령 완료 ✓':(done?'보상 받기':'진행 중'))+'</button></div>';
+    }).join('');
+    var claimedCount=qn.ids.filter(function(id){return qn.claimed.indexOf(id)>=0;}).length;
+    var allClaimed=qn.claimed.indexOf('all')>=0;
+    html+='<div class="mission-row"><div class="t-info"><b>퀘스트 3개 모두 완료</b>'
+      +'<p>'+claimedCount+' / 3 · 추가 보상 '+fmt(QUEST_NPC_ALL_REWARD)+'냥 + 대회 참가 티켓 1장</p></div>'
+      +'<button type="button" data-quest-npc-claim="all" '+((claimedCount<3||allClaimed)?'disabled':'')+'>'
+      +(allClaimed?'수령 완료 ✓':'보상 받기')+'</button></div>'
+      +'<p style="font-size:11.5px;color:#bcd7c5;line-height:1.55;margin:8px 2px 0">누적 완료 '
+      +fmt(qn.doneTotal)+'개 · 10개 완료 시 칭호 「저잣거리 단골」, 30개 완료 시 꾸미기 「황금 말풍선」이 열립니다. 보상은 냥·티켓·꾸미기뿐이라 승률에는 영향이 없습니다.</p>';
+    return html;
+  }
+  function wireQuestNpcButtons(body){
+    body.querySelectorAll('[data-quest-npc-claim]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var id=btn.getAttribute('data-quest-npc-claim');
+        var qn=ensureQuestNpc();
+        if(qn.claimed.indexOf(id)>=0)return;
+        if(id==='all'){
+          var claimedCount=qn.ids.filter(function(x){return qn.claimed.indexOf(x)>=0;}).length;
+          if(claimedCount<3)return;
+          qn.claimed.push('all');
+          S.tourneyTickets=(S.tourneyTickets||0)+1;
+          save();
+          questNpcReaction='전부 끝냈네! 대회 티켓까지 챙겨 가. 내일 또 심부름 가져올게!';
+          addMoney(QUEST_NPC_ALL_REWARD);
+          toast('📜 퀘스트 전부 완료 보상 '+fmt(QUEST_NPC_ALL_REWARD)+'냥 + 대회 참가 티켓 1장을 받았습니다.');
+        }else{
+          var def=questNpcDef(id);
+          if(!def||(qn.progress[id]||0)<def.target)return;
+          qn.claimed.push(id);
+          qn.doneTotal=(qn.doneTotal||0)+1;
+          save();
+          questNpcReaction='「'+def.name+'」 완료 확인! 보상 '+fmt(def.reward)+'냥, 여기 있어.';
+          addMoney(def.reward);
+          toast('📜 바람이 퀘스트 보상 '+fmt(def.reward)+'냥을 받았습니다. 자본금 '+fmt(S.wallet)+'냥');
+          if(qn.doneTotal===30){
+            if(!Array.isArray(S.cosmeticOwned))S.cosmeticOwned=[];
+            if(S.cosmeticOwned.indexOf('bubble:gold')<0){
+              S.cosmeticOwned.push('bubble:gold'); save();
+              toast('💬 퀘스트 누적 30개 완료! 꾸미기 「황금 말풍선」이 열렸습니다.');
+            }
+          }
+          checkTitles(false);
+        }
+        renderQuests(); render();
+      });
+    });
+  }
 
   /* ---------- 일일 미션 (날짜 바뀌면 초기화, 계정 저장) ---------- */
   var DAILY_MISSIONS=[
@@ -17418,6 +17893,18 @@ renderAvatarPickers();
       desc:bankerRec&&bankerRec.meet>0
         ?('요괴 은행장 NPC · 은행 방문 '+fmt(bankerRec.meet)+'회 · 대출·상환·금고·전당포 안내')
         :'요괴 은행에 들어가면 만날 수 있습니다 · 대출·상환·금고·전당포 안내'}]
+      .concat([
+        {name:PAWN_OWNER_NAME,img:'assets/pawn-owner-yokai.webp',
+          owned:!!(S.dex.npc[PAWN_OWNER_NAME]&&S.dex.npc[PAWN_OWNER_NAME].meet>0),
+          desc:(S.dex.npc[PAWN_OWNER_NAME]&&S.dex.npc[PAWN_OWNER_NAME].meet>0)
+            ?'요괴 전당포 주인 · 감정과 흥정 담당'
+            :'요괴 은행 전당포 탭에 들어가면 만날 수 있습니다 · 감정과 흥정 담당'},
+        {name:QUEST_NPC_NAME,img:'assets/quest-runner-yokai.webp',
+          owned:!!(S.dex.npc[QUEST_NPC_NAME]&&S.dex.npc[QUEST_NPC_NAME].meet>0),
+          desc:(S.dex.npc[QUEST_NPC_NAME]&&S.dex.npc[QUEST_NPC_NAME].meet>0)
+            ?('저잣거리 심부름꾼 · 일일 퀘스트 담당 · 누적 완료 '+fmt((S.questNpc&&S.questNpc.doneTotal)||0)+'개')
+            :'로비에서 오늘의 퀘스트를 확인하면 만날 수 있습니다 · 일일 퀘스트 담당'}
+      ])
       .concat(NPC_NAMES.map(function(name){
         var rec=(S.dex.npc&&S.dex.npc[name])||null;
         return {name:name,owned:!!(rec&&rec.meet>0),
@@ -17614,6 +18101,70 @@ renderAvatarPickers();
      빌릴 수 있고, 이자는 일 1.5% 단리(맡긴 날 없음)·총 이자 상한 원금 30%.
      7일 안에 원금+이자를 갚으면 반환, 만기를 넘기면 압류된다. 압류된 물건은
      상점에서 다시 사서 되찾을 수 있다(영구 소실 없음). 승률 영향 없음. */
+  /* 전당포 주인 옥련: 감정·흥정·맡기기·되찾기·압류·만기 임박 대사 담당.
+     감정 수치 규칙(55% 시작·흥정 최대 4회·상한 75%·하한 45%)은 기존 그대로다. */
+  var PAWN_OWNER_NAME='옥련';
+  var PAWN_OWNER_LINES={
+    enter:[
+      '어서 와. 나는 감정사 옥련. 맡길 물건이 있으면 돋보기부터 들이밀어 볼게.',
+      '전당포에 온 걸 환영해. 감정가는 내 저울이 정하니, 흥정은 살살 해줘.',
+      '구경만 해도 좋아. 다만 선반 위 물건들은 만기가 지나면 내 것이 돼.'],
+    guide:[
+      '보유한 꾸미기를 맡기면 감정가의 60%까지 빌려줄게. 기간은 7일, 이자는 하루 1.5%야.',
+      '감정가는 구매가의 55%에서 시작해. 흥정이 통하면 오르고, 조르면 내려가니 조심해.'],
+    appraise:[
+      '「{item}」이라… 돋보기로 보니 상태는 봐줄 만하네. 감정가는 {appraisal}냥, 그 60%인 {amount}냥까지 빌려줄게. 7일 안에 갚으면 돌려주고, 넘기면 내 거야.',
+      '흠, 「{item}」. 저울에 올려 보니 감정가 {appraisal}냥이야. {amount}냥까지 내어줄게. 만기는 7일 뒤, 잊지 마.',
+      '「{item}」 감정 끝. {appraisal}냥으로 쳐줄게. 빌릴 수 있는 건 {amount}냥까지야. 흥정해 볼래?'],
+    haggleWin:[
+      '흥, 입담은 좋네. 감정가 {appraisal}냥으로 올려줄게. 더 조르면 기분 나빠질 거야.',
+      '알았어, 알았어. {appraisal}냥. 이게 거의 한계야.',
+      '끈질기네… {appraisal}냥까지는 봐줄게.'],
+    haggleLose:[
+      '어허, 욕심이 과하네. 기분이 상해서 감정가를 {appraisal}냥으로 내렸어. 한 번만 더 봐줄게.',
+      '그 값은 안 돼. 감정가 {appraisal}냥으로 내렸으니, 다음 흥정은 신중히 해.'],
+    haggleEnd:[
+      '그만! 흥정은 끝이야. 감정가 {appraisal}냥, 빌릴 수 있는 건 {amount}냥까지. 맡기든 말든 알아서 해.',
+      '더는 못 올려! 감정가 {appraisal}냥이 마지막이야. 맡길 거면 지금 맡겨.'],
+    confirm:[
+      '「{item}」 맡아 둘게. {amount}냥 내어줬으니 만기 전에 원금과 이자를 갚으면 그대로 돌려줘.',
+      '장부에 적었어. 「{item}」은 내 선반에 보관하고, {amount}냥은 네 몫이야. 7일을 넘기면 압류야.'],
+    redeem:[
+      '「{item}」 돌려줄게. 약속을 지켰으니 다음 감정도 후하게 봐줄지도 몰라.',
+      '상환 확인했어. 「{item}」은 다시 네 것이야.'],
+    seized:[
+      '만기가 지나 「{item}」은 압류됐어. 상점에서 다시 사면 되찾을 수 있으니 너무 상심 마.',
+      '기한을 넘겼네. 「{item}」은 내 선반으로 옮겼어. 다시 사면 돌려받을 수 있어.'],
+    dueSoon:[
+      '「{item}」 만기가 {days}일 남았어. 되찾으려면 {total}냥이 필요하니 서둘러.',
+      '선반 위 「{item}」이 널 기다리고 있어. 만기까지 {days}일, 되찾을 총액은 {total}냥이야.'],
+    error:[
+      '잠깐, 그 거래는 내 저울이 허락하지 않아. 안내 문구를 확인해 봐.',
+      '그대로는 맡길 수 없어. 금액과 조건을 다시 살펴봐.']
+  };
+  var pawnReaction=null, pawnLineIdx={};
+  function ensureNpcRecord(name){
+    if(!S.dex)S.dex={hands:{},cards:{},npc:{}};
+    if(!S.dex.npc)S.dex.npc={};
+    var rec=S.dex.npc[name]||{meet:0,win:0,lose:0};
+    if(!(rec.meet>0)){rec.meet=1;S.dex.npc[name]=rec;save();}
+    return rec;
+  }
+  function pawnOwnerSay(kind,vars){
+    vars=vars||{};
+    var lines=PAWN_OWNER_LINES[kind]||PAWN_OWNER_LINES.enter;
+    var idx=pawnLineIdx[kind]||0; pawnLineIdx[kind]=idx+1;
+    var text=lines[idx%lines.length];
+    Object.keys(vars).forEach(function(k){text=text.split('{'+k+'}').join(String(vars[k]));});
+    pawnReaction={text:text,until:Date.now()+14000,
+      angry:kind==='seized'||kind==='dueSoon'||kind==='haggleEnd'};
+    ensureNpcRecord(PAWN_OWNER_NAME);
+    var el=document.querySelector('.pawn-bubble');
+    if(el){el.textContent=text;el.classList.toggle('angry',pawnReaction.angry);
+      el.classList.remove('banker-bubble-pop');void el.offsetWidth;el.classList.add('banker-bubble-pop');}
+    return text;
+  }
+  window.__pawnOwnerSay=pawnOwnerSay;
   var PAWN_DAYS=7, PAWN_RATE=0.015, PAWN_INTEREST_CAP=0.30, PAWN_BORROW_PCT=0.60;
   var PAWN_APPRAISAL_START=55, PAWN_APPRAISAL_MAX=75, PAWN_APPRAISAL_MIN=45;
   function pawnCatalog(){
@@ -17691,7 +18242,7 @@ renderAvatarPickers();
           S.cosmetics[loan.kind]=(loan.kind==='table'?'emerald':'default');
       });
       save(); applyCosmetics(); render();
-      bankerSay('pawnSeized',{item:seized.map(function(l){return l.name;}).join(', ')},'pawn');
+      pawnOwnerSay('seized',{item:seized.map(function(l){return l.name;}).join(', ')});
       if(announce!==false)toast('🎎 전당포 만기가 지나 '+seized.map(function(l){return '「'+l.name+'」';}).join(', ')
         +'이(가) 압류됐습니다. 상점에서 다시 사면 되찾을 수 있어요.');
     }
@@ -17706,29 +18257,31 @@ renderAvatarPickers();
   function pawnAppraisal(item,pct){return Math.floor(item.price*pct/100/1000)*1000;}
   function pawnMaxBorrow(item,pct){return Math.floor(pawnAppraisal(item,pct)*PAWN_BORROW_PCT/1000)*1000;}
   function pawnSelect(item){
-    bankerReaction=null;
+    pawnReaction=null;
     pawnSel={key:item.key,pct:PAWN_APPRAISAL_START,tries:0,fails:0,ended:false,angry:false,
-      amount:pawnMaxBorrow(item,PAWN_APPRAISAL_START),
-      bubble:'「'+item.name+'」이라… 상태는 봐줄 만하네. 감정가는 '+fmt(pawnAppraisal(item,PAWN_APPRAISAL_START))
-        +'냥. 그 60%인 '+fmt(pawnMaxBorrow(item,PAWN_APPRAISAL_START))+'냥까지 빌려줄게. 7일 안에 갚으면 돌려주고, 넘기면 내 거야.'};
+      amount:pawnMaxBorrow(item,PAWN_APPRAISAL_START),bubble:''};
+    pawnSel.bubble=pawnOwnerSay('appraise',{item:item.name,
+      appraisal:fmt(pawnAppraisal(item,PAWN_APPRAISAL_START)),
+      amount:fmt(pawnMaxBorrow(item,PAWN_APPRAISAL_START))});
+    pawnReaction=null;
     renderPawn();
   }
   function pawnHaggle(item){
     if(!pawnSel||pawnSel.key!==item.key||pawnSel.ended)return;
-    bankerReaction=null;
+    pawnReaction=null;
     pawnSel.tries+=1;
     var chance=[0.8,0.55,0.3,0.15][Math.min(3,pawnSel.tries-1)];
     if(pawnSel.pct>=PAWN_APPRAISAL_MAX){
       pawnSel.ended=true; pawnSel.angry=true;
-      pawnSel.bubble='더는 못 올려! 감정가 '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥이 마지막이야. 맡길 거면 지금 맡겨.';
+      pawnSel.bubble=pawnOwnerSay('haggleEnd',{appraisal:fmt(pawnAppraisal(item,pawnSel.pct)),
+        amount:fmt(pawnMaxBorrow(item,pawnSel.pct))}); pawnReaction=null;
     }else if(Math.random()<chance){
       pawnSel.pct=Math.min(PAWN_APPRAISAL_MAX,pawnSel.pct+5);
       pawnSel.angry=false;
       pawnSel.amount=Math.min(pawnMaxBorrow(item,pawnSel.pct),Math.max(pawnSel.amount,0))||pawnMaxBorrow(item,pawnSel.pct);
       if(pawnSel.amount<=0)pawnSel.amount=pawnMaxBorrow(item,pawnSel.pct);
-      pawnSel.bubble=['흥, 입담은 좋네. 감정가 '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥으로 올려줄게. 더 조르면 기분 나빠질 거야.',
-        '알았어, 알았어. '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥. 이게 거의 한계야.',
-        '끈질기네… '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥까지는 봐줄게.'][Math.min(2,pawnSel.tries-1)];
+      pawnSel.bubble=pawnOwnerSay('haggleWin',{appraisal:fmt(pawnAppraisal(item,pawnSel.pct))});
+      pawnReaction=null;
       if(pawnSel.tries>=4)pawnSel.ended=true;
     }else{
       pawnSel.fails+=1;
@@ -17737,10 +18290,11 @@ renderAvatarPickers();
       pawnSel.amount=Math.min(pawnSel.amount,pawnMaxBorrow(item,pawnSel.pct));
       if(pawnSel.fails>=2||pawnSel.tries>=4){
         pawnSel.ended=true;
-        pawnSel.bubble='그만! 흥정은 끝이야. 감정가 '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥, 빌릴 수 있는 건 '
-          +fmt(pawnMaxBorrow(item,pawnSel.pct))+'냥까지. 맡기든 말든 알아서 해.';
+        pawnSel.bubble=pawnOwnerSay('haggleEnd',{appraisal:fmt(pawnAppraisal(item,pawnSel.pct)),
+          amount:fmt(pawnMaxBorrow(item,pawnSel.pct))}); pawnReaction=null;
       }else{
-        pawnSel.bubble='어허, 욕심이 과하네. 기분이 상해서 감정가를 '+fmt(pawnAppraisal(item,pawnSel.pct))+'냥으로 내렸어. 한 번만 더 봐줄게.';
+        pawnSel.bubble=pawnOwnerSay('haggleLose',{appraisal:fmt(pawnAppraisal(item,pawnSel.pct))});
+        pawnReaction=null;
       }
     }
     renderPawn();
@@ -17748,11 +18302,11 @@ renderAvatarPickers();
   function pawnConfirm(item){
     if(sessionActive){toast('게임 중에는 전당포에 맡길 수 없습니다. 로비에서 이용해 주세요.');return;}
     if(!pawnSel||pawnSel.key!==item.key)return;
-    if(pawnLoanOf(item.key)||!pawnIsOwned(item)){toast('이미 맡겼거나 보유하지 않은 물건입니다.');bankerSay('error',{},'pawn');renderPawn();return;}
+    if(pawnLoanOf(item.key)||!pawnIsOwned(item)){toast('이미 맡겼거나 보유하지 않은 물건입니다.');pawnOwnerSay('error',{});renderPawn();return;}
     var maxBorrow=pawnMaxBorrow(item,pawnSel.pct);
     var amount=Math.floor(Number(pawnSel.amount)||0);
     if(amount<1000||amount>maxBorrow){
-      toast('빌릴 금액은 1,000냥부터 감정가의 60%인 '+fmt(maxBorrow)+'냥까지입니다.');bankerSay('error',{},'pawn');return;
+      toast('빌릴 금액은 1,000냥부터 감정가의 60%인 '+fmt(maxBorrow)+'냥까지입니다.');pawnOwnerSay('error',{});return;
     }
     var today=todayStr();
     var wasEquipped=S.cosmetics&&S.cosmetics[item.kind]===item.itemId;
@@ -17765,8 +18319,8 @@ renderAvatarPickers();
     pawnSel=null;
     save(); applyCosmetics();
     addMoney(amount,{noAuto:true});
+    pawnOwnerSay('confirm',{item:item.name,amount:fmt(amount)});
     renderPawn();
-    bankerSay('pawnConfirm',{item:item.name,amount:fmt(amount)},'pawn');
     toast('🎎 「'+item.name+'」을(를) 맡기고 '+fmt(amount)+'냥을 빌렸습니다. 만기 '+addDaysStr(today,PAWN_DAYS)
       +'까지 원금+이자(일 1.5%, 상한 원금 30%)를 갚으면 돌려드립니다.'
       +(wasEquipped?' 사용 중이던 꾸미기는 기본으로 해제됐습니다.':''));
@@ -17779,7 +18333,7 @@ renderAvatarPickers();
     var interest=pawnInterest(loan), total=loan.principal+interest;
     if(S.wallet<total){
       toast('되찾으려면 '+fmt(total)+'냥이 필요합니다. (원금 '+fmt(loan.principal)+'냥 + 이자 '+fmt(interest)
-        +'냥 · 보유 '+fmt(S.wallet)+'냥)');bankerSay('error',{},'pawn');return;
+        +'냥 · 보유 '+fmt(S.wallet)+'냥)');pawnOwnerSay('error',{});return;
     }
     S.pawnLoans=S.pawnLoans.filter(function(l){return l.id!==loan.id;});
     if(!Array.isArray(S.cosmeticOwned))S.cosmeticOwned=[];
@@ -17787,8 +18341,8 @@ renderAvatarPickers();
     if(S.pawnSeized)delete S.pawnSeized[loan.key];
     save();
     addMoney(-total);
+    pawnOwnerSay('redeem',{item:loan.name});
     renderPawn();
-    bankerSay('pawnRedeem',{item:loan.name},'pawn');
     toast('🎎 '+fmt(total)+'냥(원금 '+fmt(loan.principal)+'냥 + 이자 '+fmt(interest)+'냥)을 갚고 「'
       +loan.name+'」을(를) 되찾았습니다. 상점·꾸미기에서 다시 사용할 수 있어요.');
   }
@@ -17801,15 +18355,25 @@ renderAvatarPickers();
     var pawnable=catalog.filter(function(it){return pawnIsOwned(it)&&!pawnLoanOf(it.key);});
     var selItem=pawnSel?byKey[pawnSel.key]:null;
     if(pawnSel&&(!selItem||pawnLoanOf(selItem.key)||!pawnIsOwned(selItem))){pawnSel=null;selItem=null;}
-    var bubble=bankerLineFor('pawn')||(selItem?pawnSel.bubble
-      :(loans.length?'맡긴 물건 '+loans.length+'개가 선반에 있습니다. 만기 전에 갚으시면 그대로 돌려드립니다. 늦으면 압류입니다.'
-        :'어서 오십시오. 꾸미기를 맡기시면 감정가의 60%까지 빌려드립니다. 7일 안에 갚으시면 돌려드리고, 넘기면 압류됩니다. 구경만 하셔도 좋습니다.'));
-    var html='<div class="pawn-head"><img loading="lazy" decoding="async" src="assets/bank-manager-yokai.webp" alt="전당포 장부를 펼친 은행장 요괴 NPC">'
+    ensureNpcRecord(PAWN_OWNER_NAME);
+    var urgentLoan=null;
+    loans.forEach(function(l){if(pawnDaysLeft(l)<=2&&(!urgentLoan||pawnDaysLeft(l)<pawnDaysLeft(urgentLoan)))urgentLoan=l;});
+    var bubble=(pawnReaction&&Date.now()<pawnReaction.until)?pawnReaction.text
+      :(selItem?pawnSel.bubble
+      :(urgentLoan?PAWN_OWNER_LINES.dueSoon[0]
+          .split('{item}').join(urgentLoan.name)
+          .split('{days}').join(String(Math.max(0,pawnDaysLeft(urgentLoan))))
+          .split('{total}').join(fmt(urgentLoan.principal+pawnInterest(urgentLoan)))
+      :(loans.length?'맡긴 물건 '+loans.length+'개가 내 선반에 있어. 만기 전에 갚으면 그대로 돌려줄게. 늦으면 압류야.'
+        :'어서 와. 꾸미기를 맡기면 감정가의 60%까지 빌려줄게. 7일 안에 갚으면 돌려주고, 넘기면 압류야. 구경만 해도 좋아.')));
+    var bubbleAngry=(pawnReaction&&Date.now()<pawnReaction.until)?pawnReaction.angry
+      :((selItem&&pawnSel.angry)||!!urgentLoan);
+    var html='<div class="pawn-head"><img loading="lazy" decoding="async" src="assets/pawn-owner-yokai.webp" alt="돋보기로 귀물을 감정하는 전당포 주인 옥련 요괴 NPC">'
       +'<div class="bank-title"><b>🎎 요괴 전당포</b><small>맡기기 · 흥정 · 되찾기</small></div>'
-      +'<div class="banker-nameplate" aria-label="은행장 NPC"><span class="bn-seal" aria-hidden="true">냥</span><span><b>은행장</b><small>요괴 은행장 · 전당포 안내</small></span></div>'
-      +'<div class="pawn-bubble'+(selItem&&pawnSel.angry?' angry':'')+'" aria-live="polite">'+escHtml(bubble)+'</div></div>'
+      +'<div class="banker-nameplate" aria-label="전당포 주인 NPC"><span class="bn-seal" aria-hidden="true">옥</span><span><b>옥련</b><small>전당포 주인 · 감정과 흥정 담당</small></span></div>'
+      +'<div class="pawn-bubble'+(bubbleAngry?' angry':'')+'" aria-live="polite">'+escHtml(bubble)+'</div></div>'
       +'<div class="pawn-note">보유한 꾸미기(카드·테이블 테마, 테두리, 시즌 한정 등)를 맡기면 <b>감정가의 60%까지</b> 빌릴 수 있습니다. '
-      +'감정가는 구매가보다 낮게 시작하고, <b>흥정하기</b>로 소폭 오를 수 있지만 너무 조르면 주인이 기분 나빠져 감정가가 내려갑니다. '
+      +'감정가는 구매가보다 낮게 시작하고, <b>흥정하기</b>로 소폭 오를 수 있지만 너무 조르면 옥련이 기분 나빠져 감정가가 내려갑니다. '
       +'기간은 <b>7일</b>, 이자는 <b>일 1.5% 단리</b>(맡긴 날은 없음, 총 이자 상한 원금 30%)입니다. '
       +'맡긴 동안 그 꾸미기는 사용할 수 없고, 만기를 넘기면 압류됩니다. 압류된 물건은 상점에서 다시 사서 되찾을 수 있습니다. 승률에는 영향이 없습니다.'
       +(sessionActive?'<br><b>게임 중에는 맡기기·되찾기가 막혀 있고 구경만 가능합니다.</b>':'')+'</div>';
@@ -19002,6 +19566,7 @@ refreshMood();
         var tab=b.getAttribute('data-bank-tab');
         setBankTab(tab);
         if(window.__bankerSay)window.__bankerSay(tab==='vault'?'vaultGuide':(tab==='pawn'?'pawnGuide':'bankGuide'),{},tab);
+        if(window.__questProgress&&(tab==='bank'||tab==='pawn'))window.__questProgress(tab,1);
       });
     });
     setBankTab('bank');
@@ -19018,6 +19583,7 @@ refreshMood();
     if(window.__bankerSay)window.__bankerSay(
       (tab||'bank')==='vault'?'vaultGuide':((tab||'bank')==='pawn'?'pawnGuide':'enter'),
       {visit:true},tab||'bank');
+    if(window.__questProgress)window.__questProgress((tab||'bank')==='pawn'?'pawn':'bank',1);
   }
   window.__openBankModal=openBank;
   var enterBtn=$('bankEnterBtn');
@@ -19043,7 +19609,8 @@ refreshMood();
     var debt=($('bankTotal')||{}).textContent||'0냥';
     var vault=($('lobbyVault')||{}).textContent||'0냥';
     var alert=window.__pawnAlertCount?window.__pawnAlertCount():0;
-    sum.textContent='내 빚 '+debt+' · 금고 '+vault+(alert>0?' · ⚠️ 전당포 만기 임박 '+alert+'개':'');
+    var credit=window.__creditGradeText?window.__creditGradeText():'';
+    sum.textContent=(credit?credit+' · ':'')+'내 빚 '+debt+' · 금고 '+vault+(alert>0?' · ⚠️ 전당포 만기 임박 '+alert+'개':'');
     if(enterBtn)enterBtn.classList.toggle('pawn-alert',alert>0);
   }
   setInterval(refreshBankSummary,900);
