@@ -1941,6 +1941,11 @@ body:has(#game:not(.hidden)) .audio-dock{top:auto;bottom:calc(296px + max(env(sa
 .account-btns .account-login-btn{background:linear-gradient(180deg,#3ecf8e,#12805c 60%,#0a5c40);color:#fff;border-color:#9ff0c8;box-shadow:0 3px 0 #063d29,0 6px 12px rgba(0,0,0,.45)}
 .account-status{margin-top:8px;font-size:12.5px;font-weight:800;line-height:1.5;color:#a7f3c9}
 .account-status.error{color:#fca5a5}
+.sync-status{margin-top:6px;font-size:12px;font-weight:800;line-height:1.5;color:#a7f3c9}
+.sync-status.warn{color:#fde68a}.sync-status.error{color:#fca5a5}
+.sync-choice-btns{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.sync-choice-btns button{min-height:64px;text-align:left;line-height:1.45}
+.sync-choice-btns small{display:block;font-weight:700;opacity:.9}
 .account-limit-notice{display:inline-flex;align-items:center;gap:6px;margin:0 0 4px;padding:5px 11px;border-radius:999px;background:rgba(242,207,118,.14);border:1px solid rgba(242,207,118,.55);color:#ffe9a9;font-size:12px;font-weight:900;line-height:1.4}
 .account-limit-notice.full{background:rgba(229,83,83,.16);border-color:rgba(252,165,165,.7);color:#fecaca}
 .account-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -4506,7 +4511,7 @@ window.__startSeotdaFromTitle = function(){
     <div id="loginInviteHint" class="hidden" role="status"></div>
     <div class="account-box">
       <b>🔐 계정 로그인</b>
-      <p>처음이면 아이디와 비밀번호를 등록하세요. 아이디·닉네임은 계정에 하나만 있으며, 기본 아바타 1개를 씁니다. 아바타는 로그인 후 로비에서 내 사진으로 바꿀 수 있습니다. 아이디·비밀번호는 로그인 후 로비 환경설정에서 비밀번호 확인 후 바꿀 수 있고, 닉네임은 바꿀 수 없습니다. 계정과 기록은 이 기기에 저장되며, <b>기기당 아이디 3개까지</b> 만들 수 있습니다.</p>
+      <p>처음이면 아이디와 비밀번호를 등록하세요. 서버 계정으로 만들어져 <b>다른 기기에서도 같은 아이디·비밀번호로 로그인하면 자본금·아바타 사진·전적·수집·꾸미기·개인 잭팟이 따라옵니다.</b> 단, Firebase 규칙 게시 전에는 기록 동기화가 막힐 수 있습니다. 그때는 아래 동기화 안내에 표시되고 이 기기 기록이 유지되며, 게시 후 자동으로 동기화됩니다. 아이디·닉네임은 계정에 하나만 있으며, 닉네임은 바꿀 수 없습니다. 이 기기에는 <b>아이디 3개까지</b> 보관할 수 있습니다. 실제 이메일을 받지 않으므로 <b>비밀번호를 잊으면 복구할 수 없습니다.</b> 서버 연결이 안 되면 이 기기 기록으로 먼저 플레이하고, 연결되면 자동으로 동기화됩니다.</p>
       <div class="account-limit-notice" id="accountLimitNotice">아이디 0/3 · 기기당 아이디 3개까지 만들 수 있습니다.</div>
       <input id="accountId" maxlength="16" autocomplete="username" placeholder="계정 아이디 (영문·숫자 4~16자)" aria-label="계정 아이디">
       <input id="accountPw" type="password" maxlength="32" autocomplete="current-password" placeholder="비밀번호 (6자 이상)" aria-label="비밀번호">
@@ -4516,6 +4521,7 @@ window.__startSeotdaFromTitle = function(){
         <button type="button" class="account-login-btn" id="accountLoginBtn">로그인</button>
       </div>
       <div class="account-status" id="accountStatus">로그인하면 게임에 입장할 수 있습니다.</div>
+      <div class="sync-status" id="syncStatus" role="status" aria-live="polite"></div>
       <button type="button" class="account-delete-link" id="accountDeleteHintBtn">아이디 삭제는 어디서 하나요?</button>
     </div>
     <label class="muted">접속 모드
@@ -5732,8 +5738,10 @@ let dbApi=null;
    hostUid는 방 생성 시 본인으로 강제되고 교체는 현재 방장이 멤버에게만 가능하다.
    비밀번호 검증값은 서버에 저장하지 않고 방장 기기 localStorage에만 둔다.
    관전은 공개 방의 공개 게임 상태만 허용하고 비공개 방은 막는다.
-   cloudSaves는 ownerUid(익명 인증 uid)에 결합한다. 다른 기기 복원은
-   서버 계정 연동이 정해지기 전에는 이 규칙으로 열리지 않는다.
+   cloudSaves는 서버 계정 uid 경로(cloudSaves/<uid>)에 두고 ownerUid도
+   같은 uid로 강제한다. 본인만 읽고 쓸 수 있으며, 삭제도 본인만 가능하다.
+   아이디는 화면에서만 쓰고 내부적으로 이메일 형태로 변환해
+   Firebase Authentication 이메일/비밀번호 로그인을 사용한다.
    이 텍스트는 아직 게시한 규칙이 아니다. 환경설정에서 복사해 검토한다. */
 const FIREBASE_RTDB_RULES_JSON = `{
   "rules": {
@@ -5843,10 +5851,12 @@ const FIREBASE_RTDB_RULES_JSON = `{
       }
     },
     "cloudSaves": {
-      "$key": {
-        ".read": "auth != null && $key.length >= 24 && data.exists() && data.child('ownerUid').val() === auth.uid",
-        ".write": "auth != null && $key.length >= 24 && newData.exists() && newData.child('ownerUid').val() === auth.uid && (!data.exists() || (data.child('ownerUid').val() === auth.uid && newData.child('savedAt').val() >= data.child('savedAt').val()))",
-        ".validate": "newData.hasChildren(['savedAt','data','ownerUid']) && newData.child('savedAt').isNumber() && newData.child('savedAt').val() <= now + 300000 && newData.child('data').isString() && newData.child('data').val().length <= 200000 && newData.child('ownerUid').isString() && newData.child('ownerUid').val().length <= 128",
+      "$uid": {
+        ".read": "auth != null && $uid === auth.uid && (!data.exists() || data.child('ownerUid').val() === auth.uid)",
+        ".write": "auth != null && $uid === auth.uid && ((!newData.exists() && data.exists() && data.child('ownerUid').val() === auth.uid) || (newData.exists() && newData.child('ownerUid').val() === auth.uid && (!data.exists() || data.child('ownerUid').val() === auth.uid)))",
+        ".validate": "newData.hasChildren(['savedAt','data','ownerUid']) && newData.child('savedAt').isNumber() && newData.child('savedAt').val() <= now + 300000 && newData.child('data').isString() && newData.child('data').val().length <= 200000 && newData.child('ownerUid').isString() && newData.child('ownerUid').val() === auth.uid",
+        "accountId": {".validate": "newData.isString() && newData.val().length >= 4 && newData.val().length <= 16"},
+        "nick": {".validate": "newData.isString() && newData.val().length <= 40"},
         "$other": {".validate": false}
       }
     },
@@ -6064,29 +6074,38 @@ const FIREBASE_RTDB_RULES_JSON = `{
   }
 }`;
 window.__firebaseRulesJson=FIREBASE_RTDB_RULES_JSON;
-async function initBackend(mode='online_only'){
-  if(mode==='local'){
-    offlineMode=true;
-    uid=uid||('LOCAL_'+Math.random().toString(36).slice(2,9));
-    setupLocalDb();
-    return {ok:true,online:false};
-  }
-  try{
-    const {initializeApp}=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js');
-    const {getAuth,signInAnonymously}=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js');
-    const rtdbMod=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js');
-    const {getDatabase:getRTDB,ref:dbRef,set:dbSet,get:dbGet,update:dbUpdate,onValue:dbOnValue,onDisconnect:dbOnDisconnect,query:dbQuery,orderByChild:dbOrderByChild,limitToLast:dbLimitToLast}=rtdbMod;
-
-    const cfg={apiKey:'AIzaSyBTGZav91amCnj06n88vj_2cgyjd73EjgE',authDomain:'seotda-28034.firebaseapp.com',databaseURL:'https://seotda-28034-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'seotda-28034',storageBucket:'seotda-28034.firebasestorage.app',messagingSenderId:'496046202083',appId:'1:496046202083:web:28f621f295cd9b771139d6',measurementId:'G-8TQ52PHK7X'};
-    const app=initializeApp(cfg),auth=getAuth(app),db=getRTDB(app);
-
-    const cred=await Promise.race([
-      signInAnonymously(auth),
-      new Promise((_,rej)=>setTimeout(()=>rej(new Error('Firebase 온라인 인증 시간 초과')),6000))
-    ]);
-    uid=cred.user.uid;
-    offlineMode=false;
-    dbApi={
+/* ===== Firebase 앱·인증 공용 =====
+   서버 계정: 화면에서는 아이디+비밀번호만 받는다. 아이디를 내부적으로
+   이메일 형태로 바꿔 Firebase Authentication 이메일/비밀번호 로그인을 쓴다.
+   실제 이메일이 아니므로 비밀번호 재설정 메일은 보낼 수 없다.
+   온라인 방 uid는 서버 계정 uid와 같은 값을 쓴다. 서버 계정이 없을 때만
+   익명 인증으로 폴백한다(로컬 전용 계정·게스트성 플레이 유지). */
+const FIREBASE_CFG={apiKey:'AIzaSyBTGZav91amCnj06n88vj_2cgyjd73EjgE',authDomain:'seotda-28034.firebaseapp.com',databaseURL:'https://seotda-28034-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'seotda-28034',storageBucket:'seotda-28034.firebasestorage.app',messagingSenderId:'496046202083',appId:'1:496046202083:web:28f621f295cd9b771139d6',measurementId:'G-8TQ52PHK7X'};
+let fbApp=null,fbAuth=null,fbDb=null,fbAuthMod=null,fbDbMod=null,fbInitPromise=null;
+function fbTimeout(promise,ms,label){
+  return Promise.race([promise,new Promise((_,rej)=>setTimeout(()=>{
+    const e=new Error(label||'Firebase 응답 시간 초과'); e.code='account/timeout'; rej(e);
+  },ms))]);
+}
+async function ensureFirebase(){
+  if(fbApp&&fbAuth&&fbDb)return {app:fbApp,auth:fbAuth,db:fbDb};
+  if(fbInitPromise)return fbInitPromise;
+  fbInitPromise=(async()=>{
+    const appMod=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js');
+    fbAuthMod=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js');
+    fbDbMod=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js');
+    fbApp=(appMod.getApps&&appMod.getApps().length)?appMod.getApp():appMod.initializeApp(FIREBASE_CFG);
+    fbAuth=fbAuthMod.getAuth(fbApp);
+    try{await fbAuthMod.setPersistence(fbAuth,fbAuthMod.browserLocalPersistence);}catch(_){}
+    fbDb=fbDbMod.getDatabase(fbApp);
+    return {app:fbApp,auth:fbAuth,db:fbDb};
+  })();
+  try{return await fbInitPromise;}catch(e){fbInitPromise=null;throw e;}
+}
+function attachFirebaseDbApi(){
+  const db=fbDb;
+  const {ref:dbRef,set:dbSet,get:dbGet,update:dbUpdate,onValue:dbOnValue,onDisconnect:dbOnDisconnect,query:dbQuery,orderByChild:dbOrderByChild,limitToLast:dbLimitToLast}=fbDbMod;
+  dbApi={
       getVal:async(p)=>{const s=await dbGet(dbRef(db,'rooms/'+room+'/'+p));return s.exists()?s.val():null},
       setVal:async(p,v)=>{await dbSet(dbRef(db,'rooms/'+room+'/'+p),v)},
       updateRoot:async(v)=>{await dbUpdate(dbRef(db,'rooms/'+room),v)},
@@ -6136,8 +6155,8 @@ async function initBackend(mode='online_only'){
           await dbOnDisconnect(dbRef(db,'roomIndex/'+c+'/players/'+uid)).update({online:false});
         }catch(_){}
       },
-      cloudGet:async(key)=>{const s=await dbGet(dbRef(db,'cloudSaves/'+key));return s.exists()?s.val():null},
-      cloudSet:async(key,obj)=>{await dbSet(dbRef(db,'cloudSaves/'+key),obj);return true},
+      cloudGet:async(ownerUid)=>{const s=await dbGet(dbRef(db,'cloudSaves/'+ownerUid));return s.exists()?s.val():null},
+      cloudSet:async(ownerUid,obj)=>{await dbSet(dbRef(db,'cloudSaves/'+ownerUid),obj);return true},
       publishRanking:async(entry)=>{
         await dbSet(dbRef(db,'leaderboard/'+uid),entry);
         return true;
@@ -6199,6 +6218,150 @@ async function initBackend(mode='online_only'){
         }
       }
     };
+}
+function fbAdoptUser(user){
+  if(!user)return null;
+  uid=user.uid;
+  offlineMode=false;
+  attachFirebaseDbApi();
+  return {uid:user.uid,email:user.email||'',isAnonymous:!!user.isAnonymous};
+}
+async function fbCurrentUser(){
+  const {auth}=await ensureFirebase();
+  if(auth.currentUser)return auth.currentUser;
+  /* 새로고침 직후에는 세션 복원이 끝나기 전이라 currentUser가 비어 있을 수 있다 */
+  return fbTimeout(new Promise(resolve=>{
+    const unsub=fbAuthMod.onAuthStateChanged(auth,user=>{try{unsub();}catch(_){} resolve(user||null);},()=>resolve(null));
+  }),4000,'Firebase 세션 확인 시간 초과').catch(()=>auth.currentUser||null);
+}
+/* 아이디(영문·숫자·_ 4~16자)를 대소문자 구분이 유지되는 이메일 형태로 변환한다.
+   소문자·숫자는 그대로, _는 __, 대문자는 _+소문자로 바꾼다. */
+function accountIdToEmail(id){
+  const enc=String(id||'').split('').map(ch=>{
+    if(/[a-z0-9]/.test(ch))return ch;
+    if(ch==='_')return '__';
+    if(/[A-Z]/.test(ch))return '_'+ch.toLowerCase();
+    return '_x'+ch.charCodeAt(0).toString(16);
+  }).join('');
+  return enc+'@users.seotda-28034.app';
+}
+window.__serverAccount={
+  emailForId:accountIdToEmail,
+  state:function(){
+    const u=fbAuth&&fbAuth.currentUser;
+    return {ready:!!fbApp,uid:u?u.uid:'',email:u?(u.email||''):'',isAnonymous:u?!!u.isAnonymous:false,onlineUid:uid||''};
+  },
+  currentUser:async function(){
+    const user=await fbCurrentUser();
+    if(!user)return null;
+    return {uid:user.uid,email:user.email||'',isAnonymous:!!user.isAnonymous};
+  },
+  register:async function(id,pw){
+    const {auth}=await ensureFirebase();
+    const email=accountIdToEmail(id);
+    const cur=await fbCurrentUser();
+    if(cur&&cur.isAnonymous&&fbAuthMod.linkWithCredential){
+      /* 익명 uid를 그대로 서버 계정으로 승격해 방·랭킹 uid가 바뀌지 않게 한다 */
+      const cred=fbAuthMod.EmailAuthProvider.credential(email,pw);
+      const linked=await fbTimeout(fbAuthMod.linkWithCredential(cur,cred),12000,'서버 계정 생성 시간 초과');
+      return fbAdoptUser(linked.user);
+    }
+    if(cur&&!cur.isAnonymous&&cur.email===email)return fbAdoptUser(cur);
+    const made=await fbTimeout(fbAuthMod.createUserWithEmailAndPassword(auth,email,pw),12000,'서버 계정 생성 시간 초과');
+    return fbAdoptUser(made.user);
+  },
+  login:async function(id,pw){
+    const {auth}=await ensureFirebase();
+    const email=accountIdToEmail(id);
+    const cur=await fbCurrentUser();
+    if(cur&&!cur.isAnonymous&&cur.email===email)return fbAdoptUser(cur);
+    const cred=await fbTimeout(fbAuthMod.signInWithEmailAndPassword(auth,email,pw),12000,'서버 로그인 시간 초과');
+    return fbAdoptUser(cred.user);
+  },
+  reauth:async function(id,pw){
+    const {auth}=await ensureFirebase();
+    const email=accountIdToEmail(id);
+    let cur=await fbCurrentUser();
+    if(!cur||cur.isAnonymous||cur.email!==email){
+      const cred=await fbTimeout(fbAuthMod.signInWithEmailAndPassword(auth,email,pw),12000,'서버 로그인 시간 초과');
+      return fbAdoptUser(cred.user);
+    }
+    const cred=fbAuthMod.EmailAuthProvider.credential(email,pw);
+    await fbTimeout(fbAuthMod.reauthenticateWithCredential(cur,cred),12000,'비밀번호 확인 시간 초과');
+    return fbAdoptUser(cur);
+  },
+  updatePassword:async function(newPw){
+    await ensureFirebase();
+    const cur=await fbCurrentUser();
+    if(!cur||cur.isAnonymous){const e=new Error('서버 계정 세션이 없습니다.');e.code='account/no-session';throw e;}
+    await fbTimeout(fbAuthMod.updatePassword(cur,newPw),12000,'비밀번호 변경 시간 초과');
+    return true;
+  },
+  updateId:async function(newId){
+    await ensureFirebase();
+    const cur=await fbCurrentUser();
+    if(!cur||cur.isAnonymous){const e=new Error('서버 계정 세션이 없습니다.');e.code='account/no-session';throw e;}
+    await fbTimeout(fbAuthMod.updateEmail(cur,accountIdToEmail(newId)),12000,'아이디 변경 시간 초과');
+    return fbAdoptUser(cur);
+  },
+  signOut:async function(){
+    if(!fbAuth)return true;
+    try{await fbAuthMod.signOut(fbAuth);}catch(_){}
+    return true;
+  },
+  cloudGet:async function(ownerUid){
+    await ensureFirebase();
+    const cur=await fbCurrentUser();
+    if(!cur||cur.uid!==ownerUid){const e=new Error('서버 계정 세션이 일치하지 않습니다.');e.code='account/uid-mismatch';throw e;}
+    fbAdoptUser(cur);
+    const snap=await fbTimeout(fbDbMod.get(fbDbMod.ref(fbDb,'cloudSaves/'+ownerUid)),12000,'클라우드 기록 조회 시간 초과');
+    return snap.exists()?snap.val():null;
+  },
+  cloudSet:async function(ownerUid,payload){
+    await ensureFirebase();
+    const cur=await fbCurrentUser();
+    if(!cur||cur.uid!==ownerUid){const e=new Error('서버 계정 세션이 일치하지 않습니다.');e.code='account/uid-mismatch';throw e;}
+    fbAdoptUser(cur);
+    await fbTimeout(fbDbMod.set(fbDbMod.ref(fbDb,'cloudSaves/'+ownerUid),payload),12000,'클라우드 저장 시간 초과');
+    return true;
+  },
+  cloudDelete:async function(ownerUid){
+    await ensureFirebase();
+    const cur=await fbCurrentUser();
+    if(!cur||cur.uid!==ownerUid){const e=new Error('서버 계정 세션이 일치하지 않습니다.');e.code='account/uid-mismatch';throw e;}
+    await fbTimeout(fbDbMod.set(fbDbMod.ref(fbDb,'cloudSaves/'+ownerUid),null),12000,'클라우드 기록 삭제 시간 초과');
+    return true;
+  },
+  rankingDelete:async function(ownerUid){
+    await ensureFirebase();
+    const cur=await fbCurrentUser();
+    if(!cur||cur.uid!==ownerUid)return false;
+    await fbTimeout(fbDbMod.set(fbDbMod.ref(fbDb,'leaderboard/'+ownerUid),null),8000,'랭킹 삭제 시간 초과');
+    return true;
+  },
+  deleteCurrentUser:async function(){
+    await ensureFirebase();
+    const cur=await fbCurrentUser();
+    if(!cur||cur.isAnonymous){const e=new Error('서버 계정 세션이 없습니다.');e.code='account/no-session';throw e;}
+    await fbTimeout(fbAuthMod.deleteUser(cur),12000,'서버 계정 삭제 시간 초과');
+    return true;
+  }
+};
+async function initBackend(mode='online_only'){
+  if(mode==='local'){
+    offlineMode=true;
+    uid=uid||('LOCAL_'+Math.random().toString(36).slice(2,9));
+    setupLocalDb();
+    return {ok:true,online:false};
+  }
+  try{
+    const {auth}=await ensureFirebase();
+    let user=await fbCurrentUser();
+    if(!user){
+      const cred=await fbTimeout(fbAuthMod.signInAnonymously(auth),6000,'Firebase 온라인 인증 시간 초과');
+      user=cred.user;
+    }
+    fbAdoptUser(user);
     return {ok:true,online:true};
   }catch(e){
     if(mode==='online_only')return {ok:false,online:false,error:e};
@@ -12319,7 +12482,8 @@ renderAvatarPickers();
     <div class="privacy-sec"><h4>수집하는 항목</h4>
       <ul>
         <li><b>이 기기에 저장:</b> 아이디, 닉네임, 비밀번호(해시로 변환해 저장), 아바타 사진, 자본금·레벨·칭호·전적 등 게임 기록, 금고·은행 빚·전당포 맡긴 물건 기록, 차단·신고 기록</li>
-        <li><b>온라인 대전 시 서버(Firebase)로 전송:</b> 닉네임, 아바타 사진, 방 번호와 방 상태, 베팅·패 선택 등 게임 진행 정보, 익명 인증 식별자</li>
+        <li><b>서버 계정·동기화(Firebase):</b> 아이디에서 내부적으로 변환한 로그인 식별자(실제 이메일이 아니며 메일을 보내지 않습니다), 계정 식별자(uid), 닉네임, 아바타 사진, 자본금·금고·레벨·전적·수집·꾸미기·개인 잭팟 등 게임 기록. 비밀번호는 Firebase Authentication이 처리하며 게임 기록이나 클라우드 저장본에 평문으로 넣지 않습니다.</li>
+        <li><b>온라인 대전 시 서버(Firebase)로 전송:</b> 닉네임, 아바타 사진, 방 번호와 방 상태, 베팅·패 선택 등 게임 진행 정보, 계정 식별자</li>
         <li><b>온라인 랭킹 공개:</b> 닉네임, 자본금, 승수, 레벨이 최근 상대 랭킹에 보입니다. 계정을 삭제하면 랭킹 기록도 함께 지워집니다.</li>
         <li>이름·전화번호·이메일 같은 실명 정보는 수집하지 않습니다. 신고할 때도 개인정보를 적지 마세요.</li>
       </ul></div>
@@ -12327,7 +12491,7 @@ renderAvatarPickers();
       <p>계정 로그인, 게임 기록 유지, 온라인 방 대전 진행, 부정행위·욕설 등 신고 확인에만 사용합니다.</p></div>
     <div class="privacy-sec"><h4>보관과 삭제</h4>
       <ul>
-        <li>기기 저장 정보는 <b>환경설정 → 아이디 삭제</b>로 자본금·레벨·칭호·기록·금고·은행 빚·아바타 사진·차단/신고 기록까지 한 번에 지울 수 있고, 되돌릴 수 없습니다.</li>
+        <li><b>환경설정 → 아이디 삭제</b>에서 비밀번호를 확인하면 이 기기 기록과 서버 계정·클라우드 저장본·랭킹 기록을 함께 지웁니다. 되돌릴 수 없습니다.</li>
         <li>온라인 방 정보는 방이 끝나고 비면 삭제됩니다. 신고 기록은 운영 확인을 위해 보관될 수 있습니다.</li>
       </ul></div>
     <div class="privacy-sec"><h4>게임 재화 안내</h4>
@@ -12412,7 +12576,7 @@ renderAvatarPickers();
       <div class="settings-group-title">계정</div>
       <button type="button" id="accountPwChangeBtn">🔑 비밀번호 변경<small>현재 비밀번호를 확인하고 새 비밀번호로 바꿉니다</small></button>
       <button type="button" id="accountIdChangeBtn">🪪 아이디 변경<small>자본금·레벨·칭호·기록은 그대로 옮겨집니다</small></button>
-      <button type="button" id="settingsCloudBtn">☁️ 클라우드 저장<small>계정 기록을 서버에 저장해 기기 변경 시 복원합니다</small></button>
+      <button type="button" id="settingsCloudBtn">☁️ 지금 서버에 저장<small id="syncStatusSettings">자본금·아바타·전적·수집·꾸미기·개인 잭팟을 서버 계정에 동기화합니다</small></button>
       <button type="button" id="settingsBlockedBtn">🚫 차단 목록<small>차단한 상대를 확인하고 해제할 수 있습니다</small></button>
       <button type="button" id="settingsPrivacyBtn">🔒 개인정보 안내<small>수집 항목·보관·삭제 방법을 확인합니다</small></button>
       <div class="settings-group-title">운영·검증</div>
@@ -12435,7 +12599,8 @@ renderAvatarPickers();
       <ol class="ops-list">
         <li>이 클라이언트를 먼저 배포합니다. 새 방에는 방 종류(ai·quick·friend)가 함께 저장됩니다.</li>
         <li>Firebase 콘솔 → Realtime Database → 규칙에 아래 JSON 전체를 붙여넣고 게시합니다.</li>
-        <li>Authentication 승인 도메인에 게임 공개 도메인을 추가하고, 익명 로그인이 켜져 있는지 확인합니다.</li>
+        <li>Firebase 콘솔 → Authentication → Sign-in method에서 <b>이메일/비밀번호</b>와 <b>익명</b> 로그인을 모두 켭니다. 이메일/비밀번호가 꺼져 있으면 서버 계정 가입·다른 기기 복원이 안 되고 이 기기 기록으로만 플레이됩니다.</li>
+        <li>Authentication → Settings → 승인된 도메인에 게임 공개 도메인(mnc2002hj-coder.github.io)을 추가합니다.</li>
         <li>게시 직후 두 기기 체크리스트로 공개 방·비공개 방·관전·재접속·방장 승계를 확인합니다.</li>
       </ol>
     </div>
@@ -12456,12 +12621,13 @@ renderAvatarPickers();
         <li><span class="ops-badge ok">호환</span> <b>관전 제한</b> — 공개 방의 공개 게임 상태만 관전할 수 있고, 비공개 방은 관전이 막힙니다. 공개 상태에는 열리지 않은 패와 족보가 들어가지 않습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>개인 패(private)</b> — 본인만 읽고 방장만 씁니다. 액션은 멤버 본인 또는 방장만 쓸 수 있고, 스탬프 액션 필드도 규칙에 포함했습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>방장 승계(migration)</b> — 현재 방장이 멤버에게만 방장 자리를 넘기고, 승계 정보는 지정된 새 방장만 읽을 수 있습니다.</li>
-        <li><span class="ops-badge warn">규칙 게시 전 클라이언트 수정 필요</span> <b>cloudSaves 소유자 결합</b> — 저장본에 ownerUid(익명 인증 uid)를 함께 보내도록 클라이언트를 맞췄습니다. 같은 기기·같은 익명 uid에서는 호환되지만, 다른 기기는 익명 uid가 달라 복원이 막힙니다. 다른 기기 복원은 서버 계정 연동이 정해진 뒤에 열어야 합니다.</li>
-        <li><span class="ops-badge warn">규칙 게시 전 정리 필요</span> <b>기존 cloudSaves</b> — ownerUid가 없는 옛 저장본은 새 규칙에서 읽기와 쓰기가 모두 거부됩니다. 게시 전에 옛 저장본을 정리하거나 이전 방법을 정해야 합니다.</li>
+        <li><span class="ops-badge warn">게시 필요</span> <b>현재 게시된 규칙</b> — 지금 규칙에서는 cloudSaves 읽기·쓰기가 거부돼 서버 계정 가입·로그인은 되지만 기록 동기화는 막힙니다. 아래 규칙을 게시하면 열리고, 그전까지는 이 기기 기록이 유지되며 게시 후 로그인·저장 때 자동으로 동기화됩니다.</li>
+        <li><span class="ops-badge ok">호환</span> <b>서버 계정·cloudSaves</b> — 아이디+비밀번호를 Firebase Authentication 이메일/비밀번호 계정으로 만들고, 기록은 cloudSaves/&lt;uid&gt;에 ownerUid=본인 uid로 저장합니다. 본인만 읽기·쓰기·삭제할 수 있어 다른 기기에서 같은 아이디로 로그인하면 복원됩니다. 비밀번호는 저장본에 들어가지 않습니다.</li>
+        <li><span class="ops-badge warn">옛 저장본 정리</span> <b>기존 cloudSaves</b> — 아이디_해시 형태의 옛 키 저장본은 새 클라이언트가 더 이상 읽지 않습니다. 기존 로컬 계정은 처음 로그인할 때 기기 기록을 서버 계정으로 이전하고, 이전 전 백업을 기기에 남깁니다. 옛 키는 콘솔에서 지워도 됩니다.</li>
         <li><span class="ops-badge warn">규칙 게시 전 수정 필요</span> <b>랭킹 첫 등록 상한</b> — 게시 간격은 규칙의 60초 조건에 맞췄지만, 첫 등록 때 자본금 500,000냥·승수 100·레벨 10을 넘는 계정은 거부될 수 있습니다. 기존 고레벨 계정 예외가 필요합니다.</li>
         <li><span class="ops-badge warn">규칙 게시 전 수정 필요</span> <b>빈 방 즉시 삭제</b> — 방장이 아닌 마지막 플레이어는 오래된 방만 지울 수 있어, 방금 빈 방은 목록에 잠시 남을 수 있습니다. 즉시 정리가 필요하면 종료 상태 처리 방식을 먼저 정해야 합니다.</li>
         <li><span class="ops-badge warn">새 방 필요</span> <b>구버전 방</b> — roomIndex나 방 종류가 없는 옛 방은 새 규칙에서 입장 전 정보를 읽지 못할 수 있습니다. 규칙 게시 뒤에는 방을 새로 만들어 테스트해야 합니다.</li>
-        <li><span class="ops-badge bad">서버 작업 필요</span> <b>정산·셔플·계정</b> — 규칙만으로는 방장 클라이언트의 정산과 패 배분을 서버가 검증하지 못합니다. 서버 정산·셔플·서버 계정 연동은 별도 작업이며, 이 규칙 준비본으로 해결됐다고 보면 안 됩니다.</li>
+        <li><span class="ops-badge bad">서버 작업 필요</span> <b>정산·셔플</b> — 서버 계정 연동은 클라이언트에 들어갔지만, 규칙만으로는 방장 클라이언트의 정산과 패 배분을 서버가 검증하지 못합니다. 서버 정산·셔플은 별도 작업이며, 이 규칙 준비본으로 해결됐다고 보면 안 됩니다.</li>
       </ul>
     </div>
     <button type="button" id="firebaseRulesCloseBtn" style="width:100%;margin-top:10px">닫기</button>
@@ -12481,6 +12647,7 @@ renderAvatarPickers();
     <div class="check-item"><b>7. 돈 보내기 제한</b> — 같은 방 실제 플레이어에게 1,000냥 미만, 50,000냥 초과, 연속 전송, 누적 200,000냥 초과, AI·자기 자신에게 보내기를 시도합니다.<span class="expect">예상: 최소 1,000냥·한 번 최대 50,000냥·60초에 한 번·경기 누적 최대 200,000냥 제한이 걸리고, AI와 자기 자신에게는 보낼 수 없습니다.</span></div>
     <div class="check-item"><b>8. 친구 방 보상 분리</b> — 친구 방에서 한 판을 이긴 뒤 시즌 리그·랭킹·수집 창을 확인합니다.<span class="expect">예상: 자본금은 판 결과대로 움직이지만 시즌 점수·랭킹 승수·대회 티켓 진행은 오르지 않고, 초광땡이어도 잭팟은 적립만 됩니다.</span></div>
     <div class="check-item"><b>9. 빠른 대전·AI전·대회</b> — 빠른 대전, AI전, 대회를 각각 한 판 확인합니다.<span class="expect">예상: 친구 방 안내가 뜨지 않고 시즌 점수 등 기존 보상이 기존대로 쌓입니다. 대회는 인원 추가·삭제 없이 100명으로 시작합니다.</span></div>
+    <div class="check-item"><b>10. 서버 계정 다른 기기 복원</b> — A 기기에서 가입해 자본금·아바타 사진을 바꾸고 동기화 상태가 「서버 저장됨」인지 본 뒤, B 기기(또는 새 브라우저 프로필)에서 같은 아이디·비밀번호로 로그인합니다.<span class="expect">예상: 자본금·금고·아바타 사진·전적·수집·꾸미기·개인 잭팟이 그대로 따라옵니다. 틀린 비밀번호와 없는 아이디는 보안 설정상 구분되지 않아 하나의 안내로 나오고, 오프라인에서는 이 기기 기록으로 플레이한 뒤 연결되면 자동 동기화됩니다.</span></div>
     <div class="ops-copy-row">
       <button type="button" id="twoDeviceCopyBtn">📋 체크리스트 복사</button>
       <button type="button" id="twoDeviceCloseBtn">닫기</button>
@@ -12492,13 +12659,24 @@ renderAvatarPickers();
 <div id="accountIdChangeModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="accountIdChangeTitle">
   <div class="loan-modal-card">
     <div class="loan-modal-title" id="accountIdChangeTitle">🪪 아이디 변경</div>
-    <div class="loan-modal-desc">새 아이디와 현재 비밀번호를 입력하세요. 자본금·레벨·칭호·기록은 그대로 옮겨지고, 다음 로그인부터 새 아이디를 씁니다.</div>
+    <div class="loan-modal-desc">새 아이디와 현재 비밀번호를 입력하세요. 서버 계정 아이디도 함께 바뀌고 자본금·레벨·칭호·기록은 그대로 유지됩니다. 다음 로그인부터 새 아이디를 씁니다.</div>
     <input id="accountIdNew" maxlength="16" autocomplete="username" placeholder="새 아이디 (영문·숫자·_ 4~16자)" aria-label="새 아이디">
     <input id="accountIdChangePw" type="password" maxlength="32" autocomplete="current-password" placeholder="현재 비밀번호" aria-label="현재 비밀번호">
     <div class="account-status error" id="accountIdChangeStatus"></div>
     <div class="loan-modal-btns" style="margin-top:10px">
       <button type="button" id="accountIdChangeCancel">취소</button>
       <button type="button" id="accountIdChangeSave">변경하기</button>
+    </div>
+  </div>
+</div>
+
+<div id="syncConflictModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="syncConflictTitle">
+  <div class="loan-modal-card">
+    <div class="loan-modal-title" id="syncConflictTitle">☁️ 어느 기록을 쓸까요?</div>
+    <div class="loan-modal-desc" id="syncConflictDesc">이 기기와 서버에 서로 다른 기록이 있습니다. 고르지 않은 쪽은 이 기기에 백업으로 남고, 자본금이 말없이 줄어들지 않게 직접 선택해 주세요.</div>
+    <div class="sync-choice-btns">
+      <button type="button" id="syncChooseCloudBtn"></button>
+      <button type="button" id="syncChooseLocalBtn"></button>
     </div>
   </div>
 </div>
@@ -12786,59 +12964,318 @@ renderAvatarPickers();
     var initImg=(currentId&&accounts[currentId]&&accounts[currentId].avatarImg)||S.avatarImg||'';
     window.__setCustomAvatarImg(initImg);
   }
-  var cloudPushTimer=null, cloudPulledFor='';
-  function cloudKey(){
-    if(!currentId||!accounts[currentId])return null;
-    var h=String(accounts[currentId].hash||'').replace(/[^a-zA-Z0-9]/g,'').slice(0,20);
-    if(!h)return null;
-    return currentId+'_'+h;
+  /* ---------- 서버 계정 동기화 ----------
+     기록은 cloudSaves/<서버 uid>에 저장하고 ownerUid도 같은 uid로 강제한다.
+     비밀번호는 저장본에 넣지 않는다. 로컬 기록은 항상 먼저 기기에 저장하고,
+     서버 동기화는 뒤에서 따라간다(오프라인이면 pendingSync로 남겨 재연결 시 전송).
+     병합 규칙: 마지막 동기화 시각(lastSyncedAt) 이후 한쪽만 바뀌었으면 바뀐 쪽을
+     따르고, 양쪽 다 바뀌었으면 자본금이 말없이 줄지 않게 사용자가 직접 고른다.
+     덮어쓰기 전에는 밀려나는 쪽 기록을 기기에 백업으로 남긴다. */
+  var cloudPushTimer=null, cloudPushInFlight=false, cloudPushQueued=false;
+  var syncState={state:'local',msg:'',at:0};
+  var BACKUP_KEY='yokai_seotda_migration_backup_v1';
+  function serverUidOf(id){
+    var acc=id&&accounts[id];
+    return (acc&&typeof acc.serverUid==='string'&&acc.serverUid)?acc.serverUid:'';
+  }
+  function setSyncStatus(state,msg){
+    syncState={state:state,msg:msg||'',at:Date.now()};
+    var text=msg||'';
+    var el=$('syncStatus');
+    if(el){
+      el.textContent=text;
+      el.className='sync-status'+(state==='error'?' error':(state==='offline'||state==='local'||state==='syncing'?' warn':''));
+    }
+    var el2=$('syncStatusSettings');
+    if(el2&&text)el2.textContent=text;
+  }
+  function syncTimeText(ts){
+    if(!ts)return '';
+    var d=new Date(ts);
+    return ' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  }
+  function refreshSyncStatusIdle(){
+    if(!currentId||!accounts[currentId]){setSyncStatus('local','');return;}
+    var acc=accounts[currentId];
+    if(!serverUidOf(currentId)){
+      setSyncStatus('local','💾 이 기기에만 저장 중 · 서버 계정과 연결되면 다른 기기에서도 이어집니다.');
+    }else if(acc.pendingSync){
+      setSyncStatus(navigator.onLine===false?'offline':'syncing',
+        navigator.onLine===false?'📴 오프라인 · 이 기기에 저장됨 (연결되면 자동 동기화)':'☁️ 동기화 대기 중…');
+    }else{
+      setSyncStatus('saved','☁️ 서버 저장됨'+syncTimeText(acc.lastSyncedAt)+' · 다른 기기에서 같은 아이디로 로그인하면 이어집니다.');
+    }
+  }
+  function backupBeforeOverwrite(id,source,saveObj,nickName,avatarImg){
+    try{
+      var all={};
+      try{all=JSON.parse(localStorage.getItem(BACKUP_KEY)||'{}')||{};}catch(_){}
+      all[id]={at:Date.now(),source:source,nick:nickName||id,avatarImg:avatarImg||'',save:saveObj};
+      localStorage.setItem(BACKUP_KEY,JSON.stringify(all));
+      return true;
+    }catch(_){return false;}
+  }
+  function decideMerge(localSavedAt,cloudSavedAt,lastSyncedAt,hasCloud){
+    if(!hasCloud)return {action:'push-local',reason:'no-cloud'};
+    var localChanged=(localSavedAt||0)>(lastSyncedAt||0);
+    var cloudChanged=(cloudSavedAt||0)>(lastSyncedAt||0);
+    if(localChanged&&cloudChanged){
+      if(localSavedAt===cloudSavedAt)return {action:'none',reason:'same'};
+      return {action:'conflict',reason:'both-changed'};
+    }
+    if(cloudChanged)return {action:'apply-cloud',reason:'cloud-newer'};
+    if(localChanged)return {action:'push-local',reason:'local-newer'};
+    return {action:'none',reason:'in-sync'};
+  }
+  function cloudPayload(){
+    var acc=accounts[currentId]||{};
+    S.avatarImg=window.__customAvatarImg||S.avatarImg||'';
+    /* 구 규칙(필드 3개만 허용)과도 호환되게 닉네임은 data 안에 넣는다 */
+    var dataObj={}; for(var k in S)dataObj[k]=S[k];
+    dataObj.nick=acc.nick||currentId;
+    return {savedAt:S.savedAt||Date.now(),data:JSON.stringify(dataObj),
+      ownerUid:serverUidOf(currentId)};
+  }
+  function parseCloudPayload(payload,expectedUid){
+    if(!payload||typeof payload!=='object')return null;
+    if(expectedUid&&payload.ownerUid!==expectedUid)return null;
+    var data=null;
+    try{data=JSON.parse(payload.data);}catch(_){return null;}
+    if(!data||typeof data!=='object')return null;
+    return {savedAt:Math.floor(Number(payload.savedAt)||0),save:mergeSave(data),
+      nick:((typeof payload.nick==='string'&&payload.nick)?payload.nick
+        :(typeof data.nick==='string'?data.nick:'')).slice(0,40),
+      accountId:(typeof payload.accountId==='string')?payload.accountId:''};
+  }
+  function markPendingSync(){
+    if(currentId&&accounts[currentId]&&serverUidOf(currentId)){
+      accounts[currentId].pendingSync=true;
+      saveAccounts();
+    }
+  }
+  function pushCloudNow(){
+    if(!currentId||!accounts[currentId]||!serverUidOf(currentId)){
+      refreshSyncStatusIdle();
+      return Promise.resolve({ok:false,code:'account/not-linked'});
+    }
+    if(cloudPushInFlight){cloudPushQueued=true;return Promise.resolve({ok:false,code:'account/busy'});}
+    var payload=cloudPayload();
+    if(payload.data.length>190000){
+      markPendingSync();
+      setSyncStatus('error','⚠️ 기록이 너무 커서 서버 저장이 막혔습니다. 아바타 사진을 작은 사진으로 바꾸면 동기화됩니다. 이 기기 기록은 유지됩니다.');
+      return Promise.resolve({ok:false,code:'account/too-large'});
+    }
+    if(navigator.onLine===false){
+      markPendingSync();
+      setSyncStatus('offline','📴 오프라인 · 이 기기에 저장됨 (연결되면 자동 동기화)');
+      return Promise.resolve({ok:false,code:'account/offline'});
+    }
+    cloudPushInFlight=true;
+    setSyncStatus('syncing','☁️ 서버에 동기화 중…');
+    var idAtStart=currentId;
+    return window.__serverAccount.cloudSet(payload.ownerUid,payload).then(function(){
+      cloudPushInFlight=false;
+      if(accounts[idAtStart]){
+        accounts[idAtStart].pendingSync=false;
+        accounts[idAtStart].lastSyncedAt=payload.savedAt;
+        saveAccounts();
+      }
+      if(currentId===idAtStart)setSyncStatus('saved','☁️ 서버 저장됨'+syncTimeText(Date.now())+' · 다른 기기에서 같은 아이디로 로그인하면 이어집니다.');
+      if(cloudPushQueued){cloudPushQueued=false;cloudPushSoon();}
+      return {ok:true,savedAt:payload.savedAt};
+    }).catch(function(e){
+      cloudPushInFlight=false;
+      if(accounts[idAtStart]){accounts[idAtStart].pendingSync=true;saveAccounts();}
+      var code=(e&&e.code)||'';
+      if(code==='PERMISSION_DENIED'||/permission/i.test(String(e&&e.message||''))){
+        setSyncStatus('error','⚠️ 서버 규칙이 저장을 막았습니다. Firebase 규칙 게시가 필요합니다. 이 기기 기록은 유지되고, 게시 후 자동 재시도합니다.');
+      }else if(code==='account/uid-mismatch'||code==='account/no-session'){
+        setSyncStatus('error','⚠️ 서버 세션이 끊겼습니다. 로그아웃 후 다시 로그인하면 동기화가 이어집니다. 이 기기 기록은 유지됩니다.');
+      }else{
+        setSyncStatus('offline','📴 동기화 실패 · 이 기기에 저장됨 (연결되면 자동 동기화)');
+      }
+      return {ok:false,code:code||'account/push-failed',error:e};
+    });
   }
   function cloudPushSoon(){
-    var key=cloudKey(); if(!key)return;
+    if(!currentId||!accounts[currentId])return;
+    if(!serverUidOf(currentId)){refreshSyncStatusIdle();return;}
+    markPendingSync();
+    if(navigator.onLine===false){
+      setSyncStatus('offline','📴 오프라인 · 이 기기에 저장됨 (연결되면 자동 동기화)');
+      return;
+    }
+    setSyncStatus('syncing','☁️ 동기화 대기 중…');
     if(cloudPushTimer)clearTimeout(cloudPushTimer);
-    cloudPushTimer=setTimeout(function(){
-      try{
-        if(typeof dbApi==='undefined'||!dbApi||!dbApi.cloudSet)return;
-        var payload={savedAt:S.savedAt||Date.now(),data:JSON.stringify(S),ownerUid:(typeof uid!=='undefined'&&uid)?String(uid):''};
-        if(payload.data.length>190000)return;
-        dbApi.cloudSet(key,payload).catch(function(){/* 규칙 게시 전에는 기기 저장만 유지 */});
-      }catch(_){}
-    },4000);
+    cloudPushTimer=setTimeout(function(){pushCloudNow();},2000);
+  }
+  function saveSummaryText(saveObj,savedAt){
+    var total=(saveObj.wallet||0)+(saveObj.vault||0);
+    var when=savedAt?new Date(savedAt).toLocaleString('ko-KR'):'기록 없음';
+    return '자본금 '+fmt(saveObj.wallet||0)+'냥 · 금고 '+fmt(saveObj.vault||0)+'냥 (합계 '+fmt(total)+'냥) · Lv.'+(saveObj.level||1)
+      +' · '+fmt(saveObj.wins||0)+'승/'+fmt(saveObj.hands||0)+'판 · 잭팟 '+fmt(saveObj.jackpotPool||0)+'냥 · 저장 '+when;
+  }
+  var syncChoiceResolve=null;
+  function chooseSyncConflict(id,localSnap,cloudSnap){
+    return new Promise(function(resolve){
+      var modal=$('syncConflictModal'), cloudBtn=$('syncChooseCloudBtn'), localBtn=$('syncChooseLocalBtn');
+      if(!modal||!cloudBtn||!localBtn){resolve('cloud');return;}
+      syncChoiceResolve=resolve;
+      cloudBtn.innerHTML='☁️ 서버 기록 쓰기 (최신 동기화본)<small>'+saveSummaryText(cloudSnap.save,cloudSnap.savedAt)+'</small>';
+      localBtn.innerHTML='📱 이 기기 기록 쓰기<small>'+saveSummaryText(localSnap.save,localSnap.savedAt)+'</small>';
+      modal.classList.remove('hidden');
+    });
+  }
+  function wireSyncChoice(){
+    var cloudBtn=$('syncChooseCloudBtn'), localBtn=$('syncChooseLocalBtn'), modal=$('syncConflictModal');
+    function pick(v){
+      if(modal)modal.classList.add('hidden');
+      if(syncChoiceResolve){var r=syncChoiceResolve;syncChoiceResolve=null;r(v);}
+    }
+    if(cloudBtn)cloudBtn.addEventListener('click',function(){pick('cloud');});
+    if(localBtn)localBtn.addEventListener('click',function(){pick('local');});
+  }
+  /* 서버 인증 직후/세션 복원 시 클라우드와 맞춘다.
+     localSnap은 applyAccount로 savedAt이 바뀌기 전에 잡은 기기 기록이다. */
+  function syncWithCloud(id,localSnap,opts){
+    opts=opts||{};
+    var acc=accounts[id];
+    var suid=serverUidOf(id);
+    if(!acc||!suid)return Promise.resolve({ok:false,code:'account/not-linked'});
+    setSyncStatus('syncing','☁️ 서버 기록 확인 중…');
+    return window.__serverAccount.cloudGet(suid).then(function(payload){
+      var cloudSnap=parseCloudPayload(payload,suid);
+      if(payload&&!cloudSnap){
+        setSyncStatus('error','⚠️ 서버 기록을 읽을 수 없어 이 기기 기록을 유지합니다.');
+        return {ok:false,code:'account/bad-cloud',applied:'local'};
+      }
+      var decision=decideMerge(localSnap.savedAt,cloudSnap?cloudSnap.savedAt:0,acc.lastSyncedAt||0,!!cloudSnap);
+      function applyCloud(){
+        backupBeforeOverwrite(id,'local-before-cloud',localSnap.save,acc.nick,localSnap.avatarImg);
+        acc.save=cloudSnap.save;
+        if(cloudSnap.nick)acc.nick=cloudSnap.nick;
+        acc.avatarImg=cloudSnap.save.avatarImg||'';
+        acc.lastSyncedAt=cloudSnap.savedAt;
+        acc.pendingSync=false;
+        saveAccounts();
+        return {ok:true,applied:'cloud',decision:decision};
+      }
+      function keepLocal(push){
+        if(cloudSnap)backupBeforeOverwrite(id,'cloud-before-local',cloudSnap.save,cloudSnap.nick||acc.nick,cloudSnap.save.avatarImg||'');
+        acc.save=localSnap.save;
+        acc.avatarImg=localSnap.avatarImg||localSnap.save.avatarImg||'';
+        acc.pendingSync=true;
+        saveAccounts();
+        return {ok:true,applied:'local',decision:decision,needsPush:!!push};
+      }
+      if(decision.action==='apply-cloud'){
+        var beforeTotal=(localSnap.save.wallet||0)+(localSnap.save.vault||0);
+        var afterTotal=(cloudSnap.save.wallet||0)+(cloudSnap.save.vault||0);
+        var res=applyCloud();
+        if(!opts.quiet){
+          toast('☁️ 서버 기록을 복원했습니다. 자본금 '+fmt(cloudSnap.save.wallet)+'냥 · Lv.'+cloudSnap.save.level
+            +(afterTotal<beforeTotal?' (이 기기보다 합계 '+fmt(beforeTotal-afterTotal)+'냥 적어, 이전 기기 기록은 백업으로 남겼습니다)':''));
+        }
+        return res;
+      }
+      if(decision.action==='conflict'){
+        return chooseSyncConflict(id,localSnap,cloudSnap).then(function(choice){
+          if(choice==='cloud'){
+            var r=applyCloud();
+            toast('☁️ 서버 기록을 선택했습니다. 이 기기 기록은 백업으로 남겼습니다.');
+            return r;
+          }
+          var r2=keepLocal(true);
+          toast('📱 이 기기 기록을 선택했습니다. 서버 기록은 백업으로 남기고, 이 기록을 서버에 올립니다.');
+          return r2;
+        });
+      }
+      if(decision.action==='push-local'){
+        var r3=keepLocal(true);
+        if(opts.migrated)toast('☁️ 이 기기 기록을 서버 계정으로 옮겼습니다. 다른 기기에서도 같은 아이디로 이어집니다.');
+        return r3;
+      }
+      if(acc.pendingSync)return keepLocal(true);
+      acc.pendingSync=false; saveAccounts();
+      return {ok:true,applied:'none',decision:decision};
+    }).catch(function(e){
+      var code=(e&&e.code)||'';
+      acc.pendingSync=true; saveAccounts();
+      if(code==='PERMISSION_DENIED'||/permission/i.test(String(e&&e.message||''))){
+        setSyncStatus('error','⚠️ 서버 규칙이 기록 조회를 막았습니다. Firebase 규칙 게시가 필요합니다. 이 기기 기록으로 플레이합니다.');
+      }else{
+        setSyncStatus('offline','📴 서버 기록을 확인하지 못해 이 기기 기록으로 플레이합니다. 연결되면 자동 동기화됩니다.');
+      }
+      return {ok:false,code:code||'account/pull-failed',applied:'local',error:e};
+    });
+  }
+  function localSnapshotOf(id){
+    var acc=accounts[id]||{};
+    var saveObj=mergeSave(acc.save);
+    return {save:saveObj,savedAt:Math.floor(Number((acc.save&&acc.save.savedAt)||saveObj.savedAt)||0),
+      avatarImg:acc.avatarImg||saveObj.avatarImg||'',nick:acc.nick||id};
   }
   function cloudPullOnce(force){
-    var key=cloudKey(); if(!key)return;
-    if(!force&&cloudPulledFor===key)return;
-    var tries=0;
-    (function attempt(){
-      tries++;
-      if(typeof dbApi==='undefined'||!dbApi||!dbApi.cloudGet){
-        if(tries<12)setTimeout(attempt,2500);
+    if(!currentId||!accounts[currentId]||!serverUidOf(currentId)){refreshSyncStatusIdle();return;}
+    var id=currentId;
+    window.__serverAccount.currentUser().then(function(user){
+      if(!user||user.uid!==serverUidOf(id)){
+        setSyncStatus('error','⚠️ 서버 세션이 끊겼습니다. 로그아웃 후 다시 로그인하면 다른 기기 기록과 동기화됩니다.');
         return;
       }
-      cloudPulledFor=key;
-      dbApi.cloudGet(key).then(function(remote){
-        if(!remote||!remote.data)return;
-        var remoteSave=null;
-        try{remoteSave=JSON.parse(remote.data);}catch(_){return;}
-        if(!remoteSave||typeof remoteSave!=='object')return;
-        if((remote.savedAt||0)>(S.savedAt||0)){
-          S=mergeSave(remoteSave);
-          if(window.__setCustomAvatarImg)window.__setCustomAvatarImg(S.avatarImg||'');
-          save(); applyCosmetics(); render();
-          toast('☁️ 클라우드 기록을 복원했습니다. (자본금 '+fmt(S.wallet)+'냥 · Lv.'+S.level+')');
+      var snap=localSnapshotOf(id);
+      /* 현재 화면 기록(S)이 저장본보다 최신이면 그쪽을 기기 기록으로 본다 */
+      if((S.savedAt||0)>=snap.savedAt){snap.save=mergeSave(S);snap.savedAt=S.savedAt||snap.savedAt;snap.avatarImg=window.__customAvatarImg||snap.avatarImg;}
+      return syncWithCloud(id,snap,{quiet:true}).then(function(res){
+        if(currentId!==id)return;
+        if(res&&res.applied==='cloud'){
+          applyAccount(id,{skipPull:true});
+        }else if(res&&res.needsPush){
+          applyAccount(id,{skipPull:true});
+          pushCloudNow();
+        }else if(res&&res.ok===false){
+          /* 오류 안내 유지 */
+        }else{
+          refreshSyncStatusIdle();
+          if(accounts[id]&&accounts[id].pendingSync)pushCloudNow();
         }
-      }).catch(function(){/* 규칙 게시 전에는 기기 기록 유지 */});
-    })();
+      });
+    }).catch(function(){refreshSyncStatusIdle();});
   }
   window.__cloudSaveNow=function(){
-    var key=cloudKey();
-    if(!key){toast('로그인한 계정에서만 클라우드 저장을 쓸 수 있습니다.'); return;}
-    if(typeof dbApi==='undefined'||!dbApi||!dbApi.cloudSet){toast('온라인 연결 후 다시 눌러 주세요. 지금은 기기에 저장되어 있습니다.'); return;}
-    S.savedAt=Date.now(); save();
-    dbApi.cloudSet(key,{savedAt:S.savedAt,data:JSON.stringify(S),ownerUid:(typeof uid!=='undefined'&&uid)?String(uid):''})
-      .then(function(){toast('☁️ 클라우드에 저장했습니다. 소유자 결합 규칙에서는 같은 기기에서 복원되며, 다른 기기 복원은 서버 계정 연동 후 열립니다.');})
-      .catch(function(){toast('클라우드 저장에 실패했습니다. Firebase 최종 규칙(cloudSaves 포함) 게시가 필요합니다. 기기 저장은 유지됩니다.');});
+    if(!currentId||!accounts[currentId]){toast('로그인한 계정에서만 서버 저장을 쓸 수 있습니다.');return;}
+    if(!serverUidOf(currentId)){
+      toast('아직 서버 계정과 연결되지 않았습니다. 로그아웃 후 같은 아이디로 다시 로그인하면 서버 계정으로 옮겨집니다.');
+      refreshSyncStatusIdle();
+      return;
+    }
+    save();
+    pushCloudNow().then(function(res){
+      if(res.ok)toast('☁️ 서버에 저장했습니다. 다른 기기에서 같은 아이디로 로그인하면 자본금·아바타·전적이 따라옵니다.');
+      else toast('서버 저장이 아직 안 됐습니다. 상태 안내를 확인해 주세요. 이 기기 기록은 유지됩니다.');
+    });
   };
+  window.__seotdaAccountSync={
+    decideMerge:decideMerge,
+    emailForId:function(id){return window.__serverAccount.emailForId(id);},
+    state:function(){
+      var acc=currentId&&accounts[currentId];
+      return {currentId:currentId||'',serverUid:serverUidOf(currentId),
+        pendingSync:!!(acc&&acc.pendingSync),lastSyncedAt:(acc&&acc.lastSyncedAt)||0,
+        syncState:syncState.state,syncMsg:syncState.msg,
+        wallet:S.wallet,vault:S.vault||0,level:S.level,hands:S.hands,wins:S.wins,
+        jackpotPool:S.jackpotPool,avatarImg:window.__customAvatarImg||''};
+    },
+    pushNow:function(){return pushCloudNow();},
+    pullNow:function(){cloudPullOnce(true);}
+  };
+  window.addEventListener('online',function(){
+    if(currentId&&accounts[currentId]&&accounts[currentId].pendingSync)pushCloudNow();
+    else refreshSyncStatusIdle();
+  });
+  window.addEventListener('offline',function(){
+    if(currentId&&serverUidOf(currentId))setSyncStatus('offline','📴 오프라인 · 이 기기에 저장됨 (연결되면 자동 동기화)');
+  });
   window.__cosmeticValue=function(kind){return (S.cosmetics&&S.cosmetics[kind])||'default';};
   function save(){
     try{
@@ -15451,7 +15888,8 @@ renderAvatarPickers();
     }
     return h1.toString(16).padStart(8,'0')+h2.toString(16).padStart(8,'0');
   }
-  function applyAccount(id){
+  function applyAccount(id,opts){
+    opts=opts||{};
     currentId=id;
     try{localStorage.setItem(SESSION_KEY,id);}catch(_){}
     S=mergeSave(accounts[id].save);
@@ -15462,63 +15900,234 @@ renderAvatarPickers();
     var lobbyAv=$('lobbyAvatarInitial'); if(lobbyAv)lobbyAv.dataset.av='';
     checkTitles(true);
     save(); render();
-    cloudPullOnce(false);
+    lastAccountUiState='__init__'; updateAccountUI();
+    refreshSyncStatusIdle();
+    if(!opts.skipPull)cloudPullOnce(false);
   }
   function readAccountInputs(){
     var id=(($('accountId')||{}).value||'').trim();
     var pw=(($('accountPw')||{}).value||'');
     return {id:id,pw:pw};
   }
+  var accountBusy=false;
+  function setAccountBusy(busy,msg){
+    accountBusy=busy;
+    var regBtn=$('accountRegisterBtn'), loginBtn2=$('accountLoginBtn');
+    if(regBtn)regBtn.disabled=busy||!!currentId;
+    if(loginBtn2)loginBtn2.disabled=busy||!!currentId;
+    if(msg)accountStatus(msg,false);
+  }
+  function isNetworkError(e){
+    var code=(e&&e.code)||'';
+    return code==='auth/network-request-failed'||code==='account/timeout'
+      ||/network|failed to fetch|load failed/i.test(String(e&&e.message||''));
+  }
+  function isProviderDisabled(e){return ((e&&e.code)||'')==='auth/operation-not-allowed';}
+  function providerDisabledMsg(){
+    return '서버 계정 로그인이 아직 켜져 있지 않습니다. Firebase 콘솔 → Authentication → Sign-in method에서 이메일/비밀번호를 켜면 다른 기기 복원이 열립니다. 지금은 이 기기 기록으로 플레이합니다.';
+  }
+  function createLocalRecord(id,pw,nickName,initialSave,avatarImg){
+    var salt=randomSalt();
+    return hashPw(salt,pw).then(function(hash){
+      accounts[id]={salt:salt,hash:hash,nick:nickName||id,avatar:'sp_hunter',
+        avatarImg:avatarImg||'',createdAt:Date.now(),save:initialSave||defaults(),
+        serverUid:'',lastSyncedAt:0,pendingSync:false};
+      saveAccounts();
+      return accounts[id];
+    });
+  }
+  function refreshLocalHash(id,pw){
+    var acc=accounts[id];
+    if(!acc)return Promise.resolve();
+    var salt=randomSalt();
+    return hashPw(salt,pw).then(function(hash){
+      acc.salt=salt; acc.hash=hash; saveAccounts();
+    });
+  }
+  /* 서버 인증 성공 뒤: 로컬 기록을 만들고/맞추고 클라우드와 병합한 뒤 적용한다 */
+  function finishServerLogin(id,pw,serverUser,opts){
+    opts=opts||{};
+    var existed=!!accounts[id];
+    var localSnap=existed?localSnapshotOf(id):null;
+    var nickInput=$('nick');
+    var enteredNick=(nickInput&&nickInput.value.trim())||'';
+    var ensureRecord=existed?refreshLocalHash(id,pw)
+      :createLocalRecord(id,pw,enteredNick||id,opts.initialSave||defaults(),opts.avatarImg||'');
+    return ensureRecord.then(function(){
+      var acc=accounts[id];
+      acc.serverUid=serverUser.uid;
+      if(!existed&&opts.initialSave)acc.save=opts.initialSave;
+      saveAccounts();
+      if(!localSnap)localSnap=localSnapshotOf(id);
+      if(opts.migrated)backupBeforeOverwrite(id,'local-before-migration',localSnap.save,acc.nick,localSnap.avatarImg);
+      return syncWithCloud(id,localSnap,{migrated:!!opts.migrated});
+    }).then(function(res){
+      applyAccount(id,{skipPull:true});
+      var push=res&&res.needsPush?pushCloudNow():Promise.resolve({ok:true});
+      return push.then(function(pushRes){
+        var syncOk=(!res||res.ok!==false)&&(!pushRes||pushRes.ok!==false||!(res&&res.needsPush));
+        if(!syncOk){
+          accountStatus('✅ '+id+'님 서버 계정 로그인은 됐습니다. 다만 기록 동기화가 아직 막혀 있어 이 기기 기록으로 플레이합니다. 아래 동기화 안내를 확인해 주세요.',true);
+          /* syncWithCloud/pushCloudNow가 남긴 오류 안내를 덮지 않는다 */
+        }else{
+          accountStatus('✅ '+id+'님 서버 계정 로그인 중 · 자본금 '+fmt(S.wallet)+'냥 · Lv.'+S.level+' — 다른 기기에서도 같은 아이디로 이어집니다. 아래 게임 입장하기를 눌러주세요.');
+          refreshSyncStatusIdle();
+        }
+        if(res)res.syncOk=syncOk;
+        return res;
+      });
+    });
+  }
+  function localFallbackLogin(id,reasonMsg){
+    applyAccount(id,{skipPull:true});
+    if(serverUidOf(id))markPendingSync();
+    setSyncStatus(navigator.onLine===false?'offline':'local',
+      navigator.onLine===false?'📴 오프라인 · 이 기기에 저장됨 (연결되면 자동 동기화)':'💾 이 기기에만 저장 중 · 서버 계정과 연결되면 다른 기기에서도 이어집니다.');
+    accountStatus('✅ '+id+'님 로그인 중 · 자본금 '+fmt(S.wallet)+'냥 · Lv.'+S.level+' — '+reasonMsg);
+    toast('🔐 '+id+'님 로그인 완료 · '+reasonMsg);
+  }
   function registerAccount(){
+    if(accountBusy)return;
     var v=readAccountInputs();
     if(!/^[A-Za-z0-9_]{4,16}$/.test(v.id)){accountStatus('아이디는 영문·숫자·_ 4~16자로 입력하세요.',true); return;}
     if(v.pw.length<6){accountStatus('비밀번호는 6자 이상으로 입력하세요.',true); return;}
-    if(accounts[v.id]){accountStatus('이미 등록된 아이디입니다. 비밀번호로 로그인하세요.',true); return;}
+    if(accounts[v.id]){accountStatus('이 기기에 이미 등록된 아이디입니다. 비밀번호로 로그인하세요.',true); return;}
     if(accountLimitReached()){updateAccountLimitNotice(); accountStatus(accountLimitMessage(),true); return;}
     var nickInput=$('nick');
-    var nick=(nickInput&&nickInput.value.trim())||v.id;
+    var nickName=(nickInput&&nickInput.value.trim())||v.id;
     var isFirstAccount=Object.keys(accounts).length===0;
-    var salt=randomSalt();
-    hashPw(salt,v.pw).then(function(hash){
-      /* 해시를 만드는 사이 다른 가입이 먼저 끝났을 수 있으니 한 번 더 확인한다 */
-      if(accounts[v.id]){accountStatus('이미 등록된 아이디입니다. 비밀번호로 로그인하세요.',true); return;}
-      if(accountLimitReached()){updateAccountLimitNotice(); accountStatus(accountLimitMessage(),true); return;}
-      accounts[v.id]={salt:salt,hash:hash,nick:nick,avatar:'sp_hunter',avatarImg:isFirstAccount?(window.__customAvatarImg||''):'',createdAt:Date.now(),
-        save:isFirstAccount?S:defaults()};
-      saveAccounts();
-      applyAccount(v.id);
-      toast('🔐 회원가입 완료! '+v.id+'님, 로비에서 아바타 사진을 바꿀 수 있습니다.');
+    var initialSave=isFirstAccount?mergeSave(S):defaults();
+    var initialAvatar=isFirstAccount?(window.__customAvatarImg||''):'';
+    setAccountBusy(true,'서버 계정을 만드는 중…');
+    window.__serverAccount.register(v.id,v.pw).then(function(serverUser){
+      return finishServerLogin(v.id,v.pw,serverUser,{initialSave:initialSave,avatarImg:initialAvatar});
+    }).then(function(res){
+      setAccountBusy(false);
+      if(res&&res.syncOk===false)toast('🔐 서버 계정은 만들었습니다. 기록 동기화는 Firebase 규칙 게시 후 열립니다. 이 기기 기록은 유지됩니다.');
+      else toast('🔐 서버 계정 가입 완료! '+v.id+'님, 다른 기기에서도 같은 아이디로 로그인하면 기록이 따라옵니다.');
+    }).catch(function(e){
+      var code=(e&&e.code)||'';
+      if(code==='auth/email-already-in-use'||code==='auth/credential-already-in-use'){
+        setAccountBusy(false);
+        accountStatus('이미 서버에 등록된 아이디입니다. 같은 비밀번호로 로그인하면 기록이 복원됩니다.',true);
+        return;
+      }
+      if(isProviderDisabled(e)||isNetworkError(e)){
+        var reason=isProviderDisabled(e)?providerDisabledMsg()
+          :'서버에 연결하지 못해 이 기기 계정으로 먼저 만들었습니다. 연결된 뒤 같은 아이디로 로그인하면 서버 계정으로 옮겨집니다.';
+        createLocalRecord(v.id,v.pw,nickName,initialSave,initialAvatar).then(function(){
+          setAccountBusy(false);
+          localFallbackLogin(v.id,reason);
+        });
+        return;
+      }
+      setAccountBusy(false);
+      accountStatus('회원가입에 실패했습니다. '+(code==='auth/weak-password'?'비밀번호를 더 길게 입력하세요.':'잠시 뒤 다시 시도해 주세요.')+(code?' ('+code+')':''),true);
     });
   }
   function loginAccount(){
+    if(accountBusy)return;
     var v=readAccountInputs();
+    if(!/^[A-Za-z0-9_]{4,16}$/.test(v.id)){accountStatus('아이디는 영문·숫자·_ 4~16자로 입력하세요.',true); return;}
+    if(!v.pw){accountStatus('비밀번호를 입력하세요.',true); return;}
     var acc=accounts[v.id];
-    if(!acc){
-      if(accountLimitReached())accountStatus('등록되지 않은 아이디입니다. '+accountLimitMessage(),true);
-      else accountStatus('등록되지 않은 아이디입니다. 먼저 회원가입하세요.',true);
+    if(!acc&&accountLimitReached()){
+      updateAccountLimitNotice();
+      accountStatus('이 기기에 아이디가 3개 있어 새 아이디를 보관할 수 없습니다. 사용하지 않는 아이디를 삭제한 뒤 로그인하세요. '+accountLimitMessage(),true);
       return;
     }
-    hashPw(acc.salt,v.pw).then(function(hash){
-      if(hash!==acc.hash){accountStatus('비밀번호가 맞지 않습니다.',true); return;}
-      applyAccount(v.id);
-      toast('🔐 '+v.id+'님 로그인 완료 · 자본금 '+fmt(S.wallet)+'냥 · Lv.'+S.level);
+    setAccountBusy(true,'서버 계정 확인 중…');
+    function localHashMatches(){
+      if(!acc)return Promise.resolve(false);
+      return hashPw(acc.salt,v.pw).then(function(hash){return hash===acc.hash;});
+    }
+    window.__serverAccount.login(v.id,v.pw).then(function(serverUser){
+      return finishServerLogin(v.id,v.pw,serverUser,{});
+    }).then(function(res){
+      setAccountBusy(false);
+      if(res&&res.syncOk===false)toast('🔐 '+v.id+'님 로그인 완료 · 기록 동기화 안내를 확인해 주세요.');
+      else toast('🔐 '+v.id+'님 로그인 완료 · 자본금 '+fmt(S.wallet)+'냥 · Lv.'+S.level);
+    }).catch(function(e){
+      var code=(e&&e.code)||'';
+      if(code==='auth/too-many-requests'){
+        setAccountBusy(false);
+        accountStatus('로그인 시도가 너무 많습니다. 잠시 뒤 다시 시도해 주세요.',true);
+        return;
+      }
+      if(isProviderDisabled(e)||isNetworkError(e)){
+        localHashMatches().then(function(ok){
+          setAccountBusy(false);
+          if(ok){
+            localFallbackLogin(v.id,isProviderDisabled(e)?providerDisabledMsg()
+              :'서버에 연결하지 못해 이 기기 기록으로 로그인했습니다. 연결되면 자동 동기화됩니다.');
+          }else if(acc){
+            accountStatus('비밀번호가 맞지 않습니다.',true);
+          }else{
+            accountStatus(isProviderDisabled(e)?providerDisabledMsg()
+              :'네트워크 오류로 서버 계정을 확인하지 못했습니다. 인터넷 연결을 확인하고 다시 로그인해 주세요.',true);
+          }
+        });
+        return;
+      }
+      if(code==='auth/invalid-credential'||code==='auth/user-not-found'||code==='auth/wrong-password'||code==='auth/invalid-email'){
+        localHashMatches().then(function(ok){
+          if(acc&&ok){
+            /* 기존 로컬 계정 마이그레이션: 서버 계정을 만들고 기기 기록을 올린다 */
+            accountStatus('기존 기록을 서버 계정으로 옮기는 중…',false);
+            window.__serverAccount.register(v.id,v.pw).then(function(serverUser){
+              return finishServerLogin(v.id,v.pw,serverUser,{migrated:true});
+            }).then(function(res){
+              setAccountBusy(false);
+              if(res&&res.syncOk===false)toast('☁️ 서버 계정은 만들었습니다. 기록 이전은 Firebase 규칙 게시 후 자동으로 이어집니다. 이 기기 기록과 백업은 유지됩니다.');
+              else toast('☁️ 서버 계정으로 옮겼습니다. 이제 다른 기기에서도 같은 아이디로 로그인하면 기록이 따라옵니다.');
+            }).catch(function(e2){
+              setAccountBusy(false);
+              var code2=(e2&&e2.code)||'';
+              if(code2==='auth/email-already-in-use'||code2==='auth/credential-already-in-use'){
+                accountStatus('비밀번호가 맞지 않습니다. 서버 계정 비밀번호와 이 기기 비밀번호가 다릅니다. 서버에서 바꾼 비밀번호로 로그인해 주세요.',true);
+              }else if(isProviderDisabled(e2)||isNetworkError(e2)){
+                localFallbackLogin(v.id,isProviderDisabled(e2)?providerDisabledMsg()
+                  :'서버에 연결하지 못해 이 기기 기록으로 로그인했습니다. 연결되면 서버 계정으로 옮겨집니다.');
+              }else{
+                accountStatus('서버 계정 이전에 실패했습니다. 이 기기 기록은 그대로입니다. 잠시 뒤 다시 로그인해 주세요.'+(code2?' ('+code2+')':''),true);
+              }
+            });
+          }else{
+            setAccountBusy(false);
+            if(acc)accountStatus('비밀번호가 맞지 않습니다.',true);
+            else accountStatus('등록되지 않은 아이디이거나 비밀번호가 맞지 않습니다. 처음이면 회원가입해 주세요.',true);
+          }
+        });
+        return;
+      }
+      setAccountBusy(false);
+      accountStatus('로그인에 실패했습니다. 잠시 뒤 다시 시도해 주세요.'+(code?' ('+code+')':''),true);
     });
   }
   function logoutAccount(){
-    if(currentId)save();
-    currentId=null;
-    try{localStorage.removeItem(SESSION_KEY);}catch(_){}
-    if(window.__setCustomAvatarImg)window.__setCustomAvatarImg('');
-    S=defaults(); sessionActive=false; sessionBonus=0; tourney=null; boss=null;
-    window.__rpgBossFight=false; window.__rpgBossFightOver=false;
-    var nickInput=$('nick'); if(nickInput)nickInput.value='';
-    var pwInput=$('accountPw'); if(pwInput)pwInput.value='';
-    try{show('login');}catch(_){
-      ['lobby','room','game'].forEach(function(id){var el=$(id); if(el)el.classList.add('hidden');});
-      var lg=$('login'); if(lg)lg.classList.remove('hidden');
-    }
-    render();
-    toast('로그아웃했습니다. 기록은 계정에 저장되어 있습니다.');
+    var finish=function(){
+      currentId=null;
+      try{localStorage.removeItem(SESSION_KEY);}catch(_){}
+      if(window.__setCustomAvatarImg)window.__setCustomAvatarImg('');
+      S=defaults(); sessionActive=false; sessionBonus=0; tourney=null; boss=null;
+      window.__rpgBossFight=false; window.__rpgBossFightOver=false;
+      var nickInput=$('nick'); if(nickInput)nickInput.value='';
+      var pwInput=$('accountPw'); if(pwInput)pwInput.value='';
+      try{show('login');}catch(_){
+        ['lobby','room','game'].forEach(function(id){var el=$(id); if(el)el.classList.add('hidden');});
+        var lg=$('login'); if(lg)lg.classList.remove('hidden');
+      }
+      lastAccountUiState='__init__';
+      render(); updateAccountUI(); setSyncStatus('local','');
+      toast('로그아웃했습니다. 기록은 계정에 저장되어 있습니다.');
+    };
+    if(currentId&&accounts[currentId]){
+      save();
+      var flush=serverUidOf(currentId)?pushCloudNow():Promise.resolve({ok:true});
+      Promise.race([flush,new Promise(function(r){setTimeout(r,3000);})])
+        .then(function(){return window.__serverAccount.signOut();})
+        .then(finish).catch(finish);
+    }else finish();
   }
   function changePassword(){
     var status=$('accountPwStatus');
@@ -15529,16 +16138,27 @@ renderAvatarPickers();
     var nw2=(($('accountPwNew2')||{}).value||'');
     if(nw.length<6){fail('새 비밀번호는 6자 이상이어야 합니다.'); return;}
     if(nw!==nw2){fail('새 비밀번호 확인이 일치하지 않습니다.'); return;}
-    var acc=accounts[currentId];
+    var acc=accounts[currentId], id=currentId;
     hashPw(acc.salt,cur).then(function(hash){
-      if(hash!==acc.hash){fail('현재 비밀번호가 맞지 않습니다.'); return;}
-      var salt=randomSalt();
-      return hashPw(salt,nw).then(function(newHash){
-        acc.salt=salt; acc.hash=newHash; saveAccounts();
+      if(hash!==acc.hash){fail('현재 비밀번호가 맞지 않습니다.'); return null;}
+      if(!serverUidOf(id))return true;
+      /* 서버 계정 비밀번호를 먼저 바꾼다. 실패하면 이 기기 비밀번호도 바꾸지 않는다. */
+      return window.__serverAccount.reauth(id,cur)
+        .then(function(){return window.__serverAccount.updatePassword(nw);})
+        .then(function(){return true;})
+        .catch(function(e){
+          if(isProviderDisabled(e))fail('서버 계정 로그인이 꺼져 있어 비밀번호를 바꾸지 못했습니다. Firebase 콘솔에서 이메일/비밀번호 로그인을 켠 뒤 다시 시도해 주세요.');
+          else if(isNetworkError(e))fail('네트워크 오류로 서버 비밀번호를 바꾸지 못했습니다. 연결을 확인하고 다시 시도해 주세요.');
+          else fail('서버 비밀번호 변경에 실패했습니다. 현재 비밀번호를 확인하고 다시 시도해 주세요.'+((e&&e.code)?' ('+e.code+')':''));
+          return null;
+        });
+    }).then(function(ok){
+      if(!ok)return;
+      return refreshLocalHash(id,nw).then(function(){
         var m=$('accountPwModal'); if(m)m.classList.add('hidden');
-        ['accountPwCurrent','accountPwNew','accountPwNew2'].forEach(function(id){var el=$(id); if(el)el.value='';});
+        ['accountPwCurrent','accountPwNew','accountPwNew2'].forEach(function(x){var el=$(x); if(el)el.value='';});
         if(status)status.textContent='';
-        toast('🔑 비밀번호를 변경했습니다. 다음 로그인부터 새 비밀번호를 쓰세요.');
+        toast('🔑 비밀번호를 변경했습니다. 다른 기기에서도 새 비밀번호로 로그인하세요.');
       });
     });
   }
@@ -15546,7 +16166,7 @@ renderAvatarPickers();
     var status=$('accountDeleteStatus'); if(status)status.textContent='';
     var pw=$('accountDeletePw'); if(pw)pw.value='';
     var desc=$('accountDeleteDesc');
-    if(desc&&currentId)desc.innerHTML='아이디 <b>'+currentId+'</b>를 삭제하면 자본금 '+fmt(S.wallet)+'냥 · 금고 '+fmt(S.vault||0)+'냥 · Lv.'+S.level+' · 칭호·전적·아바타 사진·은행 빚 기록·차단/신고 기록이 모두 지워지고 <b>되돌릴 수 없습니다.</b><br>온라인 랭킹에 올린 닉네임·자본금·승수도 함께 지워집니다. 계속하려면 비밀번호를 입력하세요.';
+    if(desc&&currentId)desc.innerHTML='아이디 <b>'+currentId+'</b>를 삭제하면 자본금 '+fmt(S.wallet)+'냥 · 금고 '+fmt(S.vault||0)+'냥 · Lv.'+S.level+' · 칭호·전적·아바타 사진·은행 빚 기록·차단/신고 기록이 모두 지워지고 <b>되돌릴 수 없습니다.</b><br>서버 계정·클라우드 저장본과 온라인 랭킹에 올린 닉네임·자본금·승수도 함께 지워집니다. 계속하려면 비밀번호를 입력하세요.';
     var m=$('accountDeleteModal'); if(m)m.classList.remove('hidden');
     if(pw)setTimeout(function(){pw.focus();},60);
   }
@@ -15556,12 +16176,35 @@ renderAvatarPickers();
     if(!currentId||!accounts[currentId]){fail('로그인된 아이디가 없습니다.'); return;}
     var pw=(($('accountDeletePw')||{}).value||'');
     if(!pw){fail('비밀번호를 입력하세요.'); return;}
-    var id=currentId, acc=accounts[id];
+    var id=currentId, acc=accounts[id], suid=serverUidOf(id);
     hashPw(acc.salt,pw).then(function(hash){
-      if(hash!==acc.hash){fail('비밀번호가 맞지 않습니다. 삭제되지 않았습니다.'); return;}
+      if(hash!==acc.hash){fail('비밀번호가 맞지 않습니다. 삭제되지 않았습니다.'); return null;}
+      if(!suid)return true;
+      /* 서버 계정·클라우드·랭킹을 먼저 지운다. 실패하면 로컬도 지우지 않는다
+         (로컬만 지우면 다른 기기 로그인으로 기록이 되살아나기 때문). */
+      return window.__serverAccount.reauth(id,pw)
+        .then(function(){
+          return window.__serverAccount.cloudDelete(suid).catch(function(e){
+            if(((e&&e.code)||'')!=='PERMISSION_DENIED')throw e;
+            /* 구 규칙은 삭제를 막으므로 빈 기록으로 덮어 내용을 지운다 */
+            var scrub=defaults(); scrub.savedAt=Date.now();
+            return window.__serverAccount.cloudSet(suid,{savedAt:scrub.savedAt,data:JSON.stringify(scrub),ownerUid:suid});
+          });
+        })
+        .then(function(){return window.__serverAccount.rankingDelete(suid).catch(function(){return false;});})
+        .then(function(){return window.__serverAccount.deleteCurrentUser();})
+        .then(function(){return true;})
+        .catch(function(e){
+          if(isProviderDisabled(e))fail('서버 계정 로그인이 꺼져 있어 서버 기록을 지우지 못했습니다. Firebase 콘솔에서 이메일/비밀번호 로그인을 켠 뒤 다시 시도해 주세요. 삭제되지 않았습니다.');
+          else if(isNetworkError(e))fail('네트워크 오류로 서버 기록을 지우지 못했습니다. 연결을 확인하고 다시 시도해 주세요. 삭제되지 않았습니다.');
+          else if(((e&&e.code)||'')==='PERMISSION_DENIED')fail('서버 규칙이 기록 삭제를 막았습니다. Firebase 규칙 게시 후 다시 시도해 주세요. 삭제되지 않았습니다.');
+          else fail('서버 계정 삭제에 실패했습니다. 삭제되지 않았습니다.'+((e&&e.code)?' ('+e.code+')':''));
+          return null;
+        });
+    }).then(function(ok){
+      if(!ok)return;
       delete accounts[id];
       saveAccounts();
-      if(window.__deleteRanking)window.__deleteRanking();
       if(window.__setCustomAvatarImg)window.__setCustomAvatarImg('');
       if(Object.keys(accounts).length===0){try{localStorage.removeItem(SAVE_KEY);}catch(_){}}
       currentId=null;
@@ -15574,11 +16217,12 @@ renderAvatarPickers();
         ['lobby','room','game'].forEach(function(x){var el=$(x); if(el)el.classList.add('hidden');});
         var lg=$('login'); if(lg)lg.classList.remove('hidden');
       }
-      render();
+      lastAccountUiState='__init__';
+      render(); updateAccountUI(); setSyncStatus('local','');
       updateAccountLimitNotice();
       if(accountLimitReached())accountStatus('아이디 '+id+'가 삭제되었습니다. '+accountLimitMessage(),true);
       else accountStatus('아이디 '+id+'가 삭제되었습니다. 아이디 '+accountCount()+'/'+MAX_ACCOUNTS_PER_DEVICE+' · 새 아이디로 회원가입할 수 있습니다.');
-      toast('🗑 아이디 '+id+' 삭제 완료 · 자본금·레벨·기록이 모두 지워졌습니다.');
+      toast('🗑 아이디 '+id+' 삭제 완료 · 서버 계정과 자본금·레벨·기록이 모두 지워졌습니다.');
     });
   }
   function changeAccountId(){
@@ -15589,23 +16233,39 @@ renderAvatarPickers();
     var pw=(($('accountIdChangePw')||{}).value||'');
     if(!/^[A-Za-z0-9_]{4,16}$/.test(newId)){fail('새 아이디는 영문·숫자·_ 4~16자로 입력하세요.'); return;}
     if(newId===currentId){fail('지금 아이디와 같습니다. 다른 아이디를 입력하세요.'); return;}
-    if(accounts[newId]){fail('이미 등록된 아이디입니다. 다른 아이디를 입력하세요.'); return;}
+    if(accounts[newId]){fail('이 기기에 이미 등록된 아이디입니다. 다른 아이디를 입력하세요.'); return;}
     if(!pw){fail('현재 비밀번호를 입력하세요.'); return;}
     var oldId=currentId, acc=accounts[oldId];
     hashPw(acc.salt,pw).then(function(hash){
-      if(hash!==acc.hash){fail('현재 비밀번호가 맞지 않습니다. 변경되지 않았습니다.'); return;}
-      if(accounts[newId]){fail('이미 등록된 아이디입니다. 다른 아이디를 입력하세요.'); return;}
+      if(hash!==acc.hash){fail('현재 비밀번호가 맞지 않습니다. 변경되지 않았습니다.'); return null;}
+      if(!serverUidOf(oldId))return true;
+      /* 서버 로그인 아이디를 먼저 바꾼다. 실패하면 이 기기 아이디도 바꾸지 않는다. */
+      return window.__serverAccount.reauth(oldId,pw)
+        .then(function(){return window.__serverAccount.updateId(newId);})
+        .then(function(){return true;})
+        .catch(function(e){
+          var code=(e&&e.code)||'';
+          if(code==='auth/email-already-in-use'||code==='auth/credential-already-in-use')fail('이미 서버에 등록된 아이디입니다. 다른 아이디를 입력하세요.');
+          else if(isProviderDisabled(e))fail('서버 계정 로그인이 꺼져 있어 아이디를 바꾸지 못했습니다. Firebase 콘솔에서 이메일/비밀번호 로그인을 켠 뒤 다시 시도해 주세요.');
+          else if(isNetworkError(e))fail('네트워크 오류로 아이디를 바꾸지 못했습니다. 연결을 확인하고 다시 시도해 주세요.');
+          else fail('아이디 변경에 실패했습니다. 변경되지 않았습니다.'+(code?' ('+code+')':''));
+          return null;
+        });
+    }).then(function(ok){
+      if(!ok)return;
+      if(accounts[newId]){fail('이 기기에 이미 등록된 아이디입니다. 다른 아이디를 입력하세요.'); return;}
       accounts[newId]=acc;
       delete accounts[oldId];
       currentId=newId;
       try{localStorage.setItem(SESSION_KEY,newId);}catch(_){}
       saveAccounts(); save();
       lastAccountUiState='__init__';
-      updateAccountUI(); render();
+      updateAccountUI(); render(); refreshSyncStatusIdle();
       var m=$('accountIdChangeModal'); if(m)m.classList.add('hidden');
       ['accountIdNew','accountIdChangePw'].forEach(function(x){var el=$(x); if(el)el.value='';});
       if(status)status.textContent='';
-      toast('🪪 아이디를 '+newId+'(으)로 변경했습니다. 다음 로그인부터 새 아이디를 쓰세요.');
+      toast('🪪 아이디를 '+newId+'(으)로 변경했습니다. 다른 기기에서도 새 아이디로 로그인하세요.');
+      pushCloudNow();
     });
   }
   function closeSettings(){var m=$('settingsModal'); if(m)m.classList.add('hidden');}
@@ -15636,6 +16296,7 @@ renderAvatarPickers();
   ['accountPwChangeBtn','accountLogoutBtn','accountDeleteBtn'].forEach(function(id){
     var el=$(id); if(el)el.addEventListener('click',closeSettings);
   });
+  wireSyncChoice();
   var regBtnEl=$('accountRegisterBtn'); if(regBtnEl)regBtnEl.addEventListener('click',registerAccount);
   var loginBtnEl=$('accountLoginBtn'); if(loginBtnEl)loginBtnEl.addEventListener('click',loginAccount);
   var logoutBtnEl=$('accountLogoutBtn'); if(logoutBtnEl)logoutBtnEl.addEventListener('click',logoutAccount);
@@ -15676,6 +16337,12 @@ renderAvatarPickers();
     }
   },true);
 
+  /* 새로고침으로 세션이 복원된 서버 계정은 클라우드와 한 번 맞춘다 */
+  if(currentId&&accounts[currentId]&&serverUidOf(currentId)){
+    setTimeout(function(){cloudPullOnce(false);},600);
+  }else{
+    refreshSyncStatusIdle();
+  }
   var attendBtn=$('rpgAttendBtn'); if(attendBtn)attendBtn.addEventListener('click',openAttendance);
   BANK_STAGE_IMGS.forEach(function(im){var pre=new Image();pre.src=im.src;});
   var rescueBtnEl=$('rescueBtn'); if(rescueBtnEl)rescueBtnEl.addEventListener('click',claimRescue);
