@@ -3376,6 +3376,26 @@ body[data-table-theme="season"] .table-felt-bed{background:linear-gradient(180de
 .spectator-banner button{min-height:34px;padding:4px 12px;border-radius:9px;font-size:12px}
 body.spectator-mode .my-hand-dock,body.spectator-mode .bottom-control-dock{display:none!important}
 body.spectator-mode .table-stage-wrap{margin-bottom:8px}
+/* V35 친구 방 보상 분리 · 운영 안내 */
+.friend-reward-notice{margin:8px 0;padding:9px 11px;border-radius:12px;background:rgba(69,26,3,.88);
+  border:1.5px solid rgba(251,191,36,.75);color:#fef3c7;font-size:12.5px;font-weight:850;line-height:1.55;text-align:left}
+.friend-reward-notice b{color:#fde68a}
+.friend-room-banner{margin-top:5px;background:rgba(69,26,3,.94);border:1px solid rgba(251,191,36,.8);
+  border-radius:11px;padding:7px 10px;color:#fef3c7;font-size:12px;font-weight:900;line-height:1.45;text-align:center}
+.ops-modal-card{max-width:620px;width:min(96vw,620px);max-height:92dvh;overflow:auto}
+.ops-section{margin:12px 0;text-align:left}
+.ops-section h4{margin:0 0 7px;color:#fde68a;font-size:14px}
+.ops-list{margin:0;padding-left:20px;color:#e7f3ec;font-size:12.5px;line-height:1.65}
+.ops-list li{margin:5px 0}
+.ops-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:1000;vertical-align:1px}
+.ops-badge.ok{background:#14532d;color:#bbf7d0}.ops-badge.warn{background:#713f12;color:#fde68a}.ops-badge.bad{background:#7f1d1d;color:#fecaca}
+.ops-rules-text{width:100%;min-height:220px;box-sizing:border-box;border-radius:12px;padding:10px;
+  background:rgba(0,0,0,.55);color:#d1fae5;border:1px solid rgba(167,243,208,.45);
+  font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.ops-copy-row{display:flex;gap:7px;margin-top:8px}.ops-copy-row button{flex:1;min-height:44px}
+.check-item{padding:9px 11px;margin:7px 0;border-radius:12px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(232,196,118,.35);color:#f7ead2;font-size:12.5px;line-height:1.6;text-align:left}
+.check-item b{color:#fff6e6}.check-item .expect{display:block;color:#bbf7d0;font-weight:800}
 
 /* 친구·시즌 모달 */
 .friend-modal-list{display:grid;gap:7px;margin-top:9px;max-height:42dvh;overflow:auto}
@@ -4644,6 +4664,7 @@ window.__startSeotdaFromTitle = function(){
         <div class="bank-note">이자: 하루 1% 단리 · 빌린 날은 이자 없음, 다음 날부터 부과 · 7일 초과 연체 시 하루 1.5% · 이자 총합은 원금의 50%까지만 붙습니다. 빚이 있어도 게임은 막히지 않고, 빚은 계정에 저장되어 다음 로그인에도 유지됩니다. 판 안 긴급 대출(칩)은 은행 빚과 별도입니다.</div>
       </div>
     </div>
+    <div class="friend-reward-notice" id="friendRewardNoticeLobby"><b>👥 친구 방은 랭킹·잭팟 지급 제외</b> · 초대·비밀번호·친구 대전에서는 시즌 점수·랭킹 승수·대회 티켓 등 경쟁 보상이 쌓이지 않습니다. AI전·빠른 대전·대회는 기존대로예요.</div>
     <div class="portal-room-actions">
       <div class="portal-action-box"><b>방 만들기</b><p>6자리 방 번호를 만들어 친구와 함께하세요. 빈자리는 AI 타짜가 채웁니다.</p><button id="create">새 방 만들기</button></div>
       <div class="portal-action-box"><b>방 번호로 입장</b><p>친구에게 받은 6자리 방 번호를 입력하세요.</p><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="6자리 방 번호"><button id="join">방 입장</button><button type="button" id="spectateJoinBtn" style="margin-top:6px">👀 관전 입장</button></div>
@@ -4666,6 +4687,7 @@ window.__startSeotdaFromTitle = function(){
       <button type="button" id="returnToGameBtn" style="padding:6px 12px;font-size:12px;width:auto">↩ 게임방으로 돌아가기</button>
     </div>
     <div class="muted" id="roomInviteHint">친구에게 6자리 방 번호를 알려주세요. (빈자리는 AI 타짜가 자동으로 채웁니다)</div>
+    <div class="friend-reward-notice hidden" id="friendRewardNoticeRoom"><b>👥 친구 방은 랭킹·잭팟 지급 제외</b> · 시즌 점수·랭킹 승수·대회 티켓 등 경쟁 보상은 쌓이지 않습니다.</div>
     <div id="recentOpponentsBox" class="hidden" style="margin:8px 0">
       <div style="font-size:12px;font-weight:900;color:#fde68a;margin-bottom:5px">🕘 최근 상대 다시 초대</div>
       <div id="recentOpponentsList" style="display:flex;flex-wrap:wrap;gap:5px"></div>
@@ -4719,6 +4741,7 @@ window.__startSeotdaFromTitle = function(){
         <div class="game-top-actions"><button type="button" id="transferOpenBtn" style="flex:1">💸 친구에게 돈 보내기</button><button type="button" id="gameVaultBtn" style="flex:1">👹 은행 · 금고 보기</button><button type="button" id="gameReportBtn" style="flex:.72">🚨 신고·차단</button></div>
         <div class="hud-turn-banner" id="status">게임 대기 중...</div>
         <div class="spectator-banner hidden" id="spectatorBanner"><span>👀 관전 중 · 다른 사람 패는 보이지 않습니다</span><button type="button" id="spectatorExitBtn">관전 나가기</button></div>
+        <div class="friend-room-banner hidden" id="friendRoomBanner" role="status">👥 친구 방은 랭킹·잭팟 지급 제외 · 시즌 점수·대회 티켓 등 경쟁 보상도 쌓이지 않습니다</div>
         <div class="rpg-tourney-hud hidden" id="rpgTourneyHud"></div>
         <button type="button" id="tourneyStatusBtn" class="hidden">🏆 대회 현황 보기</button>
         <div class="boss-arena hidden" id="bossArena" aria-label="보스전 격투 아레나">
@@ -5682,7 +5705,7 @@ async function adjustGameSeats(delta){
   }else{
     addLog(g,`👥 다음 판부터 테이블 정원이 ${nextSeats}명으로 변경됩니다. (현재 판 패/순서 유지)`);
   }
-  try{await dbApi.updateRoot({settings:{mode:g.mode,seats:nextSeats},updatedAt:Date.now()});}catch(_){}
+  try{await dbApi.updateRoot({settings:{mode:g.mode,seats:nextSeats,roomKind:g.roomKind||currentRoomKind||'friend'},updatedAt:Date.now()});}catch(_){}
   await publish();
 }
 
@@ -5708,7 +5731,10 @@ let dbApi=null;
    공개 방은 스스로 멤버가 되고 비공개 방은 방장 승인으로만 멤버가 추가되며,
    hostUid는 방 생성 시 본인으로 강제되고 교체는 현재 방장이 멤버에게만 가능하다.
    비밀번호 검증값은 서버에 저장하지 않고 방장 기기 localStorage에만 둔다.
-   (개발 참고용 원본 — 게임 화면에는 노출하지 않는다.) */
+   관전은 공개 방의 공개 게임 상태만 허용하고 비공개 방은 막는다.
+   cloudSaves는 ownerUid(익명 인증 uid)에 결합한다. 다른 기기 복원은
+   서버 계정 연동이 정해지기 전에는 이 규칙으로 열리지 않는다.
+   이 텍스트는 아직 게시한 규칙이 아니다. 환경설정에서 복사해 검토한다. */
 const FIREBASE_RTDB_RULES_JSON = `{
   "rules": {
     ".read": false,
@@ -5740,6 +5766,9 @@ const FIREBASE_RTDB_RULES_JSON = `{
           },
           "seats": {
             ".validate": "newData.isNumber()"
+          },
+          "roomKind": {
+            ".validate": "newData.isString() && (newData.val() === 'ai' || newData.val() === 'quick' || newData.val() === 'friend')"
           },
           "$other": {
             ".validate": false
@@ -5815,9 +5844,9 @@ const FIREBASE_RTDB_RULES_JSON = `{
     },
     "cloudSaves": {
       "$key": {
-        ".read": "auth != null && $key.length >= 24",
-        ".write": "auth != null && $key.length >= 24 && newData.exists() && (!data.exists() || newData.child('savedAt').val() >= data.child('savedAt').val())",
-        ".validate": "newData.hasChildren(['savedAt','data']) && newData.child('savedAt').isNumber() && newData.child('savedAt').val() <= now + 300000 && newData.child('data').isString() && newData.child('data').val().length <= 200000",
+        ".read": "auth != null && $key.length >= 24 && data.exists() && data.child('ownerUid').val() === auth.uid",
+        ".write": "auth != null && $key.length >= 24 && newData.exists() && newData.child('ownerUid').val() === auth.uid && (!data.exists() || (data.child('ownerUid').val() === auth.uid && newData.child('savedAt').val() >= data.child('savedAt').val()))",
+        ".validate": "newData.hasChildren(['savedAt','data','ownerUid']) && newData.child('savedAt').isNumber() && newData.child('savedAt').val() <= now + 300000 && newData.child('data').isString() && newData.child('data').val().length <= 200000 && newData.child('ownerUid').isString() && newData.child('ownerUid').val().length <= 128",
         "$other": {".validate": false}
       }
     },
@@ -5842,6 +5871,9 @@ const FIREBASE_RTDB_RULES_JSON = `{
           },
           "seats": {
             ".validate": "newData.isNumber()"
+          },
+          "roomKind": {
+            ".validate": "newData.isString() && (newData.val() === 'ai' || newData.val() === 'quick' || newData.val() === 'friend')"
           },
           "$other": {
             ".validate": false
@@ -5905,7 +5937,7 @@ const FIREBASE_RTDB_RULES_JSON = `{
           }
         },
         "game": {
-          ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
+          ".read": "auth != null && (data.parent().child('isPrivate').val() === false || data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
           ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid"
         },
         "private": {
@@ -5950,6 +5982,9 @@ const FIREBASE_RTDB_RULES_JSON = `{
               ".validate": "newData.isString() && newData.val().length <= 200"
             },
             "emoji": {
+              ".validate": "newData.isString() && newData.val().length <= 16"
+            },
+            "stamp": {
               ".validate": "newData.isString() && newData.val().length <= 16"
             },
             "mode": {
@@ -6028,6 +6063,7 @@ const FIREBASE_RTDB_RULES_JSON = `{
     }
   }
 }`;
+window.__firebaseRulesJson=FIREBASE_RTDB_RULES_JSON;
 async function initBackend(mode='online_only'){
   if(mode==='local'){
     offlineMode=true;
@@ -6150,6 +6186,7 @@ async function initBackend(mode='online_only'){
               hostUid:r.hostUid||null,
               maxSeats:r.settings?.seats||3,
               mode:r.settings?.mode||2,
+              roomKind:r.settings?.roomKind||'',
               pot:r.pot||0,
               round:r.round||0,
               lastActive,
@@ -6267,6 +6304,7 @@ function setupLocalDb(){
                 hostUid:r.hostUid||null,
                 maxSeats:r.settings?.seats||3,
                 mode:r.settings?.mode||2,
+                roomKind:r.settings?.roomKind||'',
                 pot:r.pot||0,
                 round:r.round||0,
                 lastActive,
@@ -6719,6 +6757,65 @@ async function publishRoomIndex(code,meta){
 /* 방 유지 기준: 실제 플레이어가 1명이라도 남아 있으면 유지, AI만 남거나 아무도 없으면 삭제 */
 const RECONNECT_GRACE_MS=45000;
 let roomIsPrivate=false;
+/* V35 친구 방 보상 분리: 방 종류는 방 생성 때 정해 settings.roomKind에 남긴다.
+   ai=AI전, quick=빠른 대전, friend=초대·비밀번호·친구 대전.
+   AI 방에 실제 플레이어가 들어오면 그 판부터 친구 방으로 취급한다.
+   종류가 없는 구버전 방은 다른 실제 플레이어가 있으면 친구 방으로 안전하게 본다. */
+let currentRoomKind='';
+let currentEntryIntent='';
+function normalizeRoomKind(v){return ['ai','quick','friend','tourney','boss'].includes(v)?v:'';}
+function setCurrentRoomKind(kind,intent){
+  currentRoomKind=normalizeRoomKind(kind);
+  if(intent!==undefined)currentEntryIntent=intent||'';
+  window.__roomKind=currentRoomKind;
+  window.__entryIntent=currentEntryIntent;
+  refreshFriendRoomUi(typeof publicGame!=='undefined'?publicGame:null);
+}
+function otherHumanPresent(players){
+  if(Array.isArray(players))return players.some(pl=>pl&&pl.uid!==uid&&(!pl.isAI||pl.replacedByHuman));
+  if(players&&typeof players==='object')return Object.entries(players).some(([id,pl])=>id!==uid&&pl&&!pl.leftIntentionally);
+  return false;
+}
+function isFriendRoomContext(g,playersObj){
+  if(window.__forcedFriendRoom)return !(g&&(g.tourneyMode||g.roomKind==='tourney'||g.roomKind==='boss'));
+  if(g&&(g.tourneyMode||g.roomKind==='tourney'||g.roomKind==='boss'))return false;
+  if(window.__rpgTourneyActive||window.__rpgBossFight)return false;
+  const kind=normalizeRoomKind(g&&g.roomKind)||currentRoomKind;
+  const other=otherHumanPresent((g&&g.players)||playersObj);
+  if(kind==='friend'||roomIsPrivate||currentEntryIntent==='friend')return true;
+  if(kind==='ai'&&other)return true;
+  if(!kind&&other)return true;
+  return false;
+}
+function refreshFriendRoomUi(g){
+  const on=!!room&&isFriendRoomContext(g||null);
+  window.__isFriendRoomNow=on;
+  const banner=$('friendRoomBanner'); if(banner)banner.classList.toggle('hidden',!on);
+  const notice=$('friendRewardNoticeRoom'); if(notice)notice.classList.toggle('hidden',!on);
+  return on;
+}
+window.__isFriendRoomContext=function(g){return isFriendRoomContext(g||null);};
+window.__refreshFriendRoomUi=refreshFriendRoomUi;
+window.__forceFriendRoomForTest=function(on){
+  window.__forcedFriendRoom=!!on;
+  if(on){currentEntryIntent='friend';window.__entryIntent='friend';}
+  else if(currentEntryIntent==='friend'&&currentRoomKind!=='friend'){currentEntryIntent='';window.__entryIntent='';}
+  return refreshFriendRoomUi(typeof publicGame!=='undefined'?publicGame:null);
+};
+/* 초대 링크·방 번호를 공유하면 그 방은 친구 방으로 고정한다.
+   빠른 대전/AI 방을 만들어 친구를 부르는 우회로 경쟁 보상을 쌓지 못하게 한다. */
+window.__markRoomAsFriend=async function(){
+  currentEntryIntent='friend'; window.__entryIntent='friend';
+  if(room&&isHost&&currentRoomKind!=='friend'){
+    currentRoomKind='friend'; window.__roomKind='friend';
+    if(hostState)hostState.roomKind='friend';
+    const modeVal=(hostState&&hostState.mode)||(+($('mode')?.value)||2);
+    const seatsVal=(hostState&&hostState.players&&hostState.players.length)||(+($('seats')?.value)||3);
+    try{await dbApi.updateRoot({settings:{mode:modeVal,seats:seatsVal,roomKind:'friend'},updatedAt:Date.now()});}catch(_){}
+    try{await syncRoomIndex(room,{settings:{mode:modeVal,seats:seatsVal,roomKind:'friend'}});}catch(_){}
+  }
+  refreshFriendRoomUi(typeof publicGame!=='undefined'?publicGame:null);
+};
 const disconnectGraceTimers={};
 const staleCleanupAt={};
 function saveHostSnapshot(){
@@ -6737,9 +6834,8 @@ function cleanupStaleRoomIndexes(rawList){
     if(!r||!r.code||r.code===room||r.isMine)return;
     const age=r.lastActive?now-r.lastActive:Infinity;
     const staleLimit=r.status==='waiting'?30*60*1000:2*60*60*1000;
-    const noRealPlayer=(r.totalHumans||0)<=0;
-    const allOffline=(r.humanCount||0)<=0&&age>10*60*1000;
-    if(noRealPlayer||allOffline||age>staleLimit){
+    /* 규칙에서 비방장 삭제가 허용되는 오래된 방 기준과 맞춘다 */
+    if(age>staleLimit){
       if(now-(staleCleanupAt[r.code]||0)<5*60*1000)return;
       staleCleanupAt[r.code]=now;
       if(dbApi?.removeRoomIndex)dbApi.removeRoomIndex(r.code).catch(()=>{});
@@ -6778,7 +6874,7 @@ window.__syncMyAvatarToIndex=function(img){
 };
 function saveRejoinSession(){
   if(offlineMode||!room)return;
-  try{localStorage.setItem(REJOIN_KEY,JSON.stringify({room:room,nick:nick,ts:Date.now()}));}catch(_){}
+  try{localStorage.setItem(REJOIN_KEY,JSON.stringify({room:room,nick:nick,ts:Date.now(),roomKind:currentRoomKind,entryIntent:currentEntryIntent}));}catch(_){}
 }
 function clearRejoinSession(){
   try{localStorage.removeItem(REJOIN_KEY);}catch(_){}
@@ -6830,7 +6926,7 @@ async function copyTextWithFallback(text){
 async function quickMatch(){
   if(offlineMode){
     if(window.__rpgToast)window.__rpgToast('💻 로컬 모드에서는 빠른 대전 방을 새로 만듭니다.');
-    await createRoomWithPreset(2,3,{skipPasswordPrompt:true});
+    await createRoomWithPreset(2,3,{skipPasswordPrompt:true,roomKind:'quick'});
     return;
   }
   const btn=$('quickMatchBtn');
@@ -6839,17 +6935,17 @@ async function quickMatch(){
     const rooms=dbApi?.listActiveRooms?await dbApi.listActiveRooms():[];
     const now=Date.now();
     const candidates=(rooms||[]).filter(r=>
-      r&&r.status==='waiting'&&!r.isMine&&!r.isPrivate&&(r.humanCount||0)>=1&&(r.humanCount||0)<5
+      r&&r.status==='waiting'&&!r.isMine&&!r.isPrivate&&r.roomKind!=='friend'&&r.roomKind!=='ai'&&(r.humanCount||0)>=1&&(r.humanCount||0)<5
       &&!(window.__isBlockedUid&&(r.players||[]).some(pl=>pl&&!pl.isMe&&window.__isBlockedUid(pl.uid)))
       &&(r.humanCount||0)<(r.maxSeats||3)
       &&(!r.lastActive||now-r.lastActive<=30*60*1000)
     ).sort((a,b)=>(b.humanCount||0)-(a.humanCount||0)||((b.lastActive||0)-(a.lastActive||0)));
     if(candidates.length){
       if(window.__rpgToast)window.__rpgToast(`⚡ 빠른 대전: 방 #${candidates[0].code}에 입장합니다.`);
-      await joinRoomByCode(candidates[0].code);
+      await joinRoomByCode(candidates[0].code,null,{intent:'quick'});
     }else{
       if(window.__rpgToast)window.__rpgToast('⚡ 입장 가능한 방이 없어 새 방을 만들었습니다. 친구나 다른 플레이어를 기다려 보세요.');
-      await createRoomWithPreset(2,3,{skipPasswordPrompt:true});
+      await createRoomWithPreset(2,3,{skipPasswordPrompt:true,roomKind:'quick'});
     }
   }catch(e){
     $('lobbyMsg').textContent='빠른 대전 오류: '+(e.code||e.message);
@@ -6927,13 +7023,14 @@ async function attemptMigrationTakeover(){
     }
   }catch(_){}
 }
-async function enterRoom(c){
+async function enterRoom(c,opts={}){
   room=c;
   const h=await dbApi.checkRoomHost(c);
   if(!h)throw Error('방이 없습니다.');
   isHost=h===uid;
   let roomInfo=null;
   try{roomInfo=await dbApi.getRoomInfo(c);roomIsPrivate=!!roomInfo.isPrivate;window.__roomIsPrivate=roomIsPrivate;}catch(_){roomIsPrivate=false;window.__roomIsPrivate=false;}
+  setCurrentRoomKind((roomInfo&&roomInfo.settings&&roomInfo.settings.roomKind)||opts.kind||(roomIsPrivate?'friend':''),opts.intent!==undefined?opts.intent:currentEntryIntent);
   saveRejoinSession();
   transferSessionTotalClient=0; lastTransferAtClient=0;
   if(dbApi.registerDisconnect)dbApi.registerDisconnect(c);
@@ -6961,6 +7058,7 @@ async function enterRoom(c){
     : '🌐 온라인 방입니다. 친구에게 <b>공개 링크와 6자리 방 번호</b>를 함께 알려주세요. (빈자리는 AI 타짜가 자동으로 채웁니다)';
   if($('copyRoomCodeBtn')){$('copyRoomCodeBtn').disabled=!!offlineMode;$('copyRoomCodeBtn').textContent=offlineMode?'로컬 방 · 초대 불가':'방 번호 복사';}
   if($('copyInviteBtn')){$('copyInviteBtn').disabled=!!offlineMode;$('copyInviteBtn').textContent=offlineMode?'로컬 방 · 초대 불가':'🔗 초대 링크 복사';}
+  refreshFriendRoomUi(null);
   renderAvatarPickers();
   if(window.__renderRecentOpponents)window.__renderRecentOpponents();
   listenRoom();
@@ -6969,7 +7067,9 @@ async function enterRoom(c){
 
 
 let pendingJoinCode='';
-async function joinRoomByCode(targetCode,passwordAttempt){
+let pendingJoinIntent='friend';
+async function joinRoomByCode(targetCode,passwordAttempt,opts={}){
+  const joinIntent=opts.intent||'friend';
   if(offlineMode){
     $('lobbyMsg').textContent='로컬 모드에서는 친구 방에 들어갈 수 없습니다. 온라인으로 다시 접속한 뒤 방 번호를 입력하세요.';
     if(window.__rpgToast)window.__rpgToast('💻 로컬 모드에서는 친구 방 입장이 안 됩니다. 온라인으로 다시 접속하세요.');
@@ -6992,7 +7092,7 @@ async function joinRoomByCode(targetCode,passwordAttempt){
     if(info.isPrivate&&!alreadyMember&&info.hostUid!==uid){
       if(!passwordAttempt){
         $('lobbyMsg').textContent='🔒 비밀번호가 필요한 방입니다. 비밀번호를 입력해 주세요.';
-        pendingJoinCode=c;
+        pendingJoinCode=c; pendingJoinIntent='friend';
         const m=$('joinPasswordModal'); if(m)m.classList.remove('hidden');
         const err=$('joinPasswordError'); if(err)err.textContent='';
         const inp=$('joinPasswordInput'); if(inp){inp.value='';setTimeout(()=>inp.focus(),50);}
@@ -7014,7 +7114,7 @@ async function joinRoomByCode(targetCode,passwordAttempt){
         if(req&&req.status==='rejected'){rejected=true;break;}
       }
       if(!approved){
-        pendingJoinCode=c;
+        pendingJoinCode=c; pendingJoinIntent='friend';
         const m=$('joinPasswordModal'); if(m)m.classList.remove('hidden');
         const err=$('joinPasswordError');
         if(err)err.textContent=rejected?'비밀번호가 맞지 않습니다. 다시 확인해 주세요.':'방장 응답이 늦어지고 있습니다. 잠시 후 다시 시도해 주세요.';
@@ -7056,7 +7156,7 @@ async function joinRoomByCode(targetCode,passwordAttempt){
       queueMidGameJoin(hostState,uid,nick,BASIC_AVATAR_ID,customAvatarImg||null);
       await publish();
     }
-    await enterRoom(c);
+    await enterRoom(c,{intent:info.isPrivate?'friend':joinIntent});
   }catch(e){
     $('lobbyMsg').textContent='방 참가 오류: '+(e.code||e.message);
     if(window.__rpgToast)window.__rpgToast(e.message||'방에 입장하지 못했습니다.');
@@ -7084,6 +7184,8 @@ async function spectateRoomByCode(targetCode){
     }
     if(spectatorStop){spectatorStop();spectatorStop=null;}
     room=c;
+    roomIsPrivate=!!info.isPrivate; window.__roomIsPrivate=roomIsPrivate;
+    setCurrentRoomKind((info.settings&&info.settings.roomKind)||'','spectate');
     isHost=false;
     spectatorMode=true;
     myPrivate=null;
@@ -7104,6 +7206,7 @@ async function spectateRoomByCode(targetCode){
 function exitSpectate(){
   if(spectatorStop){spectatorStop();spectatorStop=null;}
   spectatorMode=false;
+  setCurrentRoomKind('','');
   document.body.classList.remove('spectator-mode');
   const banner=$('spectatorBanner');if(banner)banner.classList.add('hidden');
   room='';
@@ -7118,8 +7221,10 @@ let pendingCreatePreset=null;
 async function createRoomWithPreset(modeVal=2,seatsVal=3,opts={}){
   const skipPrompt=opts.skipPasswordPrompt||offlineMode||window.__skipCreatePasswordOnce;
   window.__skipCreatePasswordOnce=false;
+  const requestedKind=normalizeRoomKind(opts.roomKind)||normalizeRoomKind(window.__nextRoomKind)||'friend';
+  window.__nextRoomKind='';
   if(!skipPrompt&&!opts.passwordConfirmed){
-    pendingCreatePreset={mode:modeVal,seats:seatsVal};
+    pendingCreatePreset={mode:modeVal,seats:seatsVal,roomKind:requestedKind};
     const m=$('createRoomModal');
     if(m){
       const inp=$('createRoomPassword'); if(inp)inp.value='';
@@ -7132,6 +7237,7 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3,opts={}){
   const password=String(opts.password||'').trim();
   try{
     const isPrivate=!!password;
+    const roomKind=isPrivate?'friend':requestedKind;
     let c='',passwordHash=null,joinNonce=null,created=false,lastErr=null;
     for(let i=0;i<12&&!created;i++){
       const test=code6();
@@ -7145,7 +7251,7 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3,opts={}){
         await dbApi.createRoomDoc(c,{
           hostUid:uid,status:'waiting',createdAt:Date.now(),updatedAt:Date.now(),
           isPrivate:isPrivate,joinNonce:joinNonce,
-          settings:{mode:modeVal,seats:seatsVal},
+          settings:{mode:modeVal,seats:seatsVal,roomKind:roomKind},
           players:{[uid]:{name:nick,avatar:BASIC_AVATAR_ID,avatarImg:customAvatarImg||null,joinedAt:Date.now(),online:true}}
         });
         created=true;
@@ -7155,10 +7261,10 @@ async function createRoomWithPreset(modeVal=2,seatsVal=3,opts={}){
     if(isPrivate){try{localStorage.setItem('seotda_room_pw_'+c,passwordHash);}catch(_){}}
     /* joinNonce는 비밀번호가 아니라 입장 증명 계산용 공개 값이라 공개 인덱스에 둔다.
        비밀번호 검증값(passwordHash)은 서버에 올리지 않고 방장 기기에만 둔다. */
-    await publishRoomIndex(c,{status:'waiting',hostUid:uid,isPrivate:isPrivate,joinNonce:joinNonce,settings:{mode:modeVal,seats:seatsVal},players:{[uid]:{name:nick,avatarImg:null,online:true}},pot:0,round:0,createdAt:Date.now()});
+    await publishRoomIndex(c,{status:'waiting',hostUid:uid,isPrivate:isPrivate,joinNonce:joinNonce,settings:{mode:modeVal,seats:seatsVal,roomKind:roomKind},players:{[uid]:{name:nick,avatarImg:null,online:true}},pot:0,round:0,createdAt:Date.now()});
     if($('mode'))$('mode').value=String(modeVal);
     if($('seats'))$('seats').value=String(seatsVal);
-    await enterRoom(c);
+    await enterRoom(c,{kind:roomKind,intent:roomKind});
     if(isPrivate&&window.__rpgToast)window.__rpgToast('🔒 비공개 방을 만들었습니다. 비밀번호는 초대 링크에 들어가지 않으니 따로 알려주세요.');
   }catch(e){
     $('lobbyMsg').textContent='방 생성 오류: '+(e.code||e.message);
@@ -7366,7 +7472,7 @@ async function renderActiveRoomsBoard(){
         const [m,seats]=btn.dataset.quickRoom.split(':').map(Number);
         sfx.chipLight();
         $('lobbyWaitingModal')?.classList.add('hidden');
-        createRoomWithPreset(m,seats);
+        createRoomWithPreset(m,seats,{roomKind:'quick'});
       };
     });
     return;
@@ -7386,7 +7492,7 @@ async function renderActiveRoomsBoard(){
     return `<div class="room-live-card ${isPlaying?'playing':'waiting'}">
       <div class="rlc-top">
         <span class="rlc-code">#${safe(r.code)}${r.isMine?' <small style="letter-spacing:0;color:#86efac">내 방</small>':''}</span>
-        <span class="rlc-st ${isPlaying?'playing':'waiting'}">${r.isPrivate?'🔒 비공개 · ':''}${stText}</span>
+        <span class="rlc-st ${isPlaying?'playing':'waiting'}">${r.isPrivate?'🔒 비공개 · ':''}${r.roomKind==='friend'?'👥 친구 방 · 보상 제외 · ':r.roomKind==='quick'?'⚡ 빠른 대전 · ':r.roomKind==='ai'?'🤖 AI전 · ':''}${stText}</span>
       </div>
       <div class="rlc-meta">
         방장: <b>${safe(r.hostName)}</b> · 인원 <b>${r.humanCount||0}/${r.maxSeats||3}명</b>${roomAgeText(r.lastActive)?' · '+roomAgeText(r.lastActive):''}<br>
@@ -7403,7 +7509,8 @@ async function renderActiveRoomsBoard(){
     btn.onclick=()=>{
       sfx.chipLight();
       $('lobbyWaitingModal')?.classList.add('hidden');
-      joinRoomByCode(btn.dataset.joinCode);
+      const rr=allList.find(x=>x.code===btn.dataset.joinCode);
+      joinRoomByCode(btn.dataset.joinCode,null,{intent:(rr&&rr.roomKind==='quick'&&!rr.isPrivate)?'quick':'friend'});
     };
   });
 }
@@ -7413,10 +7520,11 @@ window.__currentRoomCode=()=>room||'';
 let lastRankPublish=0,lastRankSig='';
 window.__publishRanking=(entry)=>{
   if(offlineMode||!dbApi||!dbApi.publishRanking||!nick)return;
+  if(window.__isFriendRoomNow||window.__rankPublishHold)return;
   const sig=[entry.wallet,entry.wins,entry.level,nick].join('|');
   const now=Date.now();
   if(sig===lastRankSig&&now-lastRankPublish<5*60*1000)return;
-  if(now-lastRankPublish<30000)return;
+  if(now-lastRankPublish<65000)return; /* 규칙의 ts 60초 조건과 맞춘다 */
   lastRankPublish=now; lastRankSig=sig;
   dbApi.publishRanking({name:String(nick).slice(0,40),wallet:Math.min(100000000,Math.max(0,Math.floor(entry.wallet||0))),wins:Math.min(100000,Math.max(0,Math.floor(entry.wins||0))),level:Math.max(1,Math.floor(entry.level||1)),ts:now}).catch(()=>{});
 };
@@ -7527,12 +7635,12 @@ document.addEventListener('click',async(e)=>{
     }
     $('createRoomModal')?.classList.add('hidden');
     const preset=pendingCreatePreset||{mode:2,seats:3}; pendingCreatePreset=null;
-    await createRoomWithPreset(preset.mode,preset.seats,{passwordConfirmed:true,password:pw});
+    await createRoomWithPreset(preset.mode,preset.seats,{passwordConfirmed:true,password:pw,roomKind:preset.roomKind||'friend'});
   }
   else if(id==='joinPasswordCancel'){$('joinPasswordModal')?.classList.add('hidden');pendingJoinCode='';}
   else if(id==='joinPasswordConfirm'){
     const pw=String($('joinPasswordInput')?.value||'').trim();
-    if(pendingJoinCode)await joinRoomByCode(pendingJoinCode,pw);
+    if(pendingJoinCode)await joinRoomByCode(pendingJoinCode,pw,{intent:'friend'});
   }
 });
 document.addEventListener('input',(e)=>{
@@ -7542,6 +7650,7 @@ document.addEventListener('input',(e)=>{
 if($('quickMatchBtn'))$('quickMatchBtn').onclick=()=>{sfx.chipLight();quickMatch();};
 if($('copyInviteBtn'))$('copyInviteBtn').onclick=async()=>{
   if(!room||offlineMode)return;
+  if(window.__markRoomAsFriend)await window.__markRoomAsFriend();
   const btn=$('copyInviteBtn');
   const ok=await copyTextWithFallback(inviteLinkText());
   btn.textContent=ok?'✓ 초대 문구 복사됨':'복사 실패 · 방 번호 '+room;
@@ -7552,7 +7661,7 @@ if($('rejoinBtn'))$('rejoinBtn').onclick=async()=>{
   const saved=loadRejoinSession();
   if(!saved){clearRejoinSession();return;}
   sfx.chipLight();
-  await joinRoomByCode(saved.room);
+  await joinRoomByCode(saved.room,null,{intent:saved.entryIntent||(saved.roomKind==='quick'?'quick':'friend')});
 };
 if($('rejoinDismissBtn'))$('rejoinDismissBtn').onclick=()=>{clearRejoinSession();};
 $('create').onclick=async()=>{ await createRoomWithPreset(2,3); };
@@ -7624,6 +7733,7 @@ if($('friendInviteBtn'))$('friendInviteBtn').onclick=async()=>{
     await createRoomWithPreset(2,3);
     return;
   }
+  if(window.__markRoomAsFriend)await window.__markRoomAsFriend();
   const ok=await copyTextWithFallback(inviteLinkText());
   if(window.__rpgToast)window.__rpgToast(ok?'🔗 초대 링크와 방 번호가 복사됐습니다. 친구에게 붙여넣어 보내세요.':'복사에 실패했습니다. 방 번호 '+room+'을 직접 알려주세요.');
 };
@@ -7708,7 +7818,7 @@ function listenRoom(){
       if(!gameStop)listenGame();
       if(isHost&&!actionStop)listenActions();
       if(isHost&&!hostState)attemptMigrationTakeover();
-      if(window.__recordRecentOpponents&&data.players){
+      if(window.__recordRecentOpponents&&data.players&&!isFriendRoomContext(null,data.players)){
         window.__recordRecentOpponents(Object.entries(data.players)
           .filter(([id,p])=>id!==uid&&p&&!p.leftIntentionally)
           .map(([id,p])=>({uid:id,name:p.name||'플레이어',avatarImg:validAvatarImg(p.avatarImg)?p.avatarImg:''})));
@@ -8687,6 +8797,7 @@ function publicView(g){
     mode:g.mode,pendingSeats:g.pendingSeats??null,round:g.round,betRound:g.betRound,phase:g.phase,pot:g.pot,carryPot:g.carryPot||0,restartStack:g.restartStack||0,currentBet:g.currentBet,lastBetAmount:g.lastBetAmount||1000,allinEvents:g.allinEvents||[],
     turn:g.turn,dealer:g.dealer,peekUntil:g.peekUntil||0,peekDone:g.peekDone||{},peekEnded:!!g.peekEnded,peekTotalMs:g.peekTotalMs||12000,log:g.log,lastBetEvent:g.lastBetEvent||null,winnerUid:g.winnerUid||null,restartOccurred:!!g.restartOccurred,restartTriggerUid:g.restartTriggerUid||null,restartInfo:g.restartInfo||null,rejoinChoices:g.rejoinChoices||{},specialEffect:g.specialEffect||null,specialEffects:Array.isArray(g.specialEffects)?g.specialEffects:[],lastResult:g.lastResult||null,prevResult:g.prevResult||null,tourneyMode:!!g.tourneyMode,
     reactions:g.reactions||{},chatLine:g.chatLine||null,speechLine:g.speechLine||null,
+    roomKind:g.roomKind||currentRoomKind||null,
     hostDeco:(window.__cosmeticValue?window.__cosmeticValue('roomDeco'):'default'),
     players:g.players.map(p=>({
       uid:p.uid,name:p.name,isAI:p.isAI,avatar:p.isAI?(p.avatar||'ai_goni'):BASIC_AVATAR_ID,avatarImg:(!p.isAI&&validAvatarImg(p.avatarImg))?p.avatarImg:null,chips:p.chips,bet:p.bet,stake:p.stake||0,folded:p.folded,allIn:p.allIn,spectatingCurrentHand:!!p.spectatingCurrentHand,disconnected:!!p.disconnected,replacedByHuman:!!p.replacedByHuman,pendingHumanUid:p.pendingHuman?.uid||null,
@@ -10930,6 +11041,7 @@ $('v111ResultOpen')?.addEventListener('click',()=>{const o=$('v111ResultOverlay'
 function renderGame(){
   try{
     let g=publicGame;if(!g)return;
+    refreshFriendRoomUi(g);
     try{
       const ownDeco=window.__cosmeticValue?window.__cosmeticValue('roomDeco'):'default';
       const effDeco=(!isHost&&g.hostDeco)?g.hostDeco:ownDeco;
@@ -11586,9 +11698,9 @@ $('start').onclick=async()=>{
     human.push({uid:'AI'+(++k),name:a[0],avatar:a[1],isAI:true,chips:(typeof window.__rpgAiChips==='number'?window.__rpgAiChips:START_CHIPS),loanAmount:0,stake:0,bankrupt:false,winStreak:0,maxStreak:0,bonusEarned:0,personality:a[2],lines:a[3],cards:[]});
   }
   if(window.__rpgOnGameStart)window.__rpgOnGameStart();
-  hostState={mode:+$('mode').value,round:0,betRound:1,phase:'bet',pot:0,currentBet:1000,turn:0,dealer:0,players:human,log:[],carryPot:0,restartStack:0,nareugiQueue:[],restartOccurred:false,restartInfo:null,restartTriggerUid:null,rejoinChoices:{},winnerUid:null,reactions:{},chatLine:null,speechLine:null,tourneyMode:!!window.__rpgTourneyActive,elimSeq:0,lastResult:null,prevResult:null,specialEffect:null,specialEffects:[]};
+  hostState={roomKind:window.__rpgTourneyActive?'tourney':(window.__rpgBossFight?'boss':(currentRoomKind||'friend')),mode:+$('mode').value,round:0,betRound:1,phase:'bet',pot:0,currentBet:1000,turn:0,dealer:0,players:human,log:[],carryPot:0,restartStack:0,nareugiQueue:[],restartOccurred:false,restartInfo:null,restartTriggerUid:null,rejoinChoices:{},winnerUid:null,reactions:{},chatLine:null,speechLine:null,tourneyMode:!!window.__rpgTourneyActive,elimSeq:0,lastResult:null,prevResult:null,specialEffect:null,specialEffects:[]};
   startHand(hostState);
-  await dbApi.updateRoot({status:'playing',settings:{mode:hostState.mode,seats}});
+  await dbApi.updateRoot({status:'playing',settings:{mode:hostState.mode,seats,roomKind:currentRoomKind||'friend'}});
   await publish();
   listenActions();
   await hostStep();
@@ -11666,7 +11778,7 @@ async function performLeaveRoom(){
   }
   clearRejoinSession();
   clearHostSnapshot();
-  room='';publicGame=null;myPrivate=null;hostState=null;isHost=false;roomIsPrivate=false;window.__roomIsPrivate=false;pendingLeaveAction=false;
+  room='';publicGame=null;myPrivate=null;hostState=null;isHost=false;roomIsPrivate=false;window.__roomIsPrivate=false;pendingLeaveAction=false;setCurrentRoomKind('','');refreshFriendRoomUi(null);
   show('lobby');renderActiveRoomsBoard();renderFriendsBoard();
 }
 window.__performLeaveRoom=performLeaveRoom;
@@ -11735,6 +11847,7 @@ renderAvatarPickers();
       <button type="button" id="createRoomCancel" style="flex:1">취소</button>
       <button type="button" id="createRoomConfirm" style="flex:1">방 만들기</button>
     </div>
+    <div class="friend-reward-notice"><b>👥 친구 방은 랭킹·잭팟 지급 제외</b> · 시즌 점수·대회 티켓 등 경쟁 보상은 쌓이지 않습니다.</div>
     <div class="muted" style="font-size:11px;margin-top:8px">초대 링크에는 비밀번호가 들어가지 않습니다. 비밀번호는 따로 알려주세요.</div>
   </div>
 </div>
@@ -11742,6 +11855,7 @@ renderAvatarPickers();
   <div class="loan-modal-card" style="max-width:400px">
     <div class="loan-modal-title" id="joinPasswordTitle">🔒 비공개 방</div>
     <div class="loan-modal-desc">이 방은 비밀번호를 아는 사람만 들어올 수 있습니다.</div>
+    <div class="friend-reward-notice"><b>👥 친구 방은 랭킹·잭팟 지급 제외</b> · 시즌 점수·대회 티켓 등 경쟁 보상은 쌓이지 않습니다.</div>
     <input id="joinPasswordInput" type="password" maxlength="12" autocomplete="off" placeholder="방 비밀번호" aria-label="방 비밀번호" style="width:100%;margin-top:10px;padding:11px;border-radius:10px">
     <div class="account-status error" id="joinPasswordError"></div>
     <div style="display:flex;gap:7px;margin-top:12px">
@@ -11923,6 +12037,7 @@ renderAvatarPickers();
       if(msg)msg.textContent='빠른시작 준비 중… 테이블을 여는 중입니다.';
       var createBtn=document.getElementById('create');
       window.__skipCreatePasswordOnce=true;
+      window.__nextRoomKind='ai';
       if(createBtn)createBtn.click();
       var tries=0;
       var timer=setInterval(function(){
@@ -11992,7 +12107,8 @@ renderAvatarPickers();
 
   /* 방 번호 복사 */
   var copyBtn=$('copyRoomCodeBtn');
-  if(copyBtn) copyBtn.addEventListener('click',function(){
+  if(copyBtn) copyBtn.addEventListener('click',async function(){
+    if(window.__markRoomAsFriend)await window.__markRoomAsFriend();
     var code=($('roomCode')||{}).textContent||'';
     code=code.replace(/[^0-9]/g,'');
     var done=function(){ copyBtn.textContent='복사 완료!'; setTimeout(function(){copyBtn.textContent='방 번호 복사';},1600); };
@@ -12299,10 +12415,77 @@ renderAvatarPickers();
       <button type="button" id="settingsCloudBtn">☁️ 클라우드 저장<small>계정 기록을 서버에 저장해 기기 변경 시 복원합니다</small></button>
       <button type="button" id="settingsBlockedBtn">🚫 차단 목록<small>차단한 상대를 확인하고 해제할 수 있습니다</small></button>
       <button type="button" id="settingsPrivacyBtn">🔒 개인정보 안내<small>수집 항목·보관·삭제 방법을 확인합니다</small></button>
+      <div class="settings-group-title">운영·검증</div>
+      <button type="button" id="settingsFirebaseBtn">🔥 Firebase 규칙·호환성<small>규칙 텍스트 복사 · 게시 전 확인 항목</small></button>
+      <button type="button" id="settingsTwoDeviceBtn">📱 두 기기 테스트 체크리스트<small>친구 입장·관전·재접속·방장 승계 예상 결과</small></button>
       <button type="button" id="accountLogoutBtn">로그아웃<small>기록은 계정에 저장되어 있습니다</small></button>
       <button type="button" class="account-delete-btn" id="accountDeleteBtn">🗑 아이디 삭제<small>자본금·레벨·칭호·기록이 모두 지워집니다</small></button>
     </div>
     <button type="button" id="settingsCloseBtn" style="width:100%;margin-top:12px">닫기</button>
+  </div>
+</div>
+
+
+<div id="firebaseRulesModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="firebaseRulesTitle">
+  <div class="loan-modal-card ops-modal-card">
+    <div class="loan-modal-title" id="firebaseRulesTitle">🔥 Firebase 규칙·호환성</div>
+    <div class="loan-modal-desc"><b>아직 게시한 규칙이 아닙니다.</b> 아래는 콘솔에 붙여넣기 전에 검토·복사하는 준비본입니다. 게시했다고 가정하고 플레이하면 안 됩니다.</div>
+    <div class="ops-section">
+      <h4>게시 순서</h4>
+      <ol class="ops-list">
+        <li>이 클라이언트를 먼저 배포합니다. 새 방에는 방 종류(ai·quick·friend)가 함께 저장됩니다.</li>
+        <li>Firebase 콘솔 → Realtime Database → 규칙에 아래 JSON 전체를 붙여넣고 게시합니다.</li>
+        <li>Authentication 승인 도메인에 게임 공개 도메인을 추가하고, 익명 로그인이 켜져 있는지 확인합니다.</li>
+        <li>게시 직후 두 기기 체크리스트로 공개 방·비공개 방·관전·재접속·방장 승계를 확인합니다.</li>
+      </ol>
+    </div>
+    <div class="ops-section">
+      <h4>최신 규칙 텍스트</h4>
+      <textarea id="firebaseRulesText" class="ops-rules-text" readonly aria-label="Firebase Realtime Database 규칙 JSON"></textarea>
+      <div class="ops-copy-row">
+        <button type="button" id="firebaseRulesCopyBtn">📋 규칙 전체 복사</button>
+        <button type="button" id="firebaseRulesSelectBtn">전체 선택</button>
+      </div>
+      <div class="muted" id="firebaseRulesCopyMsg" style="margin-top:6px;font-size:12px"></div>
+    </div>
+    <div class="ops-section">
+      <h4>클라이언트 호환성 항목별 확인</h4>
+      <ul class="ops-list">
+        <li><span class="ops-badge ok">호환</span> <b>roomIndex 공개 메타데이터</b> — 방 목록·입장 전 정보는 방 번호·인원·상태·비공개 여부·방 종류만 읽습니다. 비밀번호 검증값과 개인 패는 없습니다.</li>
+        <li><span class="ops-badge ok">호환</span> <b>rooms 비공개 입장</b> — 공개 방은 스스로 멤버가 되고, 비공개 방은 비밀번호 증명을 확인한 방장이 멤버를 추가해야 입장할 수 있습니다.</li>
+        <li><span class="ops-badge ok">호환</span> <b>관전 제한</b> — 공개 방의 공개 게임 상태만 관전할 수 있고, 비공개 방은 관전이 막힙니다. 공개 상태에는 열리지 않은 패와 족보가 들어가지 않습니다.</li>
+        <li><span class="ops-badge ok">호환</span> <b>개인 패(private)</b> — 본인만 읽고 방장만 씁니다. 액션은 멤버 본인 또는 방장만 쓸 수 있고, 스탬프 액션 필드도 규칙에 포함했습니다.</li>
+        <li><span class="ops-badge ok">호환</span> <b>방장 승계(migration)</b> — 현재 방장이 멤버에게만 방장 자리를 넘기고, 승계 정보는 지정된 새 방장만 읽을 수 있습니다.</li>
+        <li><span class="ops-badge warn">규칙 게시 전 클라이언트 수정 필요</span> <b>cloudSaves 소유자 결합</b> — 저장본에 ownerUid(익명 인증 uid)를 함께 보내도록 클라이언트를 맞췄습니다. 같은 기기·같은 익명 uid에서는 호환되지만, 다른 기기는 익명 uid가 달라 복원이 막힙니다. 다른 기기 복원은 서버 계정 연동이 정해진 뒤에 열어야 합니다.</li>
+        <li><span class="ops-badge warn">규칙 게시 전 정리 필요</span> <b>기존 cloudSaves</b> — ownerUid가 없는 옛 저장본은 새 규칙에서 읽기와 쓰기가 모두 거부됩니다. 게시 전에 옛 저장본을 정리하거나 이전 방법을 정해야 합니다.</li>
+        <li><span class="ops-badge warn">규칙 게시 전 수정 필요</span> <b>랭킹 첫 등록 상한</b> — 게시 간격은 규칙의 60초 조건에 맞췄지만, 첫 등록 때 자본금 500,000냥·승수 100·레벨 10을 넘는 계정은 거부될 수 있습니다. 기존 고레벨 계정 예외가 필요합니다.</li>
+        <li><span class="ops-badge warn">규칙 게시 전 수정 필요</span> <b>빈 방 즉시 삭제</b> — 방장이 아닌 마지막 플레이어는 오래된 방만 지울 수 있어, 방금 빈 방은 목록에 잠시 남을 수 있습니다. 즉시 정리가 필요하면 종료 상태 처리 방식을 먼저 정해야 합니다.</li>
+        <li><span class="ops-badge warn">새 방 필요</span> <b>구버전 방</b> — roomIndex나 방 종류가 없는 옛 방은 새 규칙에서 입장 전 정보를 읽지 못할 수 있습니다. 규칙 게시 뒤에는 방을 새로 만들어 테스트해야 합니다.</li>
+        <li><span class="ops-badge bad">서버 작업 필요</span> <b>정산·셔플·계정</b> — 규칙만으로는 방장 클라이언트의 정산과 패 배분을 서버가 검증하지 못합니다. 서버 정산·셔플·서버 계정 연동은 별도 작업이며, 이 규칙 준비본으로 해결됐다고 보면 안 됩니다.</li>
+      </ul>
+    </div>
+    <button type="button" id="firebaseRulesCloseBtn" style="width:100%;margin-top:10px">닫기</button>
+  </div>
+</div>
+
+<div id="twoDeviceModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="twoDeviceTitle">
+  <div class="loan-modal-card ops-modal-card">
+    <div class="loan-modal-title" id="twoDeviceTitle">📱 두 기기 테스트 체크리스트</div>
+    <div class="loan-modal-desc">두 기기 모두 같은 공개 주소로 접속하고 서로 다른 닉네임으로 로그인합니다. 각 항목은 실제 두 기기로 확인해야 하며, 이 목록 자체가 통과를 뜻하지는 않습니다.</div>
+    <div class="check-item"><b>1. 친구 입장</b> — A가 친구 방을 만들고 B가 방 번호로 입장합니다.<span class="expect">예상: 대기실에 두 명이 보이고, 게임 시작 뒤 빈자리는 AI가 채웁니다. 친구 방 보상 제외 안내가 대기실과 게임 화면에 보입니다.</span></div>
+    <div class="check-item"><b>2. 초대 링크</b> — A가 초대 링크를 복사해 B에게 보내고, B가 링크를 열어 로그인합니다.<span class="expect">예상: B가 같은 방으로 바로 입장하거나 비밀번호 입력창이 뜹니다. 종료된 방·만실·비밀번호 필요는 서로 다른 안내로 구분됩니다.</span></div>
+    <div class="check-item"><b>3. 비밀번호 틀림/맞음</b> — A가 비밀번호 방을 만들고 B가 틀린 비밀번호, 그다음 맞는 비밀번호를 넣습니다.<span class="expect">예상: 틀리면 입장하지 못하고 다시 입력할 수 있습니다. 맞으면 방장 승인 뒤 같은 방에 들어갑니다.</span></div>
+    <div class="check-item"><b>4. 관전 패 비공개</b> — 공개 방 게임 중 C 또는 B의 다른 브라우저로 관전하고, 비밀번호 방도 관전해 봅니다.<span class="expect">예상: 공개 방은 판돈·베팅·공개된 패만 보이고 열리지 않은 패는 보이지 않습니다. 비밀번호 방은 관전이 거부됩니다.</span></div>
+    <div class="check-item"><b>5. 재접속</b> — 게임 중 B가 새로고침하거나 잠시 끊었다가 같은 기기로 돌아옵니다.<span class="expect">예상: 같은 자리로 복귀하고 자본금·판돈이 초기화되지 않습니다. 복귀 전까지는 재접속 대기로 표시됩니다.</span></div>
+    <div class="check-item"><b>6. 방장 나가기 승계</b> — 게임 중 방장 A가 나가고 B가 남습니다.<span class="expect">예상: B가 방장을 이어받아 판이 계속됩니다. 비공개 방이면 새 방장도 이후 비밀번호 입장을 승인할 수 있습니다.</span></div>
+    <div class="check-item"><b>7. 돈 보내기 제한</b> — 같은 방 실제 플레이어에게 1,000냥 미만, 50,000냥 초과, 연속 전송, 누적 200,000냥 초과, AI·자기 자신에게 보내기를 시도합니다.<span class="expect">예상: 최소 1,000냥·한 번 최대 50,000냥·60초에 한 번·경기 누적 최대 200,000냥 제한이 걸리고, AI와 자기 자신에게는 보낼 수 없습니다.</span></div>
+    <div class="check-item"><b>8. 친구 방 보상 분리</b> — 친구 방에서 한 판을 이긴 뒤 시즌 리그·랭킹·수집 창을 확인합니다.<span class="expect">예상: 자본금은 판 결과대로 움직이지만 시즌 점수·랭킹 승수·대회 티켓 진행은 오르지 않고, 초광땡이어도 잭팟은 적립만 됩니다.</span></div>
+    <div class="check-item"><b>9. 빠른 대전·AI전·대회</b> — 빠른 대전, AI전, 대회를 각각 한 판 확인합니다.<span class="expect">예상: 친구 방 안내가 뜨지 않고 시즌 점수 등 기존 보상이 기존대로 쌓입니다. 대회는 인원 추가·삭제 없이 100명으로 시작합니다.</span></div>
+    <div class="ops-copy-row">
+      <button type="button" id="twoDeviceCopyBtn">📋 체크리스트 복사</button>
+      <button type="button" id="twoDeviceCloseBtn">닫기</button>
+    </div>
+    <div class="muted" id="twoDeviceCopyMsg" style="margin-top:6px;font-size:12px"></div>
   </div>
 </div>
 
@@ -12461,7 +12644,7 @@ renderAvatarPickers();
   /* 대회는 100명 멀티테이블: 5명씩 20테이블, 파산 탈락, 파이널 테이블 5명.
      상금 풀 = 참가비 × 100명, 순위별 배분 합계 100%. */
 
-  function defaults(){return {wallet:100000,vault:0,jackpotPool:100000,jackpotPaidTotal:0,jackpotWins:0,level:1,exp:0,hands:0,wins:0,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false,pawnLoans:[],pawnSeized:{},seasonPendingReward:null,amuletsOwned:[],equippedAmulet:'',giftThrows:0,collectionRewardsClaimed:[],seasonBestFame:0};}
+  function defaults(){return {wallet:100000,vault:0,jackpotPool:100000,jackpotPaidTotal:0,jackpotWins:0,level:1,exp:0,hands:0,wins:0,friendHands:0,friendWins:0,rankWins:0,rankPublishHold:false,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false,pawnLoans:[],pawnSeized:{},seasonPendingReward:null,amuletsOwned:[],equippedAmulet:'',giftThrows:0,collectionRewardsClaimed:[],seasonBestFame:0};}
   function mergeSave(d){
     var base=defaults();
     if(d&&typeof d==='object'){for(var k in base){ if(d[k]!==undefined)base[k]=d[k]; }}
@@ -12505,6 +12688,11 @@ renderAvatarPickers();
     if(!Array.isArray(base.walletHistory))base.walletHistory=[];
     base.walletHistory=base.walletHistory.filter(function(x){return x&&isFinite(x.w);}).slice(-80);
     if(!Array.isArray(base.achievementsClaimed))base.achievementsClaimed=[];
+    base.friendHands=Math.max(0,Math.floor(Number(base.friendHands)||0));
+    base.friendWins=Math.max(0,Math.floor(Number(base.friendWins)||0));
+    base.rankWins=(base.rankWins===undefined||base.rankWins===null)
+      ?Math.max(0,Math.floor(Number(base.wins)||0)):Math.max(0,Math.floor(Number(base.rankWins)||0));
+    base.rankPublishHold=!!base.rankPublishHold;
     base.tourneyTickets=Math.max(0,Math.floor(+base.tourneyTickets||0));
     base.nicknameTickets=Math.max(0,Math.floor(+base.nicknameTickets||0));
     base.missionClaimedTotal=Math.max(0,Math.floor(Number(base.missionClaimedTotal)||0));
@@ -12611,7 +12799,7 @@ renderAvatarPickers();
     cloudPushTimer=setTimeout(function(){
       try{
         if(typeof dbApi==='undefined'||!dbApi||!dbApi.cloudSet)return;
-        var payload={savedAt:S.savedAt||Date.now(),data:JSON.stringify(S)};
+        var payload={savedAt:S.savedAt||Date.now(),data:JSON.stringify(S),ownerUid:(typeof uid!=='undefined'&&uid)?String(uid):''};
         if(payload.data.length>190000)return;
         dbApi.cloudSet(key,payload).catch(function(){/* 규칙 게시 전에는 기기 저장만 유지 */});
       }catch(_){}
@@ -12647,8 +12835,8 @@ renderAvatarPickers();
     if(!key){toast('로그인한 계정에서만 클라우드 저장을 쓸 수 있습니다.'); return;}
     if(typeof dbApi==='undefined'||!dbApi||!dbApi.cloudSet){toast('온라인 연결 후 다시 눌러 주세요. 지금은 기기에 저장되어 있습니다.'); return;}
     S.savedAt=Date.now(); save();
-    dbApi.cloudSet(key,{savedAt:S.savedAt,data:JSON.stringify(S)})
-      .then(function(){toast('☁️ 클라우드에 저장했습니다. 다른 기기에서 같은 아이디로 로그인하면 복원됩니다.');})
+    dbApi.cloudSet(key,{savedAt:S.savedAt,data:JSON.stringify(S),ownerUid:(typeof uid!=='undefined'&&uid)?String(uid):''})
+      .then(function(){toast('☁️ 클라우드에 저장했습니다. 소유자 결합 규칙에서는 같은 기기에서 복원되며, 다른 기기 복원은 서버 계정 연동 후 열립니다.');})
       .catch(function(){toast('클라우드 저장에 실패했습니다. Firebase 최종 규칙(cloudSaves 포함) 게시가 필요합니다. 기기 저장은 유지됩니다.');});
   };
   window.__cosmeticValue=function(kind){return (S.cosmetics&&S.cosmetics[kind])||'default';};
@@ -13682,7 +13870,9 @@ renderAvatarPickers();
 
   function poll(){
     var g=getGame(), me=getMe(g);
+    var friendPoll=!!(g&&me&&!g.tourneyMode&&!boss&&window.__isFriendRoomContext&&window.__isFriendRoomContext(g));
     try{
+      if(friendPoll)throw 'friend-room-dex-skip';
       var myCards=(typeof myPrivate!=='undefined'&&myPrivate&&myPrivate.cards)||[];
       var dexChanged=false;
       myCards.forEach(function(c){
@@ -13704,13 +13894,24 @@ renderAvatarPickers();
         var sig=(typeof room!=='undefined'?room:'')+':'+g.round+':'+(g.winnerUid||'');
         if(sig!==lastHandSig){
           lastHandSig=sig;
-          S.hands+=1;
-          /* 대회 판 수는 tourneyHandResult에서 센다 */
           var won=!!(g.winnerUid&&me.uid===g.winnerUid);
-          if(won)S.wins+=1;
+          /* V35 친구 방 보상 분리: 자본금·판돈만 움직이고 시즌·랭킹·티켓 등
+             경쟁 보상과 그 진행도(미션·연승·도감·경험치)는 쌓이지 않는다.
+             AI전·빠른 대전·대회·보스전은 기존대로다. */
+          var friendHand=!!(!g.tourneyMode&&!boss&&window.__isFriendRoomContext&&window.__isFriendRoomContext(g));
+          var competitive=!friendHand;
+          if(friendHand){
+            S.friendHands=(S.friendHands||0)+1;
+            if(won)S.friendWins=(S.friendWins||0)+1;
+            S.rankPublishHold=true; window.__rankPublishHold=true;
+          }else{
+            S.hands+=1;
+            if(won){S.wins+=1; S.rankWins=(S.rankWins||0)+1;}
+            S.rankPublishHold=false; window.__rankPublishHold=false;
+          }
           if(tourney&&g.tourneyMode&&!g.restartOccurred&&g.winnerUid)tourneyHandResult(g,me,won);
-          missionProgress('hands',1);
-          if(won){missionProgress('wins',1); showVictoryFx();}
+          if(competitive)missionProgress('hands',1);
+          if(won){if(competitive)missionProgress('wins',1); showVictoryFx();}
           /* 좋은 패 / 높은 패와 붙은 승부일수록 경험치 보너스 */
           var myScore=(me.score&&typeof me.score.score==='number')?me.score.score:0;
           var myKey=me.score?me.score.key:'';
@@ -13751,7 +13952,7 @@ renderAvatarPickers();
           if(won&&potAwarded>=500000){expGain+=50; reasons.push('대형 판돈 +50');}
           else if(won&&potAwarded>=150000){expGain+=25; reasons.push('큰 판돈 +25');}
           else if(won&&potAwarded>=50000){expGain+=10; reasons.push('판돈 +10');}
-          if(won){
+          if(won&&competitive){
             if(myKey==='ddaeng')S.ddaengWins+=1;
             if(myKey==='gwangddaeng')S.gwangWins+=1;
             if(myKey==='jangddaeng')S.jangWins+=1;
@@ -13771,7 +13972,7 @@ renderAvatarPickers();
               return p.uid!==me.uid&&(!p.isAI||p.replacedByHuman);
             });
             var jackpotRes=jackpotTransition(jackpotPoolValue(),{
-              pot:potAwarded,won:won,key:myKey,friendRoom:jackpotFriendRoom
+              pot:potAwarded,won:won,key:myKey,friendRoom:jackpotFriendRoom||friendHand
             });
             S.jackpotPool=jackpotRes.poolAfter;
             if(jackpotRes.payout>0){
@@ -13786,15 +13987,15 @@ renderAvatarPickers();
               questMsgs.push('🎰 초광땡! 판돈 10,000냥 미만이라 잭팟은 적립만 됐습니다.');
             }
           }
-          if(me.folded)S.folds=(S.folds||0)+1;
-          if(me.allIn){S.allinCount=(S.allinCount||0)+1; if(won)S.allinWins=(S.allinWins||0)+1;}
-          if(!me.folded&&myHandName){
+          if(competitive&&me.folded)S.folds=(S.folds||0)+1;
+          if(competitive&&me.allIn){S.allinCount=(S.allinCount||0)+1; if(won)S.allinWins=(S.allinWins||0)+1;}
+          if(competitive&&!me.folded&&myHandName){
             var dexKey=dexHandKey(myHandName);
             if(DEX_HANDS.indexOf(dexKey)>=0)S.dex.hands[dexKey]=(S.dex.hands[dexKey]||0)+1;
             if(myScore===0&&myKey==='normal')S.mangtongCount=(S.mangtongCount||0)+1;
             if(myScore===9)S.kkeut9Count=(S.kkeut9Count||0)+1;
           }
-          if(won){
+          if(won&&competitive){
             if(myScore===0&&myKey==='normal')S.mangtongWins=(S.mangtongWins||0)+1;
             if(myScore===1)S.lowWins=(S.lowWins||0)+1;
             if((me.loanAmount||0)>0)S.loanWins=(S.loanWins||0)+1;
@@ -13808,13 +14009,13 @@ renderAvatarPickers();
                 questMsgs.push('🔥 '+m.n+'연승 달성 보상 '+fmt(m.reward)+'냥');
               }
             });
-          }else if(!g.restartOccurred){
+          }else if(competitive&&!g.restartOccurred){
             S.streakCur=0;
             S.loseStreakCur=(S.loseStreakCur||0)+1;
             if(S.loseStreakCur>S.loseStreakBest)S.loseStreakBest=S.loseStreakCur;
           }
-          if(S.wallet<2000)S.brokeOnce=true;
-          (g.players||[]).forEach(function(p){
+          if(competitive&&S.wallet<2000)S.brokeOnce=true;
+          if(competitive)(g.players||[]).forEach(function(p){
             if(!p.isAI)return;
             var rec=S.dex.npc[p.name]||{meet:0,win:0,lose:0};
             rec.meet+=1;
@@ -13823,7 +14024,7 @@ renderAvatarPickers();
             S.dex.npc[p.name]=rec;
           });
           var dq=ensureDaily();
-          if(!S.daily.done&&dq.test({won:won,myScore:myScore,myKey:myKey,folded:me.folded})){
+          if(competitive&&!S.daily.done&&dq.test({won:won,myScore:myScore,myKey:myKey,folded:me.folded})){
             S.daily.progress+=1;
             if(S.daily.progress>=dq.target){
               S.daily.done=true; S.dailyDoneCount=(S.dailyDoneCount||0)+1;
@@ -13835,7 +14036,7 @@ renderAvatarPickers();
             }
           }
           var wk=ensureWeekly();
-          if(!wk.done&&won&&(g.players||[]).some(function(p){return p.isAI&&p.name===wk.npc;})){
+          if(competitive&&!wk.done&&won&&(g.players||[]).some(function(p){return p.isAI&&p.name===wk.npc;})){
             wk.wins+=1;
             if(wk.wins>=3){
               wk.done=true; S.weeklyDoneCount=(S.weeklyDoneCount||0)+1;
@@ -13847,14 +14048,15 @@ renderAvatarPickers();
             }
           }
           ensureSeason();
-          if(won){S.season.wins+=1; addFame(10+(myScore>=200?15:0)+(oppBest>=200?10:0),questMsgs);}
+          if(competitive&&won){S.season.wins+=1; addFame(10+(myScore>=200?15:0)+(oppBest>=200?10:0),questMsgs);}
           if(boss&&!boss.claimed){
             var bossExp=resolveBossHand(g,me,won,questMsgs);
             if(bossExp)expGain+=bossExp;
           }
+          if(friendHand)expGain=0;
           save();
           var res=gainExp(expGain,{silent:true});
-          var parts=['✨ 경험치 +'+(res.expGain||expGain)+(reasons.length?' ('+reasons.join(' · ')+')':'')];
+          var parts=[friendHand?'👥 친구 방이라 시즌·랭킹·대회 티켓 등 경쟁 보상은 쌓이지 않았습니다':'✨ 경험치 +'+(res.expGain||expGain)+(reasons.length?' ('+reasons.join(' · ')+')':'')];
           if(res.ups.length)parts.push('🎉 Lv.'+res.ups[res.ups.length-1].level+' 레벨 업!');
           if(res.freshTitles.length)parts.push('🎖 새 칭호: '+res.freshTitles.map(function(t){return t.name;}).join(', '));
           questMsgs.forEach(function(m){parts.push(m);});
@@ -13864,11 +14066,11 @@ renderAvatarPickers();
             var autoRes=applyVaultAutoRules(winGain);
             if(autoRes.moved>0)parts.push(autoRes.msg);
           }
-          if(expGain>=30||res.ups.length||res.freshTitles.length||questMsgs.length||parts.length>1)toast(parts.join(' · '));
+          if(friendHand||expGain>=30||res.ups.length||res.freshTitles.length||questMsgs.length||parts.length>1)toast(parts.join(' · '));
         }
       }
       maybeClaimTourneyPrize(g,me);
-      checkTitles(false);
+      if(!friendPoll)checkTitles(false);
     }
     var lobby=$('lobby');
     /* 로비에 처음 들어왔고 오늘 출석 전이면 출석 창 열기 */
@@ -14501,7 +14703,8 @@ renderAvatarPickers();
     if(el=$('rpgRecord'))el.textContent=S.hands+'판 · '+S.wins+'승 · 대회 우승 '+S.tourneyWins+'회 · 칭호 '+S.titlesOwned.length+'/'+TITLES.length;
     if(el=$('rpgAttendDot'))el.classList.toggle('hidden',attendState().claimedToday);
     applyCosmetics();
-    if(currentId&&window.__publishRanking)window.__publishRanking({wallet:S.wallet,wins:S.wins,level:S.level});
+    window.__rankPublishHold=!!S.rankPublishHold;
+    if(currentId&&window.__publishRanking)window.__publishRanking({wallet:S.wallet,wins:S.rankWins||0,level:S.level});
     renderBossArena();
     var hud=$('rpgTourneyHud');
     var statusBtn=$('tourneyStatusBtn');
@@ -14948,6 +15151,7 @@ renderAvatarPickers();
     }
     var createModal=$('createRoomModal'); if(createModal)createModal.classList.add('hidden');
     window.__skipCreatePasswordOnce=true;
+    window.__nextRoomKind='ai';
     var createBtn=$('create');
     if(createBtn)createBtn.click();
     var tries=0, started=false;
@@ -15144,7 +15348,8 @@ renderAvatarPickers();
     });
   }
   function loadOnlineRank(){
-    if(window.__publishRanking)window.__publishRanking({wallet:S.wallet,wins:S.wins,level:S.level});
+    window.__rankPublishHold=!!S.rankPublishHold;
+    if(window.__publishRanking)window.__publishRanking({wallet:S.wallet,wins:S.rankWins||0,level:S.level});
     if(!window.__listRanking)return;
     window.__listRanking().then(function(rows){onlineRankRows=rows||[];renderOnlineRank();}).catch(function(){onlineRankRows=[];renderOnlineRank();});
   }
@@ -16234,6 +16439,10 @@ renderAvatarPickers();
     var def=null;
     st.defs.forEach(function(d){if(d.id===id)def=d;});
     if(!def||def.claimed||!def.ready)return false;
+    if(window.__isFriendRoomNow&&def.reward&&def.reward.ticket){
+      toast('👥 친구 방에서는 대회 티켓 보상을 받을 수 없습니다. 로비에서 받아 주세요.');
+      return false;
+    }
     if(!Array.isArray(S.collectionRewardsClaimed))S.collectionRewardsClaimed=[];
     S.collectionRewardsClaimed.push(def.id);
     var r=def.reward,notes=[];
@@ -16251,6 +16460,15 @@ renderAvatarPickers();
     return true;
   }
   window.__collectionClaim=claimCollectionReward;
+  window.__friendRewardState=function(){
+    ensureSeason();
+    return {roomKind:window.__roomKind||'',entryIntent:window.__entryIntent||'',
+      friendRoom:!!window.__isFriendRoomNow,seasonFame:S.season.fame,seasonWins:S.season.wins,
+      rankWins:S.rankWins||0,wins:S.wins,hands:S.hands,
+      friendHands:S.friendHands||0,friendWins:S.friendWins||0,
+      tourneyTickets:S.tourneyTickets||0,rankPublishHold:!!S.rankPublishHold,
+      jackpotPool:jackpotPoolValue()};
+  };
   function renderCollection(){
     var body=$('collectionBody'); if(!body)return;
     var st=collectionState();
@@ -16833,7 +17051,8 @@ renderAvatarPickers();
       return '<button type="button" data-recent-invite="'+i+'" style="width:auto;padding:7px 10px;font-size:12px;border-radius:999px">✉️ '+escHtml(o.name)+' 초대 문구 복사</button>';
     }).join('');
     listEl.querySelectorAll('[data-recent-invite]').forEach(function(btn){
-      btn.onclick=function(){
+      btn.onclick=async function(){
+        if(window.__markRoomAsFriend)await window.__markRoomAsFriend();
         var o=list[Number(btn.getAttribute('data-recent-invite'))];
         if(!o)return;
         var text=window.__inviteTextForOpponent?window.__inviteTextForOpponent(o.name):(o.name+'님, 요괴섯다 한 판 어때요?');
@@ -17460,6 +17679,7 @@ refreshMood();
       var banner=$('connBanner'); if(banner)banner.scrollIntoView({behavior:'smooth',block:'center'});
       return;
     }
+    window.__nextRoomKind='friend';
     var createBtn=$('create'); if(createBtn)createBtn.click();
   });
   document.querySelectorAll('[data-portal-nav="quest"]').forEach(function(b){
@@ -17939,6 +18159,7 @@ refreshMood();
       if(window.__rpgToast)window.__rpgToast('🏠 먼저 온라인 방을 만들면 초대 링크를 공유할 수 있습니다.');
       return;
     }
+    if(window.__markRoomAsFriend)await window.__markRoomAsFriend();
     var url=(typeof PUBLIC_GAME_URL!=='undefined'?PUBLIC_GAME_URL:'')+'?room='+room;
     var text=(typeof inviteLinkText==='function')?inviteLinkText():url;
     if(navigator.share){
@@ -18184,6 +18405,73 @@ refreshMood();
   window.__first30State=function(){
     return {inviteRoom:inviteRoom,inviteAttempted:inviteAttempted,
       hintShowing:hintShowing,highlight:currentHighlight};
+  };
+})();
+</script>
+
+<script>
+/* V36: 친구 방 보상 분리 안내 · Firebase 규칙 준비 · 두 기기 체크리스트 */
+(function(){
+  function $(id){return document.getElementById(id);}
+  function openModal(id){
+    var m=$(id); if(!m)return;
+    m.classList.remove('hidden');
+    var card=m.querySelector('.loan-modal-card'); if(card)card.scrollTop=0;
+  }
+  function closeModal(id){var m=$(id); if(m)m.classList.add('hidden');}
+  async function copyText(text){
+    if(typeof copyTextWithFallback==='function')return copyTextWithFallback(text);
+    try{await navigator.clipboard.writeText(text);return true;}catch(_){return false;}
+  }
+  var fbBtn=$('settingsFirebaseBtn');
+  if(fbBtn)fbBtn.addEventListener('click',function(){
+    var ta=$('firebaseRulesText');
+    if(ta)ta.value=window.__firebaseRulesJson||'규칙 텍스트를 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+    var msg=$('firebaseRulesCopyMsg'); if(msg)msg.textContent='';
+    openModal('firebaseRulesModal');
+  });
+  var copyBtn=$('firebaseRulesCopyBtn');
+  if(copyBtn)copyBtn.addEventListener('click',async function(){
+    var ta=$('firebaseRulesText');
+    var text=(ta&&ta.value)||window.__firebaseRulesJson||'';
+    var ok=await copyText(text);
+    var msg=$('firebaseRulesCopyMsg');
+    if(msg)msg.textContent=ok?'✓ 규칙 전체가 복사됐습니다. 콘솔에 붙여넣기 전에 호환성 항목을 먼저 확인하세요.':'복사에 실패했습니다. 전체 선택을 눌러 직접 복사해 주세요.';
+    if(window.__rpgToast)window.__rpgToast(ok?'📋 Firebase 규칙이 복사됐습니다. 아직 게시된 규칙은 아닙니다.':'규칙 복사에 실패했습니다.');
+  });
+  var selBtn=$('firebaseRulesSelectBtn');
+  if(selBtn)selBtn.addEventListener('click',function(){
+    var ta=$('firebaseRulesText'); if(!ta)return;
+    ta.focus(); ta.select();
+  });
+  var fbClose=$('firebaseRulesCloseBtn');
+  if(fbClose)fbClose.addEventListener('click',function(){closeModal('firebaseRulesModal');});
+  var tdBtn=$('settingsTwoDeviceBtn');
+  if(tdBtn)tdBtn.addEventListener('click',function(){
+    var msg=$('twoDeviceCopyMsg'); if(msg)msg.textContent='';
+    openModal('twoDeviceModal');
+  });
+  var tdClose=$('twoDeviceCloseBtn');
+  if(tdClose)tdClose.addEventListener('click',function(){closeModal('twoDeviceModal');});
+  var tdCopy=$('twoDeviceCopyBtn');
+  if(tdCopy)tdCopy.addEventListener('click',async function(){
+    var lines=['요괴섯다 두 기기 테스트 체크리스트'];
+    document.querySelectorAll('#twoDeviceModal .check-item').forEach(function(el){
+      lines.push('- '+el.textContent.replace(/\s+/g,' ').trim());
+    });
+    var ok=await copyText(lines.join('\n'));
+    var msg=$('twoDeviceCopyMsg');
+    if(msg)msg.textContent=ok?'✓ 체크리스트가 복사됐습니다.':'복사에 실패했습니다.';
+  });
+  ['firebaseRulesModal','twoDeviceModal'].forEach(function(id){
+    var m=$(id); if(!m)return;
+    m.addEventListener('click',function(e){if(e.target===m)closeModal(id);});
+  });
+  window.__opsGuideState=function(){
+    return {rulesLength:(window.__firebaseRulesJson||'').length,
+      friendNoticeLobby:!!$('friendRewardNoticeLobby'),
+      friendBanner:!!$('friendRoomBanner'),
+      checklistItems:document.querySelectorAll('#twoDeviceModal .check-item').length};
   };
 })();
 </script>
