@@ -61,7 +61,7 @@
         "wins"
       ],
       "$uid": {
-        ".write": false,
+        ".write": "auth != null && $uid === auth.uid && !newData.exists()",
         "name": {
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
         },
@@ -193,7 +193,7 @@
           ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
           "$uid": {
             ".read": "auth != null && ($uid === auth.uid || (data.parent().parent().child('hostUid').val() === auth.uid || (data.parent().parent().child('players').child(auth.uid).exists() && data.parent().parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true)))",
-            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || ($uid === auth.uid && newData.exists() && ((data.exists() && data.child('leftIntentionally').val() !== true) || (data.parent().parent().child('isPrivate').val() === false && data.parent().numChildren() < (data.parent().parent().child('settings').child('seats').isNumber() ? data.parent().parent().child('settings').child('seats').val() : 5)))))",
+            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || ($uid === auth.uid && newData.exists() && ((data.exists() && data.child('leftIntentionally').val() !== true) || data.parent().parent().child('isPrivate').val() === false)))",
             "name": {
               ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
             },
@@ -229,7 +229,7 @@
         "game": {
           ".read": "auth != null && (data.parent().child('isPrivate').val() === false || data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
           ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
-          ".validate": "newData.hasChildren(['phase','round','pot','players']) && (newData.child('phase').val() === 'bet' || newData.child('phase').val() === 'show' || newData.child('phase').val() === 'choose' || newData.child('phase').val() === 'done' || newData.child('phase').val() === 'gameover') && newData.child('round').isNumber() && newData.child('round').val() >= 0 && newData.child('round').val() <= 10000 && newData.child('pot').isNumber() && newData.child('pot').val() >= 0 && newData.child('pot').val() <= 20000000 && newData.child('players').numChildren() >= 1 && newData.child('players').numChildren() <= 5",
+          ".validate": "newData.hasChildren(['phase','round','pot','players']) && (newData.child('phase').val() === 'bet' || newData.child('phase').val() === 'show' || newData.child('phase').val() === 'choose' || newData.child('phase').val() === 'done' || newData.child('phase').val() === 'gameover') && newData.child('round').isNumber() && newData.child('round').val() >= 0 && newData.child('round').val() <= 10000 && newData.child('pot').isNumber() && newData.child('pot').val() >= 0 && newData.child('pot').val() <= 20000000",
           "phase": {
             ".validate": "newData.isString() && (newData.val() === 'bet' || newData.val() === 'show' || newData.val() === 'choose' || newData.val() === 'done' || newData.val() === 'gameover')"
           },

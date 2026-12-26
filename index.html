@@ -4482,8 +4482,6 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
 #game{padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 /* 운영 UI는 ?ops=1 일 때만 */
 body:not(.ops-mode) .ops-only{display:none!important}
-#guestStartBtn{width:100%;margin-top:10px;min-height:52px;border-radius:14px;font-size:16px;background:rgba(8,20,15,.88)!important;color:#ffe9a9!important;border:1.5px solid rgba(242,207,118,.65)}
-#guestStartBtn small{display:block;font-size:12px;font-weight:700;color:#c7d4c8;margin-top:2px}
 .first-run-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(242,207,118,.14);border:1.5px solid rgba(242,207,118,.55);border-radius:12px;padding:10px;margin:8px 0}
 .first-run-bar b{flex:1;min-width:180px;font-size:13px;line-height:1.5}
 .first-run-bar button{flex:0 0 auto;min-height:44px;padding:8px 14px}
@@ -4562,7 +4560,6 @@ window.addEventListener('load',function(){
   <div class="title-cta-wrap" style="margin-top:auto">
     <div id="titleInviteHint" class="hidden" role="status"></div>
     <button type="button" id="enterGameStartBtn" onclick="event.stopPropagation(); window.__startSeotdaFromTitle && window.__startSeotdaFromTitle()">▶ 바로 한 판</button>
-    <button type="button" id="guestStartBtn" onclick="event.stopPropagation(); window.__guestPlay && window.__guestPlay()">게스트로 바로 한 판<small>가입 없이 AI전부터 · 기록은 이 기기에만 저장</small></button>
   </div>
 </div>
 
@@ -4678,7 +4675,7 @@ window.__startSeotdaFromTitle = function(){
     <div id="loginInviteHint" class="hidden" role="status"></div>
     <div class="account-box">
       <b>🔐 계정 로그인</b>
-      <p>처음이면 아이디와 비밀번호를 등록하세요. 서버 계정으로 만들어져 <b>다른 기기에서도 같은 아이디·비밀번호로 로그인하면 자본금·아바타 사진·전적·수집·꾸미기·개인 잭팟이 따라옵니다.</b> 단, Firebase 규칙 게시 전에는 기록 동기화가 막힐 수 있습니다. 그때는 아래 동기화 안내에 표시되고 이 기기 기록이 유지되며, 게시 후 자동으로 동기화됩니다. 아이디·닉네임은 계정에 하나만 있으며, 닉네임은 바꿀 수 없습니다. 이 기기에는 <b>아이디 3개까지</b> 보관할 수 있습니다. 실제 이메일을 받지 않으므로 <b>비밀번호를 잊으면 복구할 수 없습니다.</b> 서버 연결이 안 되면 이 기기 기록으로 먼저 플레이하고, 연결되면 자동으로 동기화됩니다.</p>
+      <p>처음이면 아이디와 비밀번호를 등록하세요. 서버 계정으로 만들어져 <b>다른 기기에서도 같은 아이디·비밀번호로 로그인하면 자본금·아바타 사진·전적·수집·꾸미기·개인 잭팟이 따라옵니다.</b> 서버 연결이 잠시 끊기면 아래 동기화 안내에 표시되고 이 기기 기록이 유지되며, 연결되면 자동으로 동기화됩니다. 아이디·닉네임은 계정에 하나만 있으며, 닉네임은 바꿀 수 없습니다. 이 기기에는 <b>아이디 3개까지</b> 보관할 수 있습니다. 실제 이메일을 받지 않으므로 <b>비밀번호를 잊으면 복구할 수 없습니다.</b> 서버 연결이 안 되면 이 기기 기록으로 먼저 플레이하고, 연결되면 자동으로 동기화됩니다.</p>
       <div class="account-limit-notice" id="accountLimitNotice">아이디 0/3 · 기기당 아이디 3개까지 만들 수 있습니다.</div>
       <input id="accountId" maxlength="16" autocomplete="username" placeholder="계정 아이디 (영문·숫자 4~16자)" aria-label="계정 아이디">
       <input id="accountPw" type="password" maxlength="32" autocomplete="current-password" placeholder="비밀번호 (6자 이상)" aria-label="비밀번호">
@@ -4690,7 +4687,6 @@ window.__startSeotdaFromTitle = function(){
       <div class="account-status" id="accountStatus">로그인하면 게임에 입장할 수 있습니다.</div>
       <div class="sync-status" id="syncStatus" role="status" aria-live="polite"></div>
       <button type="button" class="account-delete-link" id="accountDeleteHintBtn">아이디 삭제는 어디서 하나요?</button>
-      <button type="button" id="guestLoginBtn" style="width:100%;margin-top:8px;min-height:48px">게스트로 바로 한 판</button>
       <p class="muted" style="margin-top:8px;text-align:center"><a href="assets/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · <a href="assets/terms.html" target="_blank" rel="noopener">이용약관</a> · <a href="assets/account-deletion.html" target="_blank" rel="noopener">계정 삭제 안내</a></p>
     </div>
     <label class="muted">접속 모드
@@ -5972,7 +5968,19 @@ let dbApi=null;
    맞는 것을 확인했고 내장 JSON과 database.rules.server.json도 동일하다.
    즉 게시는 게임이 보는 seotda-28034-default-rtdb(asia-southeast1)에
    적용되지 않은 상태다. 이 JSON 전체를 그 데이터베이스 규칙 탭에 게시해야
-   서버 저장·방 만들기·입장·개인 패·랭킹·신고가 열린다. */
+   서버 저장·방 만들기·입장·개인 패·랭킹·신고가 열린다.
+   2026-12-26 게시 거부 원인 확정: RTDB 규칙에는 자식 개수를 세는
+   메서드가 없어 players/$uid .write의 정원 조건과 game .validate의
+   players 1~5명 조건이 게시 자체를 거부시켰다. 두 조건만 제거했다.
+   정원(만실) 검사는 입장 시 클라이언트 검사와 방장 시작 검사가 맡고,
+   game.players 개수는 방장만 쓰는 game 페이로드 쪽에서 보장한다.
+   규칙에 자식 개수 메서드를 다시 넣으면 게시가 또 거부된다.
+   2026-12-26 이 통합본(421줄)이 라이브에 게시됐고, 테스트 계정 2개+
+   익명 관전자로 두 기기 실측 전 항목(cloudSaves 저장·복원·남의 기록
+   거부, 방 생성·초대 입장·양쪽 상태 일치, 개인 패 보호, 액션,
+   비밀번호 틀림/맞음, 재접속, 방장 승계, 랭킹 읽기, 신고)이 통과했다.
+   남은 확인 사항: 신고는 생성만 허용돼 테스트 신고 1건이 남았고,
+   leaderboard 본인 항목 삭제는 항목이 없을 때 거부됐다. */
 const FIREBASE_RTDB_RULES_JSON = `{
   "rules": {
     ".read": false,
@@ -6036,7 +6044,7 @@ const FIREBASE_RTDB_RULES_JSON = `{
         "wins"
       ],
       "$uid": {
-        ".write": false,
+        ".write": "auth != null && $uid === auth.uid && !newData.exists()",
         "name": {
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
         },
@@ -6168,7 +6176,7 @@ const FIREBASE_RTDB_RULES_JSON = `{
           ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
           "$uid": {
             ".read": "auth != null && ($uid === auth.uid || (data.parent().parent().child('hostUid').val() === auth.uid || (data.parent().parent().child('players').child(auth.uid).exists() && data.parent().parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true)))",
-            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || ($uid === auth.uid && newData.exists() && ((data.exists() && data.child('leftIntentionally').val() !== true) || (data.parent().parent().child('isPrivate').val() === false && data.parent().numChildren() < (data.parent().parent().child('settings').child('seats').isNumber() ? data.parent().parent().child('settings').child('seats').val() : 5)))))",
+            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || ($uid === auth.uid && newData.exists() && ((data.exists() && data.child('leftIntentionally').val() !== true) || data.parent().parent().child('isPrivate').val() === false)))",
             "name": {
               ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
             },
@@ -6204,7 +6212,7 @@ const FIREBASE_RTDB_RULES_JSON = `{
         "game": {
           ".read": "auth != null && (data.parent().child('isPrivate').val() === false || data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
           ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
-          ".validate": "newData.hasChildren(['phase','round','pot','players']) && (newData.child('phase').val() === 'bet' || newData.child('phase').val() === 'show' || newData.child('phase').val() === 'choose' || newData.child('phase').val() === 'done' || newData.child('phase').val() === 'gameover') && newData.child('round').isNumber() && newData.child('round').val() >= 0 && newData.child('round').val() <= 10000 && newData.child('pot').isNumber() && newData.child('pot').val() >= 0 && newData.child('pot').val() <= 20000000 && newData.child('players').numChildren() >= 1 && newData.child('players').numChildren() <= 5",
+          ".validate": "newData.hasChildren(['phase','round','pot','players']) && (newData.child('phase').val() === 'bet' || newData.child('phase').val() === 'show' || newData.child('phase').val() === 'choose' || newData.child('phase').val() === 'done' || newData.child('phase').val() === 'gameover') && newData.child('round').isNumber() && newData.child('round').val() >= 0 && newData.child('round').val() <= 10000 && newData.child('pot').isNumber() && newData.child('pot').val() >= 0 && newData.child('pot').val() <= 20000000",
           "phase": {
             ".validate": "newData.isString() && (newData.val() === 'bet' || newData.val() === 'show' || newData.val() === 'choose' || newData.val() === 'done' || newData.val() === 'gameover')"
           },
@@ -6400,7 +6408,7 @@ window.__firebaseRulesJson=FIREBASE_RTDB_RULES_JSON;
    이메일 형태로 바꿔 Firebase Authentication 이메일/비밀번호 로그인을 쓴다.
    실제 이메일이 아니므로 비밀번호 재설정 메일은 보낼 수 없다.
    온라인 방 uid는 서버 계정 uid와 같은 값을 쓴다. 서버 계정이 없을 때만
-   익명 인증으로 폴백한다(로컬 전용 계정·게스트성 플레이 유지). */
+   익명 인증으로 폴백한다(로컬 전용 계정 플레이 유지). */
 const FIREBASE_CFG={apiKey:'AIzaSyBTGZav91amCnj06n88vj_2cgyjd73EjgE',authDomain:'seotda-28034.firebaseapp.com',databaseURL:'https://seotda-28034-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'seotda-28034',storageBucket:'seotda-28034.firebasestorage.app',messagingSenderId:'496046202083',appId:'1:496046202083:web:28f621f295cd9b771139d6',measurementId:'G-8TQ52PHK7X'};
 let fbApp=null,fbAuth=null,fbDb=null,fbAuthMod=null,fbDbMod=null,fbInitPromise=null;
 window.__serverTimeOffset=0;
@@ -13040,7 +13048,7 @@ renderAvatarPickers();
       <button type="button" id="settingsPrivacyBtn">🔒 개인정보 안내<small>수집 항목·보관·삭제 방법을 확인합니다</small></button>
       <button type="button" id="settingsTermsBtn">📜 이용약관·계정 삭제<small>약관과 계정 삭제 순서를 확인합니다</small></button>
       <div class="settings-group-title ops-only">운영·검증</div>
-      <button type="button" class="ops-only" id="settingsFirebaseBtn">🔥 Firebase 규칙·호환성<small>규칙 텍스트 복사 · 게시 전 확인 항목</small></button>
+      <button type="button" class="ops-only" id="settingsFirebaseBtn">🔥 Firebase 규칙·호환성<small>규칙 게시 완료 · 두 기기 테스트 통과</small></button>
       <button type="button" class="ops-only" id="settingsTwoDeviceBtn">📱 두 기기 테스트 체크리스트<small>친구 입장·관전·재접속·방장 승계 예상 결과</small></button>
       <button type="button" class="ops-only" id="settingsServerBtn">🛡 서버 정산·셔플 준비<small id="serverSettlementStatus">배포 전 준비 단계 · Blaze 요금제 확인이 먼저입니다</small></button>
       <button type="button" id="accountLogoutBtn">로그아웃<small>기록은 계정에 저장되어 있습니다</small></button>
@@ -13054,7 +13062,7 @@ renderAvatarPickers();
 <div id="firebaseRulesModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="firebaseRulesTitle">
   <div class="loan-modal-card ops-modal-card">
     <div class="loan-modal-title" id="firebaseRulesTitle">🔥 Firebase 규칙·호환성</div>
-    <div class="loan-modal-desc"><b>2026-12-25 실제 페이로드 캡처·필드 단위 재테스트 확인:</b> 게임이 실제로 보내는 객체(방 생성 rooms·roomIndex, cloudSaves {data,version,updatedAt}, leaderboard, reports, joinRequests, actions)를 테스트 계정으로 게임 데이터베이스에 직접 PUT하고 필드를 하나씩 빼며 대조한 결과, 라이브 규칙은 아직 아래 통합본이 아니라 최소 스키마 버전입니다. 방장이 자기 방에 settings {mode:2,seats:3,roomKind:'friend'}만, 심지어 settings/mode=2 하나만 써도 거부되고, cloudSaves는 updatedAt만 통과하고 data·version이 거부됩니다. 값 형식이 아니라 필드 자체가 라이브 규칙에 없는 것이므로 클라이언트 페이로드를 바꿔서는 열리지 않습니다. 게시는 게임이 보는 <b>seotda-28034-default-rtdb</b>(asia-southeast1, 주소 끝이 asia-southeast1.firebasedatabase.app) Realtime Database에 적용되지 않은 상태이니, 아래 JSON 전체를 그 데이터베이스 규칙 탭에 게시해야 합니다. Firestore나 다른 데이터베이스에 게시하면 적용되지 않습니다.</div>
+    <div class="loan-modal-desc"><b>2026-12-26 규칙 게시 완료 · 두 기기 테스트 통과:</b> 라이브 규칙 421줄(cloudSaves·reports·joinRequests 포함) 게시를 확인한 뒤, 테스트 계정 2개+익명 관전자 1개로 실제 Firebase에 게임과 같은 페이로드를 보내 전 항목을 실측했습니다. 계정 생성, 본인 cloudSaves 저장·읽기, 새 기기 로그인 복원, 남의 cloudSaves 읽기·쓰기 거부, 공개 방 생성·초대 입장, 양쪽 players·game 상태 일치, 개인 패 본인만 읽기(남·익명 거부), 액션 전송·방장 수신, 계정 비밀번호 틀림 거부·맞음 로그인, 방 비밀번호 틀림 거부·맞음 승인 입장, 끊김 표시·재접속 복귀, 방장 승계(migration), 랭킹 목록 읽기·클라이언트 직접 쓰기 거부, 신고 접수·남의 신고 거부까지 모두 통과했습니다. 테스트 계정·방·cloudSaves는 정리했습니다. 신고 1건은 규칙이 접수(생성)만 허용하고 삭제를 막아 서버에 남았고, 랭킹 본인 항목 삭제는 항목이 없을 때 거부되는 것을 확인했습니다(계정 삭제 흐름은 이 실패를 무시하고 진행합니다). 아래 JSON은 현재 게시된 규칙과 같은 통합본입니다. 규칙을 다시 게시할 때는 게임이 보는 <b>seotda-28034-default-rtdb</b>(asia-southeast1) 규칙 탭에 전체를 붙여넣으세요. Firestore나 다른 데이터베이스에 게시하면 적용되지 않습니다.</div>
     <div class="ops-section">
       <h4>게시 순서</h4>
       <ol class="ops-list">
@@ -13082,10 +13090,10 @@ renderAvatarPickers();
         <li><span class="ops-badge ok">호환</span> <b>관전 제한</b> — 공개 방의 공개 게임 상태만 관전할 수 있고, 비공개 방은 관전이 막힙니다. 공개 상태에는 열리지 않은 패와 족보가 들어가지 않습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>개인 패(private)</b> — 본인만 읽습니다. 일반 방은 방장이 쓰고, 서버 정산 방(serverMode=true, 생성 때만 정해지고 변경 불가)은 서버만 씁니다. 액션은 멤버 본인 또는 방장만 쓸 수 있습니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>방장 승계(migration)</b> — 현재 방장이 멤버에게만 방장 자리를 넘기고, 승계 정보는 지정된 새 방장만 읽을 수 있습니다.</li>
-        <li><span class="ops-badge warn">게시 필요</span> <b>현재 라이브 규칙</b> — 2026-12-25 실제 게임 페이로드를 캡처해 테스트 계정으로 직접 PUT하고 필드를 하나씩 제거·수정해 대조한 결과, 라이브는 여전히 최소 스키마 버전입니다. 통과: cloudSaves {updatedAt}만, rooms {hostUid,status,createdAt,updatedAt,isPrivate}, roomIndex {hostUid,status,updatedAt,isPrivate}와 목록 읽기. 거부: cloudSaves data·version, rooms·roomIndex의 settings(방장이 자기 방에 mode=2 하나만 써도 거부)·joinNonce·players·game·private·actions·joinRequests·migration·serverMode·pot, leaderboard 조회·등록, reports 접수, wallets 본인 읽기. 즉 페이로드 값 검증 문제가 아니라 필드 자체가 라이브 규칙에 없습니다. 실제 페이로드 전 항목(방 생성·입장·비밀번호 증명 proof 64자·개인 패·돈 보내기 transfer·승계 migration·랭킹·신고)은 아래 통합 규칙의 허용 필드·길이 조건과 대조해 맞는 것을 확인했고, 내장 JSON과 database.rules.server.json 파일도 서로 동일합니다. 남은 일은 아래 JSON 전체를 게임 데이터베이스(seotda-28034-default-rtdb, asia-southeast1) 규칙 탭에 게시하는 것뿐입니다. 게시 후 새로고침해 <b>serverMode</b>와 <b>joinRequests</b>가 보이는지 확인하고, 서버 저장·방 생성·초대 입장·비밀번호·관전·재접속·승계·돈 보내기·랭킹·신고를 다시 테스트하세요.</li>
+        <li><span class="ops-badge ok">게시 완료</span> <b>현재 라이브 규칙</b> — 2026-12-26 통합 규칙 421줄이 <b>seotda-28034-default-rtdb</b>(asia-southeast1)에 게시됐고, 테스트 계정 2개+익명 관전자로 두 기기 실측 전 항목이 통과했습니다. 서버 저장·복원, 방 생성, 초대 입장, 비밀번호 틀림/맞음, 개인 패 보호, 액션, 재접속, 방장 승계, 랭킹 읽기, 신고 접수가 모두 동작하고, 남의 기록·개인 패·액션·신고 위조는 거부됩니다. 내장 JSON과 database.rules.server.json 파일은 서로 동일합니다.</li>
         <li><span class="ops-badge ok">호환</span> <b>서버 계정·cloudSaves</b> — 아이디+비밀번호를 Firebase Authentication 이메일/비밀번호 계정으로 만들고, 기록은 cloudSaves/&lt;uid&gt;에 {data,version,updatedAt}로 저장합니다(추가 필드가 있으면 검증에 걸려 거부됩니다). 본인만 읽기·쓰기·삭제할 수 있어 다른 기기에서 같은 아이디로 로그인하면 복원됩니다. 비밀번호는 저장본에 들어가지 않습니다.</li>
         <li><span class="ops-badge warn">옛 저장본 정리</span> <b>기존 cloudSaves</b> — 아이디_해시 형태의 옛 키 저장본은 새 클라이언트가 더 이상 읽지 않습니다. 기존 로컬 계정은 처음 로그인할 때 기기 기록을 서버 계정으로 이전하고, 이전 전 백업을 기기에 남깁니다. 옛 키는 콘솔에서 지워도 됩니다.</li>
-        <li><span class="ops-badge ok">호환</span> <b>랭킹 등록 상한</b> — 게시 간격은 규칙의 60초 조건에 맞추고, 첫 등록 상한(자본금 500,000냥·승수 100·레벨 10)과 이후 증가 상한에 걸리지 않게 기존 항목을 읽어 낮춰 보냅니다. 나머지는 다음 게시 때 따라 올라갑니다.</li>
+        <li><span class="ops-badge ok">호환</span> <b>랭킹</b> — 클라이언트는 leaderboard를 읽기만 하고 직접 등록·수정은 규칙에서 막혀 있습니다(서버 정산만 씀). 계정 삭제 때 본인 항목 삭제를 시도하지만, 2026-12-26 실측에서 항목이 없을 때 삭제가 거부되는 것을 확인했습니다(삭제 흐름은 실패를 무시하고 진행). 다음 규칙 게시 때 검증 조건을 손봐야 합니다.</li>
         <li><span class="ops-badge warn">규칙 게시 전 수정 필요</span> <b>빈 방 즉시 삭제</b> — 방장이 아닌 마지막 플레이어는 오래된 방만 지울 수 있어, 방금 빈 방은 목록에 잠시 남을 수 있습니다. 즉시 정리가 필요하면 종료 상태 처리 방식을 먼저 정해야 합니다.</li>
         <li><span class="ops-badge warn">새 방 필요</span> <b>구버전 방</b> — roomIndex나 방 종류가 없는 옛 방은 새 규칙에서 입장 전 정보를 읽지 못할 수 있습니다. 규칙 게시 뒤에는 방을 새로 만들어 테스트해야 합니다.</li>
         <li><span class="ops-badge warn">배포 전 준비</span> <b>정산·셔플</b> — Cloud Functions 코드(handId 한 번만 정산·서버 셔플+씨앗 해시·내 패 본인만·친구 방 보상 분리·개인 잭팟)는 준비됐지만 아직 배포하지 않았습니다. 함수 배포에는 Blaze 요금제 확인이 먼저이며, 그전까지는 기존 방식(폴백)으로 플레이됩니다. 통합 규칙 자체는 지금 게시해도 일반 방이 깨지지 않습니다. 환경설정 → 서버 정산·셔플 준비에서 순서를 확인하세요.</li>
@@ -13494,7 +13502,7 @@ renderAvatarPickers();
   }
   var accounts=loadAccounts();
   var currentId=null;
-  try{var sid=localStorage.getItem(SESSION_KEY); if(sid&&accounts[sid])currentId=sid;}catch(_){}
+  try{var sid=localStorage.getItem(SESSION_KEY); if(sid&&sid!=='guest'&&accounts[sid])currentId=sid; else if(sid==='guest')localStorage.removeItem(SESSION_KEY);}catch(_){}
   function saveAccounts(){try{localStorage.setItem(ACC_KEY,JSON.stringify(accounts));return true;}catch(_){return false;}}
   var S=(currentId&&accounts[currentId])?mergeSave(accounts[currentId].save)
         :(Object.keys(accounts).length===0?load():defaults());
@@ -13589,7 +13597,7 @@ renderAvatarPickers();
       accountId:(typeof payload.accountId==='string')?payload.accountId:''};
   }
   function markPendingSync(){
-    if(currentId&&currentId!=='guest'&&accounts[currentId]&&serverUidOf(currentId)){
+    if(currentId&&accounts[currentId]&&serverUidOf(currentId)){
       accounts[currentId].pendingSync=true;
       saveAccounts();
     }
@@ -16954,7 +16962,7 @@ renderAvatarPickers();
     var v=readAccountInputs();
     if(!/^[A-Za-z0-9_]{4,16}$/.test(v.id)){accountStatus('아이디는 영문·숫자·_ 4~16자로 입력하세요.',true); return;}
     if(v.pw.length<6){accountStatus('비밀번호는 6자 이상으로 입력하세요.',true); return;}
-    if(v.id==='guest'||accounts[v.id]){accountStatus('이 기기에 이미 등록된 아이디입니다. 비밀번호로 로그인하세요.',true); return;}
+    if(accounts[v.id]){accountStatus('이 기기에 이미 등록된 아이디입니다. 비밀번호로 로그인하세요.',true); return;}
     if(accountLimitReached()){updateAccountLimitNotice(); accountStatus(accountLimitMessage(),true); return;}
     var nickInput=$('nick');
     var nickName=(nickInput&&nickInput.value.trim())||v.id;
@@ -17138,8 +17146,8 @@ renderAvatarPickers();
     function fail(msg){if(status)status.textContent=msg;}
     if(!currentId||!accounts[currentId]){fail('로그인된 아이디가 없습니다.'); return;}
     var pw=(($('accountDeletePw')||{}).value||'');
-    if(!pw&&currentId!=='guest'){fail('비밀번호를 입력하세요.'); return;}
-    var id=currentId, acc=accounts[id], suid=(id==='guest'?null:serverUidOf(id));
+    if(!pw){fail('비밀번호를 입력하세요.'); return;}
+    var id=currentId, acc=accounts[id], suid=serverUidOf(id);
     hashPw(acc.salt,pw).then(function(hash){
       if(hash!==acc.hash){fail('비밀번호가 맞지 않습니다. 삭제되지 않았습니다.'); return null;}
       if(!suid)return true;
@@ -17312,36 +17320,6 @@ renderAvatarPickers();
       var idInput=$('accountId'); if(idInput)idInput.focus();
     }
   },true);
-
-  /* 게스트 플레이: 가입 없이 바로 한 판. 기록은 이 기기에만 남고
-     기기당 아이디 3개 제한에도 세지 않는다. */
-  window.__guestPlay=function(){
-    var ensure=accounts.guest?Promise.resolve()
-      :createLocalRecord('guest','','게스트',defaults(),'').then(function(){
-        accounts.guest.guest=true; saveAccounts();
-      });
-    ensure.then(function(){
-      applyAccount('guest',{skipPull:true});
-      accountStatus('👤 게스트로 플레이 중입니다. 기록은 이 기기에만 저장돼요. 아이디를 만들면 다른 기기에서도 이어집니다.');
-      toast('👤 게스트로 바로 한 판 시작합니다.');
-      var ts=$('titleScreen'); if(ts)ts.classList.add('hidden');
-      var lg=$('login'); if(lg)lg.classList.remove('hidden');
-      var lb=$('loginBtn'); if(lb&&!lb.disabled)lb.click();
-      var tries=0;
-      var timer=setInterval(function(){
-        tries+=1;
-        var lobby=$('lobby');
-        if(lobby&&!lobby.classList.contains('hidden')){
-          clearInterval(timer);
-          var ai=$('aiStartBtn'); if(ai)ai.click();
-        }else if(tries>40){
-          clearInterval(timer);
-        }
-      },250);
-    });
-  };
-  var guestLoginEl=$('guestLoginBtn');
-  if(guestLoginEl)guestLoginEl.addEventListener('click',function(){window.__guestPlay();});
 
   /* 새로고침으로 세션이 복원된 서버 계정은 클라우드와 한 번 맞춘다 */
   if(currentId&&accounts[currentId]&&serverUidOf(currentId)){
@@ -20600,7 +20578,7 @@ refreshMood();
   /* ---------- 1. 첫 판 안에서만 짧은 안내 ---------- */
   var hintEl=$('firstHandHint'),hintKey='',hintRoundKey='',hintShowing=false;
   function hintStorageKey(){
-    var id=(($('accountId')||{}).value||'').trim()||(($('nick')||{}).value||'').trim()||'guest';
+    var id=(($('accountId')||{}).value||'').trim()||(($('nick')||{}).value||'').trim()||'player';
     return 'seotda_first30_hint_v1:'+id;
   }
   function markHintSeen(){
