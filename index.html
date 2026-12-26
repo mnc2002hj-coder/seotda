@@ -4128,7 +4128,7 @@ body[data-card-back="moon"] .dealer-deck{background-image:url(assets/card-back-m
   .jackpot-rain{display:none}
 }
 
-/* ---------- 시즌 리그 · 전적 카드 · 부적 · 선물 던지기 ---------- */
+/* ---------- 시즌 리그 · 전적 카드 · 선물 던지기 ---------- */
 .lobby-feature-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:5px 0 0}
 .lobby-feature-row button{min-width:0;min-height:42px;padding:4px 2px;border-radius:10px;
   font-size:12px;font-weight:1000;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -5041,6 +5041,81 @@ body.chat-open .game-chat-sheet{
   .player.seat-card .speech-bubble{max-width:min(132px,44vw)!important}
 }
 </style>
+<style id="fix-v56">
+/* V56: 로비 카드 제거 후 첫 화면·더보기 글자 깨짐/잘림 정리 */
+.lobby-first{min-height:auto;gap:10px;padding:12px 12px 2px}
+#lobby .first30-hero button{min-height:92px}
+#lobby .first-run-bar{margin:0;padding:10px 12px}
+#lobby .first-run-bar b{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.lobby-more{gap:8px;padding-top:12px}
+#connBanner{display:block;word-break:keep-all;overflow-wrap:anywhere;line-height:1.45}
+#connBanner small{display:block;margin-top:2px}
+#lobby .lobby-waiting-bar{min-height:52px}
+#lobby .lobby-waiting-bar .lw-main b{display:block;margin:0;font-size:14px}
+#lobby .lobby-waiting-bar .lw-main small{display:block;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all}
+#lobby .rpg-panel{padding:11px}
+/* 플레이어 표시는 맨 위 한 곳만: 중간 패널의 아바타·이름·칭호 중복 제거 */
+#lobby .basic-avatar-btn,#lobby .hero-name-row,#lobby .hero-ability{display:none!important}
+#lobby .hero-top{align-items:center}
+#lobby .hero-main{flex:1 1 auto;min-width:0}
+#lobby .hero-ability{word-break:keep-all;overflow-wrap:anywhere}
+#lobby .rpg-sub{display:grid;grid-template-columns:1fr;gap:2px;flex-wrap:wrap;white-space:normal;overflow:visible}
+#lobby .rpg-sub span{min-width:0;overflow:visible;text-overflow:clip;white-space:normal;word-break:keep-all;text-align:left!important}
+#lobby .rpg-menu-grid button{height:auto;min-height:52px;word-break:keep-all}
+#lobby .bank-enter-btn{min-height:68px}
+#lobby .bank-enter-main b{font-size:15.5px;word-break:keep-all;overflow-wrap:anywhere}
+#lobby .bank-enter-main small{display:block;-webkit-line-clamp:none;overflow:visible;word-break:keep-all;overflow-wrap:anywhere}
+#lobby .feature-btn{height:62px;min-height:62px}
+#lobby .retention-row{grid-template-columns:1fr;gap:8px}
+#lobby .retention-card{height:auto;min-height:62px;padding:8px 11px}
+#lobby .retention-card img{display:block;width:46px;height:46px}
+#lobby .retention-card b{font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
+#lobby .retention-card small{display:block;-webkit-line-clamp:none;overflow:visible;word-break:keep-all;overflow-wrap:anywhere}
+#lobby .lobby-feature-row button{min-height:48px;word-break:keep-all}
+#lobby .lobby-feature-row button small{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all}
+#lobby .friend-reward-notice{word-break:keep-all;overflow-wrap:anywhere}
+#lobby .portal-action-box{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#lobby .portal-action-box b,#lobby .portal-action-box p,#lobby .portal-action-box input{grid-column:1/-1}
+#lobby .portal-action-box p{margin:0;word-break:keep-all}
+#lobby .portal-action-box input{margin:0}
+#lobby .portal-action-box button{min-height:46px;margin-top:0!important;word-break:keep-all}
+#lobby .lobby-tools button{min-height:46px;word-break:keep-all}
+#lobby .lobby-first .portal-room-actions{margin:0}
+#lobby .lobby-first .portal-action-box{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr) minmax(0,.85fr);align-items:center;padding:9px 10px}
+#lobby .lobby-first .portal-action-box b{grid-column:1/-1;font-size:13px}
+#lobby .lobby-first .portal-action-box p{display:none}
+#lobby .lobby-first .portal-action-box input{grid-column:auto;min-height:46px;font-size:17px;letter-spacing:3px}
+#lobby .lobby-first .portal-action-box button{min-height:46px;padding:6px 4px;font-size:13.5px}
+@media(max-width:520px){
+  .lobby-slim-banner{grid-template-columns:minmax(0,1fr) auto;row-gap:3px}
+  .lobby-notice-bar{grid-column:1/-1}
+  .lobby-jackpot-bar{padding-left:0;border-left:none}
+}
+@media(max-width:420px){
+  #lobby .first30-hero button{min-height:84px}
+  #lobby .bank-enter-main b{font-size:15px}
+  #lobby .retention-card img{width:42px;height:42px}
+}
+</style>
+<style id="nav-v57">
+/* V57 하단 내비 정리: 로비·더보기·족보·업적·수집·상점·설정 6탭 (친구 탭 제거) */
+.portal-bottom-nav{grid-template-columns:repeat(6,1fr)!important;gap:1px;padding-left:4px;padding-right:4px}
+.portal-bottom-nav button{font-size:11.5px;padding:2px 0;white-space:nowrap;word-break:keep-all}
+.portal-bottom-nav button .nav-icon{font-size:17px}
+@media(max-width:380px){.portal-bottom-nav button{font-size:11px}}
+/* 수집 창·상점·업적·튜토리얼이 하단/족보로 옮겨가 남은 버튼만 2열로 */
+#lobby .rpg-menu-grid{grid-template-columns:repeat(2,1fr)!important}
+#lobby .lobby-tools{grid-template-columns:repeat(2,1fr)!important}
+#lobby .lobby-feature-row{grid-template-columns:repeat(2,1fr)!important}
+/* 족보 안 튜토리얼 진입 (유일한 튜토리얼 버튼) */
+.rules-tutorial-btn{width:100%;min-height:50px;margin:10px 0 4px;border-radius:12px;
+  background:linear-gradient(180deg,#ffdf6b,#f5a623);color:#2a1700;font-size:15px;font-weight:1000;
+  border:1px solid #fff0b3;word-break:keep-all}
+/* 업적·보상 수집 허브 전환 */
+.hub-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 10px}
+.hub-switch button{min-height:46px;font-weight:900;word-break:keep-all}
+.hub-switch button.is-current{background:linear-gradient(180deg,#e8913f,#b44d1d);color:#fff6e6;border:1px solid rgba(255,214,150,.75)}
+</style>
 </head>
 <body>
 <div id="splashScreen" role="status" aria-label="요괴섯다 불러오는 중">
@@ -5152,6 +5227,7 @@ window.__startSeotdaFromTitle = function(){
       <button type="button" id="cancelLeaveBtn">남아 있기</button>
       <button type="button" id="confirmLeaveBtn">방 나가기</button>
     </div>
+    <button type="button" id="reserveLeaveBtn" style="width:100%;margin-top:8px">🕐 이번 판 끝나고 나가기 예약</button>
   </div>
 </div>
 
@@ -5249,20 +5325,14 @@ window.__startSeotdaFromTitle = function(){
       <button type="button" id="aiStartBtn"><b>▶ 바로 한 판</b><small>AI전 바로 시작 · AI 타짜와 3인</small></button>
       <button type="button" id="quickStartHeroBtn"><b>⚡ 빠른 대전</b><small>빈 방에 바로 입장</small></button>
     </div>
-    <div class="first-run-bar hidden" id="firstRunBar" role="status">
-      <b>처음이세요? 1분 튜토리얼로 족보와 베팅을 익히거나, 바로 한 판 시작하세요.</b>
-      <button type="button" id="firstRunTutorialBtn">🎓 튜토리얼</button>
-      <button type="button" id="firstRunDismissBtn">닫기</button>
-    </div>
     <div class="lobby-slim-banner" aria-label="공지 · 잭팟 · 친구 방 안내">
       <span class="lobby-notice-bar" id="lobbyNoticeBar"><b>공지</b><span id="lobbyNoticeText">시즌 이벤트와 새 꾸미기가 열렸습니다. 점검 안내는 여기에 표시됩니다.</span><button type="button" id="noticeOpenBtn" aria-label="공지 자세히 보기">›</button><button type="button" id="noticeCloseBtn" aria-label="공지 닫기">✕</button></span>
       <span class="lobby-jackpot-bar" id="lobbyJackpotBar" title="모든 판 판돈의 1%가 쌓입니다. AI 방·대회에서 판돈 10,000냥 이상인 판을 초광땡으로 이기면 전액 지급됩니다. 친구 방은 적립만 됩니다."><b>🎰 잭팟 <span id="lobbyJackpotAmt">100,000냥</span></b><span>초광땡으로 이기면 전액!</span></span>
       <span class="lobby-mode-note" title="친구 방은 랭킹·잭팟 지급 제외 · 초대·비밀번호·친구 대전에서는 시즌 점수·랭킹 승수·대회 티켓 등 경쟁 보상이 쌓이지 않습니다.">친구 방 제외</span>
     </div>
-    <div class="lobby-feature-row" aria-label="시즌 리그 · 전적 카드 · 행운 부적">
-      <button type="button" id="leagueOpenBtn">🏆 시즌 리그<small id="leagueLobbySub">브론즈 등급 · 0점</small></button>
-      <button type="button" id="shareCardOpenBtn">🎴 전적 카드<small>이미지 저장·공유</small></button>
-      <button type="button" id="amuletOpenBtn">🧿 행운 부적<small id="amuletLobbySub">미장착</small></button>
+    <div class="lobby-feature-row" aria-label="시즌 리그 · 전적 카드">
+      <button type="button" id="leagueOpenBtn">🏆 리그 등급<small id="leagueLobbySub">브론즈 등급 · 0점</small></button>
+      <button type="button" id="shareCardOpenBtn">🎴 전적 공유<small>이미지 저장·공유</small></button>
     </div>
     <div id="connBanner" class="online" role="status">🌐 온라인 연결 확인 중…</div>
     <button type="button" class="lobby-waiting-bar" id="lobbyWaitingBtn" aria-label="로비 대기실 열기 — 열린 방 목록 보기">
@@ -5276,12 +5346,6 @@ window.__startSeotdaFromTitle = function(){
         <button type="button" id="rejoinBtn" style="padding:6px 10px;font-size:12px;width:auto">↩ 복귀하기</button>
         <button type="button" id="rejoinDismissBtn" style="padding:6px 10px;font-size:12px;width:auto">무시</button>
       </span>
-    </div>
-    <div class="quick-grid channel-grid">
-      <button type="button" class="quick-card channel-card friend" id="lobbyFriendVs" aria-label="친구와 방 만들어 입장"><span class="ch-kind">친구</span><span class="ch-vs">VS</span><small>방 만들어 초대</small><span class="ch-enter">입장</span></button>
-      <button type="button" class="quick-card channel-card hot portal-selected" data-quick-mode="2" data-quick-seats="3" aria-label="일반 3인 방 입장"><span class="ch-kind">일반</span><span class="quick-main">3인</span><small>AI 타짜 대전</small><span class="ch-enter">입장</span></button>
-      <button type="button" class="quick-card channel-card" data-quick-mode="2" data-quick-seats="4" aria-label="일반 4인 방 입장"><span class="ch-kind">일반</span><span class="quick-main">4인</span><small>AI 타짜 대전</small><span class="ch-enter">입장</span></button>
-      <button type="button" class="quick-card channel-card" data-quick-mode="2" data-quick-seats="5" aria-label="일반 5인 방 입장"><span class="ch-kind">일반</span><span class="quick-main">5인</span><small>AI 타짜 대전</small><span class="ch-enter">입장</span></button>
     </div>
     <div class="retention-row" aria-label="오늘의 NPC 특수전 · 오늘의 요괴 시련">
       <button type="button" class="retention-card" id="npcEventCard" aria-label="오늘의 NPC 특수전 바로 입장">
@@ -5312,15 +5376,14 @@ window.__startSeotdaFromTitle = function(){
       </div>
       <div class="rpg-title-row" style="display:none"><b id="rpgTitle">풋내기 타짜</b><span class="rpg-wallet"><small>자본금</small><span id="rpgWallet">100,000냥</span></span></div>
       <div class="rpg-menu-grid">
-        <button type="button" class="menu-rank" id="rpgRankBtn"><span class="menu-ico" aria-hidden="true">👑</span>시즌 랭킹</button>
-        <button type="button" class="menu-collect" id="rpgCollectBtn"><span class="menu-ico" aria-hidden="true">🎖</span>칭호</button>
-        <button type="button" class="menu-dex" id="collectionOpenBtn"><span class="menu-ico" aria-hidden="true">📚</span>수집 창<small id="collectionLobbySub" style="display:block;font-size:12px;font-weight:800;opacity:.9">진행률 확인</small></button>
+        <button type="button" class="menu-rank" id="rpgRankBtn"><span class="menu-ico" aria-hidden="true">👑</span>온라인 랭킹</button>
+        <button type="button" class="menu-collect" id="rpgCollectBtn"><span class="menu-ico" aria-hidden="true">🎖</span>칭호 장착</button>
       </div>
       <div class="rpg-note">방에서 <b>이긴 채로 나오면 자본금을 그대로</b> 들고 나오고, 잃으면 줄어든 채로 남습니다.</div>
     </div>
     <button type="button" id="bankEnterBtn" class="bank-enter-btn" aria-label="은행장 요괴 은행 들어가기 — 은행·금고·전당포 구경하기">
       <img loading="lazy" decoding="async" src="assets/bank-manager-yokai.webp" alt="은행장 요괴 NPC">
-      <span class="bank-enter-main"><b>👹 은행장 · 요괴 은행 들어가기</b><small>은행장 NPC가 신용등급·대출 한도를 맡고, 전당포는 감정사 옥련이 안내해요 — 빚이 없어도 그냥 구경할 수 있어요</small><small class="bank-enter-sum" id="bankEnterSummary">내 빚 0냥 · 금고 0냥</small></span>
+      <span class="bank-enter-main"><b>👹 요괴 은행 들어가기</b><small>은행장·옥련 · 신용등급·대출·전당포</small><small class="bank-enter-sum" id="bankEnterSummary">내 빚 0냥 · 금고 0냥</small></span>
       <span class="bank-enter-go">들어가기 ›</span>
     </button>
     <div id="bankPanel" class="bank-panel hidden" aria-label="요괴 은행">
@@ -5390,15 +5453,15 @@ window.__startSeotdaFromTitle = function(){
     </div>
     <button type="button" id="questNpcEnterBtn" class="bank-enter-btn quest-npc-enter-btn" aria-label="심부름꾼 바람이의 오늘의 퀘스트 보기">
       <img loading="lazy" decoding="async" src="assets/quest-runner-yokai.webp" alt="저잣거리 심부름꾼 요괴 바람이 NPC">
-      <span class="bank-enter-main"><b>📜 심부름꾼 바람이 · 오늘의 퀘스트</b><small>매일 퀘스트 3개가 새로 와요 — 자정에 초기화되고, 보상은 냥·티켓·꾸미기예요</small><small class="bank-enter-sum" id="questNpcSummary">오늘 퀘스트 확인 중…</small></span>
+      <span class="bank-enter-main"><b>📜 오늘의 퀘스트</b><small>바람이의 퀘스트 3개 · 자정 초기화</small><small class="bank-enter-sum" id="questNpcSummary">오늘 퀘스트 확인 중…</small></span>
       <span class="bank-enter-go">보기 ›</span>
     </button>
     <div class="friend-reward-notice" id="friendRewardNoticeLobby"><b>👥 친구 방은 랭킹·잭팟 지급 제외</b> · 초대·비밀번호·친구 대전에서는 시즌 점수·랭킹 승수·대회 티켓 등 경쟁 보상이 쌓이지 않습니다. AI전·빠른 대전·대회는 기존대로예요.</div>
     <div class="portal-room-actions">
-      <div class="portal-action-box"><b>방 번호로 입장</b><p>친구에게 받은 6자리 방 번호를 입력하세요. 새 방은 첫 화면의 친구 VS 카드에서 만듭니다.</p><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="6자리 방 번호"><button id="join">방 입장</button><button type="button" id="spectateJoinBtn">👀 관전 입장</button></div>
+      <div class="portal-action-box"><b>방 번호로 입장</b><p>친구에게 받은 6자리 방 번호를 입력하세요. 새 방은 로비 대기실에서 만들 수 있습니다.</p><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="6자리 방 번호"><button id="join">방 입장</button><button type="button" id="spectateJoinBtn">👀 관전 입장</button></div>
     </div>
     <div id="lobbyMsg" class="muted"></div>
-    <div class="lobby-tools"><button type="button" id="seasonOpenBtn">🎉 시즌 이벤트</button><button type="button" id="shopOpenBtn">🛒 상점</button><button type="button" id="tutorialOpenBtn">🎓 튜토리얼</button><button type="button" id="cutinPreviewBtn">🎬 특수패 연출</button><button type="button" id="achieveOpenBtn">🏅 업적</button></div>
+    <div class="lobby-tools"><button type="button" id="seasonOpenBtn">🎉 시즌 보상</button><button type="button" id="cutinPreviewBtn">🎬 특수패 연출</button></div>
     <div class="friend-box hidden">
       <button type="button" id="myFriendCodeBtn"></button>
       <input id="friendCodeInput"><button type="button" id="addFriendBtn"></button>
@@ -5727,7 +5790,8 @@ window.__startSeotdaFromTitle = function(){
     <button type="button" data-portal-nav="lobby"><span class="nav-icon" aria-hidden="true">🏠</span>로비</button>
     <button type="button" class="nav-main" data-portal-nav="more"><span class="nav-icon" aria-hidden="true">🧭</span>더보기</button>
     <button type="button" class="js-rules-open"><span class="nav-icon" aria-hidden="true">📖</span>족보</button>
-    <button type="button" id="friendOpenBtn"><span class="nav-icon" aria-hidden="true">👥</span>친구</button>
+    <button type="button" id="collectionOpenBtn"><span class="nav-icon" aria-hidden="true">🏅</span>업적·수집</button>
+    <button type="button" id="shopOpenBtn"><span class="nav-icon" aria-hidden="true">🛒</span>상점</button>
     <button type="button" id="settingsOpenBtn"><span class="nav-icon" aria-hidden="true">⚙</span>설정</button>
   </nav>
 </main>
@@ -8070,12 +8134,12 @@ $('loginBtn').onclick=async()=>{
   if(res.online){
     $('connBadge').className='net-status online';
     $('connBadge').textContent=`🌐 온라인 연결됨 · ${nick} 님`;
-    if($('connBanner')){$('connBanner').className='online';$('connBanner').innerHTML='🌐 온라인 연결됨 — 친구 초대 가능<small>방을 만들고 6자리 방 번호를 친구에게 알려주세요. 친구도 같은 공개 링크로 들어와야 합니다.</small>';}
+    if($('connBanner')){$('connBanner').className='online';$('connBanner').innerHTML='🌐 온라인 연결됨 — 친구 초대 가능<small>방 번호나 초대 링크를 친구에게 알려주세요.</small>';}
     $('lobbyMsg').textContent='친구와 같은 6자리 방 번호를 사용해 온라인 대전할 수 있습니다.';
   }else{
     $('connBadge').className='net-status local';
     $('connBadge').textContent=`💻 로컬 모드 · ${nick} 님`;
-    if($('connBanner')){$('connBanner').className='local';$('connBanner').innerHTML='💻 로컬 모드 — 친구 초대 불가<small>이 기기 안에서만 되는 방이라 친구가 방 번호로 들어올 수 없습니다. 친구 대전은 온라인으로 다시 접속하세요.</small>';}
+    if($('connBanner')){$('connBanner').className='local';$('connBanner').innerHTML='💻 로컬 모드 — 친구 초대 불가<small>친구 대전은 온라인으로 다시 접속하세요.</small>';}
     $('lobbyMsg').textContent='로컬 모드에서는 AI 대전만 가능합니다. 친구 초대 방은 온라인 연결이 필요합니다.';
   }
   $('loginBtn').disabled=false;
@@ -9998,6 +10062,8 @@ async function publish(){
 
 function scheduleAiWinnerNextHand(g){
   if(waitingRoomPaused)return;
+  /* 나가기 예약 중이면 정산 후 자동 나가기가 먼저다 — 다음 판을 자동 시작하지 않는다 */
+  if(leaveReserved&&!g.restartOccurred)return;
   if(!isHost||!hostState)return;
   if(aiAutoNextTimer){clearTimeout(aiAutoNextTimer);aiAutoNextTimer=null}
   if(g.phase!=='done')return;
@@ -12249,6 +12315,7 @@ $('v111ResultOpen')?.addEventListener('click',()=>{const o=$('v111ResultOverlay'
 function renderGame(){
   try{
     let g=publicGame;if(!g)return;
+    maybeAutoLeaveAfterHand(g);
     refreshFriendRoomUi(g);
     try{
       const ownDeco=window.__cosmeticValue?window.__cosmeticValue('roomDeco'):'default';
@@ -12373,16 +12440,18 @@ function renderGame(){
     }
   
     const mePubObj=g.players.find(p=>p.uid===uid);
-    /* 차례 표시 보정: g.turn이 다이·올인·파산한 사람을 가리키는 순간에도
-       실제로 행동할 다음 사람을 현재 차례로 표시한다. */
-    const turnEligible=(pl)=>!!pl&&!pl.folded&&!pl.bankrupt&&!pl.spectatingCurrentHand&&(g.phase!=='bet'||!pl.allIn);
+    /* 차례 표시 보정: g.turn이 다이·올인·파산했거나 이미 행동한 사람을
+       가리키는 순간에도 실제로 행동할 사람을 현재 차례로 표시한다.
+       (다이 뒤 g.turn이 행동 완료자를 가리키면 현재 베팅자가 '다음'으로
+       밀려 보이던 오류 방지 — 베팅 단계에서는 acted인 사람은 현재 차례가 아니다) */
+    const turnEligible=(pl)=>!!pl&&!pl.folded&&!pl.bankrupt&&!pl.spectatingCurrentHand&&(g.phase!=='bet'||(!pl.allIn&&!pl.acted));
     let effTurnIdx=-1;
     if((g.phase==='bet'&&!peekPhaseActive(g))||g.phase==='choose'){
       if(turnEligible(g.players[g.turn]))effTurnIdx=g.turn;
       else{
         for(let k=1;k<=g.players.length;k++){
           const i=((g.turn||0)+k)%g.players.length;
-          if(turnEligible(g.players[i])&&(g.phase!=='bet'||!g.players[i].acted)){effTurnIdx=i;break;}
+          if(turnEligible(g.players[i])){effTurnIdx=i;break;}
         }
       }
     }
@@ -12683,7 +12752,7 @@ function renderGame(){
     if($('seatAdjustBar'))$('seatAdjustBar').classList.toggle('hidden',specialTable);
     if($('toRoom'))$('toRoom').classList.toggle('hidden',specialTable);
     if($('transferOpenBtn'))$('transferOpenBtn').classList.toggle('hidden',specialTable);
-    if($('gameLeaveBtn'))$('gameLeaveBtn').textContent=g.tourneyMode?'대회 기권':(window.__rpgBossFight?'보스전 포기':'방 나가기');
+    if($('gameLeaveBtn'))$('gameLeaveBtn').textContent=leaveReserved?'🕐 나가기 예약됨 · 취소':(g.tourneyMode?'대회 기권':(window.__rpgBossFight?'보스전 포기':'방 나가기'));
     if($('endMatch'))$('endMatch').classList.toggle('hidden',!!g.tourneyMode||g.phase!=='done'||!isHost);
   
   
@@ -12984,18 +13053,115 @@ async function startNextWithMode(targetMode){
   if(isHost&&hostState)await triggerNextHandAsHost(targetMode);
   else await sendAction('nextHand',{mode:targetMode});
 }
+/* 다음 판을 직접 시작하면 남겠다는 뜻이므로 나가기 예약을 취소한다 */
 $('nextHand').onclick=async()=>{
+  if(leaveReserved)clearLeaveReservation(false);
   if(isHost&&hostState)await triggerNextHandAsHost();
   else await sendAction('nextHand');
 };
-$('quickStart2').onclick=()=>startNextWithMode(2);
-$('quickStart3').onclick=()=>startNextWithMode(3);
+$('quickStart2').onclick=()=>{if(leaveReserved)clearLeaveReservation(false);startNextWithMode(2);};
+$('quickStart3').onclick=()=>{if(leaveReserved)clearLeaveReservation(false);startNextWithMode(3);};
 $('restartMatch').onclick=async()=>{if(!isHost||!hostState)return;if(hostState.tourneyMode||window.__rpgBossFight){if(window.__rpgToast)window.__rpgToast('대회·보스전에서는 새 경기로 초기화할 수 없습니다.');return;}resetMatchState(hostState);await publish();await hostStep()};
 $('endMatch').onclick=async()=>{if(!isHost||!hostState)return;if(hostState.tourneyMode){if(window.__rpgToast)window.__rpgToast('🏆 대회 중에는 중간 결산이 없습니다. 파산하거나 우승할 때까지 계속됩니다.');return;}hostState.phase='gameover';addLog(hostState,'🏁 방장이 경기를 종료하고 최종 순위를 결산했습니다.');await publish()};
 let pendingLeaveAction=false;
+/* ===== 나가기 예약 =====
+   판 도중(다이한 뒤 포함) 예약하면, 다시하기·장땡/초광땡 보너스 징수·
+   서버 정산까지 완전히 끝난 뒤에만 자동으로 나간다. 먼저 나가버리면
+   다이한 사람에게도 걸리는 보너스 징수·다시하기 재참여 정산이 어긋나
+   게임이 멈출 수 있어, 정산이 끝나기 전에는 절대 나가지 않는다. */
+let leaveReserved=false,leaveReserveRoom='',leaveReserveTimer=null,leaveReserveDoneKey='',leaveReserveDoneAt=0,leaveReserveDeclineKey='';
+function leaveReserveToast(msg){
+  if(window.__rpgToast)window.__rpgToast(msg);
+  else if($('status'))$('status').textContent=msg;
+}
+function syncLeaveReserveUi(){
+  const rb=$('reserveLeaveBtn');
+  if(rb)rb.textContent=leaveReserved?'🕐 나가기 예약 취소':'🕐 이번 판 끝나고 나가기 예약';
+  const gb=$('gameLeaveBtn');
+  if(gb&&leaveReserved)gb.textContent='🕐 나가기 예약됨 · 취소';
+}
+function clearLeaveReservation(silent){
+  const was=leaveReserved;
+  leaveReserved=false;leaveReserveRoom='';leaveReserveDoneKey='';leaveReserveDoneAt=0;leaveReserveDeclineKey='';
+  if(leaveReserveTimer){clearTimeout(leaveReserveTimer);leaveReserveTimer=null;}
+  syncLeaveReserveUi();
+  if(was&&!silent)leaveReserveToast('🕐 나가기 예약을 취소했습니다. 계속 플레이합니다.');
+  if(was&&publicGame)renderGame();
+}
+function setLeaveReservation(){
+  leaveReserved=true;leaveReserveRoom=room||'';leaveReserveDoneKey='';leaveReserveDoneAt=0;
+  if($('leaveConfirmModal'))$('leaveConfirmModal').classList.add('hidden');
+  syncLeaveReserveUi();
+  leaveReserveToast('🕐 나가기 예약 완료 · 다시하기·보너스 징수까지 정산이 완전히 끝나면 자동으로 나갑니다. [나가기 예약됨] 버튼으로 취소할 수 있어요.');
+  if(publicGame)renderGame();
+}
+function handSettlementInProgress(g){
+  if(!g)return false;
+  return ['bet','choose','show'].includes(g.phase)||(g.phase==='done'&&!!g.restartOccurred);
+}
+function maybeAutoLeaveAfterHand(g){
+  if(!leaveReserved||!g||pendingLeaveAction)return;
+  if(leaveReserveRoom&&room&&leaveReserveRoom!==room){clearLeaveReservation(true);return;}
+  /* 정산 완료(done·다시하기 아님)를 본 뒤 새 판이 먼저 시작됐으면
+     예약이 사라지지 않게 그 자리에서 바로 나간다(이전 판 정산은 이미 끝남) */
+  if(leaveReserveDoneKey&&['bet','choose','show'].includes(g.phase)){
+    if(leaveReserveTimer){clearTimeout(leaveReserveTimer);leaveReserveTimer=null;}
+    leaveReserved=false;leaveReserveRoom='';leaveReserveDoneKey='';leaveReserveDoneAt=0;
+    syncLeaveReserveUi();
+    leaveReserveToast('🕐 정산이 끝나 나가기 예약대로 방을 나갑니다.');
+    performLeaveRoom();
+    return;
+  }
+  if(g.phase==='done'&&g.restartOccurred){
+    /* 다시하기: 판돈 이월·재참여 정산이 남아 있어 아직 나가지 않는다.
+       재참여 선택이 걸려 있으면 불참으로 자동 선택해 판이 멈추지 않게 하고,
+       재경기 판의 정산까지 끝난 뒤에 나간다. */
+    const key=(room||'')+':restart:'+g.round;
+    if((g.rejoinChoices||{})[uid]==='pending'&&leaveReserveDeclineKey!==key){
+      leaveReserveDeclineKey=key;
+      setTimeout(()=>{
+        if(!leaveReserved)return;
+        const cur=publicGame||hostState;
+        if(cur&&cur.phase==='done'&&cur.restartOccurred&&(cur.rejoinChoices||{})[uid]==='pending'){
+          sendAction('rejoin',{choice:'no'}).catch(()=>{});
+          leaveReserveToast('♻️ 다시하기가 나와 정산이 끝날 때까지 기다립니다. 재참여는 불참으로 처리했어요.');
+        }
+      },1500);
+    }
+    return;
+  }
+  if(g.phase!=='done'&&g.phase!=='gameover')return;
+  const doneKey=(room||'')+':'+g.round+':'+(g.winnerUid||'');
+  if(leaveReserveDoneKey!==doneKey){leaveReserveDoneKey=doneKey;leaveReserveDoneAt=Date.now();}
+  if(leaveReserveTimer)return;
+  const check=()=>{
+    leaveReserveTimer=null;
+    if(!leaveReserved||pendingLeaveAction)return;
+    const cur=publicGame||hostState;
+    if(!cur||(cur.phase!=='done'&&cur.phase!=='gameover')||cur.restartOccurred)return;
+    const waited=Date.now()-leaveReserveDoneAt;
+    /* 결과·자본금 반영 시간을 주고 컷신이 끝나길 기다린다.
+       서버 정산이 켜진 방에서는 시간 상한으로 먼저 나가지 않고
+       정산 완료(serverSettled)를 확인할 때까지 기다린다. */
+    const cutinBusy=(typeof isCutinPlaying!=='undefined'&&isCutinPlaying)||(typeof cutinQueue!=='undefined'&&cutinQueue.length>0);
+    const serverPending=!!(cur.handId&&!cur.serverSettled&&window.__serverSettlement&&window.__serverSettlement.enabled());
+    if(waited<2000||serverPending||(cutinBusy&&waited<15000)){
+      leaveReserveTimer=setTimeout(check,700);
+      return;
+    }
+    leaveReserved=false;leaveReserveRoom='';leaveReserveDoneKey='';leaveReserveDoneAt=0;
+    syncLeaveReserveUi();
+    leaveReserveToast('🕐 정산이 끝나 나가기 예약대로 방을 나갑니다.');
+    performLeaveRoom();
+  };
+  leaveReserveTimer=setTimeout(check,700);
+}
 async function performLeaveRoom(){
   if(pendingLeaveAction)return;
   pendingLeaveAction=true;
+  leaveReserved=false;leaveReserveRoom='';leaveReserveDoneKey='';leaveReserveDoneAt=0;
+  if(leaveReserveTimer){clearTimeout(leaveReserveTimer);leaveReserveTimer=null;}
+  if($('v111ResultOverlay'))$('v111ResultOverlay').classList.add('hidden');
   const leavingRoom=room, wasHost=isHost, leavingState=hostState;
   if(window.__rpgOnLeaveRoom)window.__rpgOnLeaveRoom();
   if($('leaveConfirmModal'))$('leaveConfirmModal').classList.add('hidden');
@@ -13045,11 +13211,19 @@ function isInActiveHand(){
 window.__isInActiveHand=isInActiveHand;
 function openLeaveConfirmModal(fromGame=false){
   if(!room){performLeaveRoom();return;}
-  /* 다이했거나 판이 끝났으면 경고 없이 바로 나간다 */
-  if(fromGame&&!isInActiveHand()){performLeaveRoom();return;}
+  /* 예약 중이면 버튼이 예약 취소로 동작한다 */
+  if(fromGame&&leaveReserved){clearLeaveReservation(false);return;}
+  const g=publicGame||hostState;
+  const settling=handSettlementInProgress(g);
+  /* 판이 완전히 끝났을 때만 경고 없이 바로 나간다.
+     다이한 뒤라도 다시하기·보너스 징수 정산이 남아 있으면 확인창을 띄워
+     나가기 예약을 고를 수 있게 한다. */
+  if(fromGame&&!settling&&!isInActiveHand()){performLeaveRoom();return;}
+  if($('reserveLeaveBtn'))$('reserveLeaveBtn').classList.toggle('hidden',!settling);
+  syncLeaveReserveUi();
   if($('leaveModalDesc')){
     $('leaveModalDesc').textContent=fromGame
-      ?'게임 진행 중에 나가시면 현재 판은 자동 기권 처리되고 빈자리는 AI가 채웁니다. 방장이 나가도 남은 플레이어의 판은 그대로 이어집니다. 정말 방에서 나가시겠습니까?'
+      ?'게임 진행 중에 나가시면 현재 판은 자동 기권 처리되고 빈자리는 AI가 채웁니다. [나가기 예약]을 누르면 다시하기·장땡 보너스 징수까지 정산이 완전히 끝난 뒤 자동으로 나갑니다.'
       :'정말 이 방에서 나가시겠습니까?';
   }
   if($('leaveConfirmModal'))$('leaveConfirmModal').classList.remove('hidden');
@@ -13063,6 +13237,7 @@ if($('gameReportBtn'))$('gameReportBtn').onclick=()=>{
 };
 if($('cancelLeaveBtn'))$('cancelLeaveBtn').onclick=()=>$('leaveConfirmModal')?.classList.add('hidden');
 if($('confirmLeaveBtn'))$('confirmLeaveBtn').onclick=()=>performLeaveRoom();
+if($('reserveLeaveBtn'))$('reserveLeaveBtn').onclick=()=>{if(leaveReserved)clearLeaveReservation(false);else setLeaveReservation();};
 
 window.addEventListener('beforeunload',(e)=>{
   if(!room||!isInActiveHand())return;
@@ -13242,6 +13417,7 @@ renderAvatarPickers();
   <div class="rules-sheet">
     <h2 id="rulesTitle">족보 · 규칙</h2>
     <p>20장 덱(빨간 광 1·3·8 포함)으로 겨루는 커스텀 섯다입니다. 3장 방식에서는 세 장 중 두 장을 골라 족보를 만듭니다.</p>
+    <button type="button" class="rules-tutorial-btn" id="tutorialOpenBtn">🎓 처음이면 1분 튜토리얼부터 보기</button>
     <h3>족보 순서 (강한 순)</h3>
     <div class="rules-rank">
       <div><b>초광땡</b><span>3장 방식 · 1광+3광+8광</span></div>
@@ -13506,7 +13682,11 @@ renderAvatarPickers();
 
 <div id="achieveModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="achieveTitle">
   <div class="loan-modal-card" style="max-width:520px">
-    <div class="loan-modal-title" id="achieveTitle">🏅 업적 · 자본금 전적</div>
+    <div class="loan-modal-title" id="achieveTitle">🏅 업적 보상 · 전적</div>
+    <div class="hub-switch" aria-label="업적과 수집 전환">
+      <button type="button" class="is-current" aria-current="page">🏅 업적 보상</button>
+      <button type="button" id="collectionFromAchieveBtn">📚 수집·보상</button>
+    </div>
     <div id="achieveBody"></div>
     <button type="button" id="achieveCloseBtn" style="width:100%;margin-top:12px">닫기</button>
   </div>
@@ -13524,7 +13704,11 @@ renderAvatarPickers();
 
 <div id="collectionModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="collectionTitle">
   <div class="loan-modal-card">
-    <div class="loan-modal-title" id="collectionTitle">📚 수집 창</div>
+    <div class="loan-modal-title" id="collectionTitle">🏅 업적 · 보상 수집</div>
+    <div class="hub-switch" aria-label="업적과 수집 전환">
+      <button type="button" id="achieveOpenBtn">🏅 업적 보상</button>
+      <button type="button" class="is-current" aria-current="page">📚 수집·보상</button>
+    </div>
     <div id="collectionBody"></div>
     <button type="button" id="collectionCloseBtn" style="width:100%;margin-top:10px">닫기</button>
   </div>
@@ -13927,14 +14111,6 @@ renderAvatarPickers();
   </div>
 </div>
 
-<div id="amuletModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="amuletTitle">
-  <div class="loan-modal-card" style="max-width:480px">
-    <div class="loan-modal-title" id="amuletTitle">🧿 행운 부적</div>
-    <div class="loan-modal-desc">부적 효과는 경험치·출석 보상·시즌 점수 같은 비승률 요소에만 적용됩니다. 카드 확률·승률은 바뀌지 않습니다. 한 번에 하나만 장착할 수 있습니다.</div>
-    <div id="amuletBody" class="feature-modal-body"></div>
-    <button type="button" id="amuletCloseBtn" style="width:100%;margin-top:12px">닫기</button>
-  </div>
-</div>
 
 <div id="giftThrowModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="giftThrowTitle">
   <div class="loan-modal-card" style="max-width:420px">
@@ -14071,15 +14247,13 @@ renderAvatarPickers();
         appraisal:Math.max(0,Math.floor(Number(x.appraisal)||0)),pawnDate:x.pawnDate,dueDate:x.dueDate};
     });
     if(!base.pawnSeized||typeof base.pawnSeized!=='object'||Array.isArray(base.pawnSeized))base.pawnSeized={};
-    /* 시즌 리그 지난 시즌 보상 · 행운 부적 · 선물 던지기 */
+    /* 시즌 리그 지난 시즌 보상 · 선물 던지기 */
     if(base.seasonPendingReward&&typeof base.seasonPendingReward==='object'
       &&typeof base.seasonPendingReward.key==='string'&&Math.floor(Number(base.seasonPendingReward.fame)||0)>0){
       base.seasonPendingReward={key:base.seasonPendingReward.key,
         fame:Math.floor(Number(base.seasonPendingReward.fame)||0)};
     }else base.seasonPendingReward=null;
-    if(!Array.isArray(base.amuletsOwned))base.amuletsOwned=[];
-    base.amuletsOwned=base.amuletsOwned.filter(function(x){return ['exp','attend','season'].indexOf(x)>=0;});
-    if(base.amuletsOwned.indexOf(base.equippedAmulet)<0)base.equippedAmulet='';
+    base.amuletsOwned=[]; base.equippedAmulet=''; /* 행운 부적 제거됨 */
     base.giftThrows=Math.max(0,Math.floor(Number(base.giftThrows)||0));
     if(!Array.isArray(base.collectionRewardsClaimed))base.collectionRewardsClaimed=[];
     base.collectionRewardsClaimed=base.collectionRewardsClaimed.filter(function(x){return typeof x==='string';}).slice(0,40);
@@ -14799,7 +14973,6 @@ renderAvatarPickers();
   function unlockedCosNames(){return [];}
   function gainExp(amount,opts){
     opts=opts||{};
-    if(S.equippedAmulet==='exp')amount=Math.ceil(amount*1.1);
     S.exp+=amount;
     var ups=[];
     while(S.exp>=expNeed(S.level)){
@@ -14883,13 +15056,12 @@ renderAvatarPickers();
       grid.innerHTML=html;
     }
     var meta=$('rpgAttendMeta'), claim=$('rpgAttendClaim');
-    var attendReward=S.equippedAmulet==='attend'?Math.floor(st.reward*1.1):st.reward;
+    var attendReward=st.reward;
     if(st.claimedToday){
       if(meta)meta.textContent='오늘 출석 완료 · 연속 '+S.attend.streak+'일 · 누적 출석 '+S.attend.total+'회 — 내일 다시 오세요!';
       if(claim){claim.disabled=true; claim.textContent='오늘 보상 수령 완료';}
     }else{
-      if(meta)meta.textContent='오늘은 연속 '+st.nextStreak+'일차 · 보상 '+fmt(attendReward)+'냥이 자본금에 더해집니다.'
-        +(S.equippedAmulet==='attend'?' (출석 부적 +10%)':'');
+      if(meta)meta.textContent='오늘은 연속 '+st.nextStreak+'일차 · 보상 '+fmt(attendReward)+'냥이 자본금에 더해집니다.';
       if(claim){claim.disabled=false; claim.textContent=fmt(attendReward)+'냥 받기';}
     }
   }
@@ -14901,7 +15073,7 @@ renderAvatarPickers();
     S.attend.lastDate=todayStr(); S.attend.streak=st.nextStreak; S.attend.total+=1;
     if(S.attend.streak>(S.attendBest||0))S.attendBest=S.attend.streak;
     save();
-    var attendReward=S.equippedAmulet==='attend'?Math.floor(st.reward*1.1):st.reward;
+    var attendReward=st.reward;
     addMoney(attendReward);
     addFame(5,null);
     gainExp(20);
@@ -16600,20 +16772,8 @@ renderAvatarPickers();
     if(panel)panel.scrollIntoView({behavior:'smooth',block:'center'});
   };
 
-  /* ---------- 시즌 리그 · 전적 카드 · 행운 부적 · 선물 던지기 ----------
+  /* ---------- 시즌 리그 · 전적 카드 · 선물 던지기 ----------
      전부 꾸미기·기록·비승률 보상만 다룬다. 카드 확률·승률 영향 없음. */
-  function amuletList(){
-    return [
-      {id:'exp',icon:'🧿',name:'경험치 부적',price:50000,desc:'경험치 획득량 +10%'},
-      {id:'attend',icon:'🌅',name:'출석 부적',price:50000,desc:'출석 보상 +10%'},
-      {id:'season',icon:'🏆',name:'시즌 부적',price:80000,desc:'시즌 리그 점수 획득량 +10%'}
-    ];
-  }
-  function amuletDef(id){
-    var list=amuletList();
-    for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];
-    return {id:'',icon:'🧿',name:'부적 없음',price:0,desc:''};
-  }
   function leagueTiers(){
     return [
       {name:'브론즈',min:0},{name:'실버',min:100},{name:'골드',min:300},
@@ -16625,8 +16785,6 @@ renderAvatarPickers();
     var leagueSub=$('leagueLobbySub');
     if(leagueSub)leagueSub.textContent=fameTier(S.season.fame).replace(' 등급','')+' 등급 · '+fmt(S.season.fame)+'점'
       +(S.seasonPendingReward?' · 🎁 보상 대기':'');
-    var amuletSub=$('amuletLobbySub');
-    if(amuletSub)amuletSub.textContent=S.equippedAmulet?amuletDef(S.equippedAmulet).name+' 장착 중':'미장착';
     try{
       var colSub=$('collectionLobbySub');
       if(colSub&&window.__collectionState&&Date.now()-(window.__colSubAt||0)>3000){window.__colSubAt=Date.now();var cs=window.__collectionState();colSub.textContent=cs.pct+'% · '+cs.owned+'/'+cs.total;}
@@ -16662,8 +16820,7 @@ renderAvatarPickers();
           +'<p>'+escHtml(pending.key)+' 시즌 최종 '+escHtml(fameTier(pending.fame))+' ('+fmt(pending.fame)+'점) · 보상: '+escHtml(pendingReward.name)+'</p></div>'
           +'<button type="button" id="leagueClaimBtn">보상 받기</button></div>'
         :'<p class="feature-note">시즌이 끝나면 최종 등급 꾸미기 보상이 여기에 표시되고, 다음 시즌에 받을 수 있습니다.</p>')
-      +'<p class="feature-note">점수 획득: 판 승리 +10점~ · 대회 순위 15~120점 · 일일 미션 완료 +20점(전부 완료 +40점) · 출석 +5점'
-      +(S.equippedAmulet==='season'?' · 시즌 부적 장착 중이라 +10%':'')+'</p>';
+      +'<p class="feature-note">점수 획득: 판 승리 +10점~ · 대회 순위 15~120점 · 일일 미션 완료 +20점(전부 완료 +40점) · 출석 +5점</p>';
     body.innerHTML+=arenaHtml();
     wireArenaClaimButtons(body);
     var claimBtn=$('leagueClaimBtn');
@@ -16688,44 +16845,6 @@ renderAvatarPickers();
   }
   function openLeague(){renderLeague(); var m=$('leagueModal'); if(m)m.classList.remove('hidden');}
 
-  /* 행운 부적 */
-  function renderAmulet(){
-    var body=$('amuletBody'); if(!body)return;
-    body.innerHTML='<p class="feature-note" style="margin-top:0">보유 자본금 <b>'+fmt(S.wallet)+'냥</b> · 장착 중인 부적은 로비 버튼에도 표시됩니다.</p>'
-      +amuletList().map(function(a){
-        var owned=(S.amuletsOwned||[]).indexOf(a.id)>=0;
-        var equipped=S.equippedAmulet===a.id;
-        var btn=equipped
-          ?'<button type="button" data-amulet-equip="">장착 해제</button>'
-          :(owned
-            ?'<button type="button" data-amulet-equip="'+a.id+'">장착하기</button>'
-            :'<button type="button" data-amulet-buy="'+a.id+'">'+fmt(a.price)+'냥 구매</button>');
-        return '<div class="feature-row"><span style="font-size:26px" aria-hidden="true">'+a.icon+'</span>'
-          +'<div class="t-info"><b>'+escHtml(a.name)+(equipped?' · 장착 중 ✓':(owned?' · 보유 중':''))+'</b>'
-          +'<p>'+escHtml(a.desc)+' · 승률 영향 없음</p></div>'+btn+'</div>';
-      }).join('');
-    body.querySelectorAll('[data-amulet-buy]').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        var a=amuletDef(btn.getAttribute('data-amulet-buy'));
-        if(S.wallet<a.price){toast('자본금이 부족합니다. '+fmt(a.price)+'냥이 필요합니다. (보유 '+fmt(S.wallet)+'냥)'); return;}
-        S.wallet-=a.price;
-        if(!Array.isArray(S.amuletsOwned))S.amuletsOwned=[];
-        if(S.amuletsOwned.indexOf(a.id)<0)S.amuletsOwned.push(a.id);
-        S.equippedAmulet=a.id;
-        save(); renderAmulet(); render();
-        toast(a.icon+' '+a.name+'을 사서 장착했습니다. '+a.desc+' (승률 영향 없음)');
-      });
-    });
-    body.querySelectorAll('[data-amulet-equip]').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        var id=btn.getAttribute('data-amulet-equip');
-        S.equippedAmulet=id;
-        save(); renderAmulet(); render();
-        toast(id?('🧿 '+amuletDef(id).name+'을 장착했습니다.'):'🧿 부적을 장착 해제했습니다.');
-      });
-    });
-  }
-  function openAmulet(){renderAmulet(); var m=$('amuletModal'); if(m)m.classList.remove('hidden');}
 
   /* 전적 공유 카드 (닉네임만, 개인정보 없음) */
   var shareCanvas=null;
@@ -16898,11 +17017,11 @@ renderAvatarPickers();
   });
 
   /* 진입 버튼 · 모달 닫기 연결 */
-  [['leagueOpenBtn',openLeague],['shareCardOpenBtn',openShareCard],['amuletOpenBtn',openAmulet]].forEach(function(pair){
+  [['leagueOpenBtn',openLeague],['shareCardOpenBtn',openShareCard]].forEach(function(pair){
     var btn=$(pair[0]); if(btn)btn.addEventListener('click',pair[1]);
   });
   [['leagueCloseBtn','leagueModal'],['shareCardCloseBtn','shareCardModal'],
-   ['amuletCloseBtn','amuletModal'],['giftThrowCloseBtn','giftThrowModal']].forEach(function(pair){
+   ['giftThrowCloseBtn','giftThrowModal']].forEach(function(pair){
     var btn=$(pair[0]);
     if(btn)btn.addEventListener('click',function(){var m=$(pair[1]); if(m)m.classList.add('hidden');});
     var modal=$(pair[1]);
@@ -16918,8 +17037,7 @@ renderAvatarPickers();
   window.__featureState=function(){
     ensureSeason();
     return {seasonKey:S.season.key,seasonPoints:S.season.fame,tier:fameTier(S.season.fame),
-      pendingReward:S.seasonPendingReward,amuletsOwned:(S.amuletsOwned||[]).slice(),
-      equippedAmulet:S.equippedAmulet,giftThrows:S.giftThrows||0,
+      pendingReward:S.seasonPendingReward,giftThrows:S.giftThrows||0,
       giftCooldownRemainMs:Math.max(0,giftCooldownUntil-Date.now())};
   };
 
@@ -17084,7 +17202,7 @@ renderAvatarPickers();
   var SEASON_MILESTONES=[{fame:100,reward:30000},{fame:300,reward:80000},{fame:600,reward:150000},{fame:1000,reward:300000}];
   function addFame(amount,msgs){
     ensureSeason();
-    var gained=Math.round(amount*(S.equippedAmulet==='season'?1.1:1));
+    var gained=Math.round(amount);
     S.season.fame+=gained;
     if(S.season.fame>(S.seasonBestFame||0))S.seasonBestFame=S.season.fame;
     SEASON_MILESTONES.forEach(function(m){
@@ -17684,7 +17802,7 @@ renderAvatarPickers();
         }else if(cat==='season'){
           openModal('rpgRankModal',renderRank);
         }else{
-          var quick=document.querySelector('[data-quick-mode="2"][data-quick-seats="3"]');
+          var quick=document.getElementById('aiStartBtn');
           if(quick)quick.click();
         }
       });
@@ -19030,10 +19148,6 @@ renderAvatarPickers();
         {id:'pulse',name:'맥동 글로우',desc:'카드 뒷면 테두리가 은은하게 빛납니다',lock:function(){return (S.bossCleared||[]).length>=2;}}
        ].map(function(it){return shopCosmeticRow('cardAnim',it,'<span class="frame-swatch"></span>');}).join('')
       +'<p style="font-size:12px;color:#bcd7c5;line-height:1.55">아바타 테두리·말풍선·이름표·딜러 스킨·승리 연출도 아래 목록에서 자본금으로 바로 살 수 있습니다. 무지개 테두리 1,000,000냥, 패읽기 아귀 딜러 800,000냥 같은 한정급 상품도 있습니다.</p></div>'
-      +'<div class="shop-sec"><h4>🧿 행운 부적</h4>'
-      +'<div class="shop-item"><div class="t-info"><b>행운 부적 3종</b><p>경험치·출석 보상·시즌 점수만 올려주는 비승률 부적입니다. '
-      +(S.equippedAmulet?'지금 장착 중: '+escHtml(amuletDef(S.equippedAmulet).name):'지금은 장착한 부적이 없습니다.')
-      +'</p></div><button type="button" id="shopAmuletBtn">부적 보기</button></div></div>'
       +'<div class="shop-sec"><h4>⏳ 기간 한정 테마</h4>'
       +'<div class="shop-item"><img loading="lazy" decoding="async" class="shop-preview-img" src="assets/victory-emblem.webp" alt="시즌 한정 카드 뒷면">'
       +'<div class="t-info"><b>시즌 한정 황금 도깨비 카드 뒷면</b><p>이번 시즌 종료까지 · 시즌 명성 300 달성 시 확정 해금. 카드·테이블 꾸미기에서 고를 수 있습니다.</p></div></div>'
@@ -19105,11 +19219,6 @@ renderAvatarPickers();
       S.nicknameTickets-=1; save(); renderShop(); render();
       toast('✏️ 닉네임을 「'+nick+'」(으)로 바꿨습니다.');
     });
-    var shopAmuletBtn=$('shopAmuletBtn');
-    if(shopAmuletBtn)shopAmuletBtn.addEventListener('click',function(){
-      var sm=$('shopModal'); if(sm)sm.classList.add('hidden');
-      openAmulet();
-    });
     var themeBtn=$('shopThemeBtn');
     if(themeBtn)themeBtn.addEventListener('click',function(){
       var sm=$('shopModal'); if(sm)sm.classList.add('hidden');
@@ -19119,7 +19228,7 @@ renderAvatarPickers();
   }
 
 
-  /* ---------- 수집 창 (칭호·업적·꾸미기·부적·족보·카드·NPC·보스·시즌) ----------
+  /* ---------- 수집 창 (칭호·업적·꾸미기·족보·카드·NPC·보스·시즌) ----------
      기존 기록(전적·칭호·꾸미기 보유·보스 승리·도감·시즌 최고 점수)을 그대로 소급 반영한다.
      보상은 냥·티켓·꾸미기·칭호뿐이며 카드 확률·승률에 영향이 없다. */
   var collectionTab='titles';
@@ -19235,11 +19344,6 @@ renderAvatarPickers();
       });
     });
     cats.push({id:'cosmetics',label:'꾸미기',icon:'🎨',items:cosItems});
-    cats.push({id:'amulets',label:'부적',icon:'🧿',items:amuletList().map(function(a){
-      return {name:a.name,owned:(S.amuletsOwned||[]).indexOf(a.id)>=0,
-        desc:a.desc+' · 행운 부적 창에서 '+fmt(a.price)+'냥으로 구매'
-          +(S.equippedAmulet===a.id?' · 장착 중':'')};
-    })});
     cats.push({id:'hands',label:'족보',icon:'🃏',items:DEX_HANDS.map(function(name){
       var n=(S.dex.hands&&S.dex.hands[name])||0;
       return {name:name,owned:n>0,
@@ -19303,7 +19407,6 @@ renderAvatarPickers();
     titles:{50:{money:50000},100:{ticket:1}},
     achievements:{50:{money:30000},100:{money:100000}},
     cosmetics:{50:{money:50000},100:{nick:1}},
-    amulets:{50:{money:30000},100:{money:80000}},
     hands:{50:{money:30000},100:{ticket:1}},
     cards:{50:{money:30000},100:{money:100000}},
     npc:{50:{money:20000},100:{money:50000}},
@@ -19479,7 +19582,7 @@ renderAvatarPickers();
       reward:30000,rewardLabel:'오늘 첫 승리 30,000냥 + 수집 조각 1개'},
     okryeon:{id:'okryeon',npc:'옥련',img:'assets/pawn-owner-yokai.webp',title:'옥련 특수패 보너스전',
       rule:'나르기·땡잡이·광땡·장땡·초광땡 승리 시 판돈 50% 보너스(하루 최대 100,000냥)',seats:3,mode:3,turnLimitMs:0,fee:0,
-      reward:0,rewardLabel:'특수패 승리 보너스 · AI전이라 친구 방/랭킹 분리 기준 그대로'},
+      reward:0,rewardLabel:'특수패 승리 보너스'},
     banker:{id:'banker',npc:'은행장',img:'assets/bank-manager-yokai.webp',title:'은행장 하이리스크 1판 챌린지',
       rule:'참가비 30,000냥 · 1:1 첫 판 승리 시 90,000냥 + 수집 조각 1개',seats:2,mode:3,turnLimitMs:0,fee:30000,
       reward:90000,rewardLabel:'첫 판 승리 보상 90,000냥 + 수집 조각 1개 (하루 1회)'}
@@ -19566,7 +19669,7 @@ renderAvatarPickers();
     var card=$('npcEventCard'); if(!card)return;
     var cur=ensureNpcEvent(), ev=cur.ev, st=cur.st;
     var img=$('npcEventImg'); if(img&&img.getAttribute('src')!==ev.img)img.setAttribute('src',ev.img);
-    if($('npcEventTitle'))$('npcEventTitle').textContent='오늘의 NPC 특수전 · '+ev.title;
+    if($('npcEventTitle'))$('npcEventTitle').textContent=ev.title;
     if($('npcEventSub'))$('npcEventSub').textContent=ev.rule
       +(st.rewarded?' · 오늘 보상 수령 완료':' · '+ev.rewardLabel);
     if($('npcEventGo'))$('npcEventGo').textContent=ev.fee?'도전 ›':'바로 입장 ›';
@@ -21533,8 +21636,27 @@ refreshMood();
   var aiBtn=$('aiStartBtn');
   if(aiBtn)aiBtn.addEventListener('click',function(){
     if(heroLock(aiBtn))return;
-    var card=document.querySelector('[data-quick-mode="2"][data-quick-seats="3"]');
-    if(card)card.click(); /* 기존 빠른시작: 방 생성 후 자동 게임 시작 */
+    /* AI전 바로 시작: 3인 방 생성 후 자동 게임 시작 */
+    var msg=$('lobbyMsg');
+    if(msg)msg.textContent='AI전 준비 중… 테이블을 여는 중입니다.';
+    window.__skipCreatePasswordOnce=true;
+    window.__nextRoomKind='ai';
+    if(typeof createRoomWithPreset==='function')createRoomWithPreset(2,3);
+    var tries=0;
+    var timer=setInterval(function(){
+      tries++;
+      var roomEl=$('room'),startBtn=$('start'),gameEl=$('game');
+      if(visible(gameEl)){clearInterval(timer);return;}
+      if(visible(roomEl)&&startBtn&&!startBtn.disabled){
+        var modeSel=$('mode'),seatsSel=$('seats');
+        if(modeSel)modeSel.value='2';
+        if(seatsSel)seatsSel.value='3';
+        clearInterval(timer);startBtn.click();
+      }else if(tries>60){
+        clearInterval(timer);
+        if(msg)msg.textContent='AI전이 늦어지고 있어요. 다시 눌러 주세요.';
+      }
+    },300);
   });
   var quickHero=$('quickStartHeroBtn');
   if(quickHero)quickHero.addEventListener('click',function(){
@@ -22175,19 +22297,19 @@ refreshMood();
     var more=document.createElement('div');
     more.className='lobby-more';
     more.id='lobbyMore';
-    more.innerHTML='<div class="lobby-more-head"><b>더보기</b><span>프로필 · 퀘스트 · 대회 · 은행 · 상점은 아래에 모아 뒀어요</span></div>';
+    more.innerHTML='<div class="lobby-more-head"><b>더보기</b><span>프로필 · 퀘스트 · 대회 · 은행은 아래에 모아 뒀어요</span></div>';
     lobby.insertBefore(first,lobby.firstChild);
     lobby.appendChild(more);
 
     move(first,lobby.querySelector('.lobby-topbar'));
     move(first,lobby.querySelector('.first30-hero'));
+    move(first,lobby.querySelector('.portal-room-actions'));
     move(first,lobby.querySelector('.lobby-slim-banner'));
+    move(first,$('firstRunBar'));
     move(first,$('lobbyMsg'));
     move(first,$('rejoinBanner'));
-    move(first,lobby.querySelector('.quick-grid.channel-grid'));
 
     move(more,$('connBanner'));
-    move(more,$('firstRunBar'));
     move(more,$('lobbyWaitingBtn'));
     move(more,lobby.querySelector('.rpg-panel'));
     move(more,$('questNpcEnterBtn'));
@@ -22196,7 +22318,6 @@ refreshMood();
     move(more,lobby.querySelector('.retention-row'));
     move(more,lobby.querySelector('.lobby-feature-row'));
     move(more,$('friendRewardNoticeLobby'));
-    move(more,lobby.querySelector('.portal-room-actions'));
     move(more,lobby.querySelector('.lobby-tools'));
     move(more,lobby.querySelector('.friend-box'));
     Array.prototype.slice.call(lobby.children).forEach(function(node){
@@ -22404,6 +22525,24 @@ refreshMood();
     setInterval(syncBankSummary,500);
     syncBankSummary();
   }
+})();
+</script>
+<script>
+/* V57 하단 내비 정리 연결: 족보 안 튜토리얼 · 업적/수집 허브 전환 */
+(function(){
+  function $(id){return document.getElementById(id);}
+  function hide(id){var m=$(id); if(m)m.classList.add('hidden');}
+  /* 튜토리얼은 족보 안에서만 연다 — 열 때 족보 창은 닫는다(기존 핸들러가 튜토리얼을 연다) */
+  var tut=$('tutorialOpenBtn');
+  if(tut)tut.addEventListener('click',function(){hide('rulesModal');});
+  /* 업적·보상 수집 허브: 두 화면을 서로 오갈 수 있게 */
+  var achieve=$('achieveOpenBtn');
+  if(achieve)achieve.addEventListener('click',function(){hide('collectionModal');});
+  var toCollection=$('collectionFromAchieveBtn');
+  if(toCollection)toCollection.addEventListener('click',function(){
+    hide('achieveModal');
+    if(window.__openCollection)window.__openCollection();
+  });
 })();
 </script>
 </body>
