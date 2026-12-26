@@ -4994,6 +4994,32 @@ body.chat-open .game-chat-sheet{
   padding:12px;border-radius:18px;background:linear-gradient(180deg,rgba(52,17,9,.99),rgba(20,6,5,.99));
   border:1.5px solid rgba(232,196,118,.72);box-shadow:0 24px 54px rgba(0,0,0,.82)}
 </style>
+<style id="fix-v55">
+/* V55: 이름 잘림·말풍선 겹침 보정 (V54가 이름 폭을 56px로 줄인 것 되돌림) */
+.p-info-line{flex-wrap:wrap!important;max-width:178px!important;row-gap:1px}
+.p-info-line .p-name{flex:0 1 auto;min-width:0;max-width:94px!important}
+.player.seat-card.me .p-info-line{max-width:164px!important}
+.player.seat-card.me .p-info-line .p-name{max-width:92px!important}
+.p-info-line .p-money-inline,.p-info-line .p-bet-inline{flex:0 0 auto;white-space:nowrap}
+.player.seat-card.chat-speaking{z-index:64!important}
+.player.seat-card .speech-bubble{
+  top:auto!important;bottom:calc(100% + 4px)!important;
+  width:max-content;max-width:min(148px,42vw)!important;max-height:none;
+  padding:6px 9px;font-size:12px;line-height:1.35;z-index:65;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
+.player.seat-card[data-seat-pos="left-top"] .speech-bubble,
+.player.seat-card[data-seat-pos="left-mid"] .speech-bubble,
+.player.seat-card[data-seat-pos="left-bottom"] .speech-bubble,
+.player.seat-card.me .speech-bubble{left:58%!important;right:auto!important;transform:translateX(-50%)}
+.player.seat-card[data-seat-pos="right-top"] .speech-bubble,
+.player.seat-card[data-seat-pos="right-mid"] .speech-bubble,
+.player.seat-card[data-seat-pos="right-bottom"] .speech-bubble{left:42%!important;right:auto!important;transform:translateX(-50%)}
+@media(max-width:380px){
+  .p-info-line{max-width:162px!important}
+  .p-info-line .p-name{max-width:82px!important}
+  .player.seat-card .speech-bubble{max-width:min(132px,44vw)!important}
+}
+</style>
 </head>
 <body>
 <div id="splashScreen" role="status" aria-label="요괴섯다 불러오는 중">
@@ -8074,6 +8100,7 @@ async function enterRoom(c,opts={}){
   isHost=h===uid;
   let roomInfo=null;
   try{roomInfo=await dbApi.getRoomInfo(c);roomIsPrivate=!!roomInfo.isPrivate;window.__roomIsPrivate=roomIsPrivate;}catch(_){roomIsPrivate=false;window.__roomIsPrivate=false;}
+  window.__privateWriteWarned=false;
   setCurrentRoomKind((roomInfo&&roomInfo.settings&&roomInfo.settings.roomKind)||opts.kind||(roomIsPrivate?'friend':''),opts.intent!==undefined?opts.intent:currentEntryIntent);
   saveRejoinSession();
   transferSessionTotalClient=0; lastTransferAtClient=0;
@@ -9542,7 +9569,7 @@ function startHand(g){
   /* 베팅 전 쪼으기 단계: 사람이 전원 패를 열거나 제한시간이 지나야 베팅 시작 */
   g.peekDone={};
   const peekHumans=g.players.filter(pl=>!pl.isAI&&!pl.folded&&!pl.bankrupt&&!pl.spectatingCurrentHand);
-  g.peekTotalMs=g.mode===3?16000:12000;
+  g.peekTotalMs=g.mode===3?24000:18000;
   g.peekEnded=peekHumans.length===0;
   g.peekUntil=g.peekEnded?0:Date.now()+g.peekTotalMs;
   g.actionSeq=(g.actionSeq||0)+1;
@@ -9904,19 +9931,28 @@ async function publish(){
   await dbApi.setVal('game',publicView(g));
   try{await dbApi.setVal('updatedAt',g.updatedAt)}catch(_){}
   const privateWrites=[];
+  const serverOwnsPrivate=!!(window.__serverSettlement&&window.__serverSettlement.enabled());
+  const otherHumans=g.players.filter(p=>!p.isAI&&p.uid!==uid);
   for(const p of g.players){
     if(!p.isAI){
-      if(g.handId&&window.__serverSettlement&&window.__serverSettlement.enabled()){
-        if(p.uid===uid)myPrivate={cards:p.cards,chosen:p.chosen||null,updatedAt:Date.now()};
-        continue;
-      }
       if(p.uid===uid)myPrivate={cards:p.cards,chosen:p.chosen||null,updatedAt:Date.now()};
-      privateWrites.push(dbApi.setVal('private/'+p.uid,{cards:p.cards,chosen:p.chosen||null,updatedAt:Date.now()}).catch(e=>{
-        /* 규칙이 아직 통합본으로 게시되지 않았거나 서버 모드 방이면 개인 패 전달이 막힌다.
-           공개 상태·화면 진행은 멈추지 않게 하고 한 번만 안내한다. */
-        if(!window.__privateWriteWarned){
-          window.__privateWriteWarned=true;
-          if(window.__rpgToast)window.__rpgToast('⚠️ 개인 패 전달이 서버 규칙에 막혔습니다. Firebase 규칙(통합본) 게시가 필요합니다. 환경설정 → Firebase 규칙·호환성을 확인하세요.');
+      /* 서버 정산 방(serverMode)은 규칙상 서버만 private를 쓴다. 방장이
+         쓰려고 하면 매번 거부돼 막힘 문구가 뜨므로 시도 자체를 하지 않는다.
+         혼자 AI전·대회·보스전은 내 패를 로컬로 이미 갖고 있어 서버에
+         쓸 필요가 없다. 다른 사람이 있을 때만 각자의 패를 전달한다. */
+      if(serverOwnsPrivate)continue;
+      if(p.uid===uid&&otherHumans.length===0)continue;
+      const payload={cards:p.cards,chosen:p.chosen||null,updatedAt:Date.now()};
+      privateWrites.push(dbApi.setVal('private/'+p.uid,payload).catch(async e=>{
+        /* 인증·방장 정보가 퍼지는 중이면 한 번은 일시적으로 거부될 수
+           있어 잠시 뒤 한 번 더 시도하고, 그래도 막힐 때만 안내한다. */
+        await new Promise(r=>setTimeout(r,800));
+        try{await dbApi.setVal('private/'+p.uid,payload);return;}catch(e2){
+          const denied=(e2&&e2.code==='PERMISSION_DENIED')||/permission/i.test(String((e2&&e2.message)||''));
+          if(denied&&!window.__privateWriteWarned){
+            window.__privateWriteWarned=true;
+            if(window.__rpgToast)window.__rpgToast('⚠️ 상대에게 개인 패를 전달하지 못했습니다. Firebase 규칙(통합본) 게시 상태를 환경설정 → Firebase 규칙·호환성에서 확인하세요.');
+          }
         }
       }));
     }
@@ -11690,8 +11726,8 @@ function updateLiveDialogue(g){
   }
 
 
-/* 내 차례 제한시간: 패 조합 선택 20초, 베팅 15초 (기존 각 10초에서 여유 있게) */
-const TURN_TIME_LIMIT_MS={choose:20000,bet:15000};
+/* 내 차례 제한시간: 패 조합 선택 30초, 베팅 25초 (카드 확인 중 자동 다이 방지) */
+const TURN_TIME_LIMIT_MS={choose:30000,bet:25000};
 let turnLimitMs=TURN_TIME_LIMIT_MS.bet;
 let turnDeadlineTs=0;
 let turnTimerSig='';
@@ -11774,7 +11810,9 @@ function syncTurnCountdown(g, myTurn){
     return;
   }
 
-  const sig=`${g.round}-${g.phase}-${g.betRound}-${g.turn}`;
+  /* 같은 라운드에서 차례가 한 바퀴 돌아 다시 내게 와도 타이머를 새로
+     시작한다. 상대 행동으로 베팅액·다이 상태가 바뀌면 다른 차례로 본다. */
+  const sig=`${g.round}-${g.phase}-${g.betRound}-${g.turn}-${g.lastBetEvent?.seq||0}-${g.players.map(p=>(p.bet||0)+(p.folded?'f':'')+(p.acted?'a':'')).join(',')}`;
   if(sig!==turnTimerSig){
     turnTimerSig=sig;
     turnLimitMs=TURN_TIME_LIMIT_MS[g.phase]||TURN_TIME_LIMIT_MS.bet;
@@ -11787,7 +11825,7 @@ function syncTurnCountdown(g, myTurn){
 
   box.classList.remove('hidden');
   /* 패 선택 초과는 다이가 아니라 최고 패 자동 선택, 베팅 초과만 자동 다이 */
-  if(lblEl)lblEl.textContent=(window.__turnLimitOverrideMs>0?'⚡ 스피드전 10초 · ':'')+(g.phase==='choose'?'⏱ 패 선택 제한시간 (초과 시 최고 패 자동 선택)':'⏱ 베팅 제한시간 (초과 시 자동 다이)');
+  if(lblEl)lblEl.textContent=(window.__turnLimitOverrideMs>0?`⚡ 스피드전 ${Math.round(window.__turnLimitOverrideMs/1000)}초 · `:'')+(g.phase==='choose'?'⏱ 패 선택 제한시간 (초과 시 최고 패 자동 선택)':'⏱ 베팅 제한시간 (초과 시 콜 없으면 자동 체크, 있으면 자동 다이)');
 
   const updateTick=()=>{
     if(waitingRoomPaused)return;
@@ -11830,8 +11868,14 @@ function syncTurnCountdown(g, myTurn){
             hostState.phase='show';
             hostState.turn=-1;
           }else if(hostState.phase==='bet'){
-            applyBet(hostState,hp,'fold');
-            addLog(hostState,`⏰ ${hp.name} 시간 초과 → 자동 다이!`);
+            const callNeed=Math.max(0,(hostState.currentBet||0)-(hp.bet||0));
+            if(callNeed===0){
+              applyBet(hostState,hp,'check');
+              addLog(hostState,`⏰ ${hp.name} 시간 초과 → 자동 체크`);
+            }else{
+              applyBet(hostState,hp,'fold');
+              addLog(hostState,`⏰ ${hp.name} 시간 초과 → 자동 다이!`);
+            }
             hostState.turn=nextTurn(hostState,hostState.turn);
           }
           publish().then(()=>hostStep()).catch(()=>{});
@@ -11852,7 +11896,9 @@ function syncTurnCountdown(g, myTurn){
             sendAction('fold',{timeout:true}).catch(()=>{});
           }
         }else{
-          sendAction('fold',{timeout:true}).catch(()=>{});
+          const mePl2=curG?.players?.find(x=>x.uid===uid);
+          const callNeed2=Math.max(0,(curG?.currentBet||0)-(mePl2?.bet||0));
+          sendAction(callNeed2===0?'check':'fold',{timeout:true}).catch(()=>{});
         }
       }
     }
@@ -12305,7 +12351,20 @@ function renderGame(){
     }
   
     const mePubObj=g.players.find(p=>p.uid===uid);
-    let myTurn=!mePubObj?.spectatingCurrentHand&&(g.players[g.turn]?.uid===uid);
+    /* 차례 표시 보정: g.turn이 다이·올인·파산한 사람을 가리키는 순간에도
+       실제로 행동할 다음 사람을 현재 차례로 표시한다. */
+    const turnEligible=(pl)=>!!pl&&!pl.folded&&!pl.bankrupt&&!pl.spectatingCurrentHand&&(g.phase!=='bet'||!pl.allIn);
+    let effTurnIdx=-1;
+    if((g.phase==='bet'&&!peekPhaseActive(g))||g.phase==='choose'){
+      if(turnEligible(g.players[g.turn]))effTurnIdx=g.turn;
+      else{
+        for(let k=1;k<=g.players.length;k++){
+          const i=((g.turn||0)+k)%g.players.length;
+          if(turnEligible(g.players[i])&&(g.phase!=='bet'||!g.players[i].acted)){effTurnIdx=i;break;}
+        }
+      }
+    }
+    let myTurn=!mePubObj?.spectatingCurrentHand&&effTurnIdx>=0&&(g.players[effTurnIdx]?.uid===uid);
     const isChooseTurn=(g.phase==='choose'&&myTurn);
   
     const turnAlertSig=`${g.round}-${g.phase}-${g.betRound}-${g.turn}`;
@@ -12320,7 +12379,7 @@ function renderGame(){
     }
   
     const nowTs=Date.now();
-    const activeTurnIdx=((g.phase==='bet'&&!peekPhaseActive(g))||g.phase==='choose')?g.turn:-1;
+    const activeTurnIdx=effTurnIdx;
     const nextTurnIdx=(g.phase==='bet'&&!peekPhaseActive(g)&&activeTurnIdx>=0)?nextTurn(g,activeTurnIdx):-1;
 
     if($('turnOrderStrip')){
@@ -12538,10 +12597,20 @@ function renderGame(){
       $('betActions').classList.toggle('fold-locked',!hiddenBet&&isFoldLocked);
       $('betActions').querySelectorAll('button').forEach(btn=>{
         btn.disabled=hiddenBet||!myTurn||isFoldLocked||peekActive;
-        if(!myTurn||hiddenBet)btn.classList.remove('hidden');
       });
     }
-    if(g.phase==='bet'&&myTurn){
+    if(g.phase!=='bet'){
+      /* 새 판·패 선택·결과 단계에서는 이전 판 금액이 버튼에 남지 않게 기본 문구로 되돌린다 */
+      const resetBtn=(id,html,title)=>{const b=$(id);if(!b)return;b.innerHTML=html;b.title=title;b.setAttribute('aria-label',title);b.classList.remove('hidden');};
+      resetBtn('btnCheck','<span>체크</span><span class="bet-sub">무료 패스</span>','체크: 돈을 더 내지 않고 차례를 넘깁니다.');
+      resetBtn('btnPing','<span>삥</span><span class="bet-sub">기본 베팅</span>','삥: 기본 베팅을 겁니다.');
+      resetBtn('btnCall','<span>콜</span><span class="bet-sub">받기</span>','콜: 상대 베팅 금액만큼 받아 승부합니다.');
+      resetBtn('btnRaise','<span>따블</span><span class="bet-sub">콜+2배</span>','따블: 콜 차액에 직전 베팅액의 2배를 더 겁니다.');
+      resetBtn('btnHalf','<span>하프</span><span class="bet-sub">50% 승부</span>','하프: 콜 차액에 판돈의 절반을 더 겁니다.');
+      resetBtn('btnAllin','<span>🔥 올인</span><span class="bet-sub">전 재산</span>','올인: 가진 칩 전부를 겁니다.');
+      resetBtn('btnFold','<span>🚫 다이</span><span class="bet-sub">패 접기</span>','다이: 패를 접고 이번 판에서 빠집니다. 이미 낸 돈은 돌아오지 않습니다.');
+    }
+    if(g.phase==='bet'&&mePlayer){
       const myChips=mePlayer?.chips||0;
       const betUnit=baseBetUnit(g);
       const myCapAdd=Math.max(0,getEffectiveBetCap(g,mePlayer)-(mePlayer?.bet||0));
@@ -12551,23 +12620,31 @@ function renderGame(){
       const prevBetUnit=Math.max(betUnit,Number(g.lastBetAmount||betUnit));
       const raisePay=capPay(myCallNeed+(prevBetUnit*2));
       const halfPay=capPay(myCallNeed+Math.max(betUnit,Math.ceil((g.pot||0)/2/(betUnit/2))*(betUnit/2)));
-      const dispAllin=capPay(myChips);
+      /* 올인 표시는 자본금(남은 칩 전부)과 같은 금액으로 보여준다.
+         상대 올인 상한을 넘는 부분은 실제로는 매칭 금액만 걸리고 초과분은
+         바로 반환되므로, 그 사실을 설명 문구에 함께 적는다. */
+      const allinCap=capPay(myChips);
       const shortStack=myChips<=myCallNeed;
-      const showBtn=(id,show,html)=>{
+      const showBtn=(id,show,html,title)=>{
         const b=$(id); if(!b)return;
         b.classList.toggle('hidden',!show);
-        b.disabled=isFoldLocked||peekPhaseActive(g)||!show;
+        b.disabled=!myTurn||isFoldLocked||peekPhaseActive(g)||!show;
         if(html)b.innerHTML=html;
+        if(title){b.title=title;b.setAttribute('aria-label',title);}
       };
-      /* 체크/콜은 둘 중 하나만, 삥은 콜과 금액이 겹치면 숨긴다 */
-      showBtn('btnCheck',myCallNeed===0,`<span>체크</span><span class="bet-sub">무료 패스</span>`);
-      showBtn('btnCall',myCallNeed>0&&!shortStack,`<span>콜</span><span class="bet-sub">${fmt(callPay)}</span>`);
-      showBtn('btnPing',myCallNeed===0&&pingPay>0,`<span>삥</span><span class="bet-sub">${fmt(pingPay)}</span>`);
+      /* 내 차례가 아니어도 금액은 현재 판 기준으로 매번 다시 계산해
+         이전 판·이전 차례 금액이 남지 않게 한다 (버튼은 비활성). */
+      showBtn('btnCheck',myCallNeed===0,`<span>체크</span><span class="bet-sub">무료 패스</span>`,'체크: 돈을 더 내지 않고 차례를 넘깁니다.');
+      showBtn('btnCall',myCallNeed>0&&!shortStack,`<span>콜</span><span class="bet-sub">${fmt(callPay)}</span>`,`콜: ${fmt(callPay)}냥을 내고 상대 베팅을 받아 승부합니다.`);
+      showBtn('btnPing',myCallNeed===0&&pingPay>0,`<span>삥</span><span class="bet-sub">${fmt(pingPay)}</span>`,`삥: 기본 베팅 ${fmt(pingPay)}냥을 겁니다.`);
       /* 상대 올인 상한 때문에 콜 이상 올릴 수 없으면 따블·하프 숨김 */
-      showBtn('btnRaise',raisePay>myCallNeed,`<span>따블</span><span class="bet-sub">${fmt(raisePay)}</span>`);
-      showBtn('btnHalf',halfPay>myCallNeed,`<span>하프</span><span class="bet-sub">${fmt(halfPay)}</span>`);
-      showBtn('btnAllin',dispAllin>0,`<span>🔥 올인</span><span class="bet-sub">${fmt(dispAllin)}</span>`);
-      showBtn('btnFold',true,null);
+      showBtn('btnRaise',raisePay>myCallNeed,`<span>따블</span><span class="bet-sub">${fmt(raisePay)}</span>`,`따블: ${fmt(raisePay)}냥을 겁니다. (콜 차액 + 직전 베팅액의 2배)`);
+      showBtn('btnHalf',halfPay>myCallNeed,`<span>하프</span><span class="bet-sub">${fmt(halfPay)}</span>`,`하프: ${fmt(halfPay)}냥을 겁니다. (콜 차액 + 판돈의 절반)`);
+      showBtn('btnAllin',myChips>0,`<span>🔥 올인</span><span class="bet-sub">${fmt(myChips)}</span>`,
+        allinCap<myChips
+          ?`올인: 가진 칩 전부 ${fmt(myChips)}냥을 겁니다. 상대 올인 매칭 상한 ${fmt(allinCap)}냥을 넘는 ${fmt(myChips-allinCap)}냥은 바로 반환됩니다.`
+          :`올인: 가진 칩 전부 ${fmt(myChips)}냥을 겁니다.`);
+      showBtn('btnFold',true,`<span>🚫 다이</span><span class="bet-sub">패 접기</span>`,'다이: 패를 접고 이번 판에서 빠집니다. 이미 낸 돈은 돌아오지 않습니다.');
     }
   
     const winObj = g.players.find(p=>p.uid===g.winnerUid);
@@ -12657,7 +12734,7 @@ function renderGame(){
       }).join('');
     }
   
-    const turnPlayer=g.players[g.turn];
+    const turnPlayer=effTurnIdx>=0?g.players[effTurnIdx]:g.players[g.turn];
     syncTurnCountdown(g,myTurn);
     const nextPlName=(g.phase==='bet'&&nextTurnIdx>=0)?g.players[nextTurnIdx]?.name:'';
     const nextHint=nextPlName?` · 다음: ${nextPlName}`:'';
@@ -13293,7 +13370,7 @@ renderAvatarPickers();
       if(kind==='lobby') window.scrollTo({top:0,behavior:'smooth'});
       else if(kind==='quick'&&quickEnter) quickEnter.click();
       else if(kind==='rules'){ var r=document.querySelector('#lobby .js-rules-open'); if(r)r.click(); }
-      else if(kind==='create'){ var c=$('create'); if(c)c.click(); }
+      else if(kind==='create'){ if(typeof createRoomWithPreset==='function')createRoomWithPreset(2,3); }
     });
   });
 
@@ -13309,7 +13386,7 @@ renderAvatarPickers();
       var me=null;
       if(g&&g.players&&typeof uid!=='undefined') me=g.players.find(function(p){return p.uid===uid;});
       if(me&&typeof me.chips==='number'){
-        if($('lobbyMoney')) $('lobbyMoney').textContent=fmt(g.tourneyMode?(typeof window.__rpgWallet==='number'?window.__rpgWallet:me.chips):me.chips)+'냥';
+        if($('lobbyMoney')) $('lobbyMoney').textContent=fmt(typeof window.__rpgWallet==='number'?window.__rpgWallet:me.chips)+'냥';
         if($('hudMyMoney')) $('hudMyMoney').textContent='보유 '+fmt(me.chips)+'냥';
         if($('lobbyGrade')&&!window.__rpgTitle) $('lobbyGrade').textContent=gradeFor(me.chips);
       }
@@ -15230,6 +15307,7 @@ renderAvatarPickers();
   }
   function openTourneyStatus(){
     if(!tourney)return;
+    try{var gg=getGame();if(gg&&gg.tourneyMode)syncTableStacks(gg,true);}catch(_){}
     var title=$('rpgBracketTitle');
     if(title)title.textContent='🏆 '+tourney.name+' 현황 · 100명 대회';
     var body=$('rpgBracketBody'); if(body)body.innerHTML=tourneyStatusHtml();
@@ -15371,9 +15449,16 @@ renderAvatarPickers();
       /* 폴백: 판 칩의 변화량만 자본금에 더한다. 시작 칩이 자본금과 달라도
          (손님 자리 100,000냥 등) 자본금이 통째로 교체되지 않는다. */
       var net=Math.floor(me.chips-(me.loanAmount||0));
-      if(reconnectBonusPending||lastNetChips===null){
+      if(reconnectBonusPending){
         lastNetChips=net;
         reconnectBonusPending=false;
+      }else if(lastNetChips===null){
+        /* 첫 동기화가 앤티(기본 200냥)를 낸 뒤에 일어나면, 기준을 앤티
+           차감 전으로 잡아야 로비 자본금이 테이블 칩과 200냥 어긋나지 않는다. */
+        var stakeNow=(g&&(g.phase==='bet'||g.phase==='choose'||g.phase==='show'))?Math.floor(me.stake||0):0;
+        lastNetChips=net+stakeNow;
+        delta=net-lastNetChips;
+        lastNetChips=net;
       }else{
         delta=net-lastNetChips;
         lastNetChips=net;
@@ -15383,6 +15468,7 @@ renderAvatarPickers();
       S.wallet=Math.max(0,S.wallet+delta+sessionBonus);
       sessionBonus=0;
       if(S.wallet>S.bestWallet)S.bestWallet=S.wallet;
+      window.__rpgWallet=S.wallet;
       save();
     }
   }
@@ -15469,7 +15555,9 @@ renderAvatarPickers();
     }catch(_){}
     if(sessionActive&&me){
       syncWalletFromGame();
-      if(tourney&&g.tourneyMode&&(g.phase==='bet'||g.phase==='show'||g.phase==='choose'))syncTableStacks(g,false);
+      /* 대회 창 칩도 테이블 자본금과 같은 기준(남은 칩)으로 맞춘다.
+         투입금(stake)까지 더하면 앤티만큼 대회 창이 더 많아 보인다. */
+      if(tourney&&g.tourneyMode&&(g.phase==='bet'||g.phase==='show'||g.phase==='choose'))syncTableStacks(g,true);
       if(g.phase==='done'||g.phase==='gameover'){
         var sig=(typeof room!=='undefined'?room:'')+':'+g.round+':'+(g.winnerUid||'');
         if(sig!==lastHandSig){
@@ -17078,7 +17166,7 @@ renderAvatarPickers();
   }
   var specialEntering=false;
   function startSpecialGame(opts,onFail){
-    if(specialEntering)return;
+    if(specialEntering){if(onFail)onFail();return;}
     specialEntering=true;
     window.__rpgForceAiName=opts.forceAi||null;
     /* 대회·보스전은 방 만들기 창과 대기실을 거치지 않고 바로 테이블로 입장한다.
@@ -17095,8 +17183,14 @@ renderAvatarPickers();
     window.__skipCreatePasswordOnce=true;
     window.__nextRoomKind='ai';
     window.__turnLimitOverrideMs=opts.turnLimitMs||0;
-    var createBtn=$('create');
-    if(createBtn)createBtn.click();
+    /* 로비 정리 뒤 id="create" 버튼이 없어 클릭만으로는 방이 열리지 않았다.
+       방 생성 함수를 직접 호출해 대회·보스전 테이블을 연다. */
+    if(typeof createRoomWithPreset==='function'){
+      Promise.resolve(createRoomWithPreset(opts.mode||2,opts.seats||3,{skipPasswordPrompt:true,roomKind:'ai'})).catch(function(){});
+    }else{
+      var createBtn=$('create');
+      if(createBtn)createBtn.click();
+    }
     var tries=0, started=false;
     var timer=setInterval(function(){
       tries++;
@@ -17119,8 +17213,8 @@ renderAvatarPickers();
         if(overlay)overlay.classList.add('hidden');
         window.__rpgForceAiName=null;
         window.__turnLimitOverrideMs=0;
-        if(!started&&onFail)onFail();
-        else if(started&&overlay)overlay.classList.add('hidden');
+        /* 시작 버튼까지 눌렀는데도 테이블이 안 열리면 참가비를 돌려준다 */
+        if(onFail)onFail();
       }
     },300);
   }
