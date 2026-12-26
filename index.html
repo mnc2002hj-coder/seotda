@@ -2110,6 +2110,27 @@ body:has(#game:not(.hidden)) .audio-dock{top:auto;bottom:calc(296px + max(env(sa
 @media (prefers-reduced-motion:reduce){.speech-bubble{animation:none}}
 @media (prefers-reduced-motion:reduce){.boss-fighter.idle .avatar-frame,.boss-fighter.boss-side.idle .avatar-frame,.boss-hp-fill.low{animation:none}.boss-arena.shake{animation:none}}
 </style>
+<style id="boss-tourney-v57">
+/* V57 보스 페이즈·대사·주간 보스 / 대회 체크포인트·아레나 */
+.boss-arena.phase-2{border-color:rgba(251,146,60,.9);box-shadow:0 14px 32px rgba(0,0,0,.65),0 0 26px rgba(249,115,22,.45)}
+.boss-arena.phase-3{border-color:rgba(239,68,68,1);box-shadow:0 14px 32px rgba(0,0,0,.7),0 0 34px rgba(239,68,68,.65)}
+.boss-arena.victory{border-color:#facc15;box-shadow:0 14px 32px rgba(0,0,0,.65),0 0 38px rgba(250,204,21,.75)}
+.boss-phase-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.55);border:1.5px solid rgba(254,202,202,.8);color:#fecaca;font-size:12px;font-weight:1000;white-space:nowrap}
+.boss-arena.phase-2 .boss-phase-chip{border-color:#fdba74;color:#ffedd5;background:rgba(124,45,18,.75)}
+.boss-arena.phase-3 .boss-phase-chip{border-color:#fca5a5;color:#fff;background:linear-gradient(180deg,#dc2626,#7f1d1d);animation:bossHpLow .7s ease-in-out infinite alternate}
+.boss-speech{position:relative;margin:2px 10px 0;padding:7px 10px;border-radius:13px;background:rgba(255,247,224,.97);color:#2a1700;font-size:12.5px;font-weight:900;line-height:1.4;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.55);pointer-events:none}
+.boss-speech b{color:#991b1b}
+.boss-speech::after{content:'';position:absolute;right:52px;top:-7px;border:7px solid transparent;border-bottom-color:rgba(255,247,224,.97);border-top:0}
+.boss-speech.hidden{display:none}
+.boss-weekly-card{border-color:rgba(250,204,21,.85)!important;background:linear-gradient(160deg,rgba(120,53,15,.55),rgba(255,255,255,.05))!important}
+.boss-rule-tag{display:inline-block;padding:1px 8px;border-radius:999px;background:rgba(250,204,21,.18);border:1px solid rgba(250,204,21,.75);color:#fde68a;font-size:12px;font-weight:900;margin-left:5px;vertical-align:2px}
+.tourney-check-row{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:5px 0;border-radius:11px;background:rgba(255,255,255,.06);border:1.5px solid rgba(192,132,252,.35);font-size:12.5px;color:#e9d5ff;line-height:1.45}
+.tourney-check-row.hit{border-color:#4ade80;background:rgba(74,222,128,.14);color:#dcfce7;font-weight:900}
+.tourney-check-row .tc-reward{margin-left:auto;flex:0 0 auto;font-weight:1000;color:#ffe9a9;text-align:right}
+.arena-ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:6px 0}
+@media(max-width:420px){.boss-speech{font-size:12px}.boss-arena-top{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.boss-arena.phase-3 .boss-phase-chip{animation:none}}
+</style>
 <style id="pro-polish-v22">
 /* ===== v22 프로 게임 폴리시: 아트 배경 · 금박 · 유리 질감 · 입체 카드 ===== */
 :root{--v22-gold-1:#fff3b0;--v22-gold-2:#f2cf76;--v22-gold-3:#b8860b;--v22-ink:#06090c}
@@ -4739,7 +4760,7 @@ body:has(#game:not(.hidden)) .wrap{height:100dvh;padding:0}
 .tourney-line .rpg-tourney-hud{
   flex:1 1 auto;min-width:0;display:flex;align-items:center;padding:5px 9px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-size:12px}
-.tourney-line .tourney-hud-line{display:inline;white-space:nowrap}
+.tourney-line .tourney-hud-line{display:inline;white-space:normal;overflow-wrap:anywhere}
 .tourney-line #tourneyStatusBtn{flex:0 0 auto;width:auto;min-height:38px;margin:0;padding:5px 11px}
 .boss-arena{margin:0;border-radius:13px;overflow:hidden}
 .boss-arena-top{padding:4px 9px 0;font-size:12px}
@@ -5453,7 +5474,7 @@ window.__startSeotdaFromTitle = function(){
         <div class="rpg-tourney-hud hidden" id="rpgTourneyHud"></div>
         <button type="button" id="tourneyStatusBtn" class="hidden">🏆 대회 현황 보기</button>
         <div class="boss-arena hidden" id="bossArena" aria-label="보스전 격투 아레나">
-          <div class="boss-arena-top"><span class="ba-round" id="bossRoundLabel">ROUND 1</span><span id="bossArenaTitle">보스전</span><span class="ba-prize" id="bossPrizeLabel"></span></div>
+          <div class="boss-arena-top"><span class="ba-round" id="bossRoundLabel">ROUND 1</span><span id="bossArenaTitle">보스전</span><span class="boss-phase-chip" id="bossPhaseLabel">페이즈 1</span><span class="ba-prize" id="bossPrizeLabel"></span></div>
           <div class="boss-hp-row">
             <div class="boss-hp-side"><div class="boss-hp-name"><span id="bossMyHpName">나</span><span class="hp-num" id="bossMyHpNum">100/100</span></div><div class="boss-hp-track"><div class="boss-hp-ghost" id="bossMyHpGhost"></div><div class="boss-hp-fill" id="bossMyHpFill"></div></div></div>
             <div class="boss-vs">VS</div>
@@ -5466,6 +5487,7 @@ window.__startSeotdaFromTitle = function(){
             <div class="boss-skill-banner" id="bossSkillBanner"></div>
             <div class="boss-dmg" id="bossDmg"></div>
           </div>
+          <div class="boss-speech hidden" id="bossSpeech" role="status"></div>
           <div class="boss-arena-log" id="bossArenaLog">패를 이기면 족보 스킬로 공격합니다. 상대 HP를 0으로 만들면 K.O.!</div>
           <div class="boss-ko-bar hidden" id="bossKoBar"><span class="ko-text" id="bossKoText">K.O.!</span><button type="button" id="bossKoLeaveBtn">로비로 나가기</button></div>
         </div>
@@ -11825,7 +11847,7 @@ function syncTurnCountdown(g, myTurn){
 
   box.classList.remove('hidden');
   /* 패 선택 초과는 다이가 아니라 최고 패 자동 선택, 베팅 초과만 자동 다이 */
-  if(lblEl)lblEl.textContent=(window.__turnLimitOverrideMs>0?`⚡ 스피드전 ${Math.round(window.__turnLimitOverrideMs/1000)}초 · `:'')+(g.phase==='choose'?'⏱ 패 선택 제한시간 (초과 시 최고 패 자동 선택)':'⏱ 베팅 제한시간 (초과 시 콜 없으면 자동 체크, 있으면 자동 다이)');
+  if(lblEl)lblEl.textContent=(window.__turnLimitOverrideMs>0?`⚡ 제한시간 ${Math.round(window.__turnLimitOverrideMs/1000)}초 · `:'')+(g.phase==='choose'?'⏱ 패 선택 제한시간 (초과 시 최고 패 자동 선택)':'⏱ 베팅 제한시간 (초과 시 콜 없으면 자동 체크, 있으면 자동 다이)');
 
   const updateTick=()=>{
     if(waitingRoomPaused)return;
@@ -13438,7 +13460,7 @@ renderAvatarPickers();
 <div id="rpgTourneyModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rpgTourneyTitle">
   <div class="loan-modal-card">
     <div class="loan-modal-title" id="rpgTourneyTitle">🏆 요괴섯다 대회</div>
-    <div class="loan-modal-desc"><b>100명 멀티테이블 대회</b>입니다. 5명씩 <b>20개 테이블</b>에서 동시에 붙고, 칩이 2,000냥 미만이 되면 파산 탈락합니다. 생존자가 줄면 테이블을 다시 짜고, 마지막 <b>5명은 파이널 테이블</b>, 최후의 1명이 우승합니다. 전원 같은 <b>대회 칩</b>으로 시작해 자본금과는 따로 움직이며 <b>대출은 없습니다</b>. 앤티는 4판마다 2배로 올라 반드시 끝납니다. 중간에 나가면 기권 탈락으로 상금이 없고, 탈락하면 남은 대회를 관전할 수 있습니다.<br><b>지금은 AI 타짜 99명과의 대회</b>이며, 실제 플레이어 100명 온라인 대회는 아닙니다.</div>
+    <div class="loan-modal-desc"><b>100명 멀티테이블 대회</b>입니다. 5명씩 <b>20개 테이블</b>에서 동시에 붙고, 칩이 2,000냥 미만이 되면 파산 탈락합니다. 생존자가 줄면 테이블을 다시 짜고, 마지막 <b>5명은 파이널 테이블</b>, 최후의 1명이 우승합니다. 전원 같은 <b>대회 칩</b>으로 시작해 자본금과는 따로 움직이며 <b>대출은 없습니다</b>. 앤티는 4판마다 2배로 올라 반드시 끝납니다. 대회마다 <b>턴 제한시간</b>이 있고, 생존 <b>50·20·5명 체크포인트</b>를 넘기면 중간 보상을 바로 받습니다. 최종 순위는 <b>시즌 아레나 리그</b> 점수로 쌓입니다. 중간에 나가면 기권 탈락으로 상금이 없고, 탈락하면 남은 대회를 관전할 수 있습니다.<br><b>지금은 AI 타짜 99명과의 대회</b>이며, 실제 플레이어 100명 온라인 대회는 아닙니다.</div>
     <div id="rpgTourneyList"></div>
     <div class="loan-modal-meta" id="rpgTourneyMeta"></div>
     <button type="button" id="rpgTourneyClose" style="width:100%">닫기</button>
@@ -13630,7 +13652,7 @@ renderAvatarPickers();
 <div id="rpgBossModal" class="loan-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rpgBossTitle">
   <div class="loan-modal-card" style="max-width:460px">
     <div class="loan-modal-title" id="rpgBossTitle">👹 보스전</div>
-    <div class="loan-modal-desc">단계형 보스전: 보스마다 베팅 성격이 다릅니다. <b>1:1 · 3장 섯다</b>에서 판을 이기면 <b>족보별 스킬</b>로 공격해 HP를 깎고, HP를 0으로 만들면 <b>K.O.</b> 이기면 상금과 칭호를 받고 <b>다음 단계가 열립니다.</b> 지면 참가비만큼 위약금이 빠집니다. 보스도 같은 덱·같은 규칙으로 칩니다.</div>
+    <div class="loan-modal-desc">단계형 보스전: 보스마다 베팅 성격·<b>특수 규칙</b>·대사가 다릅니다. <b>1:1 · 3장 섯다</b>에서 판을 이기면 <b>족보별 스킬</b>로 공격해 HP를 깎고, HP가 줄면 <b>페이즈 2·3</b>으로 패턴이 바뀝니다. 이기면 상금·칭호·<b>격파 전리품 수집</b>을 받고 다음 단계가 열립니다. <b>주간 보스</b>는 매주 상대가 바뀌는 강화전입니다. 특수 규칙과 페이즈는 HP 데미지에만 적용되고 <b>카드 확률·승률은 바뀌지 않습니다.</b> 보스도 같은 덱·같은 규칙으로 칩니다.</div>
     <div id="rpgBossBody"></div>
     <button type="button" id="rpgBossClose" style="width:100%;margin-top:12px">닫기</button>
   </div>
@@ -13938,14 +13960,14 @@ renderAvatarPickers();
   var SAVE_KEY='yokai_seotda_rpg_v1';
   var ATTEND_REWARDS=[10000,15000,20000,30000,40000,60000,100000];
   var TOURNEYS=[
-    {id:'yokai',name:'요괴 대회',fee:10000,top:300000,aiChips:100000,level:1,desc:'가볍게 도전하는 입문 대회 · 시작 칩 10만냥'},
-    {id:'tazza',name:'타짜 대회',fee:30000,top:900000,aiChips:200000,level:2,desc:'시작 칩 20만냥 · 실력파 AI 타짜들과의 승부'},
-    {id:'legend',name:'전설 대회',fee:100000,top:3000000,aiChips:400000,level:5,desc:'시작 칩 40만냥 · 요괴왕을 가리는 최고 상금 대회'}
+    {id:'yokai',name:'요괴 대회',fee:10000,top:300000,aiChips:100000,level:1,timeLimitSec:20,desc:'가볍게 도전하는 입문 대회 · 시작 칩 10만냥 · 턴 제한 20초'},
+    {id:'tazza',name:'타짜 대회',fee:30000,top:900000,aiChips:200000,level:2,timeLimitSec:15,desc:'시작 칩 20만냥 · 실력파 AI 타짜들과의 승부 · 턴 제한 15초'},
+    {id:'legend',name:'전설 대회',fee:100000,top:3000000,aiChips:400000,level:5,timeLimitSec:12,desc:'시작 칩 40만냥 · 요괴왕을 가리는 최고 상금 대회 · 턴 제한 12초'}
   ];
   /* 대회는 100명 멀티테이블: 5명씩 20테이블, 파산 탈락, 파이널 테이블 5명.
      상금 풀 = 참가비 × 100명, 순위별 배분 합계 100%. */
 
-  function defaults(){return {wallet:100000,vault:0,jackpotPool:100000,jackpotPaidTotal:0,jackpotWins:0,level:1,exp:0,hands:0,wins:0,friendHands:0,friendWins:0,rankWins:0,rankPublishHold:false,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false,pawnLoans:[],pawnSeized:{},seasonPendingReward:null,amuletsOwned:[],equippedAmulet:'',giftThrows:0,collectionRewardsClaimed:[],seasonBestFame:0,credit:null,questNpc:null,shards:0,npcEvent:null,trial:null,collectionSetsClaimed:[]};}
+  function defaults(){return {wallet:100000,vault:0,jackpotPool:100000,jackpotPaidTotal:0,jackpotWins:0,level:1,exp:0,hands:0,wins:0,friendHands:0,friendWins:0,rankWins:0,rankPublishHold:false,tourneyPlayed:0,tourneyWins:0,bestWallet:100000,attend:{lastDate:'',streak:0,total:0},attendBest:0,ddaengWins:0,gwangWins:0,jangWins:0,choWins:0,ttangjabiWins:0,nareugiWins:0,clashWins:0,bestHand:'',titlesOwned:[],equippedTitle:'',cosmetics:{cardBack:'default',table:'emerald',frame:'default',bankSkin:'default',victory:'default'},missionClaimedTotal:0,collectionCelebrated:false,dailyMissions:{date:'',progress:{},claimed:[]},daily:{date:'',questId:'',progress:0,done:false},weekly:{week:'',npc:'',wins:0,done:false},streakCur:0,streakBest:0,streakClaimed:[],bossWins:0,folds:0,allinCount:0,allinWins:0,mangtongWins:0,mangtongCount:0,lowWins:0,kkeut9Count:0,loseStreakCur:0,loseStreakBest:0,brokeOnce:false,loanWins:0,debt:0,debtInfo:{principal:0,interest:0,totalBorrowed:0,interestPaid:0,borrowedAt:'',lastInterestDate:''},rescue:{date:'',count:0,lastAt:0},bigPotWins:0,dailyDoneCount:0,weeklyDoneCount:0,dex:{hands:{},cards:{},npc:{}},season:{key:'',fame:0,wins:0,claimed:[]},avatarImg:'',recentOpponents:[],vaultAuto:{capOn:true,cap:200000,winOn:true,winPct:25},bossCleared:[],bossDailyDate:'',tourneyFinals:0,tourneyBest:0,blockedUsers:[],reports:[],tutorialDone:false,pawnLoans:[],pawnSeized:{},seasonPendingReward:null,amuletsOwned:[],equippedAmulet:'',giftThrows:0,collectionRewardsClaimed:[],seasonBestFame:0,credit:null,questNpc:null,shards:0,npcEvent:null,trial:null,collectionSetsClaimed:[],bossTrophies:[],bossRecords:{},bossWeekly:{week:'',wins:0,claimed:false,lastBossId:''},bossWeeklyWins:0,tourneyArena:{seasonKey:'',points:0,played:0,bestRank:0,checkpoints:0},tourneyArenaPending:null,tourneyBestRank:0,tourneyCheckpointTotal:0};}
   function mergeSave(d){
     var base=defaults();
     if(d&&typeof d==='object'){for(var k in base){ if(d[k]!==undefined)base[k]=d[k]; }}
@@ -14102,6 +14124,36 @@ renderAvatarPickers();
     }else base.trial=null;
     if(!Array.isArray(base.collectionSetsClaimed))base.collectionSetsClaimed=[];
     base.collectionSetsClaimed=base.collectionSetsClaimed.filter(function(x){return typeof x==='string';}).slice(0,20);
+    /* V57 보스 전리품·주간 보스·대회 아레나: 옛 저장본은 빈 기록으로 시작하고,
+       이미 격파한 보스는 전리품 수집으로 소급 인정한다(꾸미기는 다음 승리 때 지급). */
+    if(!Array.isArray(base.bossTrophies))base.bossTrophies=[];
+    base.bossTrophies=base.bossTrophies.filter(function(x){return ['jjak','kwak','pyeong','goni','agwi'].indexOf(x)>=0;});
+    (base.bossCleared||[]).forEach(function(id){if(base.bossTrophies.indexOf(id)<0)base.bossTrophies.push(id);});
+    if(!base.bossRecords||typeof base.bossRecords!=='object'||Array.isArray(base.bossRecords))base.bossRecords={};
+    Object.keys(base.bossRecords).forEach(function(id){
+      var r=base.bossRecords[id]||{};
+      base.bossRecords[id]={wins:Math.max(0,Math.floor(Number(r.wins)||0)),
+        fastest:Math.max(0,Math.floor(Number(r.fastest)||0)),
+        bestHpPct:Math.max(0,Math.min(100,Math.floor(Number(r.bestHpPct)||0)))};
+    });
+    if(!base.bossWeekly||typeof base.bossWeekly!=='object')base.bossWeekly={week:'',wins:0,claimed:false,lastBossId:''};
+    base.bossWeekly={week:(typeof base.bossWeekly.week==='string')?base.bossWeekly.week:'',
+      wins:Math.max(0,Math.floor(Number(base.bossWeekly.wins)||0)),claimed:!!base.bossWeekly.claimed,
+      lastBossId:(typeof base.bossWeekly.lastBossId==='string')?base.bossWeekly.lastBossId:''};
+    base.bossWeeklyWins=Math.max(0,Math.floor(Number(base.bossWeeklyWins)||0));
+    if(!base.tourneyArena||typeof base.tourneyArena!=='object')base.tourneyArena={seasonKey:'',points:0,played:0,bestRank:0,checkpoints:0};
+    base.tourneyArena={seasonKey:(typeof base.tourneyArena.seasonKey==='string')?base.tourneyArena.seasonKey:'',
+      points:Math.max(0,Math.floor(Number(base.tourneyArena.points)||0)),
+      played:Math.max(0,Math.floor(Number(base.tourneyArena.played)||0)),
+      bestRank:Math.max(0,Math.min(100,Math.floor(Number(base.tourneyArena.bestRank)||0))),
+      checkpoints:Math.max(0,Math.floor(Number(base.tourneyArena.checkpoints)||0))};
+    if(base.tourneyArenaPending&&typeof base.tourneyArenaPending==='object'
+      &&typeof base.tourneyArenaPending.seasonKey==='string'&&Math.floor(Number(base.tourneyArenaPending.points)||0)>0){
+      base.tourneyArenaPending={seasonKey:base.tourneyArenaPending.seasonKey,
+        points:Math.floor(Number(base.tourneyArenaPending.points)||0)};
+    }else base.tourneyArenaPending=null;
+    base.tourneyBestRank=Math.max(0,Math.min(100,Math.floor(Number(base.tourneyBestRank)||0)));
+    base.tourneyCheckpointTotal=Math.max(0,Math.floor(Number(base.tourneyCheckpointTotal)||0));
     if(!Array.isArray(base.recentOpponents))base.recentOpponents=[];
     base.recentOpponents=base.recentOpponents.filter(function(x){return x&&x.uid&&x.name;}).slice(0,12).map(function(x){return {uid:x.uid,name:String(x.name).slice(0,20),lastAt:Math.floor(Number(x.lastAt)||0)};});
     return base;
@@ -14690,7 +14742,11 @@ renderAvatarPickers();
     {id:'quest10',name:'저잣거리 단골',cond:'바람이 퀘스트 누적 10개 완료',test:function(){return !!(S.questNpc&&S.questNpc.doneTotal>=10);}},
     {id:'set_gold',name:'황금 세트 수집가',cond:'수집 창 황금 테마 세트 완성',test:function(){return (S.collectionSetsClaimed||[]).indexOf('gold')>=0;}},
     {id:'set_sakura',name:'벚꽃눈꽃 수집가',cond:'수집 창 벚꽃·눈꽃 테마 세트 완성',test:function(){return (S.collectionSetsClaimed||[]).indexOf('sakura')>=0;}},
-    {id:'set_npc',name:'요괴 인연 수집가',cond:'수집 창 NPC 인연 테마 세트 완성',test:function(){return (S.collectionSetsClaimed||[]).indexOf('npc')>=0;}}
+    {id:'set_npc',name:'요괴 인연 수집가',cond:'수집 창 NPC 인연 테마 세트 완성',test:function(){return (S.collectionSetsClaimed||[]).indexOf('npc')>=0;}},
+    {id:'boss_weekly1',name:'주간 보스 사냥꾼',cond:'주간 보스 격파 1회',test:function(){return (S.bossWeeklyWins||0)>=1;}},
+    {id:'boss_trophy_all',name:'전리품 수집가',cond:'보스 전리품 5종 모두 수집',test:function(){return (S.bossTrophies||[]).length>=5;}},
+    {id:'tourney_checkpoint',name:'체크포인트 러너',cond:'대회 체크포인트 보상 누적 3회',test:function(){return (S.tourneyCheckpointTotal||0)>=3;}},
+    {id:'arena_gold',name:'아레나 골드',cond:'시즌 아레나 점수 150점 달성',test:function(){return !!S.tourneyArena&&S.tourneyArena.points>=150;}}
   ];
   function equippedTitleName(){
     var t=null;
@@ -14863,6 +14919,145 @@ renderAvatarPickers();
   function prizeForRank(pool,rank){
     if(!rank||rank>TOURNEY_PRIZE_RANKS)return 0;
     return Math.floor(pool*TOURNEY_PRIZE_PCT[rank-1]/100);
+  }
+
+  /* V57 대회 체크포인트 · 시즌 아레나 리그 · 친구 순위.
+     체크포인트/아레나 보상은 냥·명성·조각·점수뿐이며 카드 확률·승률과 무관하다. */
+  var TOURNEY_CHECKPOINTS=[
+    {alive:50,label:'생존 50명 돌파',moneyPct:30,fame:10,shards:1,arena:5},
+    {alive:20,label:'상금권 20명 진입',moneyPct:60,fame:20,shards:2,arena:8},
+    {alive:5,label:'파이널 테이블 5명',moneyPct:120,fame:30,shards:3,arena:12}
+  ];
+  var ARENA_TIERS=[
+    {name:'브론즈',min:0,money:10000,shards:1},{name:'실버',min:50,money:30000,shards:2},
+    {name:'골드',min:150,money:80000,shards:4},{name:'플래티넘',min:300,money:150000,shards:6},
+    {name:'요괴왕',min:600,money:300000,shards:10}
+  ];
+  function arenaTier(points){
+    var t=ARENA_TIERS[0];
+    ARENA_TIERS.forEach(function(x){if(points>=x.min)t=x;});
+    return t;
+  }
+  function ensureTourneyArena(){
+    ensureSeason();
+    if(!S.tourneyArena||typeof S.tourneyArena!=='object')S.tourneyArena={seasonKey:'',points:0,played:0,bestRank:0,checkpoints:0};
+    if(S.tourneyArena.seasonKey!==S.season.key){
+      if(S.tourneyArena.seasonKey&&S.tourneyArena.points>0){
+        S.tourneyArenaPending={seasonKey:S.tourneyArena.seasonKey,points:S.tourneyArena.points};
+      }
+      S.tourneyArena={seasonKey:S.season.key,points:0,played:0,bestRank:0,checkpoints:0};
+      save();
+    }
+    return S.tourneyArena;
+  }
+  function arenaPointsForRank(rank,champion){
+    if(champion||rank===1)return 100;
+    if(rank===2)return 70;
+    if(rank<=5)return 50;
+    if(rank<=10)return 35;
+    if(rank<=20)return 25;
+    if(rank<=50)return 12;
+    return 5;
+  }
+  function checkpointReward(cp,fee){
+    return {money:Math.floor(fee*cp.moneyPct/100),fame:cp.fame,shards:cp.shards,arena:cp.arena};
+  }
+  function grantTourneyCheckpoints(aliveBefore,aliveNow){
+    if(!tourney)return [];
+    var me=myEntrant();
+    if(!me||me.out||tourney.forfeited)return [];
+    if(!Array.isArray(tourney.checkpointsHit))tourney.checkpointsHit=[];
+    var granted=[];
+    TOURNEY_CHECKPOINTS.forEach(function(cp){
+      if(aliveBefore>cp.alive&&aliveNow<=cp.alive&&tourney.checkpointsHit.indexOf(cp.alive)<0){
+        tourney.checkpointsHit.push(cp.alive);
+        var r=checkpointReward(cp,tourney.fee);
+        payTourneyPrize(r.money);
+        S.shards=(S.shards||0)+r.shards;
+        S.tourneyCheckpointTotal=(S.tourneyCheckpointTotal||0)+1;
+        var arena=ensureTourneyArena();
+        arena.points+=r.arena; arena.checkpoints+=1;
+        addFame(r.fame,null);
+        save(); checkTitles(false);
+        granted.push({cp:cp,reward:r});
+        toast('🏁 체크포인트! '+cp.label+' · 중간 보상 '+fmt(r.money)+'냥 + 수집 조각 '+r.shards+'개 + 아레나 '+r.arena+'점 (자본금 '+fmt(S.wallet)+'냥)');
+        if(window.__dealerSay)window.__dealerSay('체크포인트 돌파! 중간 보상 챙기세요, 손님!',{force:true,mood:'cheer',cooldown:4000});
+      }
+    });
+    return granted;
+  }
+  function checkpointHtml(){
+    var hit=(tourney&&tourney.checkpointsHit)||[];
+    var fee=tourney?tourney.fee:TOURNEYS[0].fee;
+    return '<div class="tourney-sec-title">🏁 체크포인트 중간 보상</div>'
+      +TOURNEY_CHECKPOINTS.map(function(cp){
+        var r=checkpointReward(cp,fee), got=hit.indexOf(cp.alive)>=0;
+        return '<div class="tourney-check-row'+(got?' hit':'')+'"><span>'+(got?'✅':'🏁')+' <b>'+cp.label+'</b><br>'
+          +(got?'수령 완료':'생존자가 '+cp.alive+'명 이하가 될 때까지 살아남으면 즉시 지급')+'</span>'
+          +'<span class="tc-reward">'+fmt(r.money)+'냥<br>조각 '+r.shards+' · 아레나 '+r.arena+'점</span></div>';
+      }).join('');
+  }
+  function arenaHtml(){
+    var arena=ensureTourneyArena();
+    var tier=arenaTier(arena.points), next=null;
+    ARENA_TIERS.forEach(function(t){if(arena.points<t.min&&!next)next=t;});
+    var html='<div class="tourney-sec-title">⚔️ 시즌 아레나 리그 · '+escHtml(arena.seasonKey)+' 시즌</div>'
+      +'<div class="arena-ladder league-ladder">'+ARENA_TIERS.map(function(t){
+        return '<div class="league-tier'+(t.name===tier.name?' now':'')+'">'+t.name+'<small>'+fmt(t.min)+'점~</small></div>';
+      }).join('')+'</div>'
+      +'<div class="tourney-check-row hit"><span><b>'+tier.name+' 등급 · 아레나 '+fmt(arena.points)+'점</b><br>'
+      +'이번 시즌 대회 '+fmt(arena.played)+'회 참가 · 최고 순위 '+(arena.bestRank?arena.bestRank+'위':'기록 없음')
+      +' · 체크포인트 '+fmt(arena.checkpoints)+'회'
+      +(next?'<br>다음 등급 '+next.name+'까지 '+fmt(next.min-arena.points)+'점':'<br>최고 등급 달성!')
+      +'</span><span class="tc-reward">시즌 종료 보상<br>'+fmt(tier.money)+'냥 · 조각 '+tier.shards+'</span></div>'
+      +'<p style="font-size:12px;color:#bcd7c5;line-height:1.55;margin:4px 0 0">아레나 점수: 우승 100점 · 2위 70점 · 5위 안 50점 · 10위 안 35점 · 상금권 25점 · 50위 안 12점 · 참가 완주 5점 + 체크포인트 보너스. 시즌이 바뀌면 최종 등급 보상을 대회 창에서 받을 수 있습니다.</p>';
+    if(S.tourneyArenaPending){
+      var pt=arenaTier(S.tourneyArenaPending.points);
+      html+='<div class="tourney-check-row"><span>🎁 <b>지난 시즌 아레나 보상 대기</b><br>'
+        +escHtml(S.tourneyArenaPending.seasonKey)+' 시즌 '+fmt(S.tourneyArenaPending.points)+'점 · '+pt.name+' 등급</span>'
+        +'<button type="button" data-arena-claim="1" style="flex:0 0 auto;min-height:44px">'+fmt(pt.money)+'냥 + 조각 '+pt.shards+' 받기</button></div>';
+    }
+    return html;
+  }
+  function claimArenaPending(){
+    var pending=S.tourneyArenaPending;
+    if(!pending){toast('받을 지난 시즌 아레나 보상이 없습니다.');return;}
+    var tier=arenaTier(pending.points);
+    S.tourneyArenaPending=null;
+    S.shards=(S.shards||0)+tier.shards;
+    save();
+    addMoney(tier.money);
+    toast('⚔️ 지난 시즌 아레나 '+tier.name+' 등급 보상 '+fmt(tier.money)+'냥 + 수집 조각 '+tier.shards+'개를 받았습니다.');
+    if(tourney)openTourneyStatus(); else renderTourneyList();
+    render();
+  }
+  function friendRankHtml(){
+    /* 친구·최근 상대의 대회 아레나 점수는 서버에 없어 지어내지 않는다.
+       온라인 랭킹(승수·자본금)으로 비교하고, 내 아레나 기록은 따로 보여준다. */
+    var arena=ensureTourneyArena();
+    var recentUids={};
+    (S.recentOpponents||[]).forEach(function(x){if(x&&x.uid)recentUids[x.uid]=true;});
+    var rows=(typeof onlineRankRows!=='undefined'?onlineRankRows:[])
+      .filter(function(r){return r.isMe||recentUids[r.uid];})
+      .sort(function(a,b){return b.wins-a.wins||b.wallet-a.wallet;}).slice(0,8);
+    var html='<div class="tourney-sec-title">👥 친구·최근 상대 순위</div>';
+    if(!rows.length){
+      html+='<div class="tourney-check-row"><span>아직 비교할 친구·최근 상대 기록이 없습니다.<br>온라인에서 실제 상대와 플레이하면 승수 순위가 여기에 표시됩니다. 내 아레나 기록: <b>'+fmt(arena.points)+'점 · '+arenaTier(arena.points).name+' 등급</b></span></div>';
+      return html;
+    }
+    html+=rows.map(function(r,i){
+      return '<div class="tourney-rank-row'+(r.isMe?' me':'')+'"><b>'+(i+1)+'위</b>'
+        +'<span class="tr-name">'+escHtml(r.name)+(r.isMe?' (나) · 아레나 '+fmt(arena.points)+'점':'')+' · Lv.'+r.level+'</span>'
+        +'<span class="tr-chips">'+fmt(r.wins)+'승 · '+fmt(r.wallet)+'냥</span></div>';
+    }).join('')
+      +'<p style="font-size:12px;color:#bcd7c5;line-height:1.55;margin:4px 0 0">친구 순위는 온라인 랭킹 승수 기준입니다. 친구의 아레나 점수는 서버에 저장되지 않아 표시하지 않습니다.</p>';
+    return html;
+  }
+  function wireArenaClaimButtons(root){
+    if(!root)return;
+    root.querySelectorAll('[data-arena-claim]').forEach(function(b){
+      b.addEventListener('click',claimArenaPending);
+    });
   }
   var TOURNEY_AVATARS=[
     {id:'ai_agwi',img:'assets/avatar-ai-agwi-yokai.webp'},
@@ -15049,6 +15244,14 @@ renderAvatarPickers();
     var prize=opts.forfeit?0:prizeForRank(tourney.pool,rank);
     tourney.prizePaid=prize;
     payTourneyPrize(prize);
+    var arenaPts=opts.forfeit?0:arenaPointsForRank(rank,!!opts.champion);
+    tourney.arenaPoints=arenaPts;
+    var arena=ensureTourneyArena();
+    arena.played+=1; arena.points+=arenaPts;
+    if(!opts.forfeit){
+      if(!arena.bestRank||rank<arena.bestRank)arena.bestRank=rank;
+      if(!S.tourneyBestRank||rank<S.tourneyBestRank)S.tourneyBestRank=rank;
+    }
     if(opts.champion){
       S.tourneyWins+=1; S.tourneyBest=3;
       addFame(120,null); gainExp(100,{silent:true});
@@ -15060,11 +15263,12 @@ renderAvatarPickers();
       gainExp(rank<=5?80:(prize>0?60:30),{silent:true});
     }
     save(); checkTitles(false);
+    if(opts.champion&&typeof celebrateFx==='function')celebrateFx(['#facc15','#fde047','#c084fc','#fff7dc'],64);
     toast(opts.champion
-      ? '🏆👑 '+tourney.name+' 우승! 100명 중 최후의 1명 · 상금 '+fmt(prize)+'냥을 받았습니다. 자본금 '+fmt(S.wallet)+'냥'
+      ? '🏆👑 '+tourney.name+' 우승! 100명 중 최후의 1명 · 상금 '+fmt(prize)+'냥 + 아레나 '+arenaPts+'점을 받았습니다. 자본금 '+fmt(S.wallet)+'냥'
       : opts.forfeit
         ? '🏆 대회를 기권해 '+rank+'위로 탈락했습니다. 상금은 없습니다. 남은 대회는 관전할 수 있습니다.'
-        : '🏆 '+tourney.name+' 최종 '+rank+'위!'+(prize>0?' 상금 '+fmt(prize)+'냥을 받았습니다.':' 상금권(20위) 밖이라 상금은 없습니다.')+' 남은 대회는 관전할 수 있습니다.');
+        : '🏆 '+tourney.name+' 최종 '+rank+'위!'+(prize>0?' 상금 '+fmt(prize)+'냥을 받았습니다.':' 상금권(20위) 밖이라 상금은 없습니다.')+' 아레나 +'+arenaPts+'점 · 남은 대회는 관전할 수 있습니다.');
     render();
     setTimeout(openTourneyStatus,1500);
   }
@@ -15083,6 +15287,7 @@ renderAvatarPickers();
     tourney.recentOut=tourney.recentOut.slice(0,10);
     var aliveNow=tourneyAliveCount();
     publishTourneyGlobals();
+    grantTourneyCheckpoints(aliveBefore,aliveNow);
     var me=myEntrant();
     if(aliveNow<=5&&!tourney.finalTable){
       tourney.finalTable=true;
@@ -15208,29 +15413,33 @@ renderAvatarPickers();
   function renderTourneyList(){
     var list=$('rpgTourneyList'); if(!list)return;
     var hasTicket=(S.tourneyTickets||0)>0;
-    list.innerHTML=TOURNEYS.map(function(t){
+    list.innerHTML=arenaHtml()+TOURNEYS.map(function(t){
       var pool=t.fee*TOURNEY_SIZE;
       var locked=S.level<t.level, poor=!hasTicket&&S.wallet<t.fee+2000;
       var label=locked?('Lv.'+t.level+' 필요'):(poor?'자본금 부족':(hasTicket?'티켓으로 참가':'참가하기'));
       return '<div class="tourney-card"><div class="t-info"><b>🏆 '+t.name+' · 100명</b>'
         +'<p>'+t.desc+'<br>참가비 <b>'+fmt(t.fee)+'냥</b>'+(hasTicket?' · 티켓 보유 중':'')
         +' · 상금 풀 <b>'+fmt(pool)+'냥</b> · 우승 <b>'+fmt(prizeForRank(pool,1))+'냥</b> · 상금권 20위까지'
-        +'<br>5명씩 20테이블 · 파산 탈락 · 파이널 테이블 5명 · 앤티 4판마다 2배 · 대출 없음</p></div>'
+        +'<br>5명씩 20테이블 · 파산 탈락 · 파이널 테이블 5명 · 앤티 4판마다 2배 · 대출 없음 · 턴 제한 <b>'+t.timeLimitSec+'초</b>'
+        +'<br>체크포인트 중간 보상 최대 <b>'+fmt(Math.floor(t.fee*2.1))+'냥</b> + 조각·아레나 점수</p></div>'
         +'<button type="button" data-tourney="'+t.id+'" '+((locked||poor)?'disabled':'')+'>'+label+'</button></div>';
     }).join('')
       +'<div class="tourney-sec-title">순위별 상금 (참가비 × 100명 풀 기준)</div>'
       +prizeTableHtml(TOURNEYS[0].fee*TOURNEY_SIZE)
-      +'<p style="font-size:12px;color:#bcd7c5;line-height:1.55;margin:6px 0 0">위 표는 요괴 대회 기준입니다. 타짜 대회는 3배, 전설 대회는 10배 상금입니다. 대회 칩은 자본금과 따로 움직이고, 상금은 최종 순위 확정 때 자본금으로 들어옵니다.</p>';
+      +'<p style="font-size:12px;color:#bcd7c5;line-height:1.55;margin:6px 0 0">위 표는 요괴 대회 기준입니다. 타짜 대회는 3배, 전설 대회는 10배 상금입니다. 대회 칩은 자본금과 따로 움직이고, 상금은 최종 순위 확정 때 자본금으로 들어옵니다. 체크포인트 중간 보상은 최종 상금과 별도로 바로 지급됩니다.</p>'
+      +checkpointHtml()+friendRankHtml();
     list.querySelectorAll('[data-tourney]').forEach(function(b){
       b.addEventListener('click',function(){enterTourney(b.getAttribute('data-tourney'));});
     });
+    wireArenaClaimButtons(list);
     var meta=$('rpgTourneyMeta');
     if(meta)meta.textContent='내 자본금 '+fmt(S.wallet)+'냥 · Lv.'+S.level+' '+titleFor(S.level)
-      +' · 대회 우승 '+S.tourneyWins+'회 · 파이널 테이블 진출 '+(S.tourneyFinals||0)+'회 · 티켓 '+(S.tourneyTickets||0)+'장';
+      +' · 대회 우승 '+S.tourneyWins+'회 · 최고 순위 '+(S.tourneyBestRank?S.tourneyBestRank+'위':'기록 없음')+' · 파이널 테이블 진출 '+(S.tourneyFinals||0)+'회 · 티켓 '+(S.tourneyTickets||0)+'장';
   }
   function openTourney(){
     if(tourney){openTourneyStatus();return;}
     renderTourneyList(); var m=$('rpgTourneyModal'); if(m)m.classList.remove('hidden');
+    if(typeof loadOnlineRank==='function')loadOnlineRank();
   }
   function closeTourney(){var m=$('rpgTourneyModal'); if(m)m.classList.add('hidden');}
   function tourneyStatusHtml(){
@@ -15246,7 +15455,7 @@ renderAvatarPickers();
       html+='<div class="tourney-my-result"><div class="big">최종 '+tourney.finalRank+'위'+(tourney.champion?' · 우승 👑':'')+'</div>'
         +(tourney.forfeited?'기권 탈락 · 상금 없음'
           :tourney.prizePaid>0?'상금 <b>'+fmt(tourney.prizePaid)+'냥</b> 수령 · 자본금 '+fmt(S.wallet)+'냥'
-          :'상금권(20위) 밖이라 상금은 없습니다')
+          :'상금권(20위) 밖이라 상금은 없습니다')+(tourney.arenaPoints?' · 아레나 +'+tourney.arenaPoints+'점':'')
         +(alive>1?'<br>남은 생존자 '+alive+'명의 대회가 계속됩니다. 관전할 수 있어요.':'')
         +'</div>';
     }
@@ -15265,6 +15474,7 @@ renderAvatarPickers();
         :'상금권(20위)까지 '+(alive-TOURNEY_PRIZE_RANKS)+'명 더 떨어져야 합니다.')
       +' · 진행 '+(tourney.hands+1)+'판째 · 앤티는 4판마다 2배 (다음 상승까지 '+(4-(tourney.hands%4))+'판)'
       +'<br>지금은 AI 타짜 99명과의 대회이며, 실제 플레이어 100명 온라인 대회는 아닙니다.</div>'
+      +checkpointHtml()+arenaHtml()+friendRankHtml()
       +'<div class="tourney-sec-title">순위별 상금</div>'+prizeTableHtml(tourney.pool);
     /* 테이블별 현황 */
     var byTable={};
@@ -15310,7 +15520,7 @@ renderAvatarPickers();
     try{var gg=getGame();if(gg&&gg.tourneyMode)syncTableStacks(gg,true);}catch(_){}
     var title=$('rpgBracketTitle');
     if(title)title.textContent='🏆 '+tourney.name+' 현황 · 100명 대회';
-    var body=$('rpgBracketBody'); if(body)body.innerHTML=tourneyStatusHtml();
+    var body=$('rpgBracketBody'); if(body){body.innerHTML=tourneyStatusHtml(); wireArenaClaimButtons(body);}
     var next=$('bracketNextBtn'), spec=$('bracketSpectateBtn');
     var finished=!!tourney.claimed&&tourneyAliveCount()<=1;
     if(next)next.classList.toggle('hidden',!finished);
@@ -15389,7 +15599,7 @@ renderAvatarPickers();
       startStack:t.aiChips,anteBase:Math.max(1000,Math.floor(t.aiChips/50)),pool:t.fee*TOURNEY_SIZE,
       hands:0,claimed:false,eliminated:false,champion:false,spectating:false,matchPending:true,
       entrants:buildTourneyEntrants(t.aiChips,myName),myTable:0,myTableIds:[0],tableCount:20,
-      tableSynced:false,processedKey:'',recentOut:[],finalTable:false,prizeZoneAnnounced:false,
+      tableSynced:false,processedKey:'',recentOut:[],finalTable:false,prizeZoneAnnounced:false,checkpointsHit:[],timeLimitSec:t.timeLimitSec||20,arenaPoints:0,
       missionCounted:false,finalRank:0,prizePaid:0,forfeited:false,championEntrant:null,lastSummary:''};
     tourney.myTableIds=[0].concat(tourney.entrants.filter(function(e){return e.table===0&&!e.me;})
       .map(function(e){return e.id;}));
@@ -15398,8 +15608,8 @@ renderAvatarPickers();
     publishTourneyGlobals();
     tourneyEntering=false;
     closeTourney(); render();
-    toast('🏆 '+t.name+' 시작! 100명 · 20테이블 · 시작 칩 '+fmt(t.aiChips)+'냥 · 우승 상금 '+fmt(prizeForRank(tourney.pool,1))+'냥');
-    startSpecialGame({seats:5,mode:2,enterIco:'🏆',enterLabel:t.name+' 테이블로 입장 중…',
+    toast('🏆 '+t.name+' 시작! 100명 · 20테이블 · 시작 칩 '+fmt(t.aiChips)+'냥 · 턴 제한 '+tourney.timeLimitSec+'초 · 우승 상금 '+fmt(prizeForRank(tourney.pool,1))+'냥');
+    startSpecialGame({seats:5,mode:2,turnLimitMs:(t.timeLimitSec||20)*1000,enterIco:'🏆',enterLabel:t.name+' 테이블로 입장 중…',
       enterSub:'방을 만들지 않고 바로 내 테이블에 앉습니다. 생존자 100명 · 20테이블'},function(){
       if(tourney&&tourney.usedTicket)S.tourneyTickets=(S.tourneyTickets||0)+1;
       else if(tourney)S.wallet+=tourney.fee;
@@ -15498,6 +15708,7 @@ renderAvatarPickers();
     if(typeof showEntryFx==='function')showEntryFx();
     if(boss){boss.wins=0; boss.losses=0; boss.hands=0; boss.claimed=false; boss.over=false;
       boss.hp=boss.maxHp; boss.myHp=boss.myMaxHp; boss.comboMe=0; boss.comboBoss=0; boss.lastAttacker='';
+      boss.phase=1; var bd=bossDefOf(boss.id); boss.speech=bd&&bd.lines?bd.lines.intro:'';
       boss.lastLog='패를 이기면 족보 스킬로 공격합니다. 상대 HP를 0으로 만들면 K.O.!';
       window.__rpgBossFight=true; window.__rpgBossFightOver=false;}
     render();
@@ -16453,6 +16664,8 @@ renderAvatarPickers();
         :'<p class="feature-note">시즌이 끝나면 최종 등급 꾸미기 보상이 여기에 표시되고, 다음 시즌에 받을 수 있습니다.</p>')
       +'<p class="feature-note">점수 획득: 판 승리 +10점~ · 대회 순위 15~120점 · 일일 미션 완료 +20점(전부 완료 +40점) · 출석 +5점'
       +(S.equippedAmulet==='season'?' · 시즌 부적 장착 중이라 +10%':'')+'</p>';
+    body.innerHTML+=arenaHtml();
+    wireArenaClaimButtons(body);
     var claimBtn=$('leagueClaimBtn');
     if(claimBtn)claimBtn.addEventListener('click',claimSeasonLeagueReward);
   }
@@ -16744,12 +16957,13 @@ renderAvatarPickers();
         var anteNow=tourneyAnteForHand(tourney.hands+1);
         var anteLv=Math.floor(tourney.hands/4)+1;
         var meE=myEntrant();
-        hud.innerHTML='<span class="tourney-hud-line" title="'+tourney.name+' · 테이블 '+tourney.tableCount+'개">🏆 생존 <b>'+aliveNow+'/100명</b> · <b>'+myChipRank()+'위</b>'
+        var nextCp=null;
+        TOURNEY_CHECKPOINTS.forEach(function(cp){if(!nextCp&&aliveNow>cp.alive&&(!tourney.checkpointsHit||tourney.checkpointsHit.indexOf(cp.alive)<0))nextCp=cp;});
+        hud.innerHTML='<span class="tourney-hud-line" title="'+tourney.name+' · 테이블 '+tourney.tableCount+'개 · 턴 제한 '+(tourney.timeLimitSec||20)+'초 · 앤티 '+fmt(anteNow)+'냥">🏆 생존 <b>'+aliveNow+'/100</b> · <b>'+myChipRank()+'위</b>'
           +(aliveNow<=5?' · <b>👑 파이널</b>':'')
-          +' · 앤티 <b>'+fmt(anteNow)+'냥</b> · '
-          +(aliveNow<=TOURNEY_PRIZE_RANKS
-            ?'✅ 상금권 안'
-            :'상금권까지 <b>'+(aliveNow-TOURNEY_PRIZE_RANKS)+'명</b>')
+          +' · 앤티 <b>'+fmt(anteNow)+'</b> · ⏱<b>'+(tourney.timeLimitSec||20)+'초</b> · '
+          +(aliveNow<=TOURNEY_PRIZE_RANKS?'✅ 상금권':'상금권까지 <b>'+(aliveNow-TOURNEY_PRIZE_RANKS)+'명</b>')
+          +(nextCp?' · 🏁<b>'+(aliveNow-nextCp.alive)+'명</b>':' · 🏁완료')
           +'</span>';
         hud.classList.remove('hidden');
         if(statusBtn)statusBtn.classList.remove('hidden');
@@ -17015,6 +17229,72 @@ renderAvatarPickers();
       if(ko)defEl.classList.add('ko');
     },2000);
   }
+
+  /* V57 보스 페이즈·특수 규칙·대사·주간 보스·격파 전리품.
+     페이즈와 특수 규칙은 HP 데미지 배율에만 적용되며, 카드 확률·족보·승률은
+     전혀 바뀌지 않는다. 특수 규칙은 나와 보스 양쪽에 똑같이 적용된다. */
+  function bossPhaseOf(hp,maxHp){
+    var pct=maxHp>0?hp/maxHp:0;
+    if(pct<=0.33)return 3;
+    if(pct<=0.66)return 2;
+    return 1;
+  }
+  function bossPhaseLabel(phase){
+    return phase===3?'페이즈 3 · 광폭화':(phase===2?'페이즈 2 · 각성':'페이즈 1');
+  }
+  function bossDefOf(id){
+    var found=null;
+    BOSSES.forEach(function(b){if(b.id===id)found=b;});
+    return found;
+  }
+  function bossRuleMult(atkScore,atkPlayer,combo,handLabel){
+    if(!boss||!boss.rule)return {mult:1,label:''};
+    var key=atkScore?atkScore.key:'';
+    var hit=false;
+    if(boss.rule.id==='pressure')hit=!atkScore;
+    else if(boss.rule.id==='allin')hit=!!(atkPlayer&&atkPlayer.allIn);
+    else if(boss.rule.id==='kkeut')hit=(key==='normal'||key==='ten46');
+    else if(boss.rule.id==='combo')hit=combo>=3;
+    else if(boss.rule.id==='special')hit=(key==='ttangjabi'||key==='nareugi'||handLabel==='나르기');
+    if(!hit)return {mult:1,label:''};
+    var mult={pressure:1.3,allin:1.2,kkeut:1.2,combo:1.15,special:1.5}[boss.rule.id]||1;
+    return {mult:mult,label:'특수 규칙 「'+boss.rule.name+'」 발동'};
+  }
+  function bossPhaseMult(attackerIsMe,phase){
+    if(attackerIsMe)return phase===3?1.15:1; /* 광폭화 땐 약점 노출 */
+    return phase===3?1.2:(phase===2?1.1:1);
+  }
+  function bossSay(kind){
+    if(!boss)return;
+    var def=bossDefOf(boss.id);
+    var line=def&&def.lines?def.lines[kind]:'';
+    if(line)boss.speech=line;
+  }
+  function celebrateFx(colors,count){
+    var layer=$('victoryFx'); if(!layer)return;
+    layer.innerHTML='';
+    for(var i=0;i<(count||48);i++){
+      var el=document.createElement('i');
+      el.style.left=(Math.random()*100)+'vw';
+      el.style.background=colors[i%colors.length];
+      el.style.animationDelay=(Math.random()*0.5)+'s';
+      el.style.transform='rotate('+(Math.random()*360)+'deg)';
+      layer.appendChild(el);
+    }
+    setTimeout(function(){layer.innerHTML='';},2800);
+  }
+  function weeklyBossInfo(){
+    /* 해금한 보스 중에서 이번 주 상대를 정한다(새 플레이어도 바로 도전 가능) */
+    var wk=weekKeyOf(new Date(todayStr()+'T00:00:00Z'));
+    var unlocked=BOSSES.filter(function(b,idx){return bossUnlocked(idx);});
+    if(!unlocked.length)unlocked=[BOSSES[0]];
+    var seed=0; for(var i=0;i<wk.length;i++)seed=(seed*31+wk.charCodeAt(i))%997;
+    var def=unlocked[seed%unlocked.length];
+    var claimed=!!(S.bossWeekly&&S.bossWeekly.week===wk&&S.bossWeekly.claimed);
+    return {week:wk,def:def,claimed:claimed,
+      hp:Math.round(def.hp*1.25),prize:Math.floor(def.prize*1.5),
+      bonusShards:3};
+  }
   function renderBossArena(){
     var arena=$('bossArena'); if(!arena)return;
     if(!boss){arena.classList.add('hidden');return;}
@@ -17025,7 +17305,17 @@ renderAvatarPickers();
     var bossName=(opp&&opp.name)||boss.name;
     function setText(id,t){var el=$(id);if(el&&el.textContent!==t)el.textContent=t;}
     setText('bossRoundLabel',boss.over?'FINISH':'ROUND '+(boss.hands+1));
-    setText('bossArenaTitle',boss.stage+'단계 보스전 · '+boss.name+' · '+boss.styleName);
+    setText('bossArenaTitle',(boss.weekly?'🗓 주간 보스전 · ':'')+boss.stage+'단계 보스전 · '+boss.name+' · '+boss.styleName);
+    var phase=boss.phase||bossPhaseOf(boss.hp,boss.maxHp);
+    setText('bossPhaseLabel',boss.over?(boss.wonFight?'K.O. 승리':'K.O. 패배'):bossPhaseLabel(phase));
+    arena.classList.toggle('phase-2',!boss.over&&phase===2);
+    arena.classList.toggle('phase-3',!boss.over&&phase===3);
+    arena.classList.toggle('victory',!!(boss.over&&boss.wonFight));
+    var speechEl=$('bossSpeech');
+    if(speechEl){
+      if(boss.speech){speechEl.innerHTML='<b>'+escHtml(boss.name)+'</b> “'+escHtml(boss.speech)+'”';speechEl.classList.remove('hidden');}
+      else speechEl.classList.add('hidden');
+    }
     setText('bossPrizeLabel','상금 '+fmt(boss.prize)+'냥');
     setText('bossMyHpName',myName); setText('bossHpName',bossName);
     setText('bossMyHpNum',Math.max(0,boss.myHp)+'/'+boss.myMaxHp);
@@ -17059,7 +17349,7 @@ renderAvatarPickers();
     var koBar=$('bossKoBar');
     if(koBar){
       koBar.classList.toggle('hidden',!boss.over);
-      if(boss.over)setText('bossKoText',boss.wonFight?'K.O. 승리!':'K.O. 패배');
+      if(boss.over)setText('bossKoText',boss.wonFight?'🎉 K.O. 승리!':'K.O. 패배');
     }
     var fMe=$('bossFighterMe'), fBoss=$('bossFighterBoss');
     var koShown=boss.over&&(!boss.koAt||Date.now()-boss.koAt>1000);
@@ -17103,6 +17393,14 @@ renderAvatarPickers();
       if(!attackerIsMe)mult*=boss.atk||1;
       var atkPlayer=attackerIsMe?me:opp;
       if(atkPlayer&&atkPlayer.allIn){mult*=1.2;note=(note?note+' ':'')+'올인 버프 +20%';}
+      var phaseBefore=boss.phase||1;
+      var phaseMult=bossPhaseMult(attackerIsMe,phaseBefore);
+      if(phaseMult!==1){
+        mult*=phaseMult;
+        note=(note?note+' ':'')+(attackerIsMe?'광폭화 약점 노출 +15%':(phaseBefore===3?'광폭화 공격 +20%':'각성 공격 +10%'));
+      }
+      var ruleRes=bossRuleMult(attackerIsMe?me.score:(opp?opp.score:null),atkPlayer,combo,handLabel);
+      if(ruleRes.mult!==1){mult*=ruleRes.mult;note=(note?note+' ':'')+ruleRes.label;}
       dmg=Math.max(1,Math.round(def.dmg*mult));
       if(attackerIsMe){boss.hp-=dmg;boss.wins+=1;}else{boss.myHp-=dmg;boss.losses+=1;}
       var atkName=attackerIsMe?'나':boss.name;
@@ -17110,6 +17408,22 @@ renderAvatarPickers();
         +(crit?'크리티컬! ':'')+(combo>=2?combo+'연타 콤보! ':'')+'<b>'+dmg+' 데미지</b>'
         +(note?' · '+escHtml(note):'')+'<br>HP 나 '+Math.max(0,boss.myHp)+'/'+boss.myMaxHp+' : 보스 '+Math.max(0,boss.hp)+'/'+boss.maxHp;
       questMsgs.push('🥊 '+atkName+' '+handLabel+' '+def.skill+' '+dmg+' 데미지 · HP 나 '+Math.max(0,boss.myHp)+' : 보스 '+Math.max(0,boss.hp));
+      /* 대사: 큰 피해·보스 콤보 때만 바꿔 도배를 막는다 */
+      if(attackerIsMe&&(crit||dmg>=26))bossSay('hurt');
+      else if(!attackerIsMe&&combo>=2)bossSay('taunt');
+      /* 페이즈 전환 연출 (K.O.면 종료 연출이 우선) */
+      var phaseAfter=bossPhaseOf(boss.hp,boss.maxHp);
+      if(phaseAfter>(boss.phase||1)&&boss.hp>0&&boss.myHp>0){
+        boss.phase=phaseAfter;
+        bossSay(phaseAfter===3?'phase3':'phase2');
+        boss.lastLog+='<br><b>⚡ '+bossPhaseLabel(phaseAfter)+'!</b> '
+          +(phaseAfter===3?'보스 공격 +20%, 대신 약점이 드러나 내 공격 +15%.':'보스 공격 +10%.');
+        questMsgs.push('⚡ 보스 '+bossPhaseLabel(phaseAfter)+' 돌입');
+        toast('⚡ '+boss.name+' '+bossPhaseLabel(phaseAfter)+'! '+(phaseAfter===3?'보스 공격 +20% · 내 공격 +15%(약점 노출)':'보스 공격 +10%'));
+        if(window.__dealerSay)window.__dealerSay(boss.name+' 페이즈 '+(phaseAfter)+'! 분위기가 바뀌었소!',{force:true,mood:'surprised',cooldown:4000});
+        var arenaEl=$('bossArena');
+        if(arenaEl){arenaEl.classList.remove('shake');void arenaEl.offsetWidth;arenaEl.classList.add('shake');}
+      }
     }
     var finished=boss.hp<=0||boss.myHp<=0||boss.hands>=BOSS_MAX_HANDS||g.phase==='gameover';
     var expBonus=0;
@@ -17124,7 +17438,41 @@ renderAvatarPickers();
       boss.wonFight=fightWon;
       window.__rpgBossFightOver=true;
       if(fightWon){
+        bossSay('defeat');
+        celebrateFx(['#facc15','#fde047','#ef4444','#fff7dc'],64);
+        if(window.__dealerSay)window.__dealerSay('보스 격파! 대단하시구만, 손님!',{force:true,mood:'cheer',ms:3200,cooldown:4000});
         S.bossWins=(S.bossWins||0)+1;
+        if(!S.bossRecords||typeof S.bossRecords!=='object')S.bossRecords={};
+        var rec=S.bossRecords[boss.id]||{wins:0,fastest:0,bestHpPct:0};
+        rec.wins+=1;
+        if(!rec.fastest||boss.hands<rec.fastest)rec.fastest=boss.hands;
+        rec.bestHpPct=Math.max(rec.bestHpPct,Math.round(Math.max(0,boss.myHp)/boss.myMaxHp*100));
+        S.bossRecords[boss.id]=rec;
+        if(!Array.isArray(S.bossTrophies))S.bossTrophies=[];
+        var trophyNew=S.bossTrophies.indexOf(boss.id)<0;
+        if(trophyNew)S.bossTrophies.push(boss.id);
+        var trophyNote='';
+        var bossDef=bossDefOf(boss.id);
+        if(bossDef&&bossDef.trophy){
+          if(!Array.isArray(S.cosmeticOwned))S.cosmeticOwned=[];
+          if(S.cosmeticOwned.indexOf(bossDef.trophy.cosmeticKey)<0){
+            S.cosmeticOwned.push(bossDef.trophy.cosmeticKey);
+            trophyNote='<br>🏺 격파 전리품 「'+escHtml(bossDef.trophy.name)+'」 수집! 꾸미기 「'+escHtml(bossDef.trophy.cosmeticName)+'」 해금';
+          }else{
+            S.shards=(S.shards||0)+1;
+            trophyNote='<br>🏺 전리품 「'+escHtml(bossDef.trophy.name)+'」 보유 중이라 수집 조각 +1';
+          }
+        }
+        var weeklyNote='';
+        if(boss.weekly){
+          var wkInfo=weeklyBossInfo();
+          if(!S.bossWeekly||S.bossWeekly.week!==wkInfo.week||!S.bossWeekly.claimed){
+            S.bossWeekly={week:wkInfo.week,wins:((S.bossWeekly&&S.bossWeekly.week===wkInfo.week)?S.bossWeekly.wins:0)+1,claimed:true,lastBossId:boss.id};
+            S.bossWeeklyWins=(S.bossWeeklyWins||0)+1;
+            S.shards=(S.shards||0)+wkInfo.bonusShards;
+            weeklyNote='<br>🗓 주간 보스 격파! 수집 조각 +'+wkInfo.bonusShards+' (이번 주 보상 수령 완료)';
+          }
+        }
         if(!Array.isArray(S.bossCleared))S.bossCleared=[];
         var firstClear=S.bossCleared.indexOf(boss.id)<0;
         if(firstClear)S.bossCleared.push(boss.id);
@@ -17138,9 +17486,11 @@ renderAvatarPickers();
           +(dailyBonus>0?' + 오늘 첫 승리 보너스 '+fmt(dailyBonus)+'냥 (하루 1회)':'')
           +(firstClear?'<br>칭호 「'+escHtml(boss.rewardTitle)+'」 획득!':'')
           +(nextBoss&&firstClear?'<br>다음 단계 '+nextBoss.stage+'단계 보스 '+escHtml(nextBoss.name)+' ('+escHtml(nextBoss.styleName)+') 해금!':'')
+          +trophyNote+weeklyNote
           +'<br>로비로 나가면 자본금에 반영됩니다.';
         questMsgs.push('👹 보스 '+boss.name+' K.O. 격파! 상금 '+fmt(boss.prize+dailyBonus)+'냥'+(firstClear?' · 칭호 「'+boss.rewardTitle+'」':''));
       }else{
+        bossSay('win');
         sessionBonus-=boss.fee; syncWalletFromGame();
         boss.lastLog='<b>K.O. 패배…</b> 보스 '+escHtml(boss.name)+'에게 졌습니다. 위약금 '+fmt(boss.fee)+'냥이 자본금에서 빠집니다.';
         questMsgs.push('👹 보스 '+boss.name+'에게 K.O. 패배 · 위약금 '+fmt(boss.fee)+'냥');
@@ -17154,11 +17504,26 @@ renderAvatarPickers();
 
   /* ---------- 보스전 ---------- */
   var BOSSES=[
-    {id:'jjak',stage:1,name:'짝귀',title:'소리의 달인',style:'coward',styleName:'겁쟁이형',styleDesc:'패가 약하면 금방 다이합니다. 크게 압박하면 물러섭니다.',level:1,fee:5000,prize:40000,dailyBonus:20000,aiChips:200000,hp:100,atk:0.9,avatar:'ai_jjak',img:'assets/boss-stage-1.webp',rewardTitle:'귀 밝은 승부사'},
-    {id:'kwak',stage:2,name:'곽철용',title:'묻고 더블의 제왕',style:'bluff',styleName:'허세형',styleDesc:'약한 패로도 크게 베팅해 겁을 줍니다. 허세에 말리지 마세요.',level:2,fee:15000,prize:100000,dailyBonus:30000,aiChips:350000,hp:120,atk:1.0,avatar:'ai_kwak',img:'assets/boss-stage-2.webp',rewardTitle:'허세를 꺾은 자'},
-    {id:'pyeong',stage:3,name:'평경장',title:'정석의 고수',style:'calc',styleName:'계산형',styleDesc:'판돈과 승률을 계산해 정석대로 칩니다. 무리한 베팅은 통하지 않습니다.',level:3,fee:30000,prize:200000,dailyBonus:50000,aiChips:550000,hp:140,atk:1.05,avatar:'ai_pyeong',img:'assets/boss-stage-3.webp',rewardTitle:'계산을 읽은 자'},
-    {id:'goni',stage:4,name:'고니',title:'승부사',style:'gambler',styleName:'승부사형',styleDesc:'기세를 타면 올인까지 밀어붙이는 예측 불가형입니다.',level:5,fee:60000,prize:400000,dailyBonus:80000,aiChips:800000,hp:165,atk:1.1,avatar:'ai_goni',img:'assets/boss-stage-4.webp',rewardTitle:'승부사를 넘은 자'},
-    {id:'agwi',stage:5,name:'아귀',title:'전설의 타짜',style:'reader',styleName:'패읽기형',styleDesc:'내 베팅 패턴을 읽고 정확히 대응합니다. 같은 패턴을 반복하지 마세요.',level:7,fee:120000,prize:900000,dailyBonus:150000,aiChips:1200000,hp:200,atk:1.2,avatar:'ai_agwi',img:'assets/boss-stage-5.webp',rewardTitle:'아귀를 꺾은 전설'}
+    {id:'jjak',stage:1,name:'짝귀',title:'소리의 달인',style:'coward',styleName:'겁쟁이형',styleDesc:'패가 약하면 금방 다이합니다. 크게 압박하면 물러섭니다.',level:1,fee:5000,prize:40000,dailyBonus:20000,aiChips:200000,hp:100,atk:0.9,avatar:'ai_jjak',img:'assets/boss-stage-1.webp',rewardTitle:'귀 밝은 승부사',
+      rule:{id:'pressure',name:'압박 우세',desc:'상대가 다이해 이긴 판은 데미지 +30% (양쪽 동일 적용)'},
+      trophy:{name:'짝귀의 귀걸이',cosmeticKey:'nameplate:teal',cosmeticName:'청록 이름표'},
+      lines:{intro:'내 귀는 패 섞는 소리까지 듣는다. 겁나면 지금 접어라.',phase2:'…귀가 울린다. 이제부터 진심으로 듣겠다.',phase3:'소리가, 소리가 너무 크다! 물러서지 않겠다!',hurt:'윽… 그 패, 소리가 달랐다.',taunt:'들린다, 네 심장 소리가. 겁먹었구나.',defeat:'귀가… 먹먹하다. 네가 이겼다.',win:'거봐라, 다 들린다고 했지.'}},
+    {id:'kwak',stage:2,name:'곽철용',title:'묻고 더블의 제왕',style:'bluff',styleName:'허세형',styleDesc:'약한 패로도 크게 베팅해 겁을 줍니다. 허세에 말리지 마세요.',level:2,fee:15000,prize:100000,dailyBonus:30000,aiChips:350000,hp:120,atk:1.0,avatar:'ai_kwak',img:'assets/boss-stage-2.webp',rewardTitle:'허세를 꺾은 자',
+      rule:{id:'allin',name:'허세 간파',desc:'올인으로 이긴 판은 데미지 추가 +20% (양쪽 동일 적용)'},
+      trophy:{name:'곽철용의 부채',cosmeticKey:'bubble:night',cosmeticName:'한밤 말풍선'},
+      lines:{intro:'묻고 더블로 가! 쫄리면 뒈지시든가.',phase2:'허, 제법이네. 판을 더 키워볼까?',phase3:'더블, 더블, 더블! 끝까지 간다!',hurt:'어쭈… 이건 예상 못 했네.',taunt:'쫄았지? 얼굴에 다 써 있어.',defeat:'…묻고 더블, 내가 졌다.',win:'허세도 실력이야, 이 사람아.'}},
+    {id:'pyeong',stage:3,name:'평경장',title:'정석의 고수',style:'calc',styleName:'계산형',styleDesc:'판돈과 승률을 계산해 정석대로 칩니다. 무리한 베팅은 통하지 않습니다.',level:3,fee:30000,prize:200000,dailyBonus:50000,aiChips:550000,hp:140,atk:1.05,avatar:'ai_pyeong',img:'assets/boss-stage-3.webp',rewardTitle:'계산을 읽은 자',
+      rule:{id:'kkeut',name:'정석 붕괴',desc:'끗 족보로 이긴 판은 데미지 +20% (양쪽 동일 적용)'},
+      trophy:{name:'평경장의 주판',cosmeticKey:'chipTrail:moon',cosmeticName:'달빛 칩 궤적'},
+      lines:{intro:'감정은 빼고, 계산으로 승부합시다.',phase2:'계산이 어긋나기 시작했군요. 다시 셉니다.',phase3:'확률이… 제 편이 아니군요. 그래도 정석대로 갑니다.',hurt:'그 수는 계산에 없었습니다.',taunt:'무리한 베팅은 결국 손해입니다.',defeat:'계산을 읽혔습니다. 인정합니다.',win:'정석은 배신하지 않습니다.'}},
+    {id:'goni',stage:4,name:'고니',title:'승부사',style:'gambler',styleName:'승부사형',styleDesc:'기세를 타면 올인까지 밀어붙이는 예측 불가형입니다.',level:5,fee:60000,prize:400000,dailyBonus:80000,aiChips:800000,hp:165,atk:1.1,avatar:'ai_goni',img:'assets/boss-stage-4.webp',rewardTitle:'승부사를 넘은 자',
+      rule:{id:'combo',name:'승부사의 기세',desc:'3연타 콤보부터 데미지 추가 +15% (양쪽 동일 적용)'},
+      trophy:{name:'승부사의 엽전',cosmeticKey:'victory:gold',cosmeticName:'황금 승리 연출'},
+      lines:{intro:'한 판에 인생 거는 거, 그게 승부지.',phase2:'기세가 넘어갔네. 재밌어지겠어.',phase3:'여기서 접으면 승부사가 아니지!',hurt:'좋아, 그 패… 인정한다.',taunt:'기세는 내 쪽이다. 따라올 수 있겠어?',defeat:'졌네. 깨끗하게 인정한다.',win:'승부는 기세야. 기억해 둬.'}},
+    {id:'agwi',stage:5,name:'아귀',title:'전설의 타짜',style:'reader',styleName:'패읽기형',styleDesc:'내 베팅 패턴을 읽고 정확히 대응합니다. 같은 패턴을 반복하지 마세요.',level:7,fee:120000,prize:900000,dailyBonus:150000,aiChips:1200000,hp:200,atk:1.2,avatar:'ai_agwi',img:'assets/boss-stage-5.webp',rewardTitle:'아귀를 꺾은 전설',
+      rule:{id:'special',name:'패읽기 역이용',desc:'땡잡이·나르기로 이긴 판은 데미지 +50% (양쪽 동일 적용)'},
+      trophy:{name:'아귀의 도깨비 방망이',cosmeticKey:'dealer:boss5',cosmeticName:'아귀 딜러'},
+      lines:{intro:'네 패턴은 이미 다 읽었다. 시작해라.',phase2:'패턴이 바뀌었군. 다시 읽겠다.',phase3:'읽히지 않아… 이런 상대는 오랜만이다!',hurt:'…그 패를 숨기고 있었나.',taunt:'다음 수도 보인다. 포기해라.',defeat:'전설이… 꺾이는군. 네가 새 전설이다.',win:'패를 읽는 자를 이길 수는 없다.'}}
   ];
   function bossUnlocked(idx){
     if(idx<=0)return true;
@@ -17218,25 +17583,36 @@ renderAvatarPickers();
       }
     },300);
   }
-  function enterBoss(id){
+  function enterBoss(id,opts){
+    opts=opts||{};
     var b=null,idx=-1; BOSSES.forEach(function(x,i){if(x.id===id){b=x;idx=i;}});
     if(!b||(boss&&!boss.over))return;
     if(!bossUnlocked(idx)){toast('이전 단계 보스 '+BOSSES[idx-1].name+'을(를) 먼저 격파해야 열립니다.'); return;}
     if(S.level<b.level){toast('보스 '+b.name+'은 Lv.'+b.level+'부터 도전할 수 있습니다.'); return;}
     if(S.wallet<b.fee+2000){toast('자본금이 부족합니다. 참가비 '+fmt(b.fee)+'냥이 필요합니다.'); return;}
+    var weekly=!!opts.weekly;
+    var wkInfo=weekly?weeklyBossInfo():null;
+    if(weekly&&wkInfo.claimed){toast('이번 주 주간 보스 보상은 이미 받았습니다. 다음 주에 새 상대가 옵니다.'); return;}
+    if(weekly&&wkInfo.def.id!==b.id){toast('이번 주 주간 보스는 '+wkInfo.def.name+'입니다.'); return;}
     S.wallet-=b.fee; save();
     var myMaxHp=100+Math.min(30,Math.max(0,(S.level-1)*3));
+    var bossHp=weekly?wkInfo.hp:b.hp;
+    var bossPrize=weekly?wkInfo.prize:b.prize;
     boss={id:b.id,stage:b.stage,name:b.name,title:b.title,style:b.style,styleName:b.styleName,
-      fee:b.fee,prize:b.prize,dailyBonus:b.dailyBonus,rewardTitle:b.rewardTitle,aiChips:b.aiChips,avatar:b.avatar,atk:b.atk,
+      fee:b.fee,prize:bossPrize,dailyBonus:b.dailyBonus,rewardTitle:b.rewardTitle,aiChips:b.aiChips,avatar:b.avatar,
+      atk:b.atk+(weekly?0.05:0),rule:b.rule,weekly:weekly,phase:1,speech:(b.lines?b.lines.intro:''),
       wins:0,losses:0,hands:0,claimed:false,over:false,wonFight:false,
-      hp:b.hp,maxHp:b.hp,myHp:myMaxHp,myMaxHp:myMaxHp,comboMe:0,comboBoss:0,lastAttacker:'',
-      lastLog:b.styleName+' 보스 '+escHtml(b.name)+' · '+escHtml(b.styleDesc)+'<br>패를 이기면 족보 스킬로 공격합니다. 상대 HP를 0으로 만들면 K.O.!'};
+      hp:bossHp,maxHp:bossHp,myHp:myMaxHp,myMaxHp:myMaxHp,comboMe:0,comboBoss:0,lastAttacker:'',
+      lastLog:(weekly?'🗓 <b>주간 보스전</b> · HP +25% · 상금 +50% · 격파 시 조각 +'+wkInfo.bonusShards+'<br>':'')
+        +b.styleName+' 보스 '+escHtml(b.name)+' · '+escHtml(b.styleDesc)
+        +'<br>특수 규칙 「'+escHtml(b.rule.name)+'」 '+escHtml(b.rule.desc)
+        +'<br>HP 66% 이하 페이즈 2(보스 공격 +10%), 33% 이하 페이즈 3(보스 +20% · 내 공격 +15%). 카드 확률·승률은 그대로입니다.'};
     window.__rpgAiChips=b.aiChips;
     window.__rpgBossFight=true; window.__rpgBossFightOver=false; window.__rpgBossStyle=b.style;
     var m=$('rpgBossModal'); if(m)m.classList.add('hidden');
     render();
-    toast('🥊 '+b.stage+'단계 보스 '+b.name+' ('+b.styleName+') 격투전 시작! 내 HP '+myMaxHp+' : 보스 HP '+b.hp);
-    startSpecialGame({seats:2,mode:3,forceAi:b.name,enterIco:'🥊',enterLabel:b.stage+'단계 보스 '+b.name+' 테이블로 입장 중…',enterSub:'방을 만들지 않고 바로 보스전 테이블에 앉습니다. 1:1 격투전'},function(){
+    toast('🥊 '+(weekly?'🗓 주간 보스전 · ':'')+b.stage+'단계 보스 '+b.name+' ('+b.styleName+') 격투전 시작! 내 HP '+myMaxHp+' : 보스 HP '+bossHp);
+    startSpecialGame({seats:2,mode:3,forceAi:b.name,enterIco:'🥊',enterLabel:b.stage+'단계 보스 '+b.name+' 테이블로 입장 중…',enterSub:'방을 만들지 않고 바로 보스전 테이블에 앉습니다. 1:1 격투전 · 특수 규칙 「'+b.rule.name+'」'},function(){
       S.wallet+=b.fee; boss=null; window.__rpgBossFight=false; window.__rpgBossFightOver=false; window.__rpgBossStyle=null; save(); render();
       toast('보스전을 여는 데 실패해 참가비를 돌려드렸습니다.');
     });
@@ -17317,19 +17693,33 @@ renderAvatarPickers();
   function renderBosses(){
     var body=$('rpgBossBody'); if(!body)return;
     var dailyReady=S.bossDailyDate!==todayStr();
-    body.innerHTML=BOSSES.map(function(b,idx){
+    var wk=weeklyBossInfo();
+    var wkPoor=S.wallet<wk.def.fee+2000;
+    var weeklyHtml='<div class="boss-stage-card boss-weekly-card">'
+      +'<img loading="lazy" decoding="async" src="'+wk.def.img+'" alt="'+escHtml(wk.def.name)+'">'
+      +'<div class="t-info"><b>🗓 이번 주 주간 보스 · '+wk.def.name+' · '+wk.def.title+'</b><span class="boss-rule-tag">'+escHtml(wk.def.rule.name)+'</span>'
+      +'<p>해금한 보스 중 매주 한 명이 강화되어 등장합니다. HP <b>'+wk.hp+'</b>(+25%) · K.O. 상금 <b>'+fmt(wk.prize)+'냥</b>(+50%) · 격파 시 수집 조각 <b>+'+wk.bonusShards+'</b>'
+      +'<br>참가비 <b>'+fmt(wk.def.fee)+'냥</b> · '+(wk.claimed?'이번 주 격파 보상 수령 완료 · 다음 주 새 상대':'이번 주 보상 미수령')
+      +'<br>누적 주간 보스 격파 '+(S.bossWeeklyWins||0)+'회</p></div>'
+      +'<button type="button" data-weekly-boss="'+wk.def.id+'" '+((wk.claimed||wkPoor)?'disabled':'')+'>'
+      +(wk.claimed?'격파 완료 ✓':(wkPoor?'자본금 부족':'주간 도전'))+'</button></div>';
+    body.innerHTML=weeklyHtml+BOSSES.map(function(b,idx){
       var unlocked=bossUnlocked(idx);
       var cleared=(S.bossCleared||[]).indexOf(b.id)>=0;
       var locked=!unlocked||S.level<b.level, poor=S.wallet<b.fee+2000;
       var btnLabel=!unlocked?(BOSSES[idx-1].name+' 격파 필요'):(S.level<b.level?'Lv.'+b.level+' 필요':(poor?'자본금 부족':(cleared?'다시 도전':'도전')));
       return '<div class="boss-stage-card'+(locked?' locked':'')+(cleared?' cleared':'')+'">'
         +'<img loading="lazy" decoding="async" src="'+b.img+'" alt="'+escHtml(b.name)+'">'
-        +'<div class="t-info"><b>'+b.stage+'단계 · '+b.name+' · '+b.title+'</b><span class="boss-style-tag">'+b.styleName+'</span>'+(cleared?' <b style="color:#4ade80">격파 ✓</b>':'')
-        +'<p>'+b.styleDesc+'<br>참가비 <b>'+fmt(b.fee)+'냥</b> · K.O. 상금 <b>'+fmt(b.prize)+'냥</b> · 보스 HP <b>'+b.hp+'</b> · 공격력 ×'+b.atk
-        +'<br>격파 칭호 「'+b.rewardTitle+'」'+(dailyReady?' · 오늘 첫 승리 보너스 <b>+'+fmt(b.dailyBonus)+'냥</b>':' · 오늘 보너스 수령 완료')+'</p></div>'
+        +'<div class="t-info"><b>'+b.stage+'단계 · '+b.name+' · '+b.title+'</b><span class="boss-style-tag">'+b.styleName+'</span><span class="boss-rule-tag">'+escHtml(b.rule.name)+'</span>'+(cleared?' <b style="color:#4ade80">격파 ✓</b>':'')
+        +'<p>'+b.styleDesc+'<br>특수 규칙 「'+escHtml(b.rule.name)+'」 '+escHtml(b.rule.desc)
+        +'<br>참가비 <b>'+fmt(b.fee)+'냥</b> · K.O. 상금 <b>'+fmt(b.prize)+'냥</b> · 보스 HP <b>'+b.hp+'</b> · 공격력 ×'+b.atk
+        +'<br>격파 칭호 「'+b.rewardTitle+'」 · 전리품 「'+escHtml(b.trophy.name)+'」'+(((S.bossTrophies||[]).indexOf(b.id)>=0)?' 수집 ✓':' (격파 시 '+escHtml(b.trophy.cosmeticName)+' 해금)')
+        +(function(){var r=(S.bossRecords||{})[b.id];return r&&r.wins?'<br>내 기록: '+r.wins+'승 · 최단 '+r.fastest+'라운드 · 최고 잔여 HP '+r.bestHpPct+'%':'';})()
+        +(dailyReady?' · 오늘 첫 승리 보너스 <b>+'+fmt(b.dailyBonus)+'냥</b>':' · 오늘 보너스 수령 완료')+'</p></div>'
         +'<button type="button" data-boss="'+b.id+'" '+((locked||poor)?'disabled':'')+'>'+btnLabel+'</button></div>';
     }).join('')
     +'<div class="loan-modal-meta">내 자본금 '+fmt(S.wallet)+'냥 · Lv.'+S.level+' · 내 HP '+(100+Math.min(30,Math.max(0,(S.level-1)*3)))+' (레벨업마다 +3) · 보스 격파 '+(S.bossCleared||[]).length+'/5단계 · 보스전 승리 '+S.bossWins+'회'
+    +'<br>페이즈: 보스 HP 66% 이하 페이즈 2(보스 공격 +10%), 33% 이하 페이즈 3 광폭화(보스 공격 +20% · 약점 노출로 내 공격 +15%). 특수 규칙은 양쪽에 똑같이 적용됩니다. 페이즈·규칙은 HP 데미지에만 적용되고 카드 확률·승률은 바뀌지 않습니다.'
     +'<br>하루 1회 도전 보상: 그날 첫 보스전 승리 시 단계별 보너스를 추가로 받습니다. 보스도 같은 덱·같은 규칙으로 치며, 성격은 베팅 판단에만 반영됩니다.</div>'
     +'<div class="skill-dex"><h4>족보별 격투 스킬</h4><div class="skill-dex-grid">'
     +BOSS_SKILL_ORDER.map(function(h){var d=BOSS_SKILLS[h];
@@ -17338,6 +17728,9 @@ renderAvatarPickers();
     +'</div><p style="font-size:12px;color:#bcd7c5;line-height:1.5;margin:7px 0 0">연속으로 이기면 콤보 데미지 +10%씩(최대 +30%), 상대보다 두 단계 이상 높은 족보로 이기면 크리티컬 ×1.5, 올인으로 이기면 +20%. 다이하면 압박 잽을 맞고, 나르기는 회피 반격, 다시하기는 양쪽 회피입니다. 최대 '+BOSS_MAX_HANDS+'라운드, 끝나면 HP 비율로 판정합니다.</p></div>';
     body.querySelectorAll('[data-boss]').forEach(function(btn){
       btn.addEventListener('click',function(){enterBoss(btn.getAttribute('data-boss'));});
+    });
+    body.querySelectorAll('[data-weekly-boss]').forEach(function(btn){
+      btn.addEventListener('click',function(){enterBoss(btn.getAttribute('data-weekly-boss'),{weekly:true});});
     });
   }
   var DEX_HANDS=['망통','1끗','2끗','3끗','4끗','5끗','6끗','7끗','8끗','9끗','1땡','2땡','3땡','4땡','5땡','6땡','7땡','8땡','9땡','장땡','13광땡','18광땡','38광땡','초광땡','땡잡이','나르기'];
@@ -17405,6 +17798,18 @@ renderAvatarPickers();
     openModal('rpgQuestModal',renderQuests);
   });
   wireModal('rpgBossBtn','rpgBossModal','rpgBossClose',renderBosses);
+  window.__bossTourneyState=function(){
+    var wk=weeklyBossInfo(), arena=ensureTourneyArena();
+    return {weeklyBoss:wk.def.id,weeklyWeek:wk.week,weeklyClaimed:wk.claimed,weeklyWins:S.bossWeeklyWins||0,
+      trophies:(S.bossTrophies||[]).slice(),bossRecords:S.bossRecords||{},
+      arena:{seasonKey:arena.seasonKey,points:arena.points,tier:arenaTier(arena.points).name,played:arena.played,bestRank:arena.bestRank,checkpoints:arena.checkpoints},
+      arenaPending:S.tourneyArenaPending,tourneyBestRank:S.tourneyBestRank||0,
+      checkpointTotal:S.tourneyCheckpointTotal||0,
+      checkpoints:TOURNEY_CHECKPOINTS.map(function(c){return c.alive;}),
+      bossPhase:boss?(boss.phase||1):0,bossWeekly:!!(boss&&boss.weekly),
+      tourneyTimeLimitSec:tourney?(tourney.timeLimitSec||0):0,
+      tourneyCheckpointsHit:tourney?(tourney.checkpointsHit||[]).slice():[]};
+  };
   var bossKoBtn=$('bossKoLeaveBtn');
   if(bossKoBtn)bossKoBtn.addEventListener('click',function(){
     if(window.__performLeaveRoom){window.__performLeaveRoom();return;}
@@ -18874,9 +19279,12 @@ renderAvatarPickers();
             :'AI 대전·대회·보스전에서 만나면 기록됩니다'};
       }))});
     cats.push({id:'boss',label:'보스',icon:'👺',items:BOSSES.map(function(b){
-      return {name:b.stage+'단계 '+b.name,owned:(S.bossCleared||[]).indexOf(b.id)>=0,
-        desc:b.title+' · 보스전에서 격파하면 기록되고 칭호 「'+b.rewardTitle+'」을 받습니다'};
-    })});
+      var r=(S.bossRecords||{})[b.id];
+      return {name:b.stage+'단계 '+b.name+' · 전리품 「'+b.trophy.name+'」',owned:(S.bossTrophies||[]).indexOf(b.id)>=0,
+        desc:b.title+' · 특수 규칙 「'+b.rule.name+'」 · 격파하면 칭호 「'+b.rewardTitle+'」와 꾸미기 「'+b.trophy.cosmeticName+'」을 받습니다'
+          +(r&&r.wins?' · 내 기록 '+r.wins+'승 · 최단 '+r.fastest+'라운드':'')};
+    }).concat([{name:'주간 보스 격파',owned:(S.bossWeeklyWins||0)>=1,
+      desc:'매주 바뀌는 강화 보스를 격파하면 기록됩니다 · 누적 '+(S.bossWeeklyWins||0)+'회'}])});
     var seasonItems=leagueTiers().map(function(t){
       return {name:t.name+' 등급',owned:best>=t.min,
         desc:'시즌 점수 '+fmt(t.min)+'점 달성 · 내 최고 기록 '+fmt(best)+'점'};
