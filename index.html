@@ -5296,6 +5296,69 @@ button.reward-locked{background:rgba(255,255,255,.07)!important;color:#9fb3a6!im
 <style id="collection-anchor-v66">
 #collectionRewardsSec,#collectionSetsSec,#collectionListSec{scroll-margin-top:64px}
 </style>
+
+<style id="result-next-hand-v67">
+/* V67 결과창: ✕만 보이지 않게, 스크롤 없이 항상 보이는 큰 [다음 판 시작] 고정 하단 버튼 */
+.v111-result-actions{
+  position:sticky;bottom:-16px;z-index:30;
+  margin:14px -16px -16px;
+  padding:12px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(180deg,rgba(10,18,13,.94),rgba(5,10,7,.99));
+  border-top:1.5px solid rgba(242,207,118,.55);
+  border-radius:0 0 20px 20px;
+  box-shadow:0 -14px 28px rgba(0,0,0,.55);
+}
+.v111-result-actions .result-next-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:100%;min-height:74px;padding:10px 12px;
+  border-radius:16px;cursor:pointer;word-break:keep-all;
+  background:linear-gradient(180deg,#ffe066,#f5a623)!important;
+  color:#2b1700!important;border:2px solid #fff3c4!important;
+  box-shadow:0 6px 0 #8a4d00,0 16px 32px rgba(0,0,0,.6),inset 0 2px rgba(255,255,255,.65)!important;
+}
+.v111-result-actions .result-next-btn .rn-main{font-size:24px;font-weight:1000;letter-spacing:1px;line-height:1.15}
+.v111-result-actions .result-next-btn small{font-size:12.5px;font-weight:900;line-height:1.35;opacity:.88;word-break:keep-all}
+.v111-result-actions .result-next-btn:disabled{
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07))!important;
+  color:#cfe3d4!important;border-color:rgba(255,255,255,.28)!important;
+  box-shadow:none!important;cursor:default;opacity:1!important;
+}
+.v111-result-actions .result-next-btn:disabled .rn-main{font-size:19px}
+/* 확인 버튼은 하단 닫기 숨김 규칙(modal-bottom-close)에 걸려도 결과창에서는 항상 보인다 */
+.v111-result-actions #v111ResultClose.modal-bottom-close{display:flex!important}
+.v111-result-actions .result-confirm-btn{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:48px;margin-top:9px;padding:8px 12px;
+  border-radius:13px;font-size:15px;font-weight:1000;cursor:pointer;word-break:keep-all;
+  background:rgba(255,255,255,.08)!important;color:#e8f2ea!important;
+  border:1.5px solid rgba(255,255,255,.3)!important;box-shadow:none!important;
+}
+@media(max-width:380px){
+  .v111-result-actions .result-next-btn{min-height:68px}
+  .v111-result-actions .result-next-btn .rn-main{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){.v111-result-actions .result-next-btn:active{transform:none}}
+/* 인원 추가·줄이기: 환경설정(게임 메뉴)이 아니라 게임 화면 HUD 바로 아래에 항상 보이게 */
+#game .seat-adjust-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:48px;padding:3px 8px 3px 12px;
+  background:rgba(7,20,14,.92);border:1.5px solid rgba(245,212,126,.5);
+  border-radius:12px;color:#fff6d8;font-size:13px;font-weight:900;
+  box-shadow:0 6px 16px rgba(0,0,0,.45);
+}
+#game .seat-adjust-bar #seatAdjustInfo{flex:1;min-width:0;word-break:keep-all;line-height:1.35}
+#game .seat-adjust-btns{display:flex;gap:6px;flex:0 0 auto}
+#game .seat-adjust-btns button{
+  min-height:44px;min-width:84px;padding:6px 10px;border-radius:11px;
+  font-size:14px;font-weight:1000;word-break:keep-all;cursor:pointer;
+}
+#game #decSeatBtn{background:linear-gradient(180deg,#374151,#111827)!important;color:#e5e7eb!important;border:1.5px solid rgba(255,255,255,.4)!important}
+#game #incSeatBtn{background:linear-gradient(180deg,#ffe066,#f5a623)!important;color:#2b1700!important;border:1.5px solid #fff3c4!important}
+@media(max-width:380px){
+  #game .seat-adjust-bar{font-size:12px;padding-left:9px}
+  #game .seat-adjust-btns button{min-width:72px;font-size:13px;padding:6px 7px}
+}
+</style>
 </head>
 <body>
 <div id="splashScreen" role="status" aria-label="요괴섯다 불러오는 중">
@@ -5739,11 +5802,11 @@ window.__startSeotdaFromTitle = function(){
         </div>
       </div>
 
-      <div id="seatAdjustBar" class="seat-adjust-bar">
+      <div id="seatAdjustBar" class="seat-adjust-bar" aria-label="인원 추가·줄이기">
         <span id="seatAdjustInfo">👥 정원 <b>3명</b></span>
         <div id="seatAdjustBtns" class="seat-adjust-btns">
-          <button type="button" id="decSeatBtn">- 인원</button>
-          <button type="button" id="incSeatBtn">+ 인원</button>
+          <button type="button" id="decSeatBtn" aria-label="인원 줄이기">− 인원 줄이기</button>
+          <button type="button" id="incSeatBtn" aria-label="인원 추가">+ 인원 추가</button>
         </div>
       </div>
 
@@ -5786,7 +5849,13 @@ window.__startSeotdaFromTitle = function(){
               <button type="button" id="highlightShareBtn">📤 공유하기</button>
             </div>
           </div>
-          <div style="margin-top:12px"><button type="button" id="v111ResultClose" style="width:100%">확인</button></div>
+          <div class="v111-result-actions">
+            <button type="button" id="resultNextHandBtn" class="result-next-btn" aria-label="다음 판 시작">
+              <span class="rn-main">▶ 다음 판 시작</span>
+              <small id="resultNextHandSub">결과를 확인했으면 바로 이어서 시작</small>
+            </button>
+            <button type="button" id="v111ResultClose" class="result-confirm-btn">확인 · 결과만 닫기</button>
+          </div>
         </div>
       </div>
 
@@ -12592,7 +12661,77 @@ function renderPrevHandRecord(g){
   }).join('');
 }
 
+/* 결과창 [다음 판 시작] 버튼 상태: 내가 선이면 카드 수 선택, AI 선이면 바로 시작,
+   다른 사람이 선이면 대기 표시. ✕/확인만으로 닫아야 하는 상황을 없앤다. */
+function syncResultNextButton(g){
+  const btn=$('resultNextHandBtn');if(!btn)return;
+  const sub=$('resultNextHandSub');
+  const mainEl=btn.querySelector('.rn-main');
+  const r=g?.lastResult;
+  const win=(g?.players||[]).find(p=>p.uid===g?.winnerUid);
+  let main='▶ 다음 판 시작',subText='결과를 확인했으면 바로 이어서 시작',disabled=false;
+  if(!g||!r||!['done','gameover'].includes(g.phase)||g.restartOccurred){
+    disabled=true;subText='판이 끝나면 여기서 바로 이어서 시작할 수 있어요';
+  }else if(window.__rpgTourneyMatchOver){
+    disabled=true;main='🏆 대회 종료';subText='대회 현황에서 최종 순위와 상금을 확인하세요';
+  }else if(window.__rpgBossFightOver){
+    disabled=true;main='🥊 보스전 종료';subText='아레나에서 결과를 확인하고 로비로 나가세요';
+  }else if(window.__rpgBossFight){
+    disabled=true;main='⏳ 다음 라운드 준비 중';subText='잠시 후 자동으로 이어집니다';
+  }else if(g.phase==='gameover'){
+    if(g.tourneyMode){disabled=true;main='🏆 대회 종료';subText='대회 현황에서 최종 순위와 상금을 확인하세요';}
+    else{main='▶ 새 경기로 다음 판 시작';disabled=!isHost;subText=isHost?'칩을 초기화하고 새 경기를 시작합니다':'방장이 새 경기를 시작할 수 있어요';}
+  }else if(win&&!win.isAI&&win.uid===uid){
+    subText='내가 선입니다 · 2장·3장 중 골라서 시작';
+  }else if(win&&win.isAI){
+    const mode=(g.nextHandPreview&&g.nextHandPreview.round===g.round)?g.nextHandPreview.mode:(g.mode||2);
+    if(isHost)subText=`선 ${win.name} · ${mode}장 섯다로 바로 시작 (기다리면 자동 시작)`;
+    else{disabled=true;main='⏳ 다음 판 자동 시작 중';subText=`선 ${win.name} · ${mode}장 섯다로 잠시 후 시작됩니다`;}
+  }else if(win){
+    disabled=true;main='⏳ 선이 다음 판 준비 중';subText=`${win.name}님이 2장·3장을 고르면 바로 시작됩니다`;
+  }else{
+    disabled=!isHost;subText=isHost?'바로 다음 판을 시작합니다':'방장이 다음 판을 시작합니다';
+  }
+  btn.disabled=disabled;
+  if(mainEl)mainEl.textContent=main;
+  if(sub)sub.textContent=subText;
+  btn.setAttribute('aria-label',main+' · '+subText);
+}
+let resultNextBusy=false;
+$('resultNextHandBtn')?.addEventListener('click',async()=>{
+  if(resultNextBusy)return;
+  const g=publicGame||hostState;
+  if(!g||!['done','gameover'].includes(g.phase)||g.restartOccurred)return;
+  const win=(g.players||[]).find(p=>p.uid===g.winnerUid);
+  /* 내가 이긴 판: 결과창을 닫으면 기존 2장/3장 선택 창이 바로 열린다 */
+  if(g.phase==='done'&&win&&!win.isAI&&win.uid===uid&&!window.__rpgBossFight&&!window.__rpgTourneyMatchOver){
+    $('v111ResultClose')?.click();
+    return;
+  }
+  if(!isHost||!hostState)return;
+  resultNextBusy=true;
+  const btn=$('resultNextHandBtn');
+  if(btn){btn.disabled=true;const m=btn.querySelector('.rn-main');if(m)m.textContent='다음 판 시작 중…';}
+  try{
+    /* 다음 판을 직접 시작하면 남겠다는 뜻이므로 나가기 예약을 취소한다 */
+    if(leaveReserved)clearLeaveReservation(false);
+    if(aiAutoNextTimer){clearTimeout(aiAutoNextTimer);aiAutoNextTimer=null;}
+    let mode=null;
+    if(g.phase==='done'&&win&&win.isAI&&hostState.nextHandPreview&&hostState.nextHandPreview.round===hostState.round){
+      mode=hostState.nextHandPreview.mode;
+      hostState.nextHandPreview=null;
+    }
+    const o=$('v111ResultOverlay');
+    if(o){o.dataset.manualKey='';o.classList.add('hidden');o.setAttribute('aria-hidden','true');}
+    await triggerNextHandAsHost(mode);
+  }finally{
+    resultNextBusy=false;
+    syncResultNextButton(publicGame||hostState);
+  }
+});
+
 function renderHandResult(g){
+  syncResultNextButton(g);
   const overlay=$('v111ResultOverlay');if(!overlay)return;
   const r=g?.lastResult;const show=!!(r&&(g.phase==='done'||g.phase==='gameover')&&!g.restartOccurred);
   const openBtn=$('v111ResultOpen');if(openBtn)openBtn.classList.toggle('hidden',!show);
@@ -22909,7 +23048,7 @@ refreshMood();
     move($('gameMenuMoneySec'),hud.querySelector('.game-top-actions'));
     move($('gameMenuMoneySec'),$('friendRoomBanner'));
   }
-  move($('gameMenuPlaySec'),$('seatAdjustBar'));
+  /* 인원 추가·줄이기는 메뉴(환경설정)로 옮기지 않는다 — 게임 화면 HUD 아래에 그대로 보이게 둔다 */
   move($('gameMenuPlaySec'),document.querySelector('.bottom-control-dock .utility-bar'));
   var gameSettingsBtn=document.createElement('button');
   gameSettingsBtn.type='button';
