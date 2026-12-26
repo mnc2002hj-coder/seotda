@@ -18,61 +18,39 @@
           ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
           ".validate": "newData.isBoolean()"
         },
-        "joinNonce": {
-          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
-          ".validate": "newData.isString() && newData.val().length <= 64"
-        },
         "settings": {
           ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
           "mode": {
-            ".validate": "newData.isNumber()"
+            ".validate": "newData.isNumber() && (newData.val() === 2 || newData.val() === 3)"
           },
           "seats": {
-            ".validate": "newData.isNumber()"
+            ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 5 && newData.val() % 1 === 0"
           },
           "roomKind": {
-            ".validate": "newData.isString() && (newData.val() === 'ai' || newData.val() === 'quick' || newData.val() === 'friend')"
+            ".validate": "newData.isString() && (newData.val() === 'ai' || newData.val() === 'quick' || newData.val() === 'friend') && (!data.exists() || newData.val() === data.val() || newData.val() === 'friend')"
           },
           "$other": {
             ".validate": false
           }
-        },
-        "pot": {
-          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
-          ".validate": "newData.isNumber()"
-        },
-        "round": {
-          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
-          ".validate": "newData.isNumber()"
         },
         "createdAt": {
           ".write": false,
           ".validate": "newData.isNumber()"
         },
         "updatedAt": {
-          ".write": "auth != null && (data.parent().child('hostUid').val() === auth.uid || newData.parent().child('players').child(auth.uid).exists())",
-          ".validate": "newData.isNumber() && newData.val() <= now + 300000"
-        },
-        "players": {
           ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
-          "$uid": {
-            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || ($uid === auth.uid && (data.exists() || data.parent().parent().child('isPrivate').val() === false)))",
-            "name": {
-              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
-            },
-            "online": {
-              ".validate": "newData.isBoolean()"
-            },
-            "avatarImg": {
-              ".validate": "newData.isString() && newData.val().length <= 70000"
-            },
-            "$other": {
-              ".validate": false
-            }
-          }
+          ".validate": "newData.isNumber() && newData.val() <= now + 300000"
         },
         "$other": {
           ".validate": false
+        },
+        "hostName": {
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+        },
+        "playerCount": {
+          ".write": "auth != null && (data.parent().child('hostUid').val() === auth.uid || newData.parent().child('players').child(auth.uid).exists())",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5 && newData.val() % 1 === 0"
         }
       }
     },
@@ -83,25 +61,27 @@
         "wins"
       ],
       "$uid": {
-        ".write": "auth != null && $uid === auth.uid",
-        ".validate": "newData.hasChildren(['name','wallet','wins','level','ts']) && (!data.exists() || newData.child('ts').val() >= data.child('ts').val() + 60000 || (newData.child('wallet').val() <= data.child('wallet').val() && newData.child('wins').val() <= data.child('wins').val() && newData.child('level').val() <= data.child('level').val()))",
+        ".write": false,
         "name": {
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
         },
         "wallet": {
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000 && (!data.exists() ? newData.val() <= 500000 : newData.val() <= data.val() + 300000)"
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000"
         },
         "wins": {
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && (!data.exists() ? newData.val() <= 100 : newData.val() <= data.val() + 3)"
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
         },
         "level": {
-          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 999 && (!data.exists() ? newData.val() <= 10 : newData.val() <= data.val() + 1)"
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 999"
         },
         "ts": {
           ".validate": "newData.isNumber() && newData.val() <= now + 300000"
         },
         "$other": {
           ".validate": false
+        },
+        "lastHandId": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
         }
       }
     },
@@ -131,8 +111,10 @@
           "$other": {
             ".validate": false
           }
-        }
-      }
+        },
+        ".read": "auth != null && ($uid === auth.uid || root.child('admins').child(auth.uid).val() === true)"
+      },
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true"
     },
     "cloudSaves": {
       "$uid": {
@@ -170,13 +152,13 @@
           ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
           ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
           "mode": {
-            ".validate": "newData.isNumber()"
+            ".validate": "newData.isNumber() && (newData.val() === 2 || newData.val() === 3)"
           },
           "seats": {
-            ".validate": "newData.isNumber()"
+            ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 5 && newData.val() % 1 === 0"
           },
           "roomKind": {
-            ".validate": "newData.isString() && (newData.val() === 'ai' || newData.val() === 'quick' || newData.val() === 'friend')"
+            ".validate": "newData.isString() && (newData.val() === 'ai' || newData.val() === 'quick' || newData.val() === 'friend') && (!data.exists() || newData.val() === data.val() || newData.val() === 'friend')"
           },
           "$other": {
             ".validate": false
@@ -211,7 +193,7 @@
           ".read": "auth != null && (data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
           "$uid": {
             ".read": "auth != null && ($uid === auth.uid || (data.parent().parent().child('hostUid').val() === auth.uid || (data.parent().parent().child('players').child(auth.uid).exists() && data.parent().parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true)))",
-            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || ($uid === auth.uid && newData.exists() && ((data.exists() && data.child('leftIntentionally').val() !== true) || data.parent().parent().child('isPrivate').val() === false)))",
+            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || ($uid === auth.uid && newData.exists() && ((data.exists() && data.child('leftIntentionally').val() !== true) || (data.parent().parent().child('isPrivate').val() === false && data.parent().numChildren() < (data.parent().parent().child('settings').child('seats').isNumber() ? data.parent().parent().child('settings').child('seats').val() : 5)))))",
             "name": {
               ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
             },
@@ -246,7 +228,26 @@
         },
         "game": {
           ".read": "auth != null && (data.parent().child('isPrivate').val() === false || data.parent().child('hostUid').val() === auth.uid || (data.parent().child('players').child(auth.uid).exists() && data.parent().child('players').child(auth.uid).child('leftIntentionally').val() !== true))",
-          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid"
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid",
+          ".validate": "newData.hasChildren(['phase','round','pot','players']) && (newData.child('phase').val() === 'bet' || newData.child('phase').val() === 'show' || newData.child('phase').val() === 'choose' || newData.child('phase').val() === 'done' || newData.child('phase').val() === 'gameover') && newData.child('round').isNumber() && newData.child('round').val() >= 0 && newData.child('round').val() <= 10000 && newData.child('pot').isNumber() && newData.child('pot').val() >= 0 && newData.child('pot').val() <= 20000000 && newData.child('players').numChildren() >= 1 && newData.child('players').numChildren() <= 5",
+          "phase": {
+            ".validate": "newData.isString() && (newData.val() === 'bet' || newData.val() === 'show' || newData.val() === 'choose' || newData.val() === 'done' || newData.val() === 'gameover')"
+          },
+          "round": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000"
+          },
+          "pot": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20000000"
+          },
+          "currentBet": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000000"
+          },
+          "mode": {
+            ".validate": "newData.isNumber() && (newData.val() === 2 || newData.val() === 3)"
+          },
+          "$other": {
+            ".validate": true
+          }
         },
         "private": {
           "$uid": {
@@ -302,7 +303,7 @@
               ".validate": "newData.isNumber()"
             },
             "units": {
-              ".validate": "newData.isNumber()"
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10"
             },
             "auto": {
               ".validate": "newData.isBoolean()"
@@ -317,7 +318,7 @@
               ".validate": "newData.isString() && newData.val().length <= 128"
             },
             "amount": {
-              ".validate": "newData.isNumber()"
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000000"
             }
           }
         },
@@ -325,7 +326,7 @@
           ".read": "auth != null && data.parent().child('hostUid').val() === auth.uid",
           "$uid": {
             ".read": "auth != null && ($uid === auth.uid || data.parent().parent().child('hostUid').val() === auth.uid)",
-            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || $uid === auth.uid)",
+            ".write": "auth != null && (data.parent().parent().child('hostUid').val() === auth.uid || ($uid === auth.uid && newData.exists() && newData.child('status').val() === 'pending' && (!data.exists() || data.child('status').val() === 'rejected')))",
             ".validate": "newData.hasChild('status')",
             "name": {
               ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
@@ -340,7 +341,7 @@
               ".validate": "newData.isString() && (newData.val() === 'pending' || newData.val() === 'rejected')"
             },
             "ts": {
-              ".validate": "newData.isNumber()"
+              ".validate": "newData.isNumber() && newData.val() <= now + 300000 && newData.val() >= now - 86400000"
             },
             "$other": {
               ".validate": false
@@ -403,6 +404,16 @@
       ".write": false
     },
     "serverBetLocks": {
+      ".read": false,
+      ".write": false
+    },
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && $uid === auth.uid",
+        ".write": false
+      }
+    },
+    "serverBetLedger": {
       ".read": false,
       ".write": false
     }

@@ -1,0 +1,16 @@
+{
+  "name": "요괴섯다 · 실시간 카드대전",
+  "short_name": "요괴섯다",
+  "description": "AI 타짜 대전과 친구 대전을 즐기는 요괴 섯다 카드 게임",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07140f",
+  "theme_color": "#07140f",
+  "icons": [
+    { "src": "assets/app-icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app-icon-yokai.webp", "sizes": "1024x1024", "type": "image/webp", "purpose": "any" }
+  ]
+}
