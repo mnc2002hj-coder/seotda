@@ -14,6 +14,9 @@
 <meta name="apple-mobile-web-app-title" content="요괴섯다">
 <meta name="theme-color" content="#07140f">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&display=swap">
 <title>요괴섯다 · 실시간 카드대전</title>
 <style>
 :root {
@@ -5538,6 +5541,313 @@ button.reward-locked{background:rgba(255,255,255,.07)!important;color:#9fb3a6!im
 }
 @media (prefers-reduced-motion:reduce){.player.seat-card .victory-speech{animation:none}}
 </style>
+<style id="hanok-cleanup-v70">
+/* V70 화면 정리: 한국 요괴·한옥 느낌으로 절제 — 적갈색 옻칠 · 차분한 금색 · 한지빛 글자.
+   로비는 한옥 등불 배경 위에 모드 카드만, 게임은 판돈·내 패·잭팟·자본금 한 줄 + 카드 + 베팅.
+   화려한 그라데이션·글로우·3D 그림자를 걷어내고 가는 금선 하나로 통일한다. 기능·데이터는 그대로. */
+:root{
+  --han-ink:#16100d; --han-panel:rgba(27,17,12,.93); --han-panel-2:rgba(20,13,10,.96);
+  --han-line:rgba(201,164,92,.38); --han-line-soft:rgba(201,164,92,.22);
+  --han-gold:#c9a45c; --han-gold-2:#e3c98a; --han-cream:#f3e9d2; --han-dim:#c8b294;
+  --han-red:#7a3320; --han-red-deep:#55220f; --han-pine:#2e4a3e;
+  --han-serif:"Noto Serif KR","Pretendard Variable",serif;
+}
+
+/* ---------- 첫 화면 ---------- */
+#titleScreen{
+  background:linear-gradient(180deg,rgba(16,10,7,.55) 0%,rgba(16,10,7,.08) 34%,rgba(16,10,7,.12) 62%,rgba(12,7,5,.82) 100%),
+    url(assets/title-hanok-lantern.webp) center 30%/cover no-repeat!important;background-color:#16100d!important}
+#titleScreen .title-top-brand{background:rgba(18,11,8,.66)!important;border:1px solid var(--han-line)!important;
+  border-radius:16px!important;box-shadow:none!important;backdrop-filter:blur(3px)}
+#titleScreen .title-main-logo-text{font-family:var(--han-serif);font-weight:800;color:var(--han-cream)!important;
+  letter-spacing:6px;text-shadow:0 2px 14px rgba(0,0,0,.7)!important}
+#titleScreen .title-logo-subline{color:var(--han-dim)!important;letter-spacing:5px}
+#enterGameStartBtn{
+  background:linear-gradient(180deg,#d9ba7d,#c9a45c)!important;color:#2a1c08!important;
+  border:1px solid #e8d5a8!important;box-shadow:0 10px 26px rgba(0,0,0,.55)!important;
+  font-family:var(--han-serif);font-weight:800}
+#enterGameStartBtn .gs-play{background:rgba(42,28,8,.14)!important;border-color:rgba(42,28,8,.4)!important}
+#enterGameStartBtn:active{transform:translateY(1px);box-shadow:0 5px 16px rgba(0,0,0,.55)!important}
+#splashScreen{background:#16100d!important;color:var(--han-cream)!important}
+#splashScreen b{font-family:var(--han-serif);letter-spacing:4px}
+
+/* ---------- 로비 첫 화면: 프로필 위, 모드 카드 아래, 가운데는 한옥 배경 ---------- */
+#lobby{
+  background-image:linear-gradient(180deg,rgba(18,11,8,.72) 0%,rgba(18,11,8,.34) 30%,rgba(18,11,8,.42) 58%,rgba(14,8,6,.92) 100%),
+    url(assets/title-hanok-lantern.webp)!important;
+  background-size:cover!important;background-position:center 26%!important;border:1px solid var(--han-line-soft)}
+.lobby-first{gap:10px;padding:12px 12px 14px}
+#lobby .first30-hero{margin-top:auto}
+#lobby .lobby-topbar{background:var(--han-panel)!important;border:1px solid var(--han-line)!important;
+  border-radius:14px;box-shadow:none!important}
+#lobby .portal-profile-meta b{color:var(--han-cream)}
+#lobby .portal-grade{background:none!important;border:1px solid var(--han-line-soft)!important;color:var(--han-dim)!important}
+#lobby .currency-pill{background:rgba(0,0,0,.42)!important;border:1px solid var(--han-line-soft)!important;
+  border-radius:999px;box-shadow:none!important}
+#lobby .currency-pill small{color:var(--han-dim)}
+#lobby .currency-pill b{color:var(--han-gold-2)}
+#lobby .coin-dot{background:rgba(201,164,92,.18)!important;color:var(--han-gold-2)!important;border:1px solid var(--han-line)}
+#lobby .portal-avatar-initial .avatar-frame,#lobby .avatar-frame{
+  box-shadow:0 0 0 1.5px var(--han-gold),0 6px 16px rgba(0,0,0,.55)!important}
+
+/* 모드 카드 2장 + 바보 섯다 한 줄 */
+#lobby .first30-hero{gap:10px}
+#lobby .first30-hero button{min-height:104px;border-radius:16px;padding:14px 10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  box-shadow:0 12px 28px rgba(0,0,0,.5)!important;text-shadow:none!important}
+#lobby .first30-hero button b{font-family:var(--han-serif);font-weight:800;font-size:24px;letter-spacing:1px;color:var(--han-cream)}
+#lobby .first30-hero button small{font-size:12.5px;font-weight:700;color:var(--han-dim);opacity:1}
+#lobby #aiStartBtn{background:linear-gradient(180deg,#8a3b22,#5f2716)!important;border:1px solid rgba(227,201,138,.65)!important}
+#lobby #quickStartHeroBtn{background:linear-gradient(180deg,#2c463a,#1a2b23)!important;border:1px solid var(--han-line)!important}
+#lobby .first30-hero button:active{transform:translateY(1px)}
+#lobby .babo-start-btn{width:100%;margin:0;min-height:58px;border-radius:14px;padding:9px 12px;
+  background:rgba(38,28,34,.94)!important;color:var(--han-cream)!important;
+  border:1px dashed rgba(201,164,92,.6)!important;box-shadow:0 10px 24px rgba(0,0,0,.45)!important}
+#lobby .babo-start-btn span{font-family:var(--han-serif);font-weight:800;font-size:18px;letter-spacing:1px}
+#lobby .babo-start-btn small{font-size:12px;font-weight:700;color:var(--han-dim);opacity:1;word-break:keep-all}
+#lobby .babo-start-btn:active{transform:translateY(1px)}
+
+/* 방 번호 입장 */
+#lobby .portal-action-box{background:var(--han-panel)!important;border:1px solid var(--han-line)!important;
+  border-radius:14px;box-shadow:none!important}
+#lobby .portal-action-box b{color:var(--han-cream);font-size:13.5px}
+#lobby .portal-action-box input{background:rgba(0,0,0,.5)!important;border:1px solid var(--han-line-soft)!important;
+  color:var(--han-cream)!important;border-radius:10px}
+#lobby .portal-action-box #join{background:linear-gradient(180deg,#d9ba7d,#c9a45c)!important;color:#2a1c08!important;
+  border:1px solid #e8d5a8!important;border-radius:10px;font-weight:1000;box-shadow:none!important}
+#lobby .portal-action-box #spectateJoinBtn{background:rgba(0,0,0,.4)!important;color:var(--han-dim)!important;
+  border:1px solid var(--han-line-soft)!important;border-radius:10px;box-shadow:none!important}
+
+/* 공지·잭팟 한 줄 */
+#lobby .lobby-slim-banner{background:var(--han-panel)!important;border:1px solid var(--han-line-soft)!important;
+  border-radius:12px;box-shadow:none!important;color:var(--han-dim)}
+#lobbyNoticeBar b{color:var(--han-gold-2)}
+#lobbyNoticeText{color:var(--han-dim)}
+#noticeOpenBtn,#noticeCloseBtn{background:rgba(0,0,0,.4)!important;border:1px solid var(--han-line-soft)!important;
+  color:var(--han-dim)!important;box-shadow:none!important}
+#lobbyJackpotBar{border-left:1px solid var(--han-line-soft)}
+#lobbyJackpotBar b{color:var(--han-gold-2)}
+#lobby #connBanner{background:var(--han-panel)!important;border:1px solid var(--han-line-soft)!important;
+  color:var(--han-dim)!important;border-radius:12px}
+#lobby #lobbyMsg{background:var(--han-panel)!important;border:1px solid var(--han-line)!important;color:var(--han-gold-2)}
+#lobby .first-run-bar{background:var(--han-panel)!important;border:1px solid var(--han-line)!important;
+  color:var(--han-cream)!important;border-radius:14px;box-shadow:none!important}
+#lobby #rejoinBanner{background:var(--han-panel)!important;border:1px solid var(--han-line)!important;border-radius:12px}
+
+/* ---------- 로비 더보기: 전부 같은 옻칠 패널로 ---------- */
+.lobby-more{background:rgba(16,10,7,.96)!important;border-top:1px solid var(--han-line);gap:9px}
+.lobby-more-head b{font-family:var(--han-serif);font-weight:800;color:var(--han-cream);letter-spacing:2px}
+.lobby-more-head span{color:var(--han-dim)}
+.more-sec-head{font-family:var(--han-serif);font-weight:800;color:var(--han-gold-2);letter-spacing:1.5px}
+.more-sec-head::after{background:var(--han-line-soft)}
+#lobby .feature-btn,#lobby .retention-card,#lobby .bank-enter-btn,#lobby .lobby-waiting-bar,
+#lobby .season-grid button,#lobby .lobby-feature-row button,#lobby .lobby-tools button,
+#lobby .rpg-panel{
+  background:var(--han-panel)!important;border:1px solid var(--han-line-soft)!important;
+  border-radius:14px;box-shadow:none!important;color:var(--han-cream)!important;text-shadow:none!important}
+#lobby .feature-btn .feature-label{font-family:var(--han-serif);font-weight:800;font-size:16px;color:var(--han-cream)}
+#lobby .feature-btn small,#lobby .retention-card small,#lobby .bank-enter-main small,
+#lobby .lobby-waiting-bar .lw-main small,#lobby .season-grid button small{color:var(--han-dim)!important;opacity:1}
+#lobby .feature-btn:active,#lobby .retention-card:active{transform:translateY(1px);box-shadow:none!important}
+#lobby .retention-card b,#lobby .bank-enter-main b,#lobby .lobby-waiting-bar .lw-main b{color:var(--han-cream)}
+#lobby .bank-enter-btn img,#lobby .retention-card img{border:1px solid var(--han-line-soft);border-radius:12px}
+#lobby .bank-enter-main,#lobby .retention-card .rc-main{flex:1 1 auto;min-width:0}
+#lobby .bank-enter-go,#lobby .lobby-waiting-bar .lw-open,#lobby .retention-card .rc-go{
+  background:rgba(201,164,92,.16)!important;color:var(--han-gold-2)!important;
+  border:1px solid var(--han-line);border-radius:999px;box-shadow:none!important}
+#lobby .rpg-exp-track{background:rgba(0,0,0,.55);border:1px solid var(--han-line-soft)}
+#lobby .rpg-exp-fill{background:linear-gradient(90deg,#8a5a2b,var(--han-gold))}
+#lobby .rpg-sub{color:var(--han-dim)}
+#lobby .avatar-change-btn{background:rgba(0,0,0,.4)!important;color:var(--han-dim)!important;
+  border:1px solid var(--han-line-soft)!important;border-radius:10px;box-shadow:none!important}
+#lobby .friend-reward-notice{background:rgba(0,0,0,.35)!important;border:1px solid var(--han-line-soft)!important;
+  color:var(--han-dim)!important;border-radius:12px}
+#lobby .friend-reward-notice b{color:var(--han-gold-2)}
+
+/* 하단 내비 */
+.portal-bottom-nav{background:rgba(18,11,8,.97)!important;border-top:1px solid var(--han-line)!important;
+  box-shadow:0 -8px 24px rgba(0,0,0,.5)!important;backdrop-filter:none!important}
+.portal-bottom-nav button{color:var(--han-dim)!important;background:transparent!important;
+  border:1px solid transparent!important;box-shadow:none!important;border-radius:10px}
+.portal-bottom-nav button.nav-main{background:rgba(201,164,92,.14)!important;color:var(--han-gold-2)!important;
+  border:1px solid var(--han-line-soft)!important}
+.portal-bottom-nav button:active{transform:none;background:rgba(201,164,92,.1)!important}
+
+/* ---------- 게임 화면 ---------- */
+body:has(#game:not(.hidden)){background:#120b08}
+.table-stage-wrap{
+  background:linear-gradient(180deg,rgba(18,11,8,.62),rgba(18,11,8,.86)),
+    url(assets/title-hanok-lantern.webp) center 24%/cover no-repeat!important;
+  border-radius:18px}
+.hud-top-bar{background:var(--han-panel-2)!important;border:1px solid var(--han-line-soft)!important;
+  border-radius:14px;box-shadow:none!important}
+/* 판돈 · 내 패(끗수) · 잭팟 · 자본금 한 줄 */
+.glance-bar{grid-template-columns:1.12fr .92fr .98fr 1.12fr;gap:5px}
+.glance-cell.glance-hand{display:flex!important;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.glance-cell{min-height:46px;padding:4px 3px;border-radius:10px;
+  background:rgba(0,0,0,.42)!important;border:1px solid var(--han-line-soft)!important;box-shadow:none!important}
+.glance-cell small{font-size:11.5px;font-weight:800;color:var(--han-dim);letter-spacing:.5px}
+.glance-cell b{font-size:clamp(12.5px,3.5vw,15.5px);font-weight:1000;color:var(--han-cream);white-space:nowrap}
+.glance-cell.glance-pot{background:rgba(122,51,32,.4)!important;border-color:rgba(227,201,138,.55)!important}
+.glance-cell.glance-pot b{font-size:clamp(14.5px,4vw,18px);color:var(--han-gold-2)}
+.glance-cell.glance-hand b{font-family:var(--han-serif);font-weight:800;color:var(--han-cream)}
+.glance-cell.glance-jackpot b{color:var(--han-gold-2)}
+.glance-cell.glance-wallet{background:rgba(0,0,0,.42)!important;border-color:var(--han-line-soft)!important}
+.glance-cell.glance-wallet b{color:var(--han-cream);text-shadow:none}
+.hud-line2 .hud-turn-banner{background:rgba(0,0,0,.42)!important;border:1px solid var(--han-line-soft)!important;
+  color:var(--han-cream)!important;border-radius:10px;font-weight:900}
+.hud-turn-banner.is-my-turn{background:rgba(122,51,32,.55)!important;border:1px solid var(--han-gold)!important;color:#fff6e0!important}
+.hud-turn-banner.is-paused{background:rgba(46,74,62,.6)!important;border:1px solid rgba(159,196,178,.7)!important;color:#e4f0e8!important}
+.hud-line2 .hud-pot-pill{background:rgba(0,0,0,.42)!important;border:1px solid var(--han-line-soft)!important;
+  color:var(--han-dim)!important;border-radius:10px}
+.hud-line2 .hud-pot-pill b{color:var(--han-gold-2)}
+.speed-timer-box{background:rgba(0,0,0,.42)!important;border:1px solid var(--han-line-soft)!important;border-radius:10px}
+.speed-timer-box .st-fill{background:var(--han-gold)!important}
+.speed-timer-box.paused{border-color:rgba(159,196,178,.7)!important;background:rgba(46,74,62,.5)!important}
+.speed-timer-box.paused .st-fill{background:#9fc4b2!important}
+.st-sec{color:var(--han-cream)!important}
+.babo-banner{background:rgba(38,28,34,.96)!important;border:1px dashed rgba(201,164,92,.6)!important;
+  color:var(--han-cream)!important;border-radius:11px}
+.friend-room-banner,.spectator-banner{background:rgba(0,0,0,.5)!important;border:1px solid var(--han-line-soft)!important;
+  color:var(--han-dim)!important;border-radius:11px}
+
+/* 인원 추가·줄이기 */
+#game .seat-adjust-bar{background:var(--han-panel-2)!important;border:1px solid var(--han-line-soft)!important;
+  border-radius:12px;color:var(--han-dim)!important;box-shadow:none!important}
+#game .seat-adjust-bar b{color:var(--han-cream)}
+#game #decSeatBtn{background:rgba(0,0,0,.42)!important;color:var(--han-dim)!important;
+  border:1px solid var(--han-line-soft)!important;box-shadow:none!important}
+#game #incSeatBtn{background:linear-gradient(180deg,#d9ba7d,#c9a45c)!important;color:#2a1c08!important;
+  border:1px solid #e8d5a8!important;box-shadow:none!important}
+
+/* 테이블: 차분한 펠트 + 적갈색 나무 테두리, 반짝임 제거 */
+.table-wood-rim{background:linear-gradient(180deg,#4a2417,#2e150d)!important}
+.table-gold-trim{background:linear-gradient(100deg,#6e5226,#c9a45c 50%,#6e5226)!important;animation:none!important}
+.table-spotlight{animation:none!important;opacity:.45}
+body[data-table-theme="emerald"] .table-felt-bed,.table-felt-bed{
+  background:radial-gradient(ellipse at 50% 36%,rgba(243,233,210,.07),transparent 58%),
+    linear-gradient(180deg,rgba(24,20,14,.42),rgba(16,14,10,.55)),
+    url(assets/felt-emerald.webp) center/cover no-repeat!important;
+  box-shadow:inset 0 0 54px rgba(0,0,0,.72),inset 0 0 0 1px rgba(201,164,92,.3)!important}
+body[data-table-theme="crimson"] .table-felt-bed{background:url(assets/felt-crimson.webp) center/cover no-repeat!important}
+body[data-table-theme="midnight"] .table-felt-bed{background:url(assets/felt-midnight.webp) center/cover no-repeat!important}
+body[data-table-theme="hanok"] .table-felt-bed{background:linear-gradient(180deg,rgba(24,16,10,.35),rgba(16,10,7,.5)),url(assets/felt-hanok.webp) center/cover no-repeat!important}
+body[data-table-theme="moonGarden"] .table-felt-bed{background:linear-gradient(180deg,rgba(24,16,10,.35),rgba(16,10,7,.5)),url(assets/felt-moon-garden.webp) center/cover no-repeat!important}
+body[data-table-theme="yokaiMarket"] .table-felt-bed{background:linear-gradient(180deg,rgba(24,16,10,.3),rgba(16,10,7,.48)),url(assets/felt-yokai-market.webp) center/cover no-repeat!important}
+body[data-table-theme="goldRoom"] .table-felt-bed{background:linear-gradient(180deg,rgba(24,16,10,.3),rgba(16,10,7,.48)),url(assets/felt-gold-room.webp) center/cover no-repeat!important}
+body[data-table-theme="season"] .table-felt-bed{background:linear-gradient(180deg,rgba(18,11,8,.5),rgba(14,8,6,.68)),url(assets/title-hanok-lantern.webp) center 30%/cover no-repeat!important}
+.piggy-amount{background:rgba(16,10,7,.88)!important;border:1px solid rgba(227,201,138,.6)!important;
+  color:var(--han-gold-2)!important;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.55)!important;
+  font-variant-numeric:tabular-nums}
+.piggy-tier-badge{background:rgba(16,10,7,.85)!important;color:var(--han-dim)!important;
+  border:1px solid var(--han-line-soft)!important;letter-spacing:2px}
+.dealer-wrap .dealer-portrait{border:1.5px solid var(--han-line)!important;box-shadow:0 8px 20px rgba(0,0,0,.6)!important}
+.avatar-frame{box-shadow:0 0 0 1.5px var(--han-gold),0 6px 16px rgba(0,0,0,.55)!important}
+.p-info-line{background:rgba(14,9,7,.88)!important;border:1px solid var(--han-line-soft)!important;border-radius:999px}
+.p-info-line .p-name{color:var(--han-cream)}
+.p-money-inline{color:var(--han-gold-2)}
+.p-bet-inline{color:#b7d3c4}
+.player.seat-card.turn{outline:2px solid var(--han-gold)!important;outline-offset:-2px}
+.badge.turn-tag{background:var(--han-gold)!important;color:#2a1c08!important}
+.seat-act-badge{background:var(--han-pine);color:#e8f0e8}
+.seat-act-badge.aggro{background:#6b4423;color:#f7ead2}
+.seat-act-badge.half-act{background:#463d59;color:#ece7f5}
+.seat-act-badge.fold-act{background:#35302c;color:#d8d2c8}
+
+/* 내 손패 + 끗수 */
+.my-hand-title{color:var(--han-dim);letter-spacing:1px}
+.my-best{background:rgba(16,10,7,.9)!important;border:1px solid var(--han-line)!important;
+  color:var(--han-cream)!important;border-radius:999px;box-shadow:none!important}
+.my-best .my-hand-name{font-family:var(--han-serif);font-weight:800;color:var(--han-gold-2)}
+.hwatu{box-shadow:0 8px 20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)!important}
+.hwatu.gwang{box-shadow:0 8px 22px rgba(0,0,0,.62),0 0 0 1.5px rgba(227,201,138,.75)!important}
+.first-hand-hint{background:var(--han-panel-2)!important;border:1px solid var(--han-line)!important;
+  color:var(--han-cream)!important;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.6)!important}
+
+/* 베팅 버튼: 색은 옅게 구분만, 질감은 하나로 */
+.bottom-control-dock{background:linear-gradient(180deg,rgba(14,9,7,0),rgba(14,9,7,.97) 16%,rgba(14,9,7,.99))!important}
+.turn-cue{background:rgba(0,0,0,.5)!important;border:1px solid var(--han-line-soft)!important;
+  color:var(--han-dim)!important;border-radius:11px}
+.turn-cue.is-my-turn{background:rgba(122,51,32,.55)!important;border-color:var(--han-gold)!important;color:#fff6e0!important}
+.turn-cue.is-paused{background:rgba(46,74,62,.55)!important;border-color:rgba(159,196,178,.7)!important;color:#e4f0e8!important}
+.actions-grid{background:rgba(18,11,8,.92)!important;border:1px solid var(--han-line-soft)!important;border-radius:14px}
+.actions-grid button{border-radius:11px!important;border:1px solid var(--han-line-soft)!important;
+  box-shadow:none!important;color:var(--han-cream)!important;text-shadow:none!important}
+.actions-grid button .bet-sub{color:var(--han-gold-2)!important}
+.actions-grid button .bet-desc{color:rgba(243,233,210,.72)!important}
+.actions-grid button[data-action="check"]{background:#2c3438!important}
+.actions-grid button[data-action="ping"]{background:#4a3a22!important}
+.actions-grid button[data-action="call"]{background:#27473a!important}
+.actions-grid button[data-action="raise"]{background:#6b3a20!important}
+.actions-grid button[data-action="half"]{background:#40364a!important}
+.actions-grid button[data-action="allin"]{background:#6e2a22!important;animation:none!important}
+.actions-grid button[data-action="fold"]{background:#26221f!important;color:var(--han-dim)!important}
+.actions-grid button:disabled{opacity:.42!important}
+.actions-grid button.allin-armed{outline:2.5px solid var(--han-gold-2)!important;outline-offset:-2.5px;
+  background:#7d2d20!important}
+.game-quick-bar button{background:rgba(18,11,8,.94)!important;color:var(--han-dim)!important;
+  border:1px solid var(--han-line-soft)!important;border-radius:11px;box-shadow:none!important}
+.game-quick-bar #nextHand{background:linear-gradient(180deg,#d9ba7d,#c9a45c)!important;color:#2a1c08!important;
+  border:1px solid #e8d5a8!important}
+
+/* 게임 메뉴 · 대화 시트 (족보는 상단 내 패 칸으로 열므로 메뉴에서는 중복 제거) */
+.game-menu-panel,body.chat-open .game-chat-sheet{
+  background:var(--han-panel-2)!important;border:1px solid var(--han-line)!important;
+  border-radius:18px;box-shadow:0 22px 50px rgba(0,0,0,.8)!important}
+.game-menu-head b{font-family:var(--han-serif);font-weight:800;color:var(--han-cream);letter-spacing:2px}
+.game-menu-head button{background:rgba(0,0,0,.42)!important;color:var(--han-dim)!important;
+  border:1px solid var(--han-line-soft)!important;box-shadow:none!important}
+.game-menu-sec>h3{font-family:var(--han-serif);font-weight:800;color:var(--han-gold-2);letter-spacing:1.5px}
+.game-menu-panel .utility-bar .js-rules-open{display:none!important}
+.game-menu-panel .utility-bar button,.game-menu-panel .game-top-actions button,
+.game-menu-panel #gameSettingsBtn{background:rgba(0,0,0,.42)!important;color:var(--han-cream)!important;
+  border:1px solid var(--han-line-soft)!important;border-radius:11px;box-shadow:none!important}
+.game-menu-panel .utility-bar button#gameLeaveBtn{background:rgba(110,42,34,.5)!important;color:#f0d8d0!important}
+.game-menu-panel .my-wallet-bar{background:rgba(0,0,0,.42)!important;border:1px solid var(--han-line-soft)!important;border-radius:11px}
+.game-menu-panel .hud-room-meta>*{background:rgba(0,0,0,.42)!important;border:1px solid var(--han-line-soft)!important;
+  color:var(--han-dim)!important;border-radius:999px}
+.social-compact .reaction-bar button,.social-compact .stamp-bar button,
+.social-compact .quick-phrases button{background:rgba(0,0,0,.42)!important;color:var(--han-cream)!important;
+  border:1px solid var(--han-line-soft)!important;border-radius:11px;box-shadow:none!important}
+.social-compact .chat-form-row input{background:rgba(0,0,0,.5)!important;border:1px solid var(--han-line-soft)!important;
+  color:var(--han-cream)!important;border-radius:11px}
+.social-compact .chat-form-row button{background:linear-gradient(180deg,#d9ba7d,#c9a45c)!important;
+  color:#2a1c08!important;border:1px solid #e8d5a8!important;border-radius:11px;box-shadow:none!important}
+
+/* 결과창 */
+.v111-result-panel{background-image:linear-gradient(180deg,rgba(18,11,8,.9),rgba(14,8,6,.97)),
+  url(assets/victory-emblem.webp)!important;border:1px solid var(--han-line)!important;border-radius:18px}
+.v111-result-winner{font-family:var(--han-serif);font-weight:800;color:var(--han-cream)!important}
+.v111-result-actions{background:linear-gradient(180deg,rgba(18,11,8,.95),rgba(14,8,6,.99))!important;
+  border-top:1px solid var(--han-line)!important}
+.v111-result-actions .result-next-btn{background:linear-gradient(180deg,#d9ba7d,#c9a45c)!important;
+  color:#2a1c08!important;border:1px solid #e8d5a8!important;box-shadow:0 10px 26px rgba(0,0,0,.55)!important;border-radius:14px}
+.v111-result-actions .result-next-btn .rn-main{font-family:var(--han-serif);font-weight:800}
+.v111-result-actions .result-confirm-btn{background:rgba(0,0,0,.42)!important;color:var(--han-dim)!important;
+  border:1px solid var(--han-line-soft)!important;border-radius:12px}
+#v111ResultOpen{background:var(--han-panel-2)!important;color:var(--han-gold-2)!important;
+  border:1px solid var(--han-line)!important;border-radius:12px;box-shadow:none!important}
+
+@media(max-width:380px){
+  #lobby .first30-hero button{min-height:92px}
+  #lobby .first30-hero button b{font-size:21px}
+  .glance-cell small{font-size:11px}
+}
+@media(max-height:700px){
+  #lobby .first30-hero button{min-height:84px}
+  #lobby .babo-start-btn{min-height:52px}
+  .glance-cell{min-height:40px}
+}
+@media(min-width:900px){
+  #lobby .first30-hero button{min-height:120px}
+  #lobby .first30-hero button b{font-size:27px}
+  .glance-cell{min-height:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  #lobby .first30-hero button:active,#lobby .babo-start-btn:active,
+  #enterGameStartBtn:active,.portal-bottom-nav button:active{transform:none}
+}
+</style>
 </head>
 
 <body>
@@ -5745,10 +6055,10 @@ window.__startSeotdaFromTitle = function(){
       <div id="connBadge" class="net-status online" title="접속 상태">온라인 대기 중</div>
     </div>
     <div class="first30-hero" aria-label="바로 한 판 시작">
-      <button type="button" id="aiStartBtn"><b>▶ 바로 한 판</b><small>AI전 바로 시작 · AI 타짜와 3인</small></button>
+      <button type="button" id="aiStartBtn"><b>▶ 바로 한 판</b><small>AI 타짜와 3인 · 바로 시작</small></button>
       <button type="button" id="quickStartHeroBtn"><b>⚡ 빠른 대전</b><small>빈 방에 바로 입장</small></button>
     </div>
-    <button type="button" id="baboStartBtn" class="babo-start-btn"><span>🤪 바보 섯다</span><small>내 패는 가리고 상대 패만 보기 · 1인 총 2,500냥 상한 · AI전 바로 시작</small></button>
+    <button type="button" id="baboStartBtn" class="babo-start-btn"><span>🤪 바보 섯다</span><small>내 패 가리고 상대 패만 보기 · 1인 총 2,500냥 상한</small></button>
     <div class="lobby-slim-banner" aria-label="공지 · 잭팟 · 친구 방 안내">
       <span class="lobby-notice-bar" id="lobbyNoticeBar"><b>공지</b><span id="lobbyNoticeText">시즌 이벤트와 새 꾸미기가 열렸습니다. 점검 안내는 여기에 표시됩니다.</span><button type="button" id="noticeOpenBtn" aria-label="공지 자세히 보기">›</button><button type="button" id="noticeCloseBtn" aria-label="공지 닫기">✕</button></span>
       <span class="lobby-jackpot-bar" id="lobbyJackpotBar" title="모든 판 판돈의 1%가 쌓입니다. AI 방·대회에서 판돈 10,000냥 이상인 판을 초광땡으로 이기면 전액 지급됩니다. 친구 방은 적립만 됩니다."><b>🎰 잭팟 <span id="lobbyJackpotAmt">100,000냥</span></b><span>초광땡으로 이기면 전액!</span></span>
@@ -6094,10 +6404,10 @@ window.__startSeotdaFromTitle = function(){
                   <path d="M36 44 Q60 51 84 44" fill="none" stroke="url(#pouchGold)" stroke-width="3.2" stroke-linecap="round"/>
                   <circle cx="60" cy="48" r="4.5" fill="#fde047" stroke="#78350f" stroke-width="1.2"/>
                   <circle cx="60" cy="66" r="11" fill="none" stroke="#fde047" stroke-opacity="0.7" stroke-width="1.6"/>
-                  <text x="60" y="70" text-anchor="middle" font-size="12" font-weight="900" fill="#fff3b0">福</text>
+                  <text x="60" y="70" text-anchor="middle" font-size="12" font-weight="900" fill="#fff3b0">냥</text>
                 </svg>
                 <div class="piggy-readout">
-                  <span class="piggy-tier-badge" id="piggyTierBadge">TOTAL POT</span>
+                  <span class="piggy-tier-badge" id="piggyTierBadge">판돈</span>
                   <div class="piggy-amount" id="centerPotSpot">0냥</div>
                   <div class="center-chip-pile" id="centerChipPile" aria-hidden="true"></div>
                   <div class="piggy-sub" id="centerTableSub">중앙 판돈</div>
@@ -23726,6 +24036,18 @@ refreshMood();
   put(lobby.querySelector('.lobby-tools'));       /* 특수패 연출 */
 
   stash.forEach(put);
+})();
+</script>
+<script>
+/* V70 화면 정리: 바보 섯다를 로비 첫 화면 모드 카드 아래로 올린다(더보기에 묻혀 있던 것).
+   기존 요소와 핸들러를 그대로 옮기기만 하므로 기능·데이터는 변하지 않는다. */
+(function(){
+  var first=document.querySelector('#lobby .lobby-first');
+  var hero=first?first.querySelector('.first30-hero'):null;
+  var babo=document.getElementById('baboStartBtn');
+  if(first&&hero&&babo&&babo.parentNode!==first)hero.insertAdjacentElement('afterend',babo);
+  var glance=document.getElementById('glanceBar');
+  if(glance)glance.setAttribute('aria-label','판돈 · 내 패 · 잭팟 · 자본금');
 })();
 </script>
 </body>
