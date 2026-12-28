@@ -10630,28 +10630,29 @@ function aiBetDecision(p,g){
   else if(bossStyle==='calc'){callThreshold+=0.04;styleBluffMult=0.4;}
   else if(bossStyle==='gambler'){callThreshold-=0.04;styleBluffMult=1.8;effWin+=(Math.random()-0.5)*0.08;}
   else if(bossStyle==='reader'){callThreshold+=pressure*0.9;styleBluffMult=0.25;effWin=winProb+escapeFloor+readAdj*1.8+positionAdj;}
+  /* 올인·큰 베팅 콜 기준 (확정): 망통~8끗은 다이, 9끗 이상·땡·광땡만 콜.
+     - 상대 올인(금액 무관), 보유 칩 35% 이상 콜, 기본 단위 50배 이상
+       (일반 방 10,000냥) 베팅에 적용한다. 스택이 커서 콜 비율이 낮거나
+       판돈이 커서 팟 오즈가 좋아 보여도 8끗 이하는 따라가지 않는다.
+       (19,800냥 올인에 8끗으로 콜하던 문제 재발 방지)
+     - 땡잡이·다시하기·나르기 탈출구, 성향 학습, 보스 블러프 성향으로
+       8끗 이하가 콜하는 예외를 두지 않는다.
+     - 3장에서는 땡잡이·다시하기·나르기를 뺀 최고 일반 조합으로 판정한다.
+       (9끗·4+6 10끗·땡·광땡·장땡·초광땡은 score 9 이상) */
+  if(need>0){
+    const oppAllIn=aliveOpps.some(x=>x.allIn);
+    const commitRatio=need/Math.max(1,p.chips);
+    if(oppAllIn||commitRatio>=0.35||need>=baseBetUnit(g)*50){
+      const topNormal=Math.max(0,...opts
+        .filter(o=>!['restart','nareugi','ttangjabi'].includes(o.key))
+        .map(o=>o.score));
+      return topNormal>=9?'call':'fold';
+    }
+  }
   if(premium){
     if(need===0)return Math.random()<0.62?'half':'raise';
     if(p.chips<=need*1.6)return 'allin';
     return Math.random()<0.58?'raise':'call';
-  }
-  /* 올인·큰 베팅을 받는 판단: 탈출구·성향학습·자리·흔들림 보너스를 빼고
-     실제 승률(winProb)과 패 등급만으로 본다. 보너스가 겹치면 망통·낮은 끗도
-     콜 기준을 넘어 전 재산을 따라가던 문제를 막는다. */
-  if(need>0){
-    const oppAllIn=aliveOpps.some(x=>x.allIn);
-    const commitRatio=need/Math.max(1,p.chips);
-    const facingBig=commitRatio>=0.35||(oppAllIn&&commitRatio>=0.15);
-    if(facingBig){
-      if(strong)return p.chips<=need*1.25?'allin':'call';
-      /* 땡잡이: 올인한 상대가 땡·광땡일 때만 이긴다. 스택 대부분을 거는 콜은 접는다 */
-      if(hasTtangjabi&&!(best&&best.score>=9))return commitRatio<=0.5?'call':'fold';
-      const kkeut=best?best.score:0;
-      if(kkeut>=9)return winProb>=potOdds+0.04?'call':'fold';
-      if(kkeut>=7)return (potOdds<=0.35&&winProb>=potOdds+0.10)?'call':'fold';
-      /* 6끗 이하·망통은 올인·큰 베팅에 다이 (다시하기·나르기 탈출구가 있어도 마찬가지) */
-      return 'fold';
-    }
   }
   if(need===0){
     if(bossStyle==='bluff'&&effWin>=0.34&&Math.random()<0.62)return Math.random()<0.45?'half':'raise';
@@ -11626,7 +11627,12 @@ async function hostStep(){
             const cand=g.players[idx];
             if(!g.tourneyMode&&!isBabo(g)&&cand&&cand.isAI&&!cand.folded&&cand.allIn&&cand.canReenterWithLoan&&cand.bet<g.currentBet&&((cand.loanAmount||0)+LOAN_UNIT<=LOAN_MAX)){
               const aiEq=aiBestOptionEquity(cand).equity;
-              if(aiEq>=0.62){
+              /* 대출 복귀도 올인 콜과 같은 기준: 9끗 이상·땡·광땡만.
+                 8끗 이하는 대출까지 받아 따라가지 않는다. */
+              const topNormal=Math.max(0,...optionsFor(cand)
+                .filter(o=>!['restart','nareugi','ttangjabi'].includes(o.key))
+                .map(o=>o.score));
+              if(aiEq>=0.62&&topNormal>=9){
                 cand.chips+=LOAN_UNIT;
                 cand.loanAmount=(cand.loanAmount||0)+LOAN_UNIT;
                 cand.allIn=false;
