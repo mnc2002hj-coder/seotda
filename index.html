@@ -10496,8 +10496,10 @@ function aiBetDecision(p,g){
   const hasRestart=opts.some(o=>o.key==='restart');
   const hasNareugi=opts.some(o=>o.key==='nareugi');
   const hasTtangjabi=opts.some(o=>o.key==='ttangjabi');
-  const premium=best&&best.score>=310;
-  const strong=best&&best.score>=200;
+  /* 땡잡이(score 980)는 광땡급 프리미엄이 아니다 — 땡·광땡만 잡고 끗에게는 진다.
+     키로 분류해야 약한 패로 올인을 따라오는 일이 없다. */
+  const premium=best&&['chogwang','jangddaeng','gwangddaeng'].includes(best.key);
+  const strong=best&&best.key==='ddaeng';
   /* 특수패 탈출구는 질 때의 손실을 줄여주므로 콜 기준을 낮춘다 */
   const escapeFloor=(hasRestart||hasNareugi)?0.16:(hasTtangjabi?0.07:0);
   /* 상대 베팅 패턴 읽기: 따블·하프·올인을 한 상대가 많을수록 강한 패로 본다 */
@@ -10531,6 +10533,24 @@ function aiBetDecision(p,g){
     if(need===0)return Math.random()<0.62?'half':'raise';
     if(p.chips<=need*1.6)return 'allin';
     return Math.random()<0.58?'raise':'call';
+  }
+  /* 올인·큰 베팅을 받는 판단: 탈출구·성향학습·자리·흔들림 보너스를 빼고
+     실제 승률(winProb)과 패 등급만으로 본다. 보너스가 겹치면 망통·낮은 끗도
+     콜 기준을 넘어 전 재산을 따라가던 문제를 막는다. */
+  if(need>0){
+    const oppAllIn=aliveOpps.some(x=>x.allIn);
+    const commitRatio=need/Math.max(1,p.chips);
+    const facingBig=commitRatio>=0.35||(oppAllIn&&commitRatio>=0.15);
+    if(facingBig){
+      if(strong)return p.chips<=need*1.25?'allin':'call';
+      /* 땡잡이: 올인한 상대가 땡·광땡일 때만 이긴다. 스택 대부분을 거는 콜은 접는다 */
+      if(hasTtangjabi&&!(best&&best.score>=9))return commitRatio<=0.5?'call':'fold';
+      const kkeut=best?best.score:0;
+      if(kkeut>=9)return winProb>=potOdds+0.04?'call':'fold';
+      if(kkeut>=7)return (potOdds<=0.35&&winProb>=potOdds+0.10)?'call':'fold';
+      /* 6끗 이하·망통은 올인·큰 베팅에 다이 (다시하기·나르기 탈출구가 있어도 마찬가지) */
+      return 'fold';
+    }
   }
   if(need===0){
     if(bossStyle==='bluff'&&effWin>=0.34&&Math.random()<0.62)return Math.random()<0.45?'half':'raise';
@@ -11370,7 +11390,7 @@ function scheduleAiWinnerNextHand(g){
 
   const winPlayer=g.players.find(p=>p.uid===g.winnerUid);
   if(!winPlayer||!winPlayer.isAI)return;
-  if(window.__rpgBossFightOver||window.__rpgTourneyMatchOver)return;
+  if(window.__bankerMissionOver||window.__rpgBossFightOver||window.__rpgTourneyMatchOver)return;
 
   const hasSpecialCutin=Array.isArray(g.specialEffects)&&g.specialEffects.length>0;
   /* 다음 판 카드 수를 미리 정해 결과 화면에서 예고한다(갑자기 3장으로 바뀌지 않게) */
@@ -13541,6 +13561,7 @@ let bossNextHandKey='';
 function syncHumanWinnerNextModeModal(g){
   const modal=$('nextModePickModal');
   if(!modal)return;
+  if(window.__bankerMissionOver){modal.classList.add('hidden');return;}
   if(window.__rpgTourneyMatchOver){modal.classList.add('hidden');return;}
   if(window.__rpgBossFight){
     modal.classList.add('hidden');
@@ -13721,6 +13742,11 @@ function syncResultNextButton(g){
     disabled=true;subText='판이 끝나면 여기서 바로 이어서 시작할 수 있어요';
   }else if(window.__rpgTourneyMatchOver){
     disabled=true;main='🏆 대회 종료';subText='대회 현황에서 최종 순위와 상금을 확인하세요';
+  }else if(window.__bankerMissionOver){
+    main='🏦 은행장 미션 종료 · 로비로 나가기';
+    subText=(win&&(win.loanAmount||0)>0)
+      ?'보상 수령 완료 · 판 중 대출은 자본금에서 제외돼 정산됩니다'
+      :'보상 수령 완료 · 다음 판 없이 로비로 돌아갑니다';
   }else if(window.__rpgBossFightOver){
     disabled=true;main='🥊 보스전 종료';subText='아레나에서 결과를 확인하고 로비로 나가세요';
   }else if(window.__rpgBossFight){
@@ -13750,6 +13776,9 @@ $('resultNextHandBtn')?.addEventListener('click',async()=>{
   if(resultNextBusy)return;
   const g=publicGame||hostState;
   if(!g||!['done','gameover'].includes(g.phase)||g.restartOccurred)return;
+  /* 은행장 미션 승리 종료: 다음 판 대신 로비로 나간다.
+     판 중 대출 상환 선택창은 그 전에 이미 떴으므로 여기서 가로채지 않는다. */
+  if(window.__bankerMissionOver){if(window.__performLeaveRoom)window.__performLeaveRoom();return;}
   const win=(g.players||[]).find(p=>p.uid===g.winnerUid);
   /* 내가 이긴 판: 결과창을 닫으면 기존 2장/3장 선택 창이 바로 열린다 */
   if(g.phase==='done'&&win&&!win.isAI&&win.uid===uid&&!window.__rpgBossFight&&!window.__rpgTourneyMatchOver){
@@ -14688,6 +14717,7 @@ $('start').onclick=async()=>{
   await hostStep();
 };
 async function triggerNextHandAsHost(overrideMode=null){
+  if(window.__bankerMissionOver){if(window.__rpgToast)window.__rpgToast('🏦 은행장 미션이 종료됐습니다. 결과창에서 로비로 나가세요.');return;}
   if(window.__rpgTourneyMatchOver){if(window.__rpgToast)window.__rpgToast('🏆 대회가 끝났습니다. 대회 현황에서 최종 순위와 상금을 확인하세요.');return;}
   if(!isHost||!hostState)return;
   if(hostState.tourneyMode&&hostState.phase==='gameover'){if(window.__rpgToast)window.__rpgToast('🏆 대회가 끝났습니다. 대회 현황에서 최종 순위와 상금을 확인하세요.');return;}
@@ -17598,6 +17628,7 @@ renderAvatarPickers();
     render();
   };
   window.__rpgOnGameStart=function(){
+    window.__bankerMissionOver=false;
     sessionActive=true; sessionBonus=0; lastHandSig=''; lastNetChips=null; lastServerBalance=null;
     window.__rpgForceAiName=null;
     if(tourney&&tourney.claimed&&!tourney.matchPending){
@@ -17627,7 +17658,7 @@ renderAvatarPickers();
     }
     var leaveKind=(boss&&!boss.claimed)?'boss':(keepTourney?'tourney':'normal');
     boss=null; window.__rpgForceAiName=null;
-    npcEventSession=null; window.__turnLimitOverrideMs=0;
+    npcEventSession=null; window.__turnLimitOverrideMs=0; window.__bankerMissionOver=false;
     /* 방을 나오면 대회 테이블 세션 종료. 대회 상태 자체는 현황/관전용으로 남는다 */
     window.__rpgTourneyActive=false;
     if(!keepTourney){tourney=null;window.__rpgTourneyMatchOver=false;}
@@ -21387,8 +21418,8 @@ renderAvatarPickers();
       rule:'나르기·땡잡이·광땡·장땡·초광땡 승리 시 판돈 50% 보너스(하루 최대 100,000냥)',seats:3,mode:3,turnLimitMs:0,fee:0,
       reward:0,rewardLabel:'특수패 승리 보너스'},
     banker:{id:'banker',npc:'은행장',img:'assets/bank-manager-yokai.webp',title:'은행장 하이리스크 1판 챌린지',
-      rule:'참가비 30,000냥 · 1:1 첫 판 승리 시 90,000냥 + 수집 조각 1개',seats:2,mode:3,turnLimitMs:0,fee:30000,
-      reward:90000,rewardLabel:'첫 판 승리 보상 90,000냥 + 수집 조각 1개 (하루 1회)'}
+      rule:'참가비 30,000냥 · 1:1 첫 판 승리 시 90,000냥 + 수집 조각 1개 · 이기면 그 판으로 미션 종료',seats:2,mode:3,turnLimitMs:0,fee:30000,
+      reward:90000,rewardLabel:'첫 판 승리 보상 90,000냥 + 수집 조각 1개 (하루 1회 · 승리 시 미션 종료)'}
   };
   /* 요일(0=일): 일·월 은행장, 화·목·금 바람이, 수·토 옥련 — 목요일은 바람이로 채워 매일 열린다 */
   function npcEventForWeekday(day){
@@ -21457,9 +21488,13 @@ renderAvatarPickers();
     var today=todayStr(), ev=npcEventForWeekday(weekdayOfDateStr(today));
     if(!S.npcEvent||S.npcEvent.date!==today||S.npcEvent.id!==ev.id){
       var totals=S.npcEvent||{};
-      S.npcEvent={date:today,id:ev.id,plays:0,wins:0,rewarded:false,bonusPaid:0,
+      S.npcEvent={date:today,id:ev.id,plays:0,wins:0,rewarded:false,attempted:false,bonusPaid:0,
         totalPlays:totals.totalPlays||0,totalWins:totals.totalWins||0};
       save();
+    }
+    /* 옛 저장분: 은행장 첫 판을 이미 치렀으면(plays>0) 오늘 도전 종료로 본다 */
+    if(ev.id==='banker'&&S.npcEvent.attempted===undefined&&(S.npcEvent.plays>0||S.npcEvent.rewarded)){
+      S.npcEvent.attempted=true; save();
     }
     return {ev:ev,st:S.npcEvent,today:today};
   }
@@ -21473,9 +21508,11 @@ renderAvatarPickers();
     var cur=ensureNpcEvent(), ev=cur.ev, st=cur.st;
     var img=$('npcEventImg'); if(img&&img.getAttribute('src')!==ev.img)img.setAttribute('src',ev.img);
     if($('npcEventTitle'))$('npcEventTitle').textContent=ev.title;
+    var bankerDone=ev.id==='banker'&&(st.rewarded||st.attempted);
     if($('npcEventSub'))$('npcEventSub').textContent=ev.rule
-      +(st.rewarded?' · 오늘 보상 수령 완료':' · '+ev.rewardLabel);
-    if($('npcEventGo'))$('npcEventGo').textContent=ev.fee?'도전 ›':'바로 입장 ›';
+      +(st.rewarded?' · 오늘 보상 수령 완료 · 미션 종료'
+        :(bankerDone?' · 오늘 도전 종료 · 내일 다시 도전':' · '+ev.rewardLabel));
+    if($('npcEventGo'))$('npcEventGo').textContent=bankerDone?'종료 ›':(ev.fee?'도전 ›':'바로 입장 ›');
     var tr=ensureTrial(), doneToday=tr.doneDate===todayStr();
     if($('trialSub'))$('trialSub').textContent=doneToday
       ?('오늘 완료 · '+tr.correct+'/3 정답 · 연습은 보상 없이 가능')
@@ -21486,7 +21523,7 @@ renderAvatarPickers();
     var cur=ensureNpcEvent(), tr=ensureTrial();
     return {date:cur.today,serverTimeKnown:!!window.__serverTimeKnown,
       npcEvent:{id:cur.ev.id,npc:cur.ev.npc,title:cur.ev.title,plays:cur.st.plays,wins:cur.st.wins,
-        rewarded:cur.st.rewarded,bonusPaid:cur.st.bonusPaid,totalPlays:cur.st.totalPlays,totalWins:cur.st.totalWins},
+        rewarded:cur.st.rewarded,attempted:!!cur.st.attempted,bankerMissionOver:!!window.__bankerMissionOver,bonusPaid:cur.st.bonusPaid,totalPlays:cur.st.totalPlays,totalWins:cur.st.totalWins},
       trial:{doneDate:tr.doneDate,correct:tr.correct,plays:tr.plays,perfect:tr.perfect,doneToday:tr.doneDate===cur.today},
       shards:S.shards||0,setsClaimed:(S.collectionSetsClaimed||[]).slice(),
       entryFx:(S.cosmetics&&S.cosmetics.entryFx)||'default'};
@@ -21496,13 +21533,16 @@ renderAvatarPickers();
   function enterNpcEvent(){
     var cur=ensureNpcEvent(), ev=cur.ev;
     if(ev.fee>0){
-      if(cur.st.rewarded){toast('🏦 오늘 은행장 챌린지 보상은 이미 받았습니다. 내일 다시 도전하세요.');return;}
+      if(cur.st.rewarded){toast('🏦 오늘 은행장 미션은 승리로 종료됐습니다. 보상은 이미 받았으니 내일 다시 도전하세요.');return;}
+      if(cur.st.attempted){toast('🏦 오늘 은행장 미션(1판)은 이미 종료됐습니다. 내일 다시 도전하세요.');return;}
       if(S.wallet<ev.fee+2000){toast('자본금이 부족합니다. 참가비 '+fmt(ev.fee)+'냥이 필요합니다.');return;}
       S.wallet-=ev.fee; save();
     }
+    window.__bankerMissionOver=false;
     npcEventSession={id:ev.id,date:cur.today,hands:0,resolved:false};
     ensureNpcRecord(ev.npc);
-    toast('👹 '+ev.title+' 입장! '+ev.rule+' · '+ev.rewardLabel);
+    toast('👹 '+ev.title+' 입장! '+ev.rule+' · '+ev.rewardLabel
+      +(ev.id==='banker'&&S.debt>0?' · 은행 빚이 있어 이긴 판돈과 보상의 20%는 이자 먼저 자동 상환됩니다(자본금 2,000냥은 남김)':''));
     startSpecialGame({seats:ev.seats,mode:ev.mode,forceAi:ev.npc,turnLimitMs:ev.turnLimitMs||0,
       enterIco:'👹',enterLabel:ev.title+' 테이블로 입장 중…',
       enterSub:ev.rule+' · 방을 만들지 않고 바로 앉습니다.'},function(){
@@ -21525,13 +21565,33 @@ renderAvatarPickers();
     if(ev.id==='banker'){
       if(npcEventSession.hands===1&&!npcEventSession.resolved){
         npcEventSession.resolved=true;
-        if(won&&!st.rewarded){
-          st.rewarded=true; S.shards=(S.shards||0)+1; save();
-          addMoney(ev.reward);
-          questMsgs.push('🏦 은행장 챌린지 성공! 보상 '+fmt(ev.reward)+'냥 + 수집 조각 1개 (참가비 '+fmt(ev.fee)+'냥 제외)');
-        }else if(!won){
-          questMsgs.push('🏦 은행장 챌린지 실패… 참가비 '+fmt(ev.fee)+'냥은 장부에 남았습니다. 내일 다시 도전하세요.');
+        st.attempted=true;
+        if(won){
+          /* 이기면 그 판으로 미션 종료: 다음 판·카드 수 선택을 막고
+             결과창 버튼이 로비 나가기로 바뀐다(__bankerMissionOver). */
+          window.__bankerMissionOver=true;
+          if(!st.rewarded){
+            st.rewarded=true; S.shards=(S.shards||0)+1; save();
+            addMoney(ev.reward);
+            questMsgs.push('🏦 은행장 미션 성공! 보상 '+fmt(ev.reward)+'냥 + 수집 조각 1개 (참가비 '+fmt(ev.fee)+'냥 제외) · 미션 종료');
+            /* 은행장 대출 규칙과 맞춤: 이긴 판돈 20% 자동 상환과 같은 기준으로
+               미션 보상도 20%(1,000냥 단위 절사·이자 먼저·자본금 2,000냥 남김)를 갚는다. */
+            if((S.debt||0)>0){
+              accrueBankInterest();
+              var rewardRepay=Math.min(S.debt,Math.floor(ev.reward*0.2/1000)*1000,Math.max(0,S.wallet-BROKE_LIMIT));
+              if(rewardRepay>0){
+                var rAlloc=repayDebtAlloc(rewardRepay);
+                sessionBonus-=rewardRepay; syncWalletFromGame(); save();
+                questMsgs.push('👹 은행 빚 '+fmt(rewardRepay)+'냥 자동 상환 (보상 20% · 이자 '+fmt(rAlloc.interestPart)+'냥 · 원금 '+fmt(rAlloc.principalPart)+'냥 · 남은 빚 '+fmt(S.debt)+'냥)');
+              }
+            }
+          }else{
+            questMsgs.push('🏦 은행장 미션 승리 · 미션 종료 (오늘 보상은 이미 수령)');
+          }
+        }else{
+          questMsgs.push('🏦 은행장 미션 실패… 참가비 '+fmt(ev.fee)+'냥은 장부에 남았습니다. 오늘 도전은 종료, 내일 다시 도전하세요.');
         }
+        save();
       }
     }else if(ev.id==='barami'){
       if(won&&!st.rewarded){
