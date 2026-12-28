@@ -3,7 +3,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<link rel="preload" as="image" href="assets/title-hanok-lantern.webp">
+<link rel="preload" as="image" href="assets/hanok-night.webp">
 <link rel="icon" type="image/webp" href="assets/app-icon-yokai.webp">
 <link rel="apple-touch-icon" href="assets/app-icon-1024.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -5846,6 +5846,385 @@ body[data-table-theme="season"] .table-felt-bed{background:linear-gradient(180de
 @media (prefers-reduced-motion:reduce){
   #lobby .first30-hero button:active,#lobby .babo-start-btn:active,
   #enterGameStartBtn:active,.portal-bottom-nav button:active{transform:none}
+}
+</style>
+<style id="hanok-night-v71">
+/* V71 디자인안 반영: 한옥 밤(남색 밤하늘·소나무·한지창) 배경 기본, 요괴 엠블럼·딜러는 작게.
+   붉은 등불·금색 장식을 걷어내 중국 게임 느낌을 줄이고, 작은 안내 글자를 키우며,
+   버튼은 배경과 확실히 구분되는 단색 면 + 밝은 테두리 + 아래 그림자로 눌리는 것을 한눈에 보이게 한다. */
+:root{
+  --night:#0d1622; --night-panel:rgba(13,22,34,.93); --night-panel-2:rgba(9,15,24,.97);
+  --night-btn:#1c2b3c; --night-line:rgba(216,190,140,.48); --night-line-soft:rgba(216,190,140,.30);
+  --night-cream:#f6eeda; --night-dim:#dccdaa; --night-gold:#d9b96f; --night-gold-2:#ecd29a;
+  --btn-edge:rgba(255,240,210,.55);
+}
+body{background:var(--night)}
+
+/* ---------- 첫 화면: 한옥 밤 + 작은 엠블럼 ---------- */
+#titleScreen{
+  background:linear-gradient(180deg,rgba(9,15,24,.52) 0%,rgba(9,15,24,.05) 36%,rgba(9,15,24,.10) 60%,rgba(7,11,18,.88) 100%),
+    url(assets/hanok-night.webp) center 38%/cover no-repeat!important;background-color:var(--night)!important}
+#titleScreen .title-top-brand{background:rgba(10,17,27,.58)!important;border:1px solid var(--night-line-soft)!important;
+  border-radius:18px!important;box-shadow:0 16px 40px rgba(0,0,0,.45)!important;backdrop-filter:blur(3px)}
+#titleScreen .v22-emblem{width:min(22vw,92px)!important;border-radius:24%!important;
+  border:1.5px solid var(--night-line)!important;box-shadow:0 8px 22px rgba(0,0,0,.55)!important}
+#titleScreen .title-main-logo-text{background:none!important;-webkit-text-fill-color:var(--night-cream);
+  color:var(--night-cream)!important;font-size:clamp(44px,11vw,64px);letter-spacing:5px;
+  text-shadow:0 2px 16px rgba(0,0,0,.75)!important}
+#titleScreen .title-logo-subline{font-size:16px;font-weight:800;color:var(--night-dim)!important;letter-spacing:4px}
+#enterGameStartBtn{
+  background:linear-gradient(180deg,#e6c987,#d9b96f)!important;color:#2a1c08!important;
+  border:1.5px solid #f2e2b6!important;border-radius:16px!important;
+  box-shadow:0 5px 0 #8a6a2f,0 18px 36px rgba(0,0,0,.6)!important;min-height:64px;font-size:24px}
+#enterGameStartBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6a2f,0 10px 22px rgba(0,0,0,.6)!important}
+#splashScreen{background:var(--night)!important;color:var(--night-cream)!important}
+#splashScreen img{width:84px;height:84px;border:1.5px solid var(--night-line)!important}
+#splashScreen span{font-size:14.5px;color:var(--night-dim);letter-spacing:3px}
+
+/* ---------- 로그인 ---------- */
+#login{background:var(--night-panel)!important;border:1px solid var(--night-line-soft)!important;border-radius:18px}
+#login .portal-login-hero p{font-size:14.5px;line-height:1.55;color:var(--night-dim)}
+#login .account-limit-notice,#login .account-nick-preview,#login .account-status,
+#login .sync-status,#login #loginMsg{font-size:13.5px;line-height:1.55;color:var(--night-dim)}
+#login input,#login select{background:#0a111b!important;border:1.5px solid var(--night-line-soft)!important;
+  color:var(--night-cream)!important;font-size:16px;border-radius:11px}
+#accountRegisterBtn{background:linear-gradient(180deg,#35634e,#274c3b)!important;color:var(--night-cream)!important;
+  border:1.5px solid var(--btn-edge)!important;box-shadow:0 4px 0 rgba(0,0,0,.5)!important;border-radius:12px}
+#login .account-login-btn,#loginBtn{background:linear-gradient(180deg,#e6c987,#d9b96f)!important;color:#2a1c08!important;
+  border:1.5px solid #f2e2b6!important;box-shadow:0 4px 0 #8a6a2f!important;border-radius:12px;font-weight:1000}
+#login .account-delete-link{font-size:13.5px;color:var(--night-dim);text-decoration:underline}
+
+/* ---------- 로비: 한옥 밤 배경 위에 또렷한 버튼 ---------- */
+#lobby{
+  background-image:linear-gradient(180deg,rgba(9,15,24,.66) 0%,rgba(9,15,24,.30) 32%,rgba(9,15,24,.38) 58%,rgba(7,11,18,.94) 100%),
+    url(assets/hanok-night.webp)!important;
+  background-size:cover!important;background-position:center 34%!important;border:1px solid var(--night-line-soft)}
+.lobby-first{gap:12px;padding:14px 14px 16px}
+#lobby .lobby-topbar{background:var(--night-panel)!important;border:1px solid var(--night-line-soft)!important;border-radius:15px}
+#lobby .portal-profile-meta b{font-size:17px;color:var(--night-cream)}
+#lobby .portal-grade{font-size:12.5px;color:var(--night-dim)!important;border-color:var(--night-line-soft)!important}
+#lobby .currency-pill{background:rgba(6,10,16,.72)!important;border:1.5px solid var(--night-line-soft)!important}
+#lobby .currency-pill small{font-size:13px;color:var(--night-dim)}
+#lobby .currency-pill b{font-size:16px;color:var(--night-gold-2)}
+#lobby .coin-dot{background:rgba(217,185,111,.22)!important;color:var(--night-gold-2)!important;border:1px solid var(--night-line)}
+
+/* 모드 카드: 배경과 확실히 다른 단색 면 */
+#lobby .first30-hero{gap:12px}
+#lobby .first30-hero button{min-height:112px;border-radius:17px;padding:16px 10px;gap:7px;
+  border:1.5px solid var(--btn-edge)!important;
+  box-shadow:0 5px 0 rgba(0,0,0,.55),0 16px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22)!important}
+#lobby .first30-hero button b{font-size:25px;color:#fff8e8}
+#lobby .first30-hero button small{font-size:14px;font-weight:800;line-height:1.4;color:#f3e6c8;white-space:normal;word-break:keep-all}
+#lobby #aiStartBtn{background:linear-gradient(180deg,#a04a30,#7c3520)!important}
+#lobby #quickStartHeroBtn{background:linear-gradient(180deg,#35634e,#24493a)!important}
+#lobby .first30-hero button:active{transform:translateY(3px);
+  box-shadow:0 2px 0 rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.5)!important}
+#lobby .babo-start-btn{min-height:66px;border-radius:15px;padding:11px 14px;gap:3px;
+  background:linear-gradient(180deg,#55436b,#403254)!important;color:#fff8e8!important;
+  border:1.5px solid var(--btn-edge)!important;
+  box-shadow:0 5px 0 rgba(0,0,0,.55),0 14px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2)!important}
+#lobby .babo-start-btn span{font-size:19px}
+#lobby .babo-start-btn small{font-size:13.5px;line-height:1.45;color:#ecdfc6}
+#lobby .babo-start-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.5)!important}
+
+/* 방 번호 입장 */
+#lobby .portal-action-box{background:var(--night-panel)!important;border:1px solid var(--night-line-soft)!important;border-radius:15px}
+#lobby .portal-action-box b{font-size:15px;color:var(--night-cream)}
+#lobby .portal-action-box p{font-size:13.5px;line-height:1.55;color:var(--night-dim)}
+#lobby .portal-action-box input{background:#0a111b!important;border:1.5px solid var(--night-line)!important;
+  color:var(--night-cream)!important;font-size:18px;border-radius:11px;min-height:50px}
+#lobby .portal-action-box #join{background:linear-gradient(180deg,#e6c987,#d9b96f)!important;color:#2a1c08!important;
+  border:1.5px solid #f2e2b6!important;box-shadow:0 4px 0 #8a6a2f!important;border-radius:11px;font-size:15px;font-weight:1000}
+#lobby .portal-action-box #spectateJoinBtn{background:#33465c!important;color:var(--night-cream)!important;
+  border:1.5px solid var(--btn-edge)!important;box-shadow:0 4px 0 rgba(0,0,0,.5)!important;border-radius:11px;
+  font-size:14px;font-weight:900;white-space:nowrap;padding:6px 2px}
+#lobby .portal-action-box #join{white-space:nowrap;padding:6px 2px}
+
+/* 공지·잭팟: 글자 키우고 두 줄까지 보이게 */
+#lobby .lobby-slim-banner{background:var(--night-panel)!important;border:1px solid var(--night-line-soft)!important;
+  border-radius:13px;color:var(--night-dim);font-size:13.5px;padding:8px 10px;gap:8px}
+#lobbyNoticeBar b{font-size:13.5px;color:var(--night-gold-2)}
+#lobbyNoticeText{color:var(--night-cream);line-height:1.45;white-space:normal;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#noticeOpenBtn,#noticeCloseBtn{flex:0 0 32px;width:32px;min-width:32px;height:32px;min-height:32px;
+  background:#33465c!important;border:1.5px solid var(--btn-edge)!important;color:var(--night-cream)!important;
+  border-radius:9px;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.5)!important}
+#lobbyJackpotBar{border-left:1px solid var(--night-line-soft)}
+#lobbyJackpotBar b{font-size:14px;color:var(--night-gold-2)}
+.lobby-mode-note{font-size:13px;color:var(--night-dim)}
+#lobby #connBanner{background:var(--night-panel)!important;border:1px solid var(--night-line-soft)!important;
+  color:var(--night-dim)!important;border-radius:12px;font-size:13.5px;line-height:1.55;padding:10px 12px}
+#lobby .first-run-bar{background:var(--night-panel)!important;border:1px solid var(--night-line)!important;
+  color:var(--night-cream)!important;border-radius:14px;font-size:14.5px;line-height:1.55}
+#lobby #rejoinBanner{background:var(--night-panel)!important;border:1px solid var(--night-line)!important;border-radius:12px}
+#rejoinBannerText{font-size:14px!important;color:var(--night-cream)!important}
+#rejoinBtn{background:linear-gradient(180deg,#e6c987,#d9b96f)!important;color:#2a1c08!important;
+  border:1.5px solid #f2e2b6!important;border-radius:10px;font-size:14px!important;font-weight:1000;min-height:42px}
+#rejoinDismissBtn{background:#33465c!important;color:var(--night-cream)!important;
+  border:1.5px solid var(--btn-edge)!important;border-radius:10px;font-size:14px!important;min-height:42px}
+
+/* 로비 더보기: 버튼 면을 배경보다 밝게 */
+.lobby-more{background:var(--night-panel-2)!important;border-top:1px solid var(--night-line);gap:11px;padding:14px 14px 22px}
+.lobby-more-head b{color:var(--night-cream)}
+.lobby-more-head span{font-size:13.5px;line-height:1.5;color:var(--night-dim)}
+.more-sec-head{color:var(--night-gold-2);font-size:15px}
+.more-sec-head::after{background:var(--night-line-soft)}
+#lobby .feature-btn,#lobby .retention-card,#lobby .bank-enter-btn,#lobby .lobby-waiting-bar,
+#lobby .season-grid button,#lobby .lobby-feature-row button,#lobby .lobby-tools button,
+#lobby .rpg-menu-grid button{
+  background:var(--night-btn)!important;border:1.5px solid var(--night-line)!important;border-radius:14px;
+  box-shadow:0 4px 0 rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  color:var(--night-cream)!important;text-shadow:none!important}
+#lobby .rpg-panel{background:var(--night-panel)!important;border:1px solid var(--night-line-soft)!important;
+  border-radius:14px;box-shadow:none!important;color:var(--night-cream)!important}
+#lobby .feature-btn .feature-label{font-size:16.5px;color:var(--night-cream)}
+#lobby .feature-btn small,#lobby .retention-card small,#lobby .bank-enter-main small,
+#lobby .lobby-waiting-bar .lw-main small,#lobby .season-grid button small,
+#lobby .lobby-feature-row button small{font-size:13.5px;line-height:1.5;color:var(--night-dim)!important;opacity:1}
+#lobby .retention-card b,#lobby .bank-enter-main b,#lobby .lobby-waiting-bar .lw-main b,
+#lobby .lobby-feature-row button{font-size:16px;color:var(--night-cream)}
+#lobby .bank-enter-go,#lobby .lobby-waiting-bar .lw-open,#lobby .retention-card .rc-go{
+  background:linear-gradient(180deg,#e6c987,#d9b96f)!important;color:#2a1c08!important;
+  border:1.5px solid #f2e2b6!important;border-radius:999px;font-size:13.5px;font-weight:1000;
+  box-shadow:0 3px 0 #8a6a2f!important}
+#lobby .rpg-sub{font-size:13.5px;line-height:1.55;color:var(--night-dim)}
+#lobby .avatar-change-btn{background:#33465c!important;color:var(--night-cream)!important;
+  border:1.5px solid var(--btn-edge)!important;border-radius:11px;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.5)!important}
+#lobby .friend-reward-notice{background:rgba(28,43,60,.85)!important;border:1px solid var(--night-line-soft)!important;
+  color:var(--night-dim)!important;border-radius:12px;font-size:13.5px;line-height:1.6}
+#lobby .friend-reward-notice b{color:var(--night-gold-2)}
+
+/* 하단 내비: 눌리는 칸이 보이게 */
+.portal-bottom-nav{background:rgba(8,13,20,.98)!important;border-top:1px solid var(--night-line)!important;
+  box-shadow:0 -8px 24px rgba(0,0,0,.55)!important}
+.portal-bottom-nav button{color:var(--night-dim)!important;background:rgba(28,43,60,.55)!important;
+  border:1px solid var(--night-line-soft)!important;border-radius:11px;font-size:13px;min-height:48px}
+.portal-bottom-nav button .nav-icon{font-size:19px}
+.portal-bottom-nav button.nav-main{background:linear-gradient(180deg,#e6c987,#d9b96f)!important;color:#2a1c08!important;
+  border:1.5px solid #f2e2b6!important;font-weight:1000;box-shadow:0 3px 0 #8a6a2f!important}
+
+/* ---------- 게임 화면 ---------- */
+body:has(#game:not(.hidden)){background:#0a111b}
+.table-stage-wrap{
+  background:linear-gradient(180deg,rgba(9,15,24,.58),rgba(9,15,24,.84)),
+    url(assets/hanok-night.webp) center 30%/cover no-repeat!important;border-radius:18px}
+.hud-top-bar{background:var(--night-panel-2)!important;border:1px solid var(--night-line-soft)!important;border-radius:14px}
+.glance-bar{gap:6px}
+.glance-cell{min-height:50px;padding:5px 4px;border-radius:11px;
+  background:rgba(8,13,20,.82)!important;border:1.5px solid var(--night-line-soft)!important;box-shadow:none!important}
+.glance-cell small{font-size:13px;font-weight:900;color:var(--night-dim);letter-spacing:.5px}
+.glance-cell b{font-size:clamp(14px,3.8vw,17px);color:var(--night-cream)}
+.glance-cell.glance-pot{background:rgba(124,53,32,.55)!important;border-color:var(--night-line)!important}
+.glance-cell.glance-pot b{font-size:clamp(16px,4.4vw,20px);color:var(--night-gold-2)}
+.glance-cell.glance-hand{border-color:var(--night-line)!important;box-shadow:inset 0 0 0 1px rgba(217,185,111,.25)!important}
+.glance-cell.glance-hand b{color:var(--night-cream)}
+.glance-cell.glance-jackpot b{color:var(--night-gold-2)}
+.glance-cell.glance-wallet b{color:var(--night-cream)}
+.hud-line2 .hud-turn-banner{background:rgba(8,13,20,.82)!important;border:1.5px solid var(--night-line-soft)!important;
+  color:var(--night-cream)!important;border-radius:11px;font-size:14.5px;line-height:1.45}
+.hud-turn-banner.is-my-turn{background:rgba(124,53,32,.72)!important;border:1.5px solid var(--night-gold)!important;color:#fff8e8!important}
+.hud-turn-banner.is-paused{background:rgba(39,76,59,.75)!important;border:1.5px solid #9fc4b2!important;color:#eaf4ec!important}
+.hud-line2 .hud-pot-pill{background:rgba(8,13,20,.82)!important;border:1.5px solid var(--night-line-soft)!important;
+  color:var(--night-dim)!important;border-radius:11px;font-size:13.5px}
+.hud-line2 .hud-pot-pill b{color:var(--night-gold-2)}
+.speed-timer-box{background:rgba(8,13,20,.82)!important;border:1.5px solid var(--night-line-soft)!important;border-radius:11px}
+.speed-timer-box .st-fill{background:var(--night-gold)!important}
+.st-sec{font-size:14px;color:var(--night-cream)!important}
+.babo-banner{background:rgba(64,50,84,.96)!important;border:1.5px solid var(--btn-edge)!important;
+  color:#fff8e8!important;border-radius:12px;font-size:14px;line-height:1.5}
+.friend-room-banner,.spectator-banner{background:rgba(8,13,20,.85)!important;border:1.5px solid var(--night-line-soft)!important;
+  color:var(--night-dim)!important;border-radius:12px;font-size:13.5px;line-height:1.5}
+
+/* 인원 추가·줄이기 */
+#game .seat-adjust-bar{background:var(--night-panel-2)!important;border:1px solid var(--night-line-soft)!important;
+  border-radius:12px;color:var(--night-dim)!important;font-size:14px}
+#game .seat-adjust-bar b{color:var(--night-cream)}
+#game #decSeatBtn{background:#33465c!important;color:var(--night-cream)!important;
+  border:1.5px solid var(--btn-edge)!important;box-shadow:0 3px 0 rgba(0,0,0,.5)!important;border-radius:10px;min-height:44px;font-size:14.5px;font-weight:900}
+#game #incSeatBtn{background:linear-gradient(180deg,#e6c987,#d9b96f)!important;color:#2a1c08!important;
+  border:1.5px solid #f2e2b6!important;box-shadow:0 3px 0 #8a6a2f!important;border-radius:10px;min-height:44px;font-size:14.5px;font-weight:1000}
+
+/* 테이블·딜러(작게)·좌석 */
+.table-wood-rim{background:linear-gradient(180deg,#3d2a1c,#241812)!important}
+.table-gold-trim{background:linear-gradient(100deg,#7a5c2a,#c9a45c 50%,#7a5c2a)!important;animation:none!important}
+.table-spotlight{animation:none!important;opacity:.35}
+body[data-table-theme="emerald"] .table-felt-bed,.table-felt-bed{
+  background:radial-gradient(ellipse at 50% 36%,rgba(246,238,218,.06),transparent 58%),
+    linear-gradient(180deg,rgba(10,17,27,.38),rgba(8,13,20,.52)),
+    url(assets/felt-emerald.webp) center/cover no-repeat!important;
+  box-shadow:inset 0 0 54px rgba(0,0,0,.72),inset 0 0 0 1px rgba(216,190,140,.3)!important}
+body[data-table-theme="season"] .table-felt-bed{
+  background:linear-gradient(180deg,rgba(9,15,24,.45),rgba(7,11,18,.62)),
+    url(assets/hanok-night.webp) center 34%/cover no-repeat!important}
+.piggy-amount{background:rgba(8,13,20,.9)!important;border:1.5px solid var(--night-line)!important;
+  color:var(--night-gold-2)!important;border-radius:999px}
+.piggy-sub{font-size:14px;color:var(--night-dim)}
+.piggy-tier-badge{background:rgba(8,13,20,.88)!important;color:var(--night-dim)!important;
+  border:1px solid var(--night-line-soft)!important;font-size:12.5px;letter-spacing:1.5px}
+.dealer-wrap{width:58px!important;height:72px!important}
+.dealer-wrap .dealer-portrait{width:54px!important;height:68px!important;
+  border:1.5px solid var(--night-line)!important;box-shadow:0 8px 20px rgba(0,0,0,.6)!important}
+.avatar-frame{box-shadow:0 0 0 1.5px var(--night-gold),0 6px 16px rgba(0,0,0,.55)!important}
+.p-info-line{background:rgba(8,13,20,.9)!important;border:1.5px solid var(--night-line-soft)!important;
+  border-radius:999px;font-size:13.5px;padding:3px 10px}
+.p-info-line .p-name{font-size:13.5px;color:var(--night-cream)}
+.p-money-inline{font-size:14px;color:var(--night-gold-2)}
+.p-bet-inline{font-size:13.5px;color:#bcd8c6}
+.player.seat-card.turn{outline:2.5px solid var(--night-gold)!important;outline-offset:-2px}
+.badge.turn-tag{background:var(--night-gold)!important;color:#2a1c08!important;font-size:13px}
+.badge,.seat-act-badge{font-size:13px}
+.seat-bet-chips{font-size:13.5px}
+.player.seat-card .speech-bubble{font-size:13px;line-height:1.45;padding:7px 10px}
+
+/* 내 손패 + 끗수 */
+.my-hand-title{font-size:14.5px;color:var(--night-dim);letter-spacing:1px}
+.my-best{background:rgba(8,13,20,.92)!important;border:1.5px solid var(--night-line)!important;
+  color:var(--night-cream)!important;border-radius:999px;font-size:16px!important;padding:6px 16px}
+.my-best .my-hand-name{color:var(--night-gold-2);font-size:19px}
+#myBestHint{max-width:calc(100vw - 28px);box-sizing:border-box;white-space:normal;
+  word-break:keep-all;overflow-wrap:anywhere;text-align:center;line-height:1.45}
+.first-hand-hint{background:var(--night-panel-2)!important;border:1.5px solid var(--night-line)!important;
+  color:var(--night-cream)!important;border-radius:14px;font-size:14.5px;line-height:1.55;padding:10px 12px}
+
+/* 베팅 버튼: 색으로 구분하고 면·테두리·그림자로 눌리는 것을 보이게 */
+.bottom-control-dock{background:linear-gradient(180deg,rgba(7,11,18,0),rgba(7,11,18,.97) 16%,rgba(7,11,18,.99))!important}
+.bottom-control-dock{max-width:100%;box-sizing:border-box}
+.turn-cue{background:rgba(8,13,20,.88)!important;border:1.5px solid var(--night-line-soft)!important;
+  color:var(--night-dim)!important;border-radius:12px;font-size:14.5px;line-height:1.45;padding:9px 12px;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:center;
+  display:flex;flex-wrap:wrap;max-width:100%;box-sizing:border-box;min-width:0}
+.turn-cue.is-my-turn{background:rgba(124,53,32,.78)!important;border-color:var(--night-gold)!important;color:#fff8e8!important}
+.turn-cue.is-paused{background:rgba(39,76,59,.8)!important;border-color:#9fc4b2!important;color:#eaf4ec!important}
+.actions-grid{background:rgba(9,15,24,.94)!important;border:1px solid var(--night-line-soft)!important;
+  border-radius:15px;gap:7px;padding:7px}
+.actions-grid button{border-radius:12px!important;border:1.5px solid var(--btn-edge)!important;
+  box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  color:#fff8e8!important;text-shadow:0 1px 3px rgba(0,0,0,.55)!important;font-size:17px;font-weight:1000}
+.actions-grid button .bet-sub{font-size:14.5px;color:#ffe9b0!important}
+.actions-grid button .bet-desc{font-size:12.5px;line-height:1.35;color:rgba(255,248,230,.94)!important}
+.actions-grid button[data-action="check"]{background:linear-gradient(180deg,#54626f,#414e5a)!important}
+.actions-grid button[data-action="ping"]{background:linear-gradient(180deg,#8a682c,#6f5220)!important}
+.actions-grid button[data-action="call"]{background:linear-gradient(180deg,#37805f,#2a6549)!important}
+.actions-grid button[data-action="raise"]{background:linear-gradient(180deg,#b0552e,#8f4222)!important}
+.actions-grid button[data-action="half"]{background:linear-gradient(180deg,#6a578c,#54436f)!important}
+.actions-grid button[data-action="allin"]{background:linear-gradient(180deg,#b23a2c,#8f2b20)!important;animation:none!important}
+.actions-grid button[data-action="fold"]{background:linear-gradient(180deg,#4d463f,#3a352f)!important;color:#f0e6d2!important}
+.actions-grid button:disabled{opacity:.45!important;box-shadow:none!important}
+.actions-grid button:active:not(:disabled){transform:translateY(2px);
+  box-shadow:0 2px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22)!important}
+.actions-grid button.allin-armed{outline:3px solid var(--night-gold-2)!important;outline-offset:-3px;
+  background:linear-gradient(180deg,#c24334,#9c3024)!important}
+.game-quick-bar{gap:7px}
+.game-quick-bar button{background:var(--night-btn)!important;color:var(--night-cream)!important;
+  border:1.5px solid var(--night-line)!important;border-radius:12px;font-size:14.5px;font-weight:900;min-height:48px;
+  box-shadow:0 4px 0 rgba(0,0,0,.5)!important}
+.game-quick-bar #nextHand{background:linear-gradient(180deg,#e6c987,#d9b96f)!important;color:#2a1c08!important;
+  border:1.5px solid #f2e2b6!important;box-shadow:0 4px 0 #8a6a2f!important}
+
+/* 게임 메뉴 · 대화 */
+.game-menu-panel,body.chat-open .game-chat-sheet{
+  background:var(--night-panel-2)!important;border:1px solid var(--night-line)!important;border-radius:18px}
+.game-menu-head b{color:var(--night-cream)}
+.game-menu-head button{background:#33465c!important;color:var(--night-cream)!important;
+  border:1.5px solid var(--btn-edge)!important;box-shadow:0 3px 0 rgba(0,0,0,.5)!important;border-radius:10px}
+.game-menu-sec>h3{color:var(--night-gold-2);font-size:15px}
+.game-menu-panel .utility-bar button,.game-menu-panel .game-top-actions button,
+.game-menu-panel #gameSettingsBtn{background:var(--night-btn)!important;color:var(--night-cream)!important;
+  border:1.5px solid var(--night-line)!important;border-radius:12px;font-size:14.5px;min-height:48px;
+  box-shadow:0 3px 0 rgba(0,0,0,.5)!important}
+.game-menu-panel .utility-bar button#gameLeaveBtn{background:linear-gradient(180deg,#8f3a2c,#6f2b20)!important;color:#fff0e6!important}
+.game-menu-panel .my-wallet-bar{background:rgba(8,13,20,.85)!important;border:1.5px solid var(--night-line-soft)!important;border-radius:12px}
+.my-wallet-label{font-size:14.5px;color:var(--night-dim)}
+.my-wallet-value{font-size:21px;color:var(--night-gold-2)}
+.social-compact .reaction-bar button,.social-compact .stamp-bar button,
+.social-compact .quick-phrases button{background:var(--night-btn)!important;color:var(--night-cream)!important;
+  border:1.5px solid var(--night-line)!important;border-radius:12px;font-size:14px;min-height:44px;
+  box-shadow:0 3px 0 rgba(0,0,0,.5)!important}
+.social-compact .chat-form-row input{background:#0a111b!important;border:1.5px solid var(--night-line-soft)!important;
+  color:var(--night-cream)!important;border-radius:12px;font-size:16px}
+.social-compact .chat-form-row button{background:linear-gradient(180deg,#e6c987,#d9b96f)!important;
+  color:#2a1c08!important;border:1.5px solid #f2e2b6!important;border-radius:12px;
+  box-shadow:0 3px 0 #8a6a2f!important;font-weight:1000}
+
+/* 결과창 · 모달 · 안내 글자 */
+.v111-result-panel{background-image:linear-gradient(180deg,rgba(9,15,24,.92),rgba(7,11,18,.97)),
+  url(assets/hanok-night.webp)!important;background-size:cover;background-position:center 30%;
+  border:1px solid var(--night-line)!important;border-radius:18px}
+.v111-result-winner{color:var(--night-cream)!important}
+.v111-result-sub{font-size:14.5px;line-height:1.55;color:var(--night-dim)}
+.v111-result-mine{font-size:16px;color:var(--night-cream)}
+.v111-result-name{font-size:16.5px;color:var(--night-cream)}
+.v111-result-actions{background:linear-gradient(180deg,rgba(9,15,24,.96),rgba(7,11,18,.99))!important;
+  border-top:1px solid var(--night-line)!important}
+.v111-result-actions .result-next-btn{background:linear-gradient(180deg,#e6c987,#d9b96f)!important;
+  color:#2a1c08!important;border:1.5px solid #f2e2b6!important;
+  box-shadow:0 5px 0 #8a6a2f,0 14px 30px rgba(0,0,0,.55)!important;border-radius:14px}
+.v111-result-actions .result-confirm-btn{background:#33465c!important;color:var(--night-cream)!important;
+  border:1.5px solid var(--btn-edge)!important;border-radius:12px;font-size:15px;box-shadow:0 4px 0 rgba(0,0,0,.5)!important}
+#v111ResultOpen{background:var(--night-btn)!important;color:var(--night-gold-2)!important;
+  border:1.5px solid var(--night-line)!important;border-radius:12px;font-size:14.5px;box-shadow:0 3px 0 rgba(0,0,0,.5)!important}
+.loan-modal-card{background:var(--night-panel-2)!important;border:1px solid var(--night-line)!important;border-radius:18px}
+.loan-modal-desc{font-size:15.5px;line-height:1.6;color:var(--night-cream)}
+.loan-modal-meta{font-size:14px;color:var(--night-dim)}
+.loan-modal-btns button{background:var(--night-btn)!important;color:var(--night-cream)!important;
+  border:1.5px solid var(--night-line)!important;border-radius:13px;font-size:16px;min-height:56px;
+  box-shadow:0 4px 0 rgba(0,0,0,.5)!important}
+.loan-modal-btns button small{font-size:13px;line-height:1.45;color:var(--night-dim)}
+.muted{font-size:14px;line-height:1.6;color:var(--night-dim)}
+#shopBody .shop-item .t-info p{font-size:13px;line-height:1.55;color:var(--night-dim)}
+.set-card p{font-size:13px;line-height:1.55}
+.reward-legend{font-size:13px;line-height:1.5}
+.shop-cats button,.collection-jump button{font-size:13.5px;min-height:42px}
+#login .account-box{background:linear-gradient(160deg,rgba(28,43,60,.97),rgba(10,17,27,.98))!important;
+  border:1.5px solid var(--night-line-soft)!important;border-radius:16px;padding:14px}
+#login .account-box>b{font-size:16px;color:var(--night-gold-2)}
+#login .account-box>p{font-size:13.5px;line-height:1.65;color:var(--night-dim)}
+#login .account-box>p b{color:var(--night-cream)}
+#login .account-limit-notice{background:rgba(217,185,111,.14)!important;border:1px solid var(--night-line)!important;
+  color:var(--night-cream)!important;border-radius:999px;padding:8px 12px}
+#login .account-fields-head b{font-size:15.5px;color:var(--night-cream)}
+#login .account-fields-head span{font-size:13.5px;line-height:1.5;color:var(--night-dim)}
+#login .account-field-label b{font-size:15px;color:var(--night-cream)}
+#login .account-field-label small{font-size:13.5px;line-height:1.5;color:var(--night-dim)}
+#login .account-fields-note{font-size:13.5px;line-height:1.6;color:var(--night-dim)}
+#login .portal-feature-chips span{background:var(--night-btn)!important;border:1px solid var(--night-line-soft)!important;
+  color:var(--night-dim)!important;font-size:13px}
+
+@media(max-width:520px){
+  #lobby .lobby-slim-banner{grid-template-columns:minmax(0,1fr) auto}
+  #lobby .lobby-notice-bar{grid-column:1/-1}
+  #lobbyJackpotBar{padding-left:0;border-left:none}
+  .lobby-mode-note{padding-left:8px;border-left:1px solid var(--night-line-soft);white-space:nowrap}
+}
+@media(max-width:380px){
+  #lobby .first30-hero button{min-height:100px}
+  #lobby .first30-hero button b{font-size:22px}
+  #lobby .first30-hero button small{font-size:13.5px}
+  #lobby .babo-start-btn small{font-size:13px}
+  #lobby .lobby-slim-banner{font-size:13px}
+  .glance-cell small{font-size:12.5px}
+  .actions-grid button{font-size:16px}
+  .actions-grid button .bet-desc{font-size:12px}
+}
+@media(max-height:700px){
+  #lobby .first30-hero button{min-height:92px}
+  #lobby .babo-start-btn{min-height:58px}
+  .glance-cell{min-height:44px}
+  .glance-cell small{font-size:12.5px}
+  .turn-cue{font-size:14px;padding:7px 10px}
+}
+@media(min-width:900px){
+  #lobby .first30-hero button{min-height:128px}
+  #lobby .first30-hero button b{font-size:28px}
+  #lobby .first30-hero button small{font-size:15px}
+  .dealer-wrap{width:70px!important;height:86px!important}
+  .dealer-wrap .dealer-portrait{width:66px!important;height:82px!important}
+  .glance-cell small{font-size:13.5px}
+  .actions-grid button .bet-desc{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  #lobby .first30-hero button:active,#lobby .babo-start-btn:active,
+  #enterGameStartBtn:active,.actions-grid button:active{transform:none}
 }
 </style>
 </head>
