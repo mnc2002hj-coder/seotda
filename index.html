@@ -5360,7 +5360,7 @@ button.reward-locked{background:rgba(255,255,255,.07)!important;color:#9fb3a6!im
 }
 </style>
 <style id="babo-v68">
-/* V68 바보 섯다: 내 패 가리기 · 상대 패 공개 · 1인 총 1,000냥 상한 */
+/* V68 바보 섯다: 내 패 가리기 · 상대 패 공개 · 1인 총 2,500냥 상한 */
 .babo-start-btn{width:100%;margin:2px 0 6px;min-height:58px;border-radius:16px;padding:9px 10px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   background:linear-gradient(180deg,#f0abfc,#c026d3 55%,#701a75);color:#fdf4ff;
@@ -5444,7 +5444,7 @@ window.__startSeotdaFromTitle = function(){
     <div class="loan-modal-btns">
       <button type="button" id="btnNextPick2"><span>2장 섯다로 진행</span><small>받은 2장으로 바로 승부</small></button>
       <button type="button" id="btnNextPick3"><span>3장 섯다로 진행</span><small>3장 중 승부할 2장 선택</small></button>
-      <button type="button" id="btnNextPickBabo"><span>🤪 바보 섯다로 진행</span><small>내 패 가리고 상대 패만 보기 · 1인 총 1,000냥 상한</small></button>
+      <button type="button" id="btnNextPickBabo"><span>🤪 바보 섯다로 진행</span><small>내 패 가리고 상대 패만 보기 · 1인 총 2,500냥 상한</small></button>
     </div>
   </div>
 </div>
@@ -5592,7 +5592,7 @@ window.__startSeotdaFromTitle = function(){
       <button type="button" id="aiStartBtn"><b>▶ 바로 한 판</b><small>AI전 바로 시작 · AI 타짜와 3인</small></button>
       <button type="button" id="quickStartHeroBtn"><b>⚡ 빠른 대전</b><small>빈 방에 바로 입장</small></button>
     </div>
-    <button type="button" id="baboStartBtn" class="babo-start-btn"><span>🤪 바보 섯다</span><small>내 패는 가리고 상대 패만 보기 · 1인 총 1,000냥 상한 · AI전 바로 시작</small></button>
+    <button type="button" id="baboStartBtn" class="babo-start-btn"><span>🤪 바보 섯다</span><small>내 패는 가리고 상대 패만 보기 · 1인 총 2,500냥 상한 · AI전 바로 시작</small></button>
     <div class="lobby-slim-banner" aria-label="공지 · 잭팟 · 친구 방 안내">
       <span class="lobby-notice-bar" id="lobbyNoticeBar"><b>공지</b><span id="lobbyNoticeText">시즌 이벤트와 새 꾸미기가 열렸습니다. 점검 안내는 여기에 표시됩니다.</span><button type="button" id="noticeOpenBtn" aria-label="공지 자세히 보기">›</button><button type="button" id="noticeCloseBtn" aria-label="공지 닫기">✕</button></span>
       <span class="lobby-jackpot-bar" id="lobbyJackpotBar" title="모든 판 판돈의 1%가 쌓입니다. AI 방·대회에서 판돈 10,000냥 이상인 판을 초광땡으로 이기면 전액 지급됩니다. 친구 방은 적립만 됩니다."><b>🎰 잭팟 <span id="lobbyJackpotAmt">100,000냥</span></b><span>초광땡으로 이기면 전액!</span></span>
@@ -5764,7 +5764,7 @@ window.__startSeotdaFromTitle = function(){
         </select>
       </label>
     </div>
-    <button type="button" id="baboToggleBtn" aria-pressed="false">🤪 바보 섯다 켜기 (내 패 가리기 · 1인 총 1,000냥 상한)</button>
+    <button type="button" id="baboToggleBtn" aria-pressed="false">🤪 바보 섯다 켜기 (내 패 가리기 · 1인 총 2,500냥 상한)</button>
     <button id="start" style="width:100%;margin-top:6px">방장: 게임 시작 (AI 빈자리 채움)</button>
     <button id="leave" style="width:100%;margin-top:6px">방 나가기</button>
     <button type="button" id="roomVaultBtn" style="width:100%;margin-top:6px">👹 요괴 은행 · 금고 (넣기·빼기)</button>
@@ -5775,7 +5775,7 @@ window.__startSeotdaFromTitle = function(){
       · <b>따블 규칙:</b> 콜 차액 + 직전 베팅액의 2배 추가 지불<br>
       · <b>특수 보너스:</b> 초광땡(전원 2만냥 징수) / 장땡(전원 1만냥 징수) / 광땡(5천냥) / 단독 땡(2천냥)<br>
       · <b>특수패:</b> 나르기(8광+검2), 땡잡이(3광+검7), 4+6(10끗/다시하기 선택), 4+9(다시하기)<br>
-      · <b>🤪 바보 섯다:</b> 2장 전용 · 내 패 가리기(결과에서 공개) · 상대 패만 공개 · 관전자는 결과 전 비공개 · 베팅 상한 1인 총 1,000냥(앤티 포함)
+      · <b>🤪 바보 섯다:</b> 2장 전용 · 내 패 가리기(결과에서 공개) · 상대 패만 공개 · 관전자는 결과 전 비공개 · 베팅 상한 1인 총 2,500냥(앤티 포함)
     </div>
   </section>
 
@@ -5800,7 +5800,7 @@ window.__startSeotdaFromTitle = function(){
         <div class="hud-turn-banner" id="status">게임 대기 중...</div>
         <div class="spectator-banner hidden" id="spectatorBanner"><span>👀 관전 중 · 다른 사람 패는 보이지 않습니다</span><button type="button" id="spectatorExitBtn">관전 나가기</button></div>
         <div class="friend-room-banner hidden" id="friendRoomBanner" role="status">👥 친구 방은 랭킹·잭팟 지급 제외 · 시즌 점수·대회 티켓 등 경쟁 보상도 쌓이지 않습니다</div>
-        <div class="babo-banner hidden" id="baboBanner" role="status">🤪 바보 섯다 · 내 패는 가려지고 상대 패만 보입니다 · 베팅 상한 1인 총 1,000냥</div>
+        <div class="babo-banner hidden" id="baboBanner" role="status">🤪 바보 섯다 · 내 패는 가려지고 상대 패만 보입니다 · 베팅 상한 1인 총 2,500냥</div>
         <div class="rpg-tourney-hud hidden" id="rpgTourneyHud"></div>
         <button type="button" id="tourneyStatusBtn" class="hidden">🏆 대회 현황 보기</button>
         <div class="boss-arena hidden" id="bossArena" aria-label="보스전 격투 아레나">
@@ -6106,10 +6106,10 @@ function baseBetUnit(g){return g?.tourneyMode?1000:BASE_BET;}
 /* ===== 바보 섯다 (V68) =====
    2장 전용. 내 패는 화면에서 가리고(결과에서 공개), 살아 있는 상대 패만
    공개한다. 관전자는 결과 전까지 누구 패도 보지 못한다(화면 가리기).
-   베팅 상한은 앤티 포함 1인 총 1,000냥이며, 보너스 징수도 상한을 넘지
+   베팅 상한은 앤티 포함 1인 총 2,500냥이며, 보너스 징수도 상한을 넘지
    않는다. AI도 자기 패를 모른 채 상대 공개 패와 베팅 흐름만으로 판단한다.
    친구 방 보상 분리는 기존 규칙 그대로다. 대회·보스전에는 적용하지 않는다. */
-const BABO_BET_CAP=1000;
+const BABO_BET_CAP=2500;
 function isBabo(g){return !!(g&&g.baboMode&&!g.tourneyMode);}
 function baboStakeLeft(g,p){return isBabo(g)?Math.max(0,BABO_BET_CAP-(p?.stake||0)):Infinity;}
 function baboLivePhase(g){return isBabo(g)&&['bet','show','choose'].includes(g.phase);}
@@ -10088,7 +10088,7 @@ function getEffectiveBetCap(g,p){
   let cap=others.length
     ?Math.max(g.currentBet||0,Math.max(...others.map(q=>(q.bet||0)+(q.chips||0))))
     :Infinity;
-  /* 바보 섯다: 앤티 포함 1인 총 1,000냥을 넘겨 걸 수 없다 */
+  /* 바보 섯다: 앤티 포함 1인 총 2,500냥을 넘겨 걸 수 없다 */
   if(isBabo(g))cap=Math.min(cap,(p.bet||0)+baboStakeLeft(g,p));
   return cap;
 }
@@ -12724,7 +12724,7 @@ function syncHumanWinnerNextModeModal(g){
   }
 
   if($('nextModePickDesc')){
-    $('nextModePickDesc').innerHTML=`승리 축하합니다! 선이 다음 판 방식을 정합니다.<br><b>2장</b>은 받은 패로 바로 승부하고, <b>3장</b>은 3장 중 승부할 2장을 고릅니다.<br><b>🤪 바보 섯다</b>는 내 패를 가리고 상대 패만 보며, 1인 총 1,000냥까지만 겁니다.<br>고르지 않으면 직전 판(<b>${prevLabel}</b>)으로 자동 이어집니다.`;
+    $('nextModePickDesc').innerHTML=`승리 축하합니다! 선이 다음 판 방식을 정합니다.<br><b>2장</b>은 받은 패로 바로 승부하고, <b>3장</b>은 3장 중 승부할 2장을 고릅니다.<br><b>🤪 바보 섯다</b>는 내 패를 가리고 상대 패만 보며, 1인 총 ${fmt(BABO_BET_CAP)}냥까지만 겁니다.<br>고르지 않으면 직전 판(<b>${prevLabel}</b>)으로 자동 이어집니다.`;
   }
   modal.classList.remove('hidden');
 
@@ -13033,7 +13033,7 @@ function renderGame(){
       const fhLines=fh?fh.querySelector('.fh-lines'):null;
       if(fhLines&&isBabo(g)&&fhLines.dataset.babo!=='1'){
         fhLines.dataset.babo='1';
-        fhLines.innerHTML='<span>🙈 <b>내 패</b>는 가려져 있어요. 상대 패를 보고 베팅하세요.</span><span>💰 <b>상한</b> 1인 총 1,000냥 · 결과에서 내 패 공개</span>';
+        fhLines.innerHTML=`<span>🙈 <b>내 패</b>는 가려져 있어요. 상대 패를 보고 베팅하세요.</span><span>💰 <b>상한</b> 1인 총 ${fmt(BABO_BET_CAP)}냥 · 결과에서 내 패 공개</span>`;
       }else if(fhLines&&!isBabo(g)&&fhLines.dataset.babo==='1'){
         delete fhLines.dataset.babo;
         fhLines.innerHTML='<span>👇 <b>카드</b> 뒷면을 아래로 밀어 열어보세요. 3장이면 승부할 2장을 고릅니다.</span><span>💰 <b>베팅</b> 콜 받기 · 삥 기본 · 따블 크게 · 하프 판돈 절반 · 다이 접기</span>';
@@ -13864,8 +13864,8 @@ function syncBaboToggleUi(roomStatus){
   btn.setAttribute('aria-pressed',on?'true':'false');
   btn.disabled=!isHost||(roomStatus&&roomStatus!=='waiting');
   btn.textContent=on
-    ?'🤪 바보 섯다 켜짐 · 내 패 가리기 · 상한 1,000냥 (누르면 끄기)'
-    :(isHost?'🤪 바보 섯다 켜기 (내 패 가리기 · 1인 총 1,000냥 상한)':'🤪 바보 섯다는 방장이 대기실에서 켤 수 있어요');
+    ?`🤪 바보 섯다 켜짐 · 내 패 가리기 · 상한 ${fmt(BABO_BET_CAP)}냥 (누르면 끄기)`
+    :(isHost?`🤪 바보 섯다 켜기 (내 패 가리기 · 1인 총 ${fmt(BABO_BET_CAP)}냥 상한)`:'🤪 바보 섯다는 방장이 대기실에서 켤 수 있어요');
 }
 if($('baboToggleBtn'))$('baboToggleBtn').onclick=()=>{
   if(!isHost)return;
