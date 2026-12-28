@@ -6227,6 +6227,107 @@ body[data-table-theme="season"] .table-felt-bed{
   #enterGameStartBtn:active,.actions-grid button:active{transform:none}
 }
 </style>
+
+<style id="lobby-fix-v72">
+/* V72 구름이 로비 테스트 문제 5개 + 미션 완료 표시
+   1) 요괴 은행 말풍선이 이름표에 가려짐
+   2) 상점 카테고리 글자 잘림
+   3) 관전 입장 아이콘·글자 겹침
+   4) 하단 메뉴 활성 표시가 로비로 와도 더보기로 남음
+   5) 상단 알림이 프로필·자본금 가림
+   + 완료한 미션·퀘스트 보상이 있으면 더보기/퀘스트 입구에 표시 */
+
+/* ---------- 1) 은행·금고·전당포·퀘스트 머리: 겹치는 절대배치 대신 흐름 배치 ----------
+   제목 → 말풍선 → 이름표 순서로 쌓이므로 말풍선이 길어져도 이름표가 덮지 않는다. */
+.bank-banner,.bank-pane .bank-banner,.vault-head,.pawn-head,.quest-npc-head{
+  position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+  height:auto;min-height:158px;max-height:none!important;padding:10px;box-sizing:border-box;overflow:hidden;line-height:1.45}
+.bank-banner>img,.bank-pane .bank-banner>img,.vault-head>img,.pawn-head>img,.quest-npc-head>img{
+  position:absolute;inset:0;width:100%;height:100%!important;max-height:none;object-fit:cover;z-index:0}
+.bank-banner .bank-title,.vault-head .bank-title,.pawn-head .bank-title,.quest-npc-head .bank-title{padding:5px 10px}
+.bank-banner .bank-title b,.vault-head .bank-title b,.pawn-head .bank-title b,.quest-npc-head .bank-title b{font-size:17px}
+.bank-banner .bank-title small,.vault-head .bank-title small,.pawn-head .bank-title small,.quest-npc-head .bank-title small{display:none}
+.bank-banner .bank-title,.vault-head .bank-title,.pawn-head .bank-title,.quest-npc-head .bank-title{
+  position:relative;left:auto;right:auto;top:auto;order:1;z-index:2;text-align:right}
+.bank-bubble,.vault-bubble,.pawn-bubble,.quest-npc-bubble{
+  position:relative;left:auto;right:auto;top:auto;order:2;z-index:2;
+  max-width:min(66%,340px);padding:7px 10px;font-size:12.5px;line-height:1.5;
+  word-break:keep-all;overflow-wrap:anywhere}
+.bank-banner .banker-nameplate,.vault-head .banker-nameplate,
+.pawn-head .banker-nameplate,.quest-npc-head .banker-nameplate{
+  position:relative;left:auto;right:auto;bottom:auto;order:3;z-index:2;
+  align-self:flex-start;margin-top:auto;max-width:100%;box-sizing:border-box}
+.bank-banner .banker-nameplate small,.vault-head .banker-nameplate small,
+.pawn-head .banker-nameplate small,.quest-npc-head .banker-nameplate small{
+  display:block;word-break:keep-all;overflow-wrap:anywhere}
+.bank-banner .banker-nameplate .bn-seal,.vault-head .banker-nameplate .bn-seal,
+.pawn-head .banker-nameplate .bn-seal,.quest-npc-head .banker-nameplate .bn-seal{flex:0 0 auto}
+@media(max-width:420px){
+  .bank-banner,.vault-head,.pawn-head,.quest-npc-head{min-height:150px;padding:9px}
+  .bank-bubble,.vault-bubble,.pawn-bubble,.quest-npc-bubble{max-width:68%;font-size:12.5px}
+}
+
+/* ---------- 2) 상점 카테고리: 아이콘 윗줄 · 이름 아랫줄, 칸 폭 안에서 전부 보임 ---------- */
+.shop-cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shop-cats button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-width:0;min-height:52px;height:auto;padding:6px 2px;
+  white-space:normal;overflow:visible;line-height:1.2}
+.shop-cat-ico{font-size:16px;line-height:1}
+.shop-cat-label{font-size:13px;font-weight:1000;white-space:nowrap;word-break:keep-all}
+@media(max-width:360px){.shop-cat-label{font-size:12.5px}}
+
+/* ---------- 3) 관전 입장: 아이콘과 글자를 나란히, 칸을 넓혀 겹치지 않게 ---------- */
+#lobby .lobby-first .portal-action-box{
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.72fr) minmax(0,.98fr);gap:6px}
+#lobby .portal-action-box input{min-width:0;letter-spacing:2px;padding-left:4px;padding-right:4px}
+#lobby .portal-action-box #join{min-width:0;white-space:nowrap;padding:6px 2px}
+#lobby .portal-action-box #spectateJoinBtn{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  min-width:0;white-space:nowrap;padding:6px 2px}
+#spectateJoinBtn .spec-ico{flex:0 0 auto;font-size:15px;line-height:1}
+#spectateJoinBtn .spec-label{white-space:nowrap;word-break:keep-all}
+@media(max-width:380px){
+  #lobby .portal-action-box #join,#lobby .portal-action-box #spectateJoinBtn{font-size:13px}
+  #lobby .lobby-first .portal-action-box input{font-size:15px;letter-spacing:1px}
+}
+
+/* ---------- 4) 하단 메뉴 활성 표시: 지금 있는 칸만 금색 ---------- */
+.portal-bottom-nav button{position:relative}
+.portal-bottom-nav button.nav-main,.portal-bottom-nav button.nav-active{
+  background:linear-gradient(180deg,#e6c987,#d9b96f)!important;color:#2a1c08!important;
+  border:1.5px solid #f2e2b6!important;font-weight:1000;box-shadow:0 3px 0 #8a6a2f!important}
+.portal-bottom-nav button:focus-visible{outline:2.5px solid var(--night-gold-2);outline-offset:-2px}
+
+/* ---------- 미션 완료 표시: 더보기 배지 + 퀘스트 입구 배지 ---------- */
+.nav-claim-badge{
+  position:absolute;top:2px;right:3px;z-index:2;padding:1px 6px;border-radius:999px;
+  background:#c24334;color:#fff8e8;border:1.5px solid #ffd9d2;
+  font-size:11px;font-weight:1000;line-height:1.35;white-space:nowrap;
+  box-shadow:0 3px 8px rgba(0,0,0,.55)}
+#questNpcEnterBtn{position:relative;overflow:visible}
+.claim-badge{
+  position:absolute;top:-9px;right:10px;z-index:3;padding:3px 10px;border-radius:999px;
+  background:linear-gradient(180deg,#e6c987,#d9b96f);color:#2a1c08;border:1.5px solid #f2e2b6;
+  font-size:12.5px;font-weight:1000;line-height:1.35;white-space:nowrap;
+  box-shadow:0 4px 10px rgba(0,0,0,.55)}
+
+/* ---------- 5) 알림(토스트): 프로필·자본금을 가리지 않는 자리 ----------
+   로비에서는 하단 메뉴 바로 위, 게임에서는 HUD(판돈·자본금) 아래, 그 외에는 화면 아래. */
+.rpg-toast{
+  top:auto!important;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;
+  transform:translateX(-50%) translateY(16px)}
+body.portal-nav-on .rpg-toast{
+  bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+body:has(#game:not(.hidden)) .rpg-toast{
+  top:calc(118px + env(safe-area-inset-top,0px))!important;bottom:auto!important;
+  transform:translateX(-50%) translateY(-10px)}
+.rpg-toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-height:700px){
+  body:has(#game:not(.hidden)) .rpg-toast{top:calc(106px + env(safe-area-inset-top,0px))!important}
+}
+</style>
 </head>
 
 <body>
@@ -6563,11 +6664,11 @@ window.__startSeotdaFromTitle = function(){
     <button type="button" id="questNpcEnterBtn" class="bank-enter-btn quest-npc-enter-btn" aria-label="심부름꾼 바람이의 오늘의 퀘스트 보기">
       <img loading="lazy" decoding="async" src="assets/quest-runner-yokai.webp" alt="저잣거리 심부름꾼 요괴 바람이 NPC">
       <span class="bank-enter-main"><b>📜 오늘의 퀘스트</b><small>바람이의 퀘스트 3개 · 자정 초기화</small><small class="bank-enter-sum" id="questNpcSummary">오늘 퀘스트 확인 중…</small></span>
-      <span class="bank-enter-go">보기 ›</span>
+      <span class="bank-enter-go">보기 ›</span><span class="claim-badge hidden" id="questClaimBadge">🎁 보상 받기</span>
     </button>
     <div class="friend-reward-notice" id="friendRewardNoticeLobby"><b>👥 친구 방은 랭킹·잭팟 지급 제외</b> · 초대·비밀번호·친구 대전에서는 시즌 점수·랭킹 승수·대회 티켓 등 경쟁 보상이 쌓이지 않습니다. AI전·빠른 대전·대회는 기존대로예요.</div>
     <div class="portal-room-actions">
-      <div class="portal-action-box"><b>방 번호로 입장</b><p>친구에게 받은 6자리 방 번호를 입력하세요. 새 방은 로비 대기실에서 만들 수 있습니다.</p><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="6자리 방 번호"><button id="join">방 입장</button><button type="button" id="spectateJoinBtn">👀 관전 입장</button></div>
+      <div class="portal-action-box"><b>방 번호로 입장</b><p>친구에게 받은 6자리 방 번호를 입력하세요. 새 방은 로비 대기실에서 만들 수 있습니다.</p><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="6자리 방 번호"><button id="join">방 입장</button><button type="button" id="spectateJoinBtn"><span class="spec-ico" aria-hidden="true">👀</span><span class="spec-label">관전 입장</span></button></div>
     </div>
     <div id="lobbyMsg" class="muted"></div>
     <div class="lobby-tools"><button type="button" id="seasonOpenBtn">🎉 시즌 보상</button><button type="button" id="cutinPreviewBtn">🎬 특수패 연출</button></div>
@@ -6908,8 +7009,8 @@ window.__startSeotdaFromTitle = function(){
     </div>
   </div>
   <nav id="portalBottomNav" class="portal-bottom-nav hidden" aria-label="로비 메뉴">
-    <button type="button" data-portal-nav="lobby"><span class="nav-icon" aria-hidden="true">🏠</span>로비</button>
-    <button type="button" class="nav-main" data-portal-nav="more"><span class="nav-icon" aria-hidden="true">🧭</span>더보기</button>
+    <button type="button" class="nav-main nav-active" data-portal-nav="lobby" aria-current="page"><span class="nav-icon" aria-hidden="true">🏠</span>로비</button>
+    <button type="button" data-portal-nav="more"><span class="nav-icon" aria-hidden="true">🧭</span>더보기<span class="nav-claim-badge hidden" id="moreClaimBadge" aria-hidden="true">🎁</span></button>
     <button type="button" class="js-rules-open"><span class="nav-icon" aria-hidden="true">📖</span>족보</button>
     <button type="button" id="collectionOpenBtn"><span class="nav-icon" aria-hidden="true">🏅</span>업적·수집</button>
     <button type="button" id="shopOpenBtn"><span class="nav-icon" aria-hidden="true">🛒</span>상점</button>
@@ -20395,10 +20496,28 @@ renderAvatarPickers();
     var el=$('questNpcSummary'); if(!el||typeof QUEST_NPC_POOL==='undefined')return;
     ensureNpcRecord(QUEST_NPC_NAME);
     var st=questNpcState();
+    var missionClaimable=(typeof window.__missionClaimableCount==='function')?window.__missionClaimableCount():0;
+    var totalClaimable=st.claimable+(st.allReady?1:0)+missionClaimable;
     el.textContent='오늘 퀘스트 '+st.done+'/3 완료'
-      +(st.claimable>0?' · 🎁 보상 '+st.claimable+'개 받을 수 있어요'
-        :(st.allReady?' · 🎁 전부 완료 보상 대기 중'
-        :(st.done>=3?' · 오늘 보상 모두 수령 완료':' · 자정에 새 퀘스트가 와요')));
+      +(totalClaimable>0?' · 🎁 받을 보상 '+totalClaimable+'개가 있어요'
+        :(st.done>=3?' · 오늘 보상 모두 수령 완료':' · 자정에 새 퀘스트가 와요'));
+    var badge=$('questClaimBadge');
+    if(badge){
+      badge.textContent='🎁 보상 '+totalClaimable+'개 받기';
+      badge.classList.toggle('hidden',totalClaimable<=0);
+    }
+    var navBadge=$('moreClaimBadge');
+    if(navBadge){
+      navBadge.textContent='🎁'+totalClaimable;
+      navBadge.classList.toggle('hidden',totalClaimable<=0);
+    }
+    var enterBtn=$('questNpcEnterBtn');
+    if(enterBtn)enterBtn.setAttribute('aria-label',totalClaimable>0
+      ?'심부름꾼 바람이의 오늘의 퀘스트 보기 — 완료한 미션 보상 '+totalClaimable+'개를 받을 수 있습니다'
+      :'심부름꾼 바람이의 오늘의 퀘스트 보기');
+    var moreBtn=document.querySelector('[data-portal-nav="more"]');
+    if(moreBtn)moreBtn.setAttribute('aria-label',totalClaimable>0
+      ?'더보기 — 완료한 미션 보상 '+totalClaimable+'개를 받을 수 있습니다':'더보기');
   }
   function questNpcHtml(){
     ensureNpcRecord(QUEST_NPC_NAME);
@@ -20496,8 +20615,18 @@ renderAvatarPickers();
     if(dm.progress[id]>=def.target&&dm.claimed.indexOf(id)<0){
       toast('🎯 일일 미션 완료! 「'+def.name+'」 보상 '+fmt(def.reward)+'냥을 도전 창에서 받아 가세요.');
     }
+    if(typeof updateQuestNpcLobby==='function')updateQuestNpcLobby();
   }
   window.__missionProgress=missionProgress;
+  window.__missionClaimableCount=function(){
+    var dm=ensureDailyMissions();
+    var n=DAILY_MISSIONS.filter(function(m){
+      return (dm.progress[m.id]||0)>=m.target&&dm.claimed.indexOf(m.id)<0;
+    }).length;
+    var claimedCount=DAILY_MISSIONS.filter(function(m){return dm.claimed.indexOf(m.id)>=0;}).length;
+    if(claimedCount>=4&&dm.claimed.indexOf('all')<0)n+=1;
+    return n;
+  };
   function dailyMissionsHtml(){
     var dm=ensureDailyMissions();
     var claimedCount=DAILY_MISSIONS.filter(function(m){return dm.claimed.indexOf(m.id)>=0;}).length;
@@ -20877,7 +21006,7 @@ renderAvatarPickers();
       +'<div class="shop-wallet-line"><span>💰 자본금 '+fmt(S.wallet)+'냥</span><span>구매하면 바로 적용</span></div>'
       +'<input id="shopSearchInput" class="shop-search" type="search" placeholder="🔎 상품 이름 검색 (예: 황금, 카드, 티켓)" value="'+escHtml(shopQuery)+'" aria-label="상점 상품 검색">'
       +'<div class="shop-cats" role="group" aria-label="상점 카테고리">'
-      +SHOP_CATS.map(function(c){return '<button type="button" data-shop-cat-btn="'+c[0]+'">'+c[1]+'</button>';}).join('')
+      +SHOP_CATS.map(function(c){var parts=c[1].split(' ');var ico=parts.shift();return '<button type="button" data-shop-cat-btn="'+c[0]+'"><span class="shop-cat-ico" aria-hidden="true">'+ico+'</span><span class="shop-cat-label">'+parts.join(' ')+'</span></button>';}).join('')
       +'</div></div>'
       +'<div class="shop-sec" data-shop-cat="guide"><h4>🖼 미리보기</h4>'
       +'<div class="shop-item" data-shop-cat="guide"><img loading="lazy" decoding="async" class="shop-preview-img" src="assets/dealer-yokai.webp" alt="딜러 요괴">'
@@ -24487,6 +24616,61 @@ refreshMood();
   if(first&&hero&&babo&&babo.parentNode!==first)hero.insertAdjacentElement('afterend',babo);
   var glance=document.getElementById('glanceBar');
   if(glance)glance.setAttribute('aria-label','판돈 · 내 패 · 잭팟 · 자본금');
+})();
+</script>
+
+<script>
+/* V72 하단 메뉴 활성 표시: 지금 보고 있는 칸만 금색으로 둔다.
+   로비/더보기는 스크롤 위치로, 족보·업적·수집·상점·설정은 열린 창으로 판단하고,
+   창을 닫으면 스크롤 위치 기준(로비 또는 더보기)으로 돌아간다. */
+(function(){
+  var nav=document.getElementById('portalBottomNav');
+  if(!nav)return;
+  var lobby=document.getElementById('lobby');
+  var entries=[
+    {key:'lobby',btn:nav.querySelector('[data-portal-nav="lobby"]')},
+    {key:'more',btn:nav.querySelector('[data-portal-nav="more"]')},
+    {key:'rules',btn:nav.querySelector('.js-rules-open'),modal:'rulesModal'},
+    {key:'collection',btn:document.getElementById('collectionOpenBtn'),modal:'collectionModal',also:'achieveModal'},
+    {key:'shop',btn:document.getElementById('shopOpenBtn'),modal:'shopModal'},
+    {key:'settings',btn:document.getElementById('settingsOpenBtn'),modal:'settingsModal'}
+  ].filter(function(e){return !!e.btn;});
+  var current='';
+  function setActive(key){
+    if(key===current)return;
+    current=key;
+    entries.forEach(function(e){
+      var on=e.key===key;
+      e.btn.classList.toggle('nav-main',on);
+      e.btn.classList.toggle('nav-active',on);
+      if(on)e.btn.setAttribute('aria-current','page');
+      else e.btn.removeAttribute('aria-current');
+    });
+  }
+  function modalOpen(id){
+    var m=id&&document.getElementById(id);
+    return !!(m&&!m.classList.contains('hidden'));
+  }
+  function sync(){
+    if(!lobby||lobby.classList.contains('hidden'))return;
+    for(var i=0;i<entries.length;i++){
+      var e=entries[i];
+      if(e.modal&&(modalOpen(e.modal)||modalOpen(e.also))){setActive(e.key);return;}
+    }
+    var more=document.getElementById('lobbyMore');
+    if(more){
+      var top=more.getBoundingClientRect().top;
+      setActive(top<=Math.max(140,window.innerHeight*0.42)?'more':'lobby');
+    }else setActive('lobby');
+  }
+  entries.forEach(function(e){
+    e.btn.addEventListener('click',function(){setActive(e.key);});
+  });
+  if(lobby)lobby.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('resize',sync);
+  setInterval(sync,500);
+  sync();
 })();
 </script>
 </body>
